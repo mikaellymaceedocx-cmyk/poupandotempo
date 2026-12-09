@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar de produtos — Poupador de Tempo do Afiliado</title>
+  <link rel="stylesheet" href="css/radar.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <div class="marca">🛒 <strong>Poupador de Tempo do Afiliado</strong></div>
+      <div class="usuario">
+        <span id="nome-usuario">DAILYOFERTAS</span>
+        <a href="entrar.html">➜ Sair</a>
+      </div>
+    </div>
+
+    <form id="form-busca" class="busca">
+      <input id="busca" type="search" placeholder="Buscar ofertas na Shopee" aria-label="Buscar ofertas na Shopee" />
+      <button type="submit" aria-label="Buscar">🔎</button>
+    </form>
+
+    <nav class="abas" aria-label="Áreas do aplicativo">
+      <a href="hoje.html">✅ Meu dia</a>
+      <a class="ativa" href="radar.html">🏷️ Ofertas</a>
+      <a href="#relatorios">📊 Relatórios</a>
+      <a href="#conta">🔑 Conta</a>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section class="painel">
+      <label class="rotulo" for="nicho">▦ Nicho</label>
+      <select id="nicho">
+        <option value="">Todos os nichos</option>
+        <option value="utilidades cozinha">Cozinha prática</option>
+        <option value="organizador casa">Casa e organização</option>
+        <option value="enxoval bebe maternidade">Maternidade e enxoval</option>
+        <option value="moda feminina">Moda</option>
+        <option value="beleza maquiagem">Beleza</option>
+      </select>
+
+      <details class="filtros">
+        <summary>⚙️ Filtros avançados</summary>
+        <div class="filtros-grade">
+          <label>Preço máximo (R$)
+            <input id="preco-max" type="number" min="0" step="1" placeholder="Ex.: 100" />
+          </label>
+          <label>Comissão mínima (%)
+            <input id="comissao-min" type="number" min="0" step="1" placeholder="Ex.: 10" />
+          </label>
+          <label>Vendas mínimas
+            <input id="vendas-min" type="number" min="0" step="1" placeholder="Ex.: 100" />
+          </label>
+          <label>Avaliação mínima
+            <input id="avaliacao-min" type="number" min="0" max="5" step="0.1" placeholder="Ex.: 4.7" />
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <section class="painel">
+      <h1>OFERTAS DO DIA</h1>
+
+      <div class="atalhos" id="atalhos">
+        <button type="button" data-atalho="ofertas">🔥 Ofertas</button>
+        <button type="button" data-atalho="avaliados">⭐ Bem avaliados</button>
+        <button type="button" data-atalho="vendidos">🛒 Mais vendidos</button>
+        <button type="button" data-atalho="comissao">💰 Maior comissão</button>
+        <button type="button" data-atalho="20">🏷️ Até R$ 20</button>
+        <button type="button" data-atalho="50">🏷️ Até R$ 50</button>
+        <button type="button" data-atalho="100">🏷️ Até R$ 100</button>
+        <button type="button" data-atalho="concorrencia">🎯 Pouca concorrência</button>
+      </div>
+
+      <div class="ordenar">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar">
+          <option value="comissaoValor">Maior comissão (R$)</option>
+          <option value="comissao">Maior comissão (%)</option>
+          <option value="vendas">Mais vendidos</option>
+          <option value="avaliacao">Melhor avaliação</option>
+          <option value="preco">Menor preço</option>
+          <option value="oportunidade">Nota de oportunidade</option>
+        </select>
+      </div>
+
+      <p id="resumo" class="resumo">Toque em buscar para carregar as ofertas.</p>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+      <div id="grade" class="grade"></div>
+
+      <button id="carregar-exemplos" class="botao-secundario" type="button">
+        Ver exemplos de como os cartões ficam
+      </button>
+    </section>
+
+    <section class="painel" id="relatorios">
+      <h2>Relatórios</h2>
+      <p>Suas métricas e resultados de venda aparecem aqui na próxima página.</p>
+    </section>
+
+    <section class="painel" id="conta">
+      <h2>Conta</h2>
+      <p>Dados da conexão e do plano aparecem aqui na página da conta.</p>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button id="fechar-modal" class="fechar" type="button" aria-label="Fechar">✕</button>
+      <h2 id="modal-titulo">Oferta pronta</h2>
+      <p class="modal-ajuda">Confira preço, cupom e frete antes de postar.</p>
+
+      <label>Texto para o grupo de WhatsApp</label>
+      <textarea id="texto-whatsapp" rows="7" readonly></textarea>
+      <button class="copiar" type="button" data-copiar="texto-whatsapp">Copiar oferta do WhatsApp</button>
+
+      <label>Legenda para TikTok / Shopee Vídeo</label>
+      <textarea id="texto-legenda" rows="6" readonly></textarea>
+      <button class="copiar" type="button" data-copiar="texto-legenda">Copiar legenda</button>
+
+      <button id="salvar-fila" class="botao-principal" type="button">Salvar na fila de divulgação</button>
+      <p id="modal-mensagem" class="mensagem" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <script src="js/radar.js"></script>
+</body>
+</html>
