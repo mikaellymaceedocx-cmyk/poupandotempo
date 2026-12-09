@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu dia mastigado — Poupador de Tempo do Afiliado</title>
+  <link rel="stylesheet" href="css/hoje.css" />
+</head>
+<body>
+  <header class="topo">
+    <a class="voltar" href="radar.html">← Radar</a>
+    <h1>🟣 Meu dia mastigado</h1>
+    <p>Você clica. O aplicativo monta seu passo a passo. Uma tarefa de cada vez.</p>
+  </header>
+
+  <main class="conteudo">
+    <section class="painel" id="perguntas">
+      <h2>1. O que você quer hoje?</h2>
+      <div class="opcoes" data-grupo="objetivo">
+        <button type="button" data-valor="sacolinha">🛍️ Vender na sacolinha<br /><small>Shopee Vídeo</small></button>
+        <button type="button" data-valor="grupo">👥 Encher meu grupo<br /><small>TikTok + WhatsApp</small></button>
+        <button type="button" data-valor="organizar">🧭 Me organizar<br /><small>Sem postar agora</small></button>
+      </div>
+
+      <h2>2. Qual nicho você vai trabalhar?</h2>
+      <div class="opcoes" data-grupo="nicho">
+        <button type="button" data-valor="cozinha">🍳 Cozinha</button>
+        <button type="button" data-valor="organizacao">🏠 Organização</button>
+        <button type="button" data-valor="maternidade">🤱 Maternidade</button>
+        <button type="button" data-valor="moda">👗 Moda / Beleza</button>
+      </div>
+
+      <h2>3. Quanto tempo você tem?</h2>
+      <div class="opcoes" data-grupo="tempo">
+        <button type="button" data-valor="15">⏱️ 15 minutos</button>
+        <button type="button" data-valor="30">⏱️ 30 minutos</button>
+        <button type="button" data-valor="60">⏱️ 1 hora</button>
+      </div>
+
+      <h2>4. Como está sua energia?</h2>
+      <div class="opcoes" data-grupo="energia">
+        <button type="button" data-valor="baixa">🔋 Baixa<br /><small>Só o essencial</small></button>
+        <button type="button" data-valor="media">⚡ Média<br /><small>Ritmo normal</small></button>
+        <button type="button" data-valor="alta">🚀 Alta<br /><small>Quero produzir</small></button>
+      </div>
+
+      <button id="montar" class="botao-principal" type="button">Montar meu checklist</button>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="painel" id="resultado" hidden>
+      <div class="resultado-topo">
+        <div>
+          <h2>Seu passo a passo</h2>
+          <p id="resumo-plano"></p>
+        </div>
+        <strong id="progresso-texto">0 de 0</strong>
+      </div>
+
+      <div class="barra" aria-hidden="true">
+        <div id="barra-preenchida"></div>
+      </div>
+
+      <div id="proxima-tarefa" class="proxima"></div>
+      <ol id="lista" class="lista"></ol>
+
+      <button id="recomecar" class="botao-secundario" type="button">Recomeçar o dia</button>
+    </section>
+  </main>
+
+  <script src="js/hoje.js"></script>
+</body>
+</html>
