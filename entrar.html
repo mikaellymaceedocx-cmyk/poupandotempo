@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar — Poupador de Tempo do Afiliado</title>
+  <meta name="description" content="Conecte sua Shopee Affiliate Open API e encontre produtos para divulgar com poucos cliques." />
+  <link rel="stylesheet" href="css/entrar.css" />
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <div class="logo" aria-hidden="true">🛒</div>
+      <h1>Poupador de Tempo<br />do Afiliado</h1>
+      <p>Encontre. Compartilhe. Ganhe.</p>
+    </header>
+
+    <section class="cartao" aria-labelledby="titulo-entrar">
+      <h2 id="titulo-entrar">Entrar</h2>
+      <p class="descricao">
+        Conecte sua aplicação da Shopee Affiliate Open API.
+        Não há cadastro: estes três dados são a sua identificação.
+      </p>
+
+      <form id="form-entrar" novalidate>
+        <label for="nome">Nome <span>(opcional)</span></label>
+        <input id="nome" name="nome" type="text" autocomplete="organization"
+               placeholder="Seu nome ou o nome da sua loja" />
+        <small>Aparece no topo do aplicativo no lugar do App ID.</small>
+
+        <label for="appId">App ID</label>
+        <input id="appId" name="appId" type="text" inputmode="numeric" autocomplete="username"
+               placeholder="O Credential / App ID da sua aplicação" required />
+        <small>Você encontra em affiliate.shopee.com.br, na área Open API.</small>
+
+        <label for="secret">Secret</label>
+        <div class="campo-senha">
+          <input id="secret" name="secret" type="password" autocomplete="current-password"
+                 placeholder="O Secret privado da aplicação" required />
+          <button type="button" id="mostrar-secret" aria-label="Mostrar ou ocultar o Secret">👁️</button>
+        </div>
+        <small>Trate como senha de banco. Ele é enviado só para validar a conexão e nunca fica salvo nesta página.</small>
+
+        <label for="apiUrl">URL da API (GraphQL)</label>
+        <input id="apiUrl" name="apiUrl" type="url" inputmode="url"
+               value="https://open-api.affiliate.shopee.com.br/graphql" required />
+        <small>A mesma URL do GraphiQL oficial onde você testou o <code>productOfferV2</code>.</small>
+
+        <div class="aviso">
+          <strong>Segurança:</strong> em celular ou computador compartilhado, use
+          <strong>Sair</strong> ao terminar. Nunca envie seu Secret por mensagem para ninguém.
+        </div>
+
+        <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+
+        <button class="botao-entrar" type="submit" id="botao-entrar">
+          <span aria-hidden="true">➜</span> ENTRAR
+        </button>
+      </form>
+
+      <p class="rodape">
+        Ainda não tem acesso à Open API?
+        <a href="https://affiliate.shopee.com.br" target="_blank" rel="noopener">Abrir o portal de afiliado da Shopee</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/entrar.js"></script>
+</body>
+</html>
