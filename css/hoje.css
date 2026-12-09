@@ -1,0 +1,219 @@
+* { box-sizing: border-box; }
+
+:root {
+  --roxo: #7c3aed;
+  --roxo-escuro: #4c1d95;
+  --roxo-claro: #ede9fe;
+  --fundo: #f5f3ff;
+  --texto: #1f1633;
+  --suave: #5b5470;
+  --borda: #ddd6fe;
+  --verde: #15803d;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.topo {
+  background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo));
+  color: #fff;
+  padding: 22px 18px 28px;
+}
+
+.topo h1,
+.topo p,
+.voltar {
+  width: min(820px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.voltar {
+  display: block;
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+
+.topo h1 { margin-top: 0; margin-bottom: 8px; font-size: clamp(30px, 7vw, 44px); }
+.topo p { margin-top: 0; margin-bottom: 0; font-size: 18px; line-height: 1.45; }
+
+.conteudo {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  padding: 18px 16px 42px;
+}
+
+.painel {
+  background: #fff;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 28px rgba(76, 29, 149, .10);
+}
+
+.painel h2 { margin: 22px 0 12px; font-size: 22px; }
+.painel h2:first-child { margin-top: 0; }
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.opcoes button {
+  min-height: 76px;
+  border: 3px solid var(--borda);
+  border-radius: 18px;
+  background: #fff;
+  color: var(--roxo-escuro);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 14px;
+  line-height: 1.35;
+}
+
+.opcoes button small {
+  color: var(--suave);
+  font-weight: 700;
+}
+
+.opcoes button.selecionado {
+  background: var(--roxo);
+  border-color: var(--roxo);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(124, 58, 237, .30);
+}
+
+.opcoes button.selecionado small { color: #ede9fe; }
+
+.botao-principal,
+.botao-secundario {
+  width: 100%;
+  min-height: 64px;
+  margin-top: 24px;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.botao-principal {
+  border: 0;
+  background: linear-gradient(90deg, var(--roxo-escuro), var(--roxo));
+  color: #fff;
+}
+
+.botao-secundario {
+  border: 2px solid var(--roxo);
+  background: #fff;
+  color: var(--roxo-escuro);
+}
+
+.mensagem { min-height: 24px; font-weight: 800; color: #b91c1c; }
+
+.resultado-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.resultado-topo h2 { margin-bottom: 6px; }
+#resumo-plano { margin: 0; color: var(--suave); line-height: 1.45; }
+#progresso-texto { color: var(--roxo-escuro); font-size: 20px; white-space: nowrap; }
+
+.barra {
+  height: 18px;
+  background: var(--roxo-claro);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+#barra-preenchida {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--roxo-escuro), var(--roxo));
+  transition: width .35s ease;
+}
+
+.proxima {
+  background: var(--roxo-claro);
+  border: 3px solid var(--roxo);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.proxima small {
+  display: block;
+  color: var(--roxo-escuro);
+  font-weight: 900;
+  letter-spacing: .04em;
+  margin-bottom: 7px;
+}
+
+.proxima strong { font-size: 23px; line-height: 1.3; }
+.proxima p { margin: 8px 0 0; color: var(--suave); line-height: 1.45; }
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.lista li {
+  border: 2px solid #eee9ff;
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.lista li.feita {
+  opacity: .62;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.lista label {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.lista input {
+  width: 30px;
+  height: 30px;
+  accent-color: var(--roxo);
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.lista strong { font-size: 18px; line-height: 1.35; }
+.lista p { margin: 6px 0 0; color: var(--suave); line-height: 1.45; }
+.lista .tempo {
+  display: inline-block;
+  margin-top: 9px;
+  background: var(--roxo-claro);
+  color: var(--roxo-escuro);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.lista a {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--roxo-escuro);
+  font-weight: 900;
+}
