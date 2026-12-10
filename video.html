@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar vídeo — Poupador de Tempo do Afiliado</title>
+  <link rel="stylesheet" href="css/video.css" />
+</head>
+<body>
+  <header class="topo">
+    <a href="radar.html">← Voltar às ofertas</a>
+    <h1>🎬 Criar vídeo do produto</h1>
+    <p>Vídeo vertical pronto para Shopee Vídeo e TikTok, feito da foto do produto.</p>
+  </header>
+
+  <main class="conteudo">
+    <section class="painel produto">
+      <img id="foto" alt="" />
+      <div>
+        <strong id="nome">Nenhum produto escolhido</strong>
+        <p id="preco"></p>
+        <p id="meta"></p>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>1. Escolha o gancho do vídeo</h2>
+      <div class="opcoes" id="ganchos">
+        <button type="button" data-gancho="Você precisa ver esse achadinho 😍" class="ativo">Você precisa ver esse achadinho 😍</button>
+        <button type="button" data-gancho="Olha esse preço 👀">Olha esse preço 👀</button>
+        <button type="button" data-gancho="Isso facilita demais a rotina ✨">Isso facilita demais a rotina ✨</button>
+        <button type="button" data-gancho="Achado que vale a pena 🔥">Achado que vale a pena 🔥</button>
+      </div>
+
+      <h2>2. Escolha a duração</h2>
+      <div class="opcoes" id="duracoes">
+        <button type="button" data-duracao="10">10 segundos</button>
+        <button type="button" data-duracao="15" class="ativo">15 segundos</button>
+        <button type="button" data-duracao="20">20 segundos</button>
+      </div>
+
+      <button id="gerar" class="principal" type="button">Gerar vídeo agora</button>
+      <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+      <video id="previa" controls playsinline hidden></video>
+      <button id="baixar" class="secundario" type="button" hidden>Baixar vídeo</button>
+    </section>
+
+    <section class="painel">
+      <h2>3. Legenda pronta (você pode editar)</h2>
+      <textarea id="legenda" rows="7"></textarea>
+      <button id="copiar-legenda" class="secundario" type="button">Copiar legenda</button>
+
+      <h2>4. Postar</h2>
+      <button id="postar" class="principal" type="button">📲 Postar no Shopee Vídeo</button>
+      <p class="ajuda">Ao tocar, a legenda é copiada e o celular abre o compartilhamento com o vídeo pronto. Escolha a Shopee, avance, cole a legenda, adicione o produto na sacolinha e publique.</p>
+      <ol class="passos">
+        <li>Gere o vídeo aqui.</li>
+        <li>Toque em Postar no Shopee Vídeo e escolha a Shopee.</li>
+        <li>Se a Shopee não aparecer, baixe o vídeo e importe no Shopee Vídeo.</li>
+        <li>Cole a legenda, adicione o produto na sacolinha e publique.</li>
+      </ol>
+      <a id="ver-shopee" class="ver" href="#" target="_blank" rel="noopener">↗ Ver produto na Shopee</a>
+    </section>
+  </main>
+
+  <canvas id="tela" width="720" height="1280" hidden></canvas>
+  <script src="js/video.js"></script>
+</body>
+</html>
