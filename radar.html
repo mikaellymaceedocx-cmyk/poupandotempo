@@ -127,18 +127,45 @@
   <div id="modal" class="modal" hidden>
     <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
       <button id="fechar-modal" class="fechar" type="button" aria-label="Fechar">✕</button>
-      <h2 id="modal-titulo">Oferta pronta</h2>
-      <p class="modal-ajuda">Confira preço, cupom e frete antes de postar.</p>
+      <h2 id="modal-titulo">Criar oferta</h2>
 
-      <label>Texto para o grupo de WhatsApp</label>
-      <textarea id="texto-whatsapp" rows="7" readonly></textarea>
-      <button class="copiar" type="button" data-copiar="texto-whatsapp">Copiar oferta do WhatsApp</button>
+      <div class="modal-produto">
+        <img id="modal-foto" alt="" />
+        <div>
+          <strong id="modal-nome"></strong>
+          <p id="modal-loja"></p>
+          <p id="modal-preco" class="modal-preco"></p>
+          <p id="modal-meta"></p>
+          <p id="modal-comissao" class="modal-comissao"></p>
+        </div>
+      </div>
 
-      <label>Legenda para TikTok / Shopee Vídeo</label>
-      <textarea id="texto-legenda" rows="6" readonly></textarea>
-      <button class="copiar" type="button" data-copiar="texto-legenda">Copiar legenda</button>
+      <h3>Vídeos no TikTok</h3>
+      <p class="modal-ajuda">Veja vídeos de produtos parecidos na busca do TikTok.</p>
+      <div id="tiktok-buscas" class="tiktok-buscas"></div>
 
-      <button id="salvar-fila" class="botao-principal" type="button">Salvar na fila de divulgação</button>
+      <h3>Escolha o modelo da mensagem</h3>
+      <div class="modelos">
+        <button type="button" data-modelo="direto" class="ativo"><strong>Direto</strong><span>Oferta completa, com aviso de preço</span></button>
+        <button type="button" data-modelo="urgencia"><strong>Urgência</strong><span>Chamada mais forte, para grupos</span></button>
+        <button type="button" data-modelo="simples"><strong>Simples</strong><span>Curto, só o essencial</span></button>
+      </div>
+
+      <label>Prévia da mensagem (você pode editar)</label>
+      <textarea id="texto-oferta" rows="8"></textarea>
+
+      <button class="copiar" type="button" id="copiar-oferta">Copiar mensagem</button>
+      <button class="botao-principal" type="button" id="compartilhar-whatsapp">Compartilhar no WhatsApp com foto</button>
+      <div class="modal-acoes">
+        <button class="copiar" type="button" id="enviar-texto">Enviar só o texto</button>
+        <button class="copiar" type="button" id="baixar-foto">Baixar foto</button>
+      </div>
+      <button class="botao-video" type="button" id="criar-video">🎬 Criar vídeo com IA a partir da foto</button>
+      <button class="botao-video" type="button" id="postar-shopee-video">📲 Postar no Shopee Vídeo</button>
+      <a id="ver-na-shopee" class="ver-na-shopee" href="#" target="_blank" rel="noopener">↗ Ver na Shopee</a>
+
+      <p class="modal-ajuda">Confira preço, cupom e frete antes de postar. Você escolhe a conversa e aperta enviar. Nada é enviado automaticamente.</p>
+      <button id="salvar-fila" class="botao-secundario" type="button">Salvar na fila de divulgação</button>
       <p id="modal-mensagem" class="mensagem" role="status" aria-live="polite"></p>
     </div>
   </div>
