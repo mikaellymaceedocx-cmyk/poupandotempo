@@ -123,30 +123,9 @@ let modeloAtual = "direto";
 function textoModelo(produto, modelo) {
   const link = produto.link || "[cole seu link de afiliado aqui]";
   const avaliacao = Number(produto.avaliacao || 0).toFixed(1).replace(".", ",");
-  if (modelo === "urgencia") return `🚨 CORRE QUE PODE ACABAR!
-
-${produto.nome}
-
-💰 Por ${dinheiro(produto.preco)} hoje
-⭐ ${avaliacao}
-
-👉 Garanta o seu aqui: ${link}
-
-Preço pode mudar. Confira cupom e frete. #publi`;
-  if (modelo === "simples") return `🔥 ${produto.nome}
-💰 ${dinheiro(produto.preco)}
-👉 ${link}
-#publi`;
-  return `🔥 OFERTA SHOPEE!
-
-${produto.nome}
-
-💰 Por ${dinheiro(produto.preco)} hoje
-⭐ ${avaliacao}
-
-👉 Garanta o seu aqui: ${link}
-
-Confira cupom e frete antes de fechar. #publi`;
+  if (modelo === "urgencia") return `🚨 CORRE QUE PODE ACABAR!\n\n${produto.nome}\n\n💰 Por ${dinheiro(produto.preco)} hoje\n⭐ ${avaliacao}\n\n👉 Garanta o seu aqui: ${link}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
+  if (modelo === "simples") return `🔥 ${produto.nome}\n💰 ${dinheiro(produto.preco)}\n👉 ${link}\n#publi`;
+  return `🔥 OFERTA SHOPEE!\n\n${produto.nome}\n\n💰 Por ${dinheiro(produto.preco)} hoje\n⭐ ${avaliacao}\n\n👉 Garanta o seu aqui: ${link}\n\nConfira cupom e frete antes de fechar. #publi`;
 }
 
 function buscasTikTok(nome) {
@@ -266,13 +245,6 @@ document.getElementById("criar-video").addEventListener("click", () => {
   window.location.href = "video.html";
 });
 
-document.getElementById("postar-shopee-video").addEventListener("click", () => {
-  if (!produtoAtual) return;
-  localStorage.setItem("produtoVideo", JSON.stringify(produtoAtual));
-  localStorage.setItem("legendaVideo", document.getElementById("texto-oferta").value);
-  window.location.href = "video.html";
-});
-
 document.getElementById("salvar-fila").addEventListener("click", () => {
   if (!produtoAtual) return;
   const fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
@@ -361,3 +333,13 @@ document.getElementById("carregar-exemplos").addEventListener("click", () => {
 // Primeira carga: tenta buscar; se o servidor ainda não estiver publicado,
 // a mensagem explica e o botão de exemplos mostra a tela.
 buscar();
+
+// Se veio do Meu dia com um nicho escolhido, já abre filtrado nele.
+(function () {
+  const nichoUrl = new URLSearchParams(location.search).get("nicho");
+  if (!nichoUrl) return;
+  const seletor = document.getElementById("nicho");
+  const opcao = [...seletor.options].find((o) => o.value === nichoUrl || o.textContent.toLowerCase().includes(nichoUrl.toLowerCase()));
+  if (opcao) seletor.value = opcao.value;
+  buscar();
+})();
