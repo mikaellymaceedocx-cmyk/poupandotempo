@@ -29,14 +29,18 @@ function notaOportunidade(produto) {
   nota += Math.min(35, Number(produto.comissao || 0) * 2);
   nota += Math.min(30, Math.log10(Number(produto.vendas || 0) + 1) * 10);
   nota += Math.max(0, (Number(produto.avaliacao || 0) - 4) * 25);
-  if (Number(produto.preco || 0) <= 100) nota += 10;
+  if (Number(produto.preco || 0) <= 50) nota += 20;
+  else if (Number(produto.preco || 0) <= 100) nota += 12;
+  if (poucaConcorrencia(produto)) nota += 15;
   return Math.min(100, Math.round(nota));
 }
 
 function poucaConcorrencia(produto) {
-  return Number(produto.vendas || 0) >= 50 &&
-    Number(produto.comissao || 0) >= 10 &&
-    Number(produto.avaliacao || 0) >= 4.7;
+  // Estimativa transparente: vende, paga bem, é bem avaliado e tem preço acessível.
+  return Number(produto.vendas || 0) >= 20 &&
+    Number(produto.comissao || 0) >= 8 &&
+    Number(produto.avaliacao || 0) >= 4.6 &&
+    Number(produto.preco || 0) <= 100;
 }
 
 function mostrarMensagem(texto, tipo = "") {
@@ -315,9 +319,10 @@ document.getElementById("atalhos").addEventListener("click", (evento) => {
     atalho === "concorrencia" ? "oportunidade" : "comissaoValor";
 
   if (atalho === "concorrencia") {
-    document.getElementById("comissao-min").value = "10";
-    document.getElementById("vendas-min").value = "50";
-    document.getElementById("avaliacao-min").value = "4.7";
+    document.getElementById("comissao-min").value = "8";
+    document.getElementById("vendas-min").value = "20";
+    document.getElementById("avaliacao-min").value = "4.6";
+    document.getElementById("preco-max").value = "100";
   }
 
   if (produtos.length) desenhar();
