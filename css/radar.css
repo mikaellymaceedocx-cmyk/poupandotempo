@@ -251,6 +251,7 @@ select,
   bottom: 10px;
   background: var(--roxo);
   color: #fff;
+  font-size: 14px;
   font-weight: 900;
   padding: 7px 10px;
   border-radius: 8px;
@@ -323,8 +324,26 @@ select,
   line-height: 1.4;
 }
 
-.criar {
+.acoes-cartao {
   margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.ver-shopee {
+  min-height: 50px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--roxo);
+  border-radius: 13px;
+  color: var(--roxo-escuro);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.criar {
   min-height: 56px;
   border: 0;
   border-radius: 13px;
