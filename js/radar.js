@@ -103,10 +103,7 @@ function desenhar() {
         </div>
         <div class="loja"></div>
         <div class="ganho">Você ganha ~${dinheiro(ganho(produto))}</div>
-        <div class="oportunidade">
-          Nota de oportunidade: ${notaOportunidade(produto)}/100
-          ${poucaConcorrencia(produto) ? "<br>🎯 Pouca concorrência estimada" : ""}
-        </div>
+        ${poucaConcorrencia(produto) ? '<div class="concorrencia">🎯 Pouca concorrência estimada</div>' : ""}
         <div class="acoes-cartao">
           ${produto.link ? `<a class="ver-shopee" href="${produto.link}" target="_blank" rel="noopener">Ver na Shopee</a>` : ""}
           <button class="criar" type="button">CRIAR OFERTA</button>
@@ -121,56 +118,165 @@ function desenhar() {
   });
 }
 
-function abrirOferta(produto) {
-  produtoAtual = produto;
-  const link = produto.link || "[cole seu link de afiliado aqui]";
+let modeloAtual = "direto";
 
-  document.getElementById("texto-whatsapp").value =
-`🔥 ACHADINHO DO DIA
+function textoModelo(produto, modelo) {
+  const link = produto.link || "[cole seu link de afiliado aqui]";
+  const avaliacao = Number(produto.avaliacao || 0).toFixed(1).replace(".", ",");
+  if (modelo === "urgencia") return `🚨 CORRE QUE PODE ACABAR!
 
 ${produto.nome}
 
 💰 Por ${dinheiro(produto.preco)} hoje
-⭐ Avaliação ${Number(produto.avaliacao || 0).toFixed(1).replace(".", ",")}
+⭐ ${avaliacao}
+
+👉 Garanta o seu aqui: ${link}
+
+Preço pode mudar. Confira cupom e frete. #publi`;
+  if (modelo === "simples") return `🔥 ${produto.nome}
+💰 ${dinheiro(produto.preco)}
+👉 ${link}
+#publi`;
+  return `🔥 OFERTA SHOPEE!
+
+${produto.nome}
+
+💰 Por ${dinheiro(produto.preco)} hoje
+⭐ ${avaliacao}
 
 👉 Garanta o seu aqui: ${link}
 
 Confira cupom e frete antes de fechar. #publi`;
+}
 
-  document.getElementById("texto-legenda").value =
-`Você precisa ver esse achadinho 😍 ${produto.nome} por ${dinheiro(produto.preco)} hoje. Link na sacolinha / comenta EU QUERO que te mando o grupo 👇
-#achadinhosshopee #shopeebrasil #ofertas #publi`;
+function buscasTikTok(nome) {
+  const palavras = nome.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/gi, " ").split(/\s+/).filter(Boolean);
+  const termos = [...new Set([
+    palavras.slice(0, 5).join(" "),
+    palavras.slice(0, 3).join(" "),
+    palavras.slice(0, 2).join(" "),
+  ].filter(Boolean))];
+  return termos;
+}
 
+function abrirOferta(produto) {
+  produtoAtual = produto;
+  modeloAtual = "direto";
+  document.querySelectorAll("[data-modelo]").forEach((b) => b.classList.toggle("ativo", b.dataset.modelo === "direto"));
+
+  const foto = document.getElementById("modal-foto");
+  foto.src = produto.imagem || "";
+  foto.style.display = produto.imagem ? "block" : "none";
+  document.getElementById("modal-nome").textContent = produto.nome;
+  document.getElementById("modal-loja").textContent = produto.loja || "";
+  document.getElementById("modal-preco").textContent = dinheiro(produto.preco);
+  document.getElementById("modal-meta").textContent =
+    "⭐ " + Number(produto.avaliacao || 0).toFixed(1).replace(".", ",") +
+    (produto.vendas ? " · " + produto.vendas + " vendidos" : "");
+  document.getElementById("modal-comissao").textContent =
+    "Comissão " + produto.comissao + "% · ~" + dinheiro(ganho(produto));
+
+  const caixa = document.getElementById("tiktok-buscas");
+  caixa.innerHTML = "";
+  buscasTikTok(produto.nome).forEach((termo) => {
+    const a = document.createElement("a");
+    a.href = "https://www.tiktok.com/search?q=" + encodeURIComponent(termo);
+    a.target = "_blank"; a.rel = "noopener";
+    a.textContent = termo + " ↗";
+    caixa.appendChild(a);
+  });
+
+  document.getElementById("texto-oferta").value = textoModelo(produto, modeloAtual);
+  const ver = document.getElementById("ver-na-shopee");
+  ver.href = produto.link || "#";
+  ver.style.display = produto.link ? "block" : "none";
   document.getElementById("modal-mensagem").textContent = "";
   modal.hidden = false;
 }
 
-document.getElementById("fechar-modal").addEventListener("click", () => {
-  modal.hidden = true;
-});
-
-modal.addEventListener("click", (evento) => {
-  if (evento.target === modal) modal.hidden = true;
-});
-
-document.querySelectorAll("[data-copiar]").forEach((botao) => {
-  botao.addEventListener("click", async () => {
-    const campo = document.getElementById(botao.dataset.copiar);
-    try {
-      await navigator.clipboard.writeText(campo.value);
-      document.getElementById("modal-mensagem").textContent = "Copiado! Agora é só colar onde você vai postar.";
-    } catch {
-      campo.select();
-      document.execCommand("copy");
-      document.getElementById("modal-mensagem").textContent = "Texto selecionado. Toque em copiar.";
-    }
+document.querySelectorAll("[data-modelo]").forEach((botao) => {
+  botao.addEventListener("click", () => {
+    if (!produtoAtual) return;
+    modeloAtual = botao.dataset.modelo;
+    document.querySelectorAll("[data-modelo]").forEach((b) => b.classList.toggle("ativo", b === botao));
+    document.getElementById("texto-oferta").value = textoModelo(produtoAtual, modeloAtual);
   });
+});
+
+document.getElementById("fechar-modal").addEventListener("click", () => { modal.hidden = true; });
+modal.addEventListener("click", (evento) => { if (evento.target === modal) modal.hidden = true; });
+
+document.getElementById("copiar-oferta").addEventListener("click", async () => {
+  const campo = document.getElementById("texto-oferta");
+  try {
+    await navigator.clipboard.writeText(campo.value);
+    document.getElementById("modal-mensagem").textContent = "Mensagem copiada! Agora é só colar onde você vai postar.";
+  } catch {
+    campo.select(); document.execCommand("copy");
+    document.getElementById("modal-mensagem").textContent = "Texto selecionado. Toque em copiar.";
+  }
+});
+
+document.getElementById("enviar-texto").addEventListener("click", () => {
+  const texto = document.getElementById("texto-oferta").value;
+  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+});
+
+document.getElementById("compartilhar-whatsapp").addEventListener("click", async () => {
+  const texto = document.getElementById("texto-oferta").value;
+  try {
+    if (produtoAtual && produtoAtual.imagem && navigator.canShare) {
+      const resposta = await fetch(produtoAtual.imagem);
+      const blob = await resposta.blob();
+      const arquivo = new File([blob], "oferta.jpg", { type: blob.type || "image/jpeg" });
+      if (navigator.canShare({ files: [arquivo] })) {
+        await navigator.share({ files: [arquivo], text: texto });
+        return;
+      }
+    }
+    throw new Error("sem compartilhamento com foto");
+  } catch (erro) {
+    if (erro.name === "AbortError") return;
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+    document.getElementById("modal-mensagem").textContent = "Abri o WhatsApp com o texto. Para mandar a foto junto, toque em Baixar foto e anexe na conversa.";
+  }
+});
+
+document.getElementById("baixar-foto").addEventListener("click", async () => {
+  if (!produtoAtual || !produtoAtual.imagem) {
+    document.getElementById("modal-mensagem").textContent = "Este produto não tem foto para baixar.";
+    return;
+  }
+  try {
+    const resposta = await fetch(produtoAtual.imagem);
+    const blob = await resposta.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "foto-oferta.jpg"; a.click();
+    URL.revokeObjectURL(url);
+  } catch {
+    window.open(produtoAtual.imagem, "_blank");
+    document.getElementById("modal-mensagem").textContent = "Abri a foto. Segure nela para salvar no celular.";
+  }
+});
+
+document.getElementById("criar-video").addEventListener("click", () => {
+  if (!produtoAtual) return;
+  localStorage.setItem("produtoVideo", JSON.stringify(produtoAtual));
+  window.location.href = "video.html";
+});
+
+document.getElementById("postar-shopee-video").addEventListener("click", () => {
+  if (!produtoAtual) return;
+  localStorage.setItem("produtoVideo", JSON.stringify(produtoAtual));
+  localStorage.setItem("legendaVideo", document.getElementById("texto-oferta").value);
+  window.location.href = "video.html";
 });
 
 document.getElementById("salvar-fila").addEventListener("click", () => {
   if (!produtoAtual) return;
   const fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
-  fila.push({ ...produtoAtual, salvoEm: new Date().toISOString(), status: "pronto" });
+  fila.push({ ...produtoAtual, texto: document.getElementById("texto-oferta").value, modelo: modeloAtual, salvoEm: new Date().toISOString(), status: "pronto" });
   localStorage.setItem("filaDivulgacao", JSON.stringify(fila));
   document.getElementById("modal-mensagem").textContent = "Salvo na sua fila de divulgação.";
 });
