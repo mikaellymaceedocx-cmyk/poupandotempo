@@ -24,8 +24,8 @@
     <nav class="abas" aria-label="Áreas do aplicativo">
       <a href="hoje.html">✅ Meu dia</a>
       <a class="ativa" href="radar.html">🏷️ Ofertas</a>
-      <a href="#relatorios">📊 Relatórios</a>
-      <a href="#conta">🔑 Conta</a>
+      <a href="relatorios.html">📊 Relatórios</a>
+      <a href="conta.html">🔑 Conta</a>
     </nav>
   </header>
 
@@ -33,12 +33,39 @@
     <section class="painel">
       <label class="rotulo" for="nicho">▦ Nicho</label>
       <select id="nicho">
-        <option value="">Todos os nichos</option>
-        <option value="utilidades cozinha">Cozinha prática</option>
-        <option value="organizador casa">Casa e organização</option>
-        <option value="enxoval bebe maternidade">Maternidade e enxoval</option>
-        <option value="moda feminina">Moda</option>
-        <option value="beleza maquiagem">Beleza</option>
+        <option value="">🌐 Todos os nichos</option>
+        <optgroup label="Casa e família">
+          <option value="utilidades cozinha">🍳 Cozinha prática</option>
+          <option value="organizador casa">🏠 Casa e organização</option>
+          <option value="decoracao casa">🛋️ Decoração</option>
+          <option value="enxoval bebe maternidade">🤱 Maternidade e enxoval</option>
+          <option value="brinquedo infantil">🧸 Brinquedos e infantil</option>
+          <option value="pet cachorro gato">🐶 Pet</option>
+          <option value="limpeza casa">🧹 Limpeza</option>
+          <option value="ferramentas casa">🔧 Ferramentas</option>
+        </optgroup>
+        <optgroup label="Beleza e moda">
+          <option value="beleza maquiagem">💄 Beleza e maquiagem</option>
+          <option value="skincare cuidado pele">✨ Skincare</option>
+          <option value="cabelo">💇 Cabelo</option>
+          <option value="moda feminina">👗 Moda feminina</option>
+          <option value="moda masculina">👕 Moda masculina</option>
+          <option value="calcado tenis">👟 Calçados</option>
+          <option value="bolsa mochila">🎒 Bolsas e mochilas</option>
+          <option value="relogio acessorio">⌚ Relógios e acessórios</option>
+        </optgroup>
+        <optgroup label="Tecnologia e outros">
+          <option value="celular acessorio">📱 Celular e acessórios</option>
+          <option value="eletronico gadget">🎧 Eletrônicos e gadgets</option>
+          <option value="informatica computador">💻 Informática</option>
+          <option value="game gamer">🎮 Games</option>
+          <option value="esporte fitness academia">🏋️ Esporte e fitness</option>
+          <option value="saude bem estar">❤️ Saúde e bem-estar</option>
+          <option value="papelaria escritorio">✏️ Papelaria e escritório</option>
+          <option value="automotivo carro moto">🚗 Automotivo</option>
+          <option value="jardim planta">🌱 Jardim</option>
+          <option value="viagem mala">✈️ Viagem</option>
+        </optgroup>
       </select>
 
       <details class="filtros">
@@ -94,16 +121,6 @@
       <button id="carregar-exemplos" class="botao-secundario" type="button">
         Ver exemplos de como os cartões ficam
       </button>
-    </section>
-
-    <section class="painel" id="relatorios">
-      <h2>Relatórios</h2>
-      <p>Suas métricas e resultados de venda aparecem aqui na próxima página.</p>
-    </section>
-
-    <section class="painel" id="conta">
-      <h2>Conta</h2>
-      <p>Dados da conexão e do plano aparecem aqui na página da conta.</p>
     </section>
   </main>
 
