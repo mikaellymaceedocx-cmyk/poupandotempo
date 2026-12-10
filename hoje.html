@@ -10,44 +10,65 @@
   <header class="topo">
     <a class="voltar" href="radar.html">← Radar</a>
     <h1>🟣 Meu dia mastigado</h1>
-    <p>Você clica. O aplicativo monta seu passo a passo. Uma tarefa de cada vez.</p>
+    <p>Você clica. O aplicativo monta seu passo a passo, com produto e ideias. Uma tarefa de cada vez.</p>
   </header>
-
   <main class="conteudo">
+    <section class="painel" id="semana">
+      <h2 id="dia-semana">📅 Ideia de hoje</h2>
+      <p id="ideia-dia"></p>
+      <div id="semana-lista"></div>
+    </section>
     <section class="painel" id="perguntas">
-      <h2>1. O que você quer hoje?</h2>
+      <h2>1. O que fazer hoje?</h2>
       <div class="opcoes" data-grupo="objetivo">
         <button type="button" data-valor="sacolinha">🛍️ Vender na sacolinha<br /><small>Shopee Vídeo</small></button>
         <button type="button" data-valor="grupo">👥 Encher meu grupo<br /><small>TikTok + WhatsApp</small></button>
         <button type="button" data-valor="organizar">🧭 Me organizar<br /><small>Sem postar agora</small></button>
       </div>
-
       <h2>2. Qual nicho você vai trabalhar?</h2>
-      <div class="opcoes" data-grupo="nicho">
-        <button type="button" data-valor="cozinha">🍳 Cozinha</button>
-        <button type="button" data-valor="organizacao">🏠 Organização</button>
-        <button type="button" data-valor="maternidade">🤱 Maternidade</button>
-        <button type="button" data-valor="moda">👗 Moda / Beleza</button>
+      <div class="opcoes nichos" data-grupo="nicho">
+        <button type="button" data-valor="utilidades cozinha">🍳 Cozinha prática</button>
+        <button type="button" data-valor="organizador casa">🏠 Casa e organização</button>
+        <button type="button" data-valor="decoracao casa">🛋️ Decoração</button>
+        <button type="button" data-valor="enxoval bebe maternidade">🤱 Maternidade e enxoval</button>
+        <button type="button" data-valor="brinquedo infantil">🧸 Brinquedos e infantil</button>
+        <button type="button" data-valor="pet cachorro gato">🐶 Pet</button>
+        <button type="button" data-valor="limpeza casa">🧹 Limpeza</button>
+        <button type="button" data-valor="ferramentas casa">🔧 Ferramentas</button>
+        <button type="button" data-valor="beleza maquiagem">💄 Beleza e maquiagem</button>
+        <button type="button" data-valor="skincare cuidado pele">🧴 Skincare</button>
+        <button type="button" data-valor="cabelo">💇 Cabelo</button>
+        <button type="button" data-valor="moda feminina">👗 Moda feminina</button>
+        <button type="button" data-valor="moda masculina">👕 Moda masculina</button>
+        <button type="button" data-valor="calcado tenis">👟 Calçados</button>
+        <button type="button" data-valor="bolsa mochila">👜 Bolsas e mochilas</button>
+        <button type="button" data-valor="relogio acessorio">⌚ Relógios e acessórios</button>
+        <button type="button" data-valor="celular acessorio">📱 Celular e acessórios</button>
+        <button type="button" data-valor="eletronico gadget">🎧 Eletrônicos e gadgets</button>
+        <button type="button" data-valor="informatica computador">💻 Informática</button>
+        <button type="button" data-valor="game gamer">🎮 Games</button>
+        <button type="button" data-valor="esporte fitness academia">🏋️ Esporte e fitness</button>
+        <button type="button" data-valor="saude bem estar">❤️ Saúde e bem-estar</button>
+        <button type="button" data-valor="papelaria escritorio">✏️ Papelaria e escritório</button>
+        <button type="button" data-valor="automotivo carro moto">🚗 Automotivo</button>
+        <button type="button" data-valor="jardim planta">🌱 Jardim</button>
+        <button type="button" data-valor="viagem mala">🧳 Viagem</button>
       </div>
-
       <h2>3. Quanto tempo você tem?</h2>
       <div class="opcoes" data-grupo="tempo">
         <button type="button" data-valor="15">⏱️ 15 minutos</button>
         <button type="button" data-valor="30">⏱️ 30 minutos</button>
         <button type="button" data-valor="60">⏱️ 1 hora</button>
       </div>
-
-      <h2>4. Como está sua energia?</h2>
+      <h2>4. Como está sua energia hoje?</h2>
       <div class="opcoes" data-grupo="energia">
         <button type="button" data-valor="baixa">🔋 Baixa<br /><small>Só o essencial</small></button>
         <button type="button" data-valor="media">⚡ Média<br /><small>Ritmo normal</small></button>
         <button type="button" data-valor="alta">🚀 Alta<br /><small>Quero produzir</small></button>
       </div>
-
       <button id="montar" class="botao-principal" type="button">Montar meu checklist</button>
       <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
     </section>
-
     <section class="painel" id="resultado" hidden>
       <div class="resultado-topo">
         <div>
@@ -56,18 +77,13 @@
         </div>
         <strong id="progresso-texto">0 de 0</strong>
       </div>
-
-      <div class="barra" aria-hidden="true">
-        <div id="barra-preenchida"></div>
-      </div>
-
+      <div class="barra" aria-hidden="true"><div id="barra-preenchida"></div></div>
       <div id="proxima-tarefa" class="proxima"></div>
+      <div id="ideias"></div>
       <ol id="lista" class="lista"></ol>
-
       <button id="recomecar" class="botao-secundario" type="button">Recomeçar o dia</button>
     </section>
   </main>
-
   <script src="js/hoje.js"></script>
 </body>
 </html>
