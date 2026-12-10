@@ -217,3 +217,11 @@ body {
   color: var(--roxo-escuro);
   font-weight: 900;
 }
+
+.nichos { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.nichos button { min-height: 58px; font-size: 16px; }
+#semana p { color: var(--suave); line-height: 1.45; margin: 8px 0; }
+#semana .dia-ativo { background: var(--roxo-claro); border-radius: 12px; padding: 10px 12px; color: var(--roxo-escuro); }
+#ideias { background: #fffbeb; border: 2px solid #fde68a; border-radius: 18px; padding: 16px; margin-bottom: 18px; }
+#ideias h3 { margin: 0 0 8px; color: #92400e; }
+#ideias p, #ideias li { color: #78350f; line-height: 1.45; }
