@@ -230,7 +230,7 @@ select,
 
 .foto {
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
   background: var(--roxo-claro);
   display: grid;
   place-items: center;
@@ -267,10 +267,10 @@ select,
 }
 
 .cartao-corpo {
-  padding: 15px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
   flex: 1;
 }
 
@@ -452,3 +452,24 @@ select,
   .meta { display: block; }
   .ordenar select { width: 100%; }
 }
+
+.modal-produto { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; }
+.modal-produto img { width: 110px; height: 110px; object-fit: cover; border-radius: 14px; background: var(--roxo-claro); }
+.modal-produto p { margin: 4px 0; color: var(--suave); }
+.modal-preco { color: var(--roxo-escuro) !important; font-size: 24px; font-weight: 900; }
+.modal-comissao { color: #b91c1c !important; font-weight: 800; }
+.modal h3 { margin: 22px 0 6px; text-transform: uppercase; font-size: 15px; letter-spacing: .04em; }
+.tiktok-buscas { display: flex; flex-wrap: wrap; gap: 8px; }
+.tiktok-buscas a { border: 2px solid var(--borda); border-radius: 10px; padding: 10px 12px; color: var(--texto); text-decoration: none; font-weight: 700; }
+.modelos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.modelos button { border: 2px solid var(--borda); background: #fff; border-radius: 14px; padding: 14px 10px; cursor: pointer; display: grid; gap: 6px; }
+.modelos button span { color: var(--suave); font-size: 13px; line-height: 1.35; }
+.modelos button.ativo { border-color: var(--roxo); background: var(--roxo-claro); }
+.modelos button.ativo strong { color: var(--roxo-escuro); }
+.modal-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.botao-video { width: 100%; min-height: 56px; margin-top: 10px; border: 0; border-radius: 14px; background: #111827; color: #fff; font-size: 17px; font-weight: 900; cursor: pointer; }
+.ver-na-shopee { display: block; text-align: center; margin: 18px 0 6px; color: var(--roxo-escuro); font-weight: 900; text-decoration: none; font-size: 17px; }
+
+.concorrencia { background: var(--roxo-claro); color: var(--roxo-escuro); border-radius: 8px; padding: 7px; font-weight: 800; font-size: 13px; text-align: center; }
+.cartao .criar { margin-top: auto; min-height: 48px; font-size: 16px; }
+.ganho { padding: 7px; font-size: 14px; }
