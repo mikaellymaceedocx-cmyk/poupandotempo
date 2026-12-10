@@ -34,9 +34,8 @@ if (produto) {
     "ambiente claro e realista, pessoa demonstrando o uso sem mostrar o rosto, textos curtos em português na tela, " +
     "preço " + dinheiro(produto.preco) + " em destaque no final e chamada para a sacolinha. Narração em português brasileiro animada.";
   document.getElementById("narracao").value =
-    gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! Olha esse produto: " + produto.nome +
-    ". Avaliação " + Number(produto.avaliacao || 0).toFixed(1).replace(".", ",") +
-    " e por apenas " + dinheiro(produto.preco) + " hoje. Corre e garante o seu na sacolinha!";
+    gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! " + produto.nome +
+    " por apenas " + dinheiro(produto.preco) + ". Garante o seu na sacolinha!";
 } else {
   avisar("Volte às ofertas e toque em CRIAR OFERTA em um produto para criar o vídeo dele.");
   document.getElementById("gerar").disabled = true;
@@ -46,8 +45,13 @@ document.getElementById("ganchos").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#ganchos button").forEach((x) => x.classList.toggle("ativo", x === b));
   gancho = b.dataset.gancho;
-  if (produto) document.getElementById("legenda").value =
-    gancho + "\n" + produto.nome + " por " + dinheiro(produto.preco) + " hoje 😍\nLink na sacolinha 👇 confira cupom e frete.\n" + hashtags(produto.nome);
+  if (produto) {
+    document.getElementById("legenda").value =
+      gancho + "\n" + produto.nome + " por " + dinheiro(produto.preco) + " hoje 😍\nLink na sacolinha 👇 confira cupom e frete.\n" + hashtags(produto.nome);
+    document.getElementById("narracao").value =
+      gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! " + produto.nome +
+      " por apenas " + dinheiro(produto.preco) + ". Garante o seu na sacolinha!";
+  }
 });
 document.getElementById("duracoes").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
@@ -82,7 +86,7 @@ document.getElementById("gerar").addEventListener("click", async () => {
         const buffer = await contextoAudio.decodeAudioData(await respostaVoz.arrayBuffer());
         const fonte = contextoAudio.createBufferSource(); fonte.buffer = buffer;
         const destino = contextoAudio.createMediaStreamDestination();
-        fonte.connect(destino);
+        fonte.playbackRate.value = 1.04; fonte.connect(destino);
         destino.stream.getAudioTracks().forEach((faixa) => fluxoVideo.addTrack(faixa));
         fonte.start();
       }
