@@ -19,47 +19,48 @@ module.exports = async (req, res) => {
     });
   }
 
-  const keyword = String((req.query && req.query.keyword) || "").slice(0, 80);
-  const argumentos = ["limit: 50"];
-  if (keyword) argumentos.push("keyword: " + JSON.stringify(keyword));
+  const keyword = String((req.query && req.query.keyword) || "").slice(0, 80).trim();
 
-  const payload = JSON.stringify({
-    query:
-      "query { productOfferV2(" + argumentos.join(", ") + ") { " +
-      "nodes { itemId shopId productName imageUrl priceMin priceMax shopName productLink offerLink commissionRate sales ratingStar } " +
-      "pageInfo { page limit hasNextPage } } }",
-  });
-
-  const timestamp = Math.floor(Date.now() / 1000);
-  const assinatura = crypto
-    .createHash("sha256")
-    .update(String(appId) + timestamp + payload + String(secret))
-    .digest("hex");
-
-  try {
+  async function tentar(termo) {
+    const argumentos = ["limit: 50"];
+    if (termo) argumentos.push("keyword: " + JSON.stringify(termo));
+    const payload = JSON.stringify({
+      query:
+        "query { productOfferV2(" + argumentos.join(", ") + ") { " +
+        "nodes { itemId shopId productName imageUrl priceMin priceMax shopName productLink offerLink commissionRate sales ratingStar } " +
+        "pageInfo { page limit hasNextPage } } }",
+    });
+    const timestamp = Math.floor(Date.now() / 1000);
+    const assinatura = crypto.createHash("sha256")
+      .update(String(appId) + timestamp + payload + String(secret)).digest("hex");
     const resposta = await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization:
-          "SHA256 Credential=" + appId +
-          ", Timestamp=" + timestamp +
-          ", Signature=" + assinatura,
+        Authorization: "SHA256 Credential=" + appId + ", Timestamp=" + timestamp + ", Signature=" + assinatura,
       },
       body: payload,
     });
-
     const dados = await resposta.json().catch(() => ({}));
+    return { resposta, dados };
+  }
+
+  try {
+    let { resposta, dados } = await tentar(keyword);
+    // Alguns nichos com várias palavras são recusados: tenta a primeira palavra e depois sem termo.
+    if ((!resposta.ok || dados.errors) && keyword.includes(" ")) {
+      ({ resposta, dados } = await tentar(keyword.split(/\s+/)[0]));
+    }
+    if ((!resposta.ok || dados.errors) && keyword) {
+      ({ resposta, dados } = await tentar(""));
+    }
 
     if (!resposta.ok || dados.errors) {
-      const detalhe =
-        (dados.errors && dados.errors[0] && dados.errors[0].message) || "";
+      const detalhe = (dados.errors && dados.errors[0] && dados.errors[0].message) || "";
       let mensagem = "A Shopee recusou a busca. Confira a conexão da API.";
-      if (String(detalhe).includes("10035")) {
-        mensagem = "Sua conta ainda não tem acesso liberado à Open API da Shopee.";
-      } else if (String(detalhe).includes("10020")) {
-        mensagem = "App ID ou Secret incorreto no servidor.";
-      }
+      if (String(detalhe).includes("10035")) mensagem = "Sua conta ainda não tem acesso liberado à Open API da Shopee.";
+      else if (String(detalhe).includes("10020")) mensagem = "App ID ou Secret incorreto no servidor.";
+      else if (detalhe) mensagem += " Detalhe: " + detalhe;
       return res.status(401).json({ ok: false, mensagem });
     }
 
