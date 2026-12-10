@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatórios — Poupador de Tempo do Afiliado</title>
+  <link rel="stylesheet" href="css/relatorios.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">🛒 <strong>Poupador de Tempo do Afiliado</strong></div>
+    <nav class="abas">
+      <a href="hoje.html">✅ Meu dia</a>
+      <a href="radar.html">🏷️ Ofertas</a>
+      <a class="ativa" href="relatorios.html">📊 Relatórios</a>
+      <a href="conta.html">🔑 Conta</a>
+    </nav>
+  </header>
+  <main class="conteudo">
+    <section class="painel">
+      <h1>📊 Relatórios</h1>
+      <p class="ajuda">Aqui você acompanha o que já preparou e registra seus resultados. As vendas e comissões oficiais ficam no painel de afiliado da Shopee.</p>
+      <div class="cartoes">
+        <div class="cartao"><strong id="total-fila">0</strong><span>ofertas salvas na fila</span></div>
+        <div class="cartao"><strong id="total-hoje">0</strong><span>ofertas salvas hoje</span></div>
+        <div class="cartao"><strong id="comissao-potencial">R$ 0,00</strong><span>comissão potencial da fila</span></div>
+      </div>
+      <a class="botao" href="https://affiliate.shopee.com.br/" target="_blank" rel="noopener">Ver vendas e comissões na Shopee ↗</a>
+    </section>
+    <section class="painel">
+      <h2>Registrar resultado do dia</h2>
+      <label>Visualizações <input id="visualizacoes" type="number" min="0" placeholder="Ex.: 180" /></label>
+      <label>Cliques <input id="cliques" type="number" min="0" placeholder="Ex.: 12" /></label>
+      <label>Vendas <input id="vendas" type="number" min="0" placeholder="Ex.: 2" /></label>
+      <label>Comissão do dia (R$) <input id="comissao" type="number" min="0" step="0.01" placeholder="Ex.: 15,40" /></label>
+      <button id="salvar" class="principal" type="button">Salvar resultado de hoje</button>
+      <p id="mensagem" class="mensagem"></p>
+      <div id="historico"></div>
+    </section>
+    <section class="painel">
+      <h2>Suas ofertas salvas</h2>
+      <div id="fila"></div>
+    </section>
+  </main>
+  <script src="js/relatorios.js"></script>
+</body>
+</html>
