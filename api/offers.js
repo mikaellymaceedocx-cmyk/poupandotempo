@@ -45,8 +45,31 @@ module.exports = async (req, res) => {
     return { resposta, dados };
   }
 
+  // Cada nicho busca vários produtos diferentes e mistura tudo,
+  // para não aparecer só talher, só um tipo de coisa.
+  const variacoes = {
+    "utilidades cozinha": ["organizador cozinha", "pote hermetico", "fatiador legumes", "escorredor louca", "forma gelo", "dispenser sabao"],
+    "organizador casa": ["caixa organizadora", "organizador gaveta", "prateleira banheiro", "cabide organizador", "cesto roupa"],
+    "limpeza casa": ["mop giratorio", "esponja magica", "dispenser detergente", "rodo magico", "aspirador portatil"],
+    "enxoval bebe maternidade": ["bolsa maternidade", "kit enxoval bebe", "mamadeira", "fralda ecologica", "almofada amamentacao"],
+    "moda feminina": ["vestido feminino", "blusa feminina", "conjunto feminino", "saia longa", "macacao feminino"],
+    "beleza maquiagem": ["batom", "base maquiagem", "mascara cilios", "paleta sombra", "pincel maquiagem"],
+  };
+  const termos = variacoes[keyword] || (keyword ? [keyword] : [""]);
+
   try {
-    let { resposta, dados } = await tentar(keyword);
+    let resposta, dados;
+    const todos = [];
+    for (const termo of termos) {
+      const r = await tentar(termo);
+      resposta = r.resposta; dados = r.dados;
+      const nodes = (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
+      todos.push(...nodes);
+    }
+    if (todos.length) {
+      dados = { data: { productOfferV2: { nodes: [...new Map(todos.map((n) => [n.itemId, n])).values()] } } };
+      resposta = { ok: true };
+    }
     // Alguns nichos com várias palavras são recusados: tenta a primeira palavra e depois sem termo.
     if ((!resposta.ok || dados.errors) && keyword.includes(" ")) {
       ({ resposta, dados } = await tentar(keyword.split(/\s+/)[0]));
