@@ -139,11 +139,17 @@ document.getElementById("postar").addEventListener("click", async () => {
   if (!videoBlob) { avisar("Legenda copiada. Gere o vídeo primeiro, depois toque em Postar de novo."); return; }
   const arquivo = new File([videoBlob], videoNome, { type: videoBlob.type });
   if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
-    try { await navigator.share({ files: [arquivo], text: legenda }); avisar("Escolha a Shopee, avance, cole a legenda e publique."); return; }
-    catch (e) { if (e.name === "AbortError") return; }
+    try {
+      await navigator.share({ files: [arquivo], text: legenda });
+      avisar("Se a Shopee não apareceu na lista, o vídeo já foi baixado e a legenda copiada. Abra a Shopee, entre no Shopee Vídeo, importe o vídeo e cole a legenda.");
+      return;
+    } catch (e) { if (e.name === "AbortError") return; }
   }
   document.getElementById("baixar").click();
-  avisar("Legenda copiada e vídeo baixado. Abra o Shopee Vídeo, importe o vídeo, cole a legenda, adicione o produto na sacolinha e publique.");
+  avisar("Legenda copiada e vídeo baixado. Abrindo a Shopee: entre no Shopee Vídeo, importe o vídeo da galeria, cole a legenda, adicione o produto na sacolinha e publique.");
+  setTimeout(() => {
+    window.location.href = "intent://shopee.com.br/#Intent;scheme=https;package=com.shopee.br;end";
+  }, 900);
 });
 
 document.getElementById("ouvir-narracao").addEventListener("click", () => {
