@@ -93,15 +93,23 @@ document.getElementById("gerar").addEventListener("click", async () => {
   const inicio = performance.now();
   function desenhar(agora) {
     const t = (agora - inicio) / 1000; const p = Math.min(1, t / duracao);
-    ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, 720, 1280);
     if (foto) {
-      // Somente a imagem do produto, tela cheia 9:16, com zoom suave nos detalhes.
-      const escalaBase = Math.max(720 / foto.width, 1280 / foto.height);
-      const escala = escalaBase * (1 + p * 0.18);
+      // Cenário: a própria foto ampliada e desfocada ao fundo, produto nítido no centro.
+      const fundoEscala = Math.max(720 / foto.width, 1280 / foto.height) * 1.25;
+      ctx.save();
+      ctx.filter = "blur(28px) brightness(0.75)";
+      ctx.drawImage(foto, 360 - foto.width * fundoEscala / 2, 640 - foto.height * fundoEscala / 2, foto.width * fundoEscala, foto.height * fundoEscala);
+      ctx.restore();
+      // Produto em destaque, com zoom e passeio pelos detalhes.
+      const escala = Math.min(660 / foto.width, 980 / foto.height) * (1.08 + Math.sin(p * Math.PI) * 0.22);
       const largura = foto.width * escala, altura = foto.height * escala;
-      const x = 360 - largura / 2 + Math.sin(p * Math.PI) * 18;
-      const y = 640 - altura / 2;
+      const x = 360 - largura / 2 + Math.sin(p * Math.PI * 2) * 22;
+      const y = 640 - altura / 2 + Math.cos(p * Math.PI * 2) * 30;
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 18;
+      ctx.beginPath(); ctx.roundRect(x, y, largura, altura, 34); ctx.clip();
       ctx.drawImage(foto, x, y, largura, altura);
+      ctx.restore();
     }
     if (t < duracao) requestAnimationFrame(desenhar); else gravador.stop();
   }
@@ -155,4 +163,17 @@ document.getElementById("copiar-prompt").addEventListener("click", async () => {
   const campo = document.getElementById("prompt-ia");
   try { await navigator.clipboard.writeText(campo.value); avisar("Prompt copiado! Cole no Flow junto com a foto do produto."); }
   catch { campo.select(); document.execCommand("copy"); avisar("Prompt selecionado. Toque em copiar."); }
+});
+
+document.getElementById("compartilhar-whatsapp").addEventListener("click", async () => {
+  const legenda = document.getElementById("legenda").value;
+  if (videoBlob && navigator.canShare) {
+    const arquivo = new File([videoBlob], videoNome, { type: videoBlob.type });
+    if (navigator.canShare({ files: [arquivo] })) {
+      try { await navigator.share({ files: [arquivo], text: legenda }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+  }
+  window.open("https://wa.me/?text=" + encodeURIComponent(legenda), "_blank");
+  avisar(videoBlob ? "Abri o WhatsApp com a legenda. Para mandar o vídeo junto, baixe o vídeo e anexe na conversa." : "Abri o WhatsApp com a legenda. Gere o vídeo para compartilhar o arquivo também.");
 });
