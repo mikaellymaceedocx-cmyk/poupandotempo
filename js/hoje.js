@@ -1,17 +1,25 @@
-const escolhas = {
-  objetivo: "",
-  nicho: "",
-  tempo: "",
-  energia: "",
-};
-
+const escolhas = { objetivo: "", nicho: "", tempo: "", energia: "" };
 let tarefas = [];
+
+const semana = [
+  ["Domingo", "Planeje a semana: escolha 5 produtos e deixe as legendas prontas."],
+  ["Segunda", "Produto que resolve problema: mostre o antes e o depois em 15 segundos."],
+  ["Terça", "Comparação: produto comum x achadinho, e por que o achadinho ganha."],
+  ["Quarta", "Top 3 do nicho: três produtos rápidos, um CTA só no final."],
+  ["Quinta", "Prova real: avaliação, vendidos e uso de verdade, sem exagero."],
+  ["Sexta", "Oferta do fim de semana: preço conferido hoje e chamada para o grupo."],
+  ["Sábado", "Bastidor leve: mostre seu cantinho, seu produto favorito e responda comentários."],
+];
+const hojeSemana = new Date().getDay();
+document.getElementById("dia-semana").textContent = "📅 Hoje é " + semana[hojeSemana][0];
+document.getElementById("ideia-dia").textContent = "💡 Ideia de hoje: " + semana[hojeSemana][1];
+document.getElementById("semana-lista").innerHTML = semana.map(([dia, ideia], i) =>
+  '<p class="' + (i === hojeSemana ? "dia-ativo" : "") + '"><strong>' + dia + ":</strong> " + ideia + "</p>").join("");
 
 document.querySelectorAll(".opcoes").forEach((grupo) => {
   grupo.addEventListener("click", (evento) => {
     const botao = evento.target.closest("button[data-valor]");
     if (!botao) return;
-
     grupo.querySelectorAll("button").forEach((b) => b.classList.remove("selecionado"));
     botao.classList.add("selecionado");
     escolhas[grupo.dataset.grupo] = botao.dataset.valor;
@@ -20,174 +28,125 @@ document.querySelectorAll(".opcoes").forEach((grupo) => {
   });
 });
 
-const termosRadar = {
-  cozinha: "utilidades cozinha",
-  organizacao: "organizador casa",
-  maternidade: "enxoval bebe maternidade",
-  moda: "moda feminina",
-};
-const nomesNicho = {
-  cozinha: "cozinha prática",
-  organizacao: "casa e organização",
-  maternidade: "maternidade e enxoval",
-  moda: "moda e beleza",
+function nomeNicho() {
+  const b = document.querySelector('[data-grupo="nicho"] button[data-valor="' + escolhas.nicho + '"]');
+  return b ? b.textContent.trim() : escolhas.nicho;
+}
+function linkRadar() { return "radar.html?nicho=" + encodeURIComponent(escolhas.nicho); }
+
+const ideiasPorObjetivo = {
+  sacolinha: [
+    "Gancho: “Você precisa ver esse achadinho” mostrando o produto já funcionando.",
+    "Mostre o detalhe que ninguém percebe na foto da loja.",
+    "Feche com preço de hoje e “link na sacolinha, confere cupom e frete”.",
+  ],
+  grupo: [
+    "Carrossel: capa com promessa, 3 benefícios, prova e última foto chamando para o grupo.",
+    "Um CTA só: comenta EU QUERO que te mando o link do grupo.",
+    "Poste a oferta no grupo logo depois, com preço conferido.",
+  ],
+  organizar: [
+    "Salve 3 produtos bons hoje para não pensar do zero amanhã.",
+    "Confira preço, cupom e frete de cada um antes de salvar.",
+    "Deixe legenda e oferta prontas na fila de divulgação.",
+  ],
 };
 
 function montarTarefas() {
-  const nicho = nomesNicho[escolhas.nicho];
+  const nicho = nomeNicho();
   const tempo = Number(escolhas.tempo);
-  const energiaBaixa = escolhas.energia === "baixa";
-  const energiaAlta = escolhas.energia === "alta";
+  const baixa = escolhas.energia === "baixa";
+  const alta = escolhas.energia === "alta";
+  const escolher = ["Escolher 1 produto de " + nicho, "Toque em Abrir nas ofertas: já abre filtrado no seu nicho, com produtos variados. Escolha um com boa comissão, avaliação alta e fácil de mostrar. Sem ideia? Pegue o primeiro que prender seu olho.", 4, linkRadar()];
 
   if (escolhas.objetivo === "organizar") {
     return [
-      ["Abrir o Radar", "Toque em Radar e escolha o nicho " + nicho + ". Só olhar, sem postar ainda.", 2, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])],
-      ["Salvar 3 produtos", "Escolha 3 produtos com boa comissão, avaliação alta e vendas. Toque em Criar oferta e salve na fila.", 8, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])],
-      ["Conferir preços", "Abra cada produto e confirme preço, cupom e frete de hoje. Se mudou, troque o produto.", 5, ""],
-      ["Deixar a agenda pronta", "Escolha qual produto vai às 11h30 e qual vai às 19h30. Anote na agenda do aplicativo.", 5, ""],
-      ["Fechar o dia organizado", "Deixe legenda e oferta copiadas ou salvas. Amanhã você só executa, sem pensar do zero.", 5, ""],
+      escolher,
+      ["Salvar 3 produtos na fila", "Em cada produto: CRIAR OFERTA → Salvar na fila de divulgação.", 8, linkRadar()],
+      ["Conferir preços", "Abra cada produto e confirme preço, cupom e frete de hoje.", 5, ""],
+      ["Deixar a agenda pronta", "Escolha qual produto vai às 11h30 e qual vai às 19h30.", 5, ""],
+      ["Fechar o dia organizado", "Legenda e oferta salvas. Amanhã você só executa.", 5, ""],
     ];
   }
-
   if (escolhas.objetivo === "grupo") {
     const lista = [
-      ["Escolher 1 produto do nicho", "No Radar, filtre por " + nicho + " e escolha um produto com comissão boa e avaliação alta.", 4, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])],
-      ["Criar a oferta", "Toque em Criar oferta e copie o texto do grupo de WhatsApp.", 3, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])],
-      ["Montar o carrossel do TikTok", "Use 5 fotos: capa com gancho, benefícios, prova e última foto chamando para o grupo.", 8, ""],
-      ["Postar com um único CTA", "Legenda e comentário fixado com: comenta EU QUERO que te mando o link do grupo.", 4, ""],
-      ["Responder quem comentou", "Responda rápido quem escreveu EU QUERO e envie o link do grupo.", 6, ""],
-      ["Postar a oferta no grupo", "Cole a oferta no grupo com foto, preço conferido e link de afiliado.", 3, ""],
-      ["Anotar o resultado", "Anote visualizações, comentários EU QUERO, entradas no grupo e cliques.", 2, ""],
+      escolher,
+      ["Criar a oferta", "CRIAR OFERTA → escolha o modelo → copie a mensagem.", 3, linkRadar()],
+      ["Montar o carrossel do TikTok", "5 fotos: capa com gancho, benefícios, prova e chamada para o grupo.", 8, ""],
+      ["Postar com um único CTA", "Comenta EU QUERO que te mando o link do grupo.", 4, ""],
+      ["Responder quem comentou", "Responda rápido e envie o link do grupo.", 6, ""],
+      ["Postar a oferta no grupo", "Foto, preço conferido e link de afiliado.", 3, ""],
+      ["Anotar o resultado", "Visualizações, EU QUERO, entradas no grupo e cliques, na aba Relatórios.", 2, "relatorios.html"],
     ];
-
-    if (tempo === 15 || energiaBaixa) return [lista[0], lista[1], lista[5], lista[6]];
+    if (tempo === 15 || baixa) return [lista[0], lista[1], lista[5], lista[6]];
     if (tempo === 30) return lista.slice(0, 6);
-    if (energiaAlta) {
-      lista.push(["Repetir com outro produto", "Escolha o segundo produto e repita o mesmo passo a passo, sem mudar o método.", 15, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])]);
-    }
+    if (alta) lista.push(["Repetir com outro produto", "Segundo produto do mesmo nicho, mesmo passo a passo.", 15, linkRadar()]);
     return lista;
   }
-
   const lista = [
-    ["Escolher 1 produto do nicho", "No Radar, filtre por " + nicho + " e escolha um produto fácil de demonstrar em vídeo.", 4, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])],
-    ["Verificar se já tem vídeo em destaque", "Abra o produto na Shopee. Se já tiver vídeo forte, prefira outro produto parecido sem vídeo em destaque.", 3, ""],
-    ["Criar o vídeo", "Monte o vídeo vertical com gancho nos 2 primeiros segundos, demonstração, prova, preço e CTA da sacolinha.", 10, ""],
-    ["Copiar legenda e hashtags", "Use a legenda pronta, confira o preço e mantenha o #publi.", 3, ""],
-    ["Postar no Shopee Vídeo", "Envie o vídeo, cole a legenda, vincule o produto na sacolinha e confira antes de publicar.", 5, ""],
-    ["Fixar comentário", "Fixe uma pergunta simples para gerar comentário e responda as primeiras pessoas.", 4, ""],
-    ["Anotar o resultado", "Anote visualizações, cliques na sacolinha e vendas. Amanhã a gente lê esse número.", 2, ""],
+    escolher,
+    ["Verificar vídeo em destaque", "Abra o produto na Shopee. Se já tiver vídeo forte, prefira outro parecido.", 3, ""],
+    ["Criar o vídeo", "CRIAR OFERTA → Criar vídeo com IA: gancho, foto boa, gerar e baixar.", 10, linkRadar()],
+    ["Copiar legenda e hashtags", "Legenda pronta do aplicativo, preço conferido, #publi mantido.", 3, ""],
+    ["Publicar no Shopee Vídeo", "Importe o vídeo baixado, cole a legenda, adicione o produto na sacolinha.", 5, ""],
+    ["Fixar comentário", "Uma pergunta simples para gerar comentário. Responda as primeiras pessoas.", 4, ""],
+    ["Anotar o resultado", "Visualizações, cliques na sacolinha e vendas, na aba Relatórios.", 2, "relatorios.html"],
   ];
-
-  if (tempo === 15 || energiaBaixa) return [lista[0], lista[2], lista[4], lista[6]];
+  if (tempo === 15 || baixa) return [lista[0], lista[2], lista[4], lista[6]];
   if (tempo === 30) return lista.slice(0, 6);
-  if (energiaAlta) {
-    lista.push(["Criar o segundo vídeo do dia", "Repita com outro produto do mesmo nicho para o horário das 19h30.", 15, "radar.html?nicho=" + encodeURIComponent(termosRadar[escolhas.nicho])]);
-  }
+  if (alta) lista.push(["Criar o segundo vídeo do dia", "Outro produto do mesmo nicho para as 19h30.", 15, linkRadar()]);
   return lista;
 }
 
-function salvar() {
-  localStorage.setItem("checklistHoje", JSON.stringify({ escolhas, tarefas }));
-}
+function salvar() { localStorage.setItem("checklistHoje", JSON.stringify({ escolhas, tarefas })); }
 
 function desenhar() {
-  const resultado = document.getElementById("resultado");
   const lista = document.getElementById("lista");
   const feitas = tarefas.filter((t) => t.feita).length;
-
-  resultado.hidden = false;
+  document.getElementById("resultado").hidden = false;
   document.getElementById("progresso-texto").textContent = feitas + " de " + tarefas.length;
-  document.getElementById("barra-preenchida").style.width =
-    tarefas.length ? (feitas / tarefas.length * 100) + "%" : "0";
-
+  document.getElementById("barra-preenchida").style.width = tarefas.length ? (feitas / tarefas.length * 100) + "%" : "0";
   const proxima = tarefas.find((t) => !t.feita);
   document.getElementById("proxima-tarefa").innerHTML = proxima
     ? "<small>SUA PRÓXIMA TAREFA</small><strong></strong><p></p>"
-    : "<small>🎉 DIA CONCLUÍDO</small><strong>Você fez o passo a passo de hoje.</strong><p>Descanse. Amanhã o aplicativo monta outro checklist para você.</p>";
-
+    : "<small>🎉 DIA CONCLUÍDO</small><strong>Você fez o passo a passo de hoje.</strong><p>Descanse. Amanhã o aplicativo monta outro checklist.</p>";
   if (proxima) {
     document.querySelector("#proxima-tarefa strong").textContent = proxima.titulo;
     document.querySelector("#proxima-tarefa p").textContent = proxima.descricao;
   }
-
+  const ideias = ideiasPorObjetivo[escolhas.objetivo] || [];
+  document.getElementById("ideias").innerHTML =
+    "<h3>💡 Ideias para hoje (" + semana[hojeSemana][0] + ")</h3><p>" + semana[hojeSemana][1] + "</p><ul>" +
+    ideias.map((i) => "<li>" + i + "</li>").join("") + "</ul>";
   lista.innerHTML = "";
   tarefas.forEach((tarefa, indice) => {
     const item = document.createElement("li");
     if (tarefa.feita) item.className = "feita";
-
-    item.innerHTML = `
-      <label>
-        <input type="checkbox" ${tarefa.feita ? "checked" : ""} />
-        <span>
-          <strong></strong>
-          <p></p>
-          <span class="tempo">⏱️ ${tarefa.minutos} min</span>
-          ${tarefa.link ? '<br><a href="' + tarefa.link + '">Abrir agora →</a>' : ""}
-        </span>
-      </label>
-    `;
-
+    item.innerHTML = `<label><input type="checkbox" ${tarefa.feita ? "checked" : ""} /><span><strong></strong><p></p><span class="tempo">⏱️ ${tarefa.minutos} min</span>${tarefa.link ? '<br><a href="' + tarefa.link + '">Abrir nas ofertas →</a>' : ""}</span></label>`;
     item.querySelector("strong").textContent = (indice + 1) + ". " + tarefa.titulo;
     item.querySelector("p").textContent = tarefa.descricao;
-    item.querySelector("input").addEventListener("change", (evento) => {
-      tarefa.feita = evento.target.checked;
-      salvar();
-      desenhar();
-    });
-
+    item.querySelector("input").addEventListener("change", (e) => { tarefa.feita = e.target.checked; salvar(); desenhar(); });
     lista.appendChild(item);
   });
 }
 
 document.getElementById("montar").addEventListener("click", () => {
   if (!escolhas.objetivo || !escolhas.nicho || !escolhas.tempo || !escolhas.energia) {
-    document.getElementById("mensagem").textContent =
-      "Falta clicar em uma opção de cada pergunta. Vai com calma, uma de cada vez.";
+    document.getElementById("mensagem").textContent = "Falta clicar em uma opção de cada pergunta. Vai com calma, uma de cada vez.";
     return;
   }
-
-  tarefas = montarTarefas().map(([titulo, descricao, minutos, link]) => ({
-    titulo,
-    descricao,
-    minutos,
-    link,
-    feita: false,
-  }));
-
-  const objetivoTexto = {
-    sacolinha: "vender na sacolinha",
-    grupo: "encher o grupo",
-    organizar: "se organizar",
-  }[escolhas.objetivo];
-
+  tarefas = montarTarefas().map(([titulo, descricao, minutos, link]) => ({ titulo, descricao, minutos, link, feita: false }));
+  const objetivoTexto = { sacolinha: "vender na sacolinha", grupo: "encher o grupo", organizar: "se organizar" }[escolhas.objetivo];
   document.getElementById("resumo-plano").textContent =
-    "Objetivo: " + objetivoTexto + " • Nicho: " + nomesNicho[escolhas.nicho] +
-    " • Tempo: " + escolhas.tempo + " min • Energia: " + escolhas.energia + ".";
-
-  salvar();
-  desenhar();
+    "Objetivo: " + objetivoTexto + " • Nicho: " + nomeNicho() + " • Tempo: " + escolhas.tempo + " min • Energia: " + escolhas.energia + ".";
+  salvar(); desenhar();
   document.getElementById("resultado").scrollIntoView({ behavior: "smooth" });
 });
 
 document.getElementById("recomecar").addEventListener("click", () => {
-  tarefas.forEach((t) => { t.feita = false; });
-  salvar();
-  desenhar();
+  tarefas.forEach((t) => { t.feita = false; }); salvar(); desenhar();
 });
 
-// Recupera o checklist salvo no aparelho, se existir.
-try {
-  const salvo = JSON.parse(localStorage.getItem("checklistHoje") || "null");
-  if (salvo && Array.isArray(salvo.tarefas) && salvo.tarefas.length) {
-    tarefas = salvo.tarefas;
-    document.getElementById("resumo-plano").textContent = "Checklist recuperado do seu aparelho.";
-    desenhar();
-  }
-} catch {
-  // Se o dado salvo estiver quebrado, a pessoa monta um novo checklist.
-}
-
-// Recupera as escolhas marcadas, para continuar tudo marcado ao voltar.
 try {
   const salvas = JSON.parse(localStorage.getItem("meuDiaEscolhas") || "null");
   if (salvas) {
@@ -197,5 +156,12 @@ try {
         b.classList.toggle("selecionado", b.dataset.valor === escolhas[grupo.dataset.grupo]);
       });
     });
+  }
+  const salvo = JSON.parse(localStorage.getItem("checklistHoje") || "null");
+  if (salvo && Array.isArray(salvo.tarefas) && salvo.tarefas.length) {
+    tarefas = salvo.tarefas;
+    if (salvo.escolhas) Object.assign(escolhas, salvo.escolhas);
+    document.getElementById("resumo-plano").textContent = "Checklist recuperado do seu aparelho.";
+    desenhar();
   }
 } catch {}
