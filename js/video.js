@@ -28,6 +28,15 @@ if (produto) {
   if (produto.link) ver.href = produto.link; else ver.style.display = "none";
   document.getElementById("legenda").value =
     gancho + "\n" + produto.nome + " por " + dinheiro(produto.preco) + " hoje 😍\nLink na sacolinha 👇 confira cupom e frete.\n" + hashtags(produto.nome);
+  document.getElementById("prompt-ia").value =
+    "Vídeo vertical 9:16, estilo achadinho de e-commerce brasileiro, apresentando o produto da foto de referência: " +
+    produto.nome + ". Comece com gancho chamativo, mostre os detalhes do produto em close com movimentos suaves de câmera, " +
+    "ambiente claro e realista, pessoa demonstrando o uso sem mostrar o rosto, textos curtos em português na tela, " +
+    "preço " + dinheiro(produto.preco) + " em destaque no final e chamada para a sacolinha. Narração em português brasileiro animada.";
+  document.getElementById("narracao").value =
+    gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! Olha esse produto: " + produto.nome +
+    ". Avaliação " + Number(produto.avaliacao || 0).toFixed(1).replace(".", ",") +
+    " e por apenas " + dinheiro(produto.preco) + " hoje. Corre e garante o seu na sacolinha!";
 } else {
   avisar("Volte às ofertas e toque em CRIAR OFERTA em um produto para criar o vídeo dele.");
   document.getElementById("gerar").disabled = true;
@@ -84,18 +93,16 @@ document.getElementById("gerar").addEventListener("click", async () => {
   const inicio = performance.now();
   function desenhar(agora) {
     const t = (agora - inicio) / 1000; const p = Math.min(1, t / duracao);
-    const grad = ctx.createLinearGradient(0, 0, 720, 1280);
-    grad.addColorStop(0, "#4c1d95"); grad.addColorStop(1, "#7c3aed");
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, 720, 1280);
+    ctx.fillStyle = "#000000"; ctx.fillRect(0, 0, 720, 1280);
     if (foto) {
-      const escala = 1 + p * 0.12;
-      const largura = 640 * escala, altura = 640 * escala;
-      ctx.save(); ctx.beginPath(); ctx.roundRect(40, 250, 640, 640, 36); ctx.clip();
-      ctx.drawImage(foto, 360 - largura / 2, 570 - altura / 2, largura, altura); ctx.restore();
+      // Somente a imagem do produto, tela cheia 9:16, com zoom suave nos detalhes.
+      const escalaBase = Math.max(720 / foto.width, 1280 / foto.height);
+      const escala = escalaBase * (1 + p * 0.18);
+      const largura = foto.width * escala, altura = foto.height * escala;
+      const x = 360 - largura / 2 + Math.sin(p * Math.PI) * 18;
+      const y = 640 - altura / 2;
+      ctx.drawImage(foto, x, y, largura, altura);
     }
-    const cena = p < 0.3 ? gancho : p < 0.7 ? produto.nome : "Por " + dinheiro(produto.preco) + " hoje 🔥";
-    textoCentro(ctx, cena, 130, "900 52px system-ui, Arial", "#ffffff");
-    textoCentro(ctx, p < 0.7 ? "Confira na sacolinha 👇" : "Link na sacolinha 👇 #publi", 1010, "800 44px system-ui, Arial", "#fde68a");
     if (t < duracao) requestAnimationFrame(desenhar); else gravador.stop();
   }
   requestAnimationFrame(desenhar);
@@ -131,4 +138,21 @@ document.getElementById("postar").addEventListener("click", async () => {
   }
   document.getElementById("baixar").click();
   avisar("Legenda copiada e vídeo baixado. Abra o Shopee Vídeo, importe o vídeo, cole a legenda, adicione o produto na sacolinha e publique.");
+});
+
+document.getElementById("ouvir-narracao").addEventListener("click", () => {
+  const texto = document.getElementById("narracao").value;
+  speechSynthesis.cancel();
+  const voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "pt-BR"; voz.rate = 1.02;
+  const brasileira = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("pt"));
+  if (brasileira) voz.voice = brasileira;
+  speechSynthesis.speak(voz);
+  avisar("Tocando a narração. Se quiser, edite o texto e ouça de novo.");
+});
+
+document.getElementById("copiar-prompt").addEventListener("click", async () => {
+  const campo = document.getElementById("prompt-ia");
+  try { await navigator.clipboard.writeText(campo.value); avisar("Prompt copiado! Cole no Flow junto com a foto do produto."); }
+  catch { campo.select(); document.execCommand("copy"); avisar("Prompt selecionado. Toque em copiar."); }
 });
