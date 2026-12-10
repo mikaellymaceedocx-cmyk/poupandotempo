@@ -55,20 +55,6 @@ document.getElementById("duracoes").addEventListener("click", (e) => {
   duracao = Number(b.dataset.duracao);
 });
 
-function quebrar(ctx, texto, largura) {
-  const palavras = texto.split(/\s+/); const linhas = []; let linha = "";
-  palavras.forEach((p) => {
-    const teste = linha ? linha + " " + p : p;
-    if (ctx.measureText(teste).width > largura && linha) { linhas.push(linha); linha = p; } else linha = teste;
-  });
-  if (linha) linhas.push(linha);
-  return linhas.slice(0, 4);
-}
-function textoCentro(ctx, texto, y, fonte, cor) {
-  ctx.font = fonte; ctx.fillStyle = cor; ctx.textAlign = "center";
-  quebrar(ctx, texto, 620).forEach((linha, i) => ctx.fillText(linha, 360, y + i * 58));
-}
-
 async function carregarFoto() {
   if (!produto.imagem) return null;
   try {
@@ -85,7 +71,24 @@ document.getElementById("gerar").addEventListener("click", async () => {
   const foto = await carregarFoto();
   const tipo = MediaRecorder.isTypeSupported("video/mp4") ? "video/mp4" : "video/webm";
   videoNome = tipo === "video/mp4" ? "video-oferta.mp4" : "video-oferta.webm";
-  const gravador = new MediaRecorder(canvas.captureStream(30), { mimeType: tipo, videoBitsPerSecond: 5000000 });
+  const fluxoVideo = canvas.captureStream(30);
+  let contextoAudio = null;
+  try {
+    const textoVoz = document.getElementById("narracao").value.trim().slice(0, 200);
+    if (textoVoz) {
+      const respostaVoz = await fetch("/api/voz?texto=" + encodeURIComponent(textoVoz));
+      if (respostaVoz.ok) {
+        contextoAudio = new AudioContext();
+        const buffer = await contextoAudio.decodeAudioData(await respostaVoz.arrayBuffer());
+        const fonte = contextoAudio.createBufferSource(); fonte.buffer = buffer;
+        const destino = contextoAudio.createMediaStreamDestination();
+        fonte.connect(destino);
+        destino.stream.getAudioTracks().forEach((faixa) => fluxoVideo.addTrack(faixa));
+        fonte.start();
+      }
+    }
+  } catch {}
+  const gravador = new MediaRecorder(fluxoVideo, { mimeType: tipo, videoBitsPerSecond: 5000000 });
   const pedacos = [];
   gravador.ondataavailable = (e) => { if (e.data.size) pedacos.push(e.data); };
   const pronto = new Promise((resolve) => { gravador.onstop = resolve; });
@@ -94,22 +97,13 @@ document.getElementById("gerar").addEventListener("click", async () => {
   function desenhar(agora) {
     const t = (agora - inicio) / 1000; const p = Math.min(1, t / duracao);
     if (foto) {
-      // Cenário: a própria foto ampliada e desfocada ao fundo, produto nítido no centro.
-      const fundoEscala = Math.max(720 / foto.width, 1280 / foto.height) * 1.25;
-      ctx.save();
-      ctx.filter = "blur(28px) brightness(0.75)";
-      ctx.drawImage(foto, 360 - foto.width * fundoEscala / 2, 640 - foto.height * fundoEscala / 2, foto.width * fundoEscala, foto.height * fundoEscala);
-      ctx.restore();
-      // Produto em destaque, com zoom e passeio pelos detalhes.
-      const escala = Math.min(660 / foto.width, 980 / foto.height) * (1.08 + Math.sin(p * Math.PI) * 0.22);
+      // Produto cheio, tela cheia 9:16, movimento bem suave para mostrar os detalhes.
+      const escalaBase = Math.max(720 / foto.width, 1280 / foto.height);
+      const escala = escalaBase * (1.02 + Math.sin(p * Math.PI) * 0.07);
       const largura = foto.width * escala, altura = foto.height * escala;
-      const x = 360 - largura / 2 + Math.sin(p * Math.PI * 2) * 22;
-      const y = 640 - altura / 2 + Math.cos(p * Math.PI * 2) * 30;
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 42; ctx.shadowOffsetY = 18;
-      ctx.beginPath(); ctx.roundRect(x, y, largura, altura, 34); ctx.clip();
+      const x = 360 - largura / 2 + Math.sin(p * Math.PI * 2) * 12;
+      const y = 640 - altura / 2 + Math.cos(p * Math.PI * 2) * 16;
       ctx.drawImage(foto, x, y, largura, altura);
-      ctx.restore();
     }
     if (t < duracao) requestAnimationFrame(desenhar); else gravador.stop();
   }
