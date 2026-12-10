@@ -4,6 +4,7 @@ let gancho = "Você precisa ver esse achadinho 😍";
 let duracao = 15;
 let videoBlob = null;
 let videoNome = "video-oferta.webm";
+let fotoPersonalizada = null;
 
 function dinheiro(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 function avisar(t) { mensagem.textContent = t; }
@@ -34,8 +35,7 @@ if (produto) {
     "ambiente claro e realista, pessoa demonstrando o uso sem mostrar o rosto, textos curtos em português na tela, " +
     "preço " + dinheiro(produto.preco) + " em destaque no final e chamada para a sacolinha. Narração em português brasileiro animada.";
   document.getElementById("narracao").value =
-    gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! " + produto.nome +
-    " por apenas " + dinheiro(produto.preco) + ". Garante o seu na sacolinha!";
+    gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! Garante o seu na sacolinha!";
 } else {
   avisar("Volte às ofertas e toque em CRIAR OFERTA em um produto para criar o vídeo dele.");
   document.getElementById("gerar").disabled = true;
@@ -49,8 +49,7 @@ document.getElementById("ganchos").addEventListener("click", (e) => {
     document.getElementById("legenda").value =
       gancho + "\n" + produto.nome + " por " + dinheiro(produto.preco) + " hoje 😍\nLink na sacolinha 👇 confira cupom e frete.\n" + hashtags(produto.nome);
     document.getElementById("narracao").value =
-      gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! " + produto.nome +
-      " por apenas " + dinheiro(produto.preco) + ". Garante o seu na sacolinha!";
+      gancho.replace(/[😍👀✨🔥]/g, "").trim() + "! Garante o seu na sacolinha!";
   }
 });
 document.getElementById("duracoes").addEventListener("click", (e) => {
@@ -60,6 +59,7 @@ document.getElementById("duracoes").addEventListener("click", (e) => {
 });
 
 async function carregarFoto() {
+  if (fotoPersonalizada) return fotoPersonalizada;
   if (!produto.imagem) return null;
   try {
     const r = await fetch(produto.imagem); const blob = await r.blob();
@@ -174,4 +174,18 @@ document.getElementById("compartilhar-whatsapp").addEventListener("click", async
   }
   window.open("https://wa.me/?text=" + encodeURIComponent(legenda), "_blank");
   avisar(videoBlob ? "Abri o WhatsApp com a legenda. Para mandar o vídeo junto, baixe o vídeo e anexe na conversa." : "Abri o WhatsApp com a legenda. Gere o vídeo para compartilhar o arquivo também.");
+});
+
+document.getElementById("minha-foto").addEventListener("change", async (e) => {
+  const arquivo = e.target.files[0];
+  if (!arquivo) return;
+  fotoPersonalizada = await createImageBitmap(arquivo);
+  document.getElementById("foto").src = URL.createObjectURL(arquivo);
+  avisar("Sua imagem foi carregada. Agora toque em Gerar vídeo agora.");
+});
+document.getElementById("usar-foto-produto").addEventListener("click", () => {
+  fotoPersonalizada = null;
+  document.getElementById("minha-foto").value = "";
+  if (produto && produto.imagem) document.getElementById("foto").src = produto.imagem;
+  avisar("Voltamos para a foto do produto.");
 });
