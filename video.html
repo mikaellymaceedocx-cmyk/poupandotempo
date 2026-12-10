@@ -39,6 +39,14 @@
         <button type="button" data-duracao="20">20 segundos</button>
       </div>
 
+      <h2>Narração da IA (a voz que apresenta o produto)</h2>
+      <textarea id="narracao" rows="4"></textarea>
+      <button id="ouvir-narracao" class="secundario" type="button">🔊 Ouvir a narração</button>
+
+      <h2>Prompt pronto para IA de vídeo (Flow e parecidos)</h2>
+      <textarea id="prompt-ia" rows="5"></textarea>
+      <button id="copiar-prompt" class="secundario" type="button">Copiar prompt da IA</button>
+
       <button id="gerar" class="principal" type="button">Gerar vídeo agora</button>
       <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
       <video id="previa" controls playsinline hidden></video>
