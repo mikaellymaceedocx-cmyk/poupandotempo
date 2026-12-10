@@ -85,7 +85,7 @@ function desenhar() {
     cartao.className = "cartao";
 
     const foto = produto.imagem
-      ? `<img src="${produto.imagem}" alt="" loading="lazy" />`
+      ? `<img src="${produto.imagem}" alt="" loading="lazy" onerror="this.outerHTML='<span aria-hidden=\'true\'>🛍️</span>'" />`
       : `<span aria-hidden="true">${produto.emoji || "🛍️"}</span>`;
 
     cartao.innerHTML = `
@@ -107,7 +107,10 @@ function desenhar() {
           Nota de oportunidade: ${notaOportunidade(produto)}/100
           ${poucaConcorrencia(produto) ? "<br>🎯 Pouca concorrência estimada" : ""}
         </div>
-        <button class="criar" type="button">CRIAR OFERTA</button>
+        <div class="acoes-cartao">
+          ${produto.link ? `<a class="ver-shopee" href="${produto.link}" target="_blank" rel="noopener">Ver na Shopee</a>` : ""}
+          <button class="criar" type="button">CRIAR OFERTA</button>
+        </div>
       </div>
     `;
 
