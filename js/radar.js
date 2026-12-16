@@ -242,13 +242,6 @@ document.getElementById("baixar-foto").addEventListener("click", async () => {
     document.getElementById("modal-mensagem").textContent = "Abri a foto. Segure nela para salvar no celular.";
   }
 });
-
-document.getElementById("criar-video").addEventListener("click", () => {
-  if (!produtoAtual) return;
-  localStorage.setItem("produtoVideo", JSON.stringify(produtoAtual));
-  window.location.href = "video.html";
-});
-
 document.getElementById("salvar-fila").addEventListener("click", () => {
   if (!produtoAtual) return;
   const fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
