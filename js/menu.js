@@ -4,7 +4,7 @@
   var itens = [
     { icone: "🏠", nome: "Painel", link: "painel.html" },
     { icone: "✅", nome: "Meu dia", link: "hoje.html" },
-    { icone: "📣", nome: "Canais & Templates", breve: true },
+    { icone: "📣", nome: "Canais & Templates", destino: "canais.html" },
     { icone: "🛍️", nome: "Produtos / Ofertas", link: "radar.html" },
     { icone: "🎯", nome: "Nichos", link: "radar.html" },
     { icone: "🤖", nome: "Automações", breve: true },
