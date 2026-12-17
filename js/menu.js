@@ -11,7 +11,7 @@
     { icone: "📸", nome: "Foto do produto", link: "radar.html" },
     { icone: "🗓️", nome: "Agendamentos", link: "agendamentos.html" },
     { icone: "📊", nome: "Relatórios", link: "relatorios.html" },
-    { icone: "🎟️", nome: "Cupons", breve: true },
+    { icone: "🎟️", nome: "Cupons", link: "cupons.html"},
     { icone: "👤", nome: "Conta", link: "conta.html" },
     { icone: "⚙️", nome: "Configurações", breve: true }
   ];
