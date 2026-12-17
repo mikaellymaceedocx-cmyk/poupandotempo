@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurações — Poupador de Tempo do Afiliado</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
+  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
+  header h1 { font-size: 22px; }
+  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
+  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
+  .desc { font-size: 14px; color: #6b6280; line-height: 1.5; }
+  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 14px 0 6px; }
+  input, select { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; background: #fff; }
+  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
+  .botao-claro { background: #ede9fe; color: #5b21b6; }
+  .botao-perigo { background: #fee2e2; color: #991b1b; }
+  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
+  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
+  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚙️ Configurações</h1>
+  <p>Do seu jeito, um passo de cada vez</p>
+</header>
+
+<main>
+  <h2>Suas preferências</h2>
+  <div class="cartao">
+    <label for="nome">Nome que aparece no aplicativo</label>
+    <input id="nome" type="text" placeholder="Ex.: DAILYOFERTAS" autocomplete="off">
+
+    <label for="nicho">Nicho favorito</label>
+    <select id="nicho">
+      <option>Cozinha prática</option>
+      <option>Casa e organização</option>
+      <option>Maternidade e enxoval</option>
+      <option>Beleza e maquiagem</option>
+      <option>Moda feminina</option>
+      <option>Limpeza</option>
+      <option>Pet</option>
+      <option>Eletrônicos e gadgets</option>
+    </select>
+
+    <label for="preco">Preço máximo favorito nas ofertas</label>
+    <select id="preco">
+      <option value="20">Até R$ 20</option>
+      <option value="50">Até R$ 50</option>
+      <option value="100" selected>Até R$ 100</option>
+      <option value="200">Até R$ 200</option>
+    </select>
+
+    <label for="modelo">Modelo de mensagem favorito</label>
+    <select id="modelo">
+      <option>Direto</option>
+      <option>Urgência</option>
+      <option>Simples</option>
+    </select>
+
+    <button class="botao" type="button" id="salvar">💾 Salvar configurações</button>
+  </div>
+  <p class="msg" id="msg"></p>
+
+  <h2>Conta e conexão</h2>
+  <a class="botao botao-claro" href="conta.html">👤 Ver minha conta</a>
+  <a class="botao botao-claro" href="entrar.html">🔑 Trocar de conta Shopee</a>
+
+  <h2>Limpeza</h2>
+  <div class="cartao">
+    <p class="desc">Apaga só o que está salvo neste aparelho: fila de ofertas, cupons e rotina. Sua conta da Shopee não é afetada.</p>
+    <button class="botao botao-perigo" type="button" id="limpar">🗑️ Limpar dados salvos neste aparelho</button>
+  </div>
+
+  <div class="aviso">🔒 O Secret da Shopee nunca aparece aqui e nunca deve ser enviado pelo chat. Ele fica guardado protegido no servidor.</div>
+</main>
+
+<footer>Um passo de cada vez 💜</footer>
+
+<script>
+  var nomeSalvo = localStorage.getItem("nomeExibicao");
+  if (nomeSalvo) document.getElementById("nome").value = nomeSalvo;
+  var prefs = JSON.parse(localStorage.getItem("configuracoesApp") || "null");
+  if (prefs) {
+    document.getElementById("nicho").value = prefs.nicho;
+    document.getElementById("preco").value = prefs.preco;
+    document.getElementById("modelo").value = prefs.modelo;
+  }
+  document.getElementById("salvar").addEventListener("click", function () {
+    var nome = document.getElementById("nome").value.trim();
+    if (nome) localStorage.setItem("nomeExibicao", nome);
+    localStorage.setItem("configuracoesApp", JSON.stringify({
+      nicho: document.getElementById("nicho").value,
+      preco: document.getElementById("preco").value,
+      modelo: document.getElementById("modelo").value
+    }));
+    document.getElementById("msg").textContent = "Configurações salvas 💜";
+  });
+  document.getElementById("limpar").addEventListener("click", function () {
+    if (!confirm("Tem certeza? Isso apaga a fila, os cupons e a rotina salvos neste aparelho.")) return;
+    localStorage.removeItem("filaDivulgacao");
+    localStorage.removeItem("cuponsSalvos");
+    localStorage.removeItem("rotinaAutomacoes");
+    document.getElementById("msg").textContent = "Dados deste aparelho apagados.";
+  });
+</script>
+<script src="js/menu.js"></script>
+</body>
+</html>
