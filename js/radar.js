@@ -127,7 +127,16 @@ let modeloAtual = "direto";
 function textoModelo(produto, modelo) {
   const link = produto.link || "[cole seu link de afiliado aqui]";
   const avaliacao = Number(produto.avaliacao || 0).toFixed(1).replace(".", ",");
-  if (modelo === "urgencia") return `🚨 CORRE QUE PODE ACABAR!\n\n${produto.nome}\n\n💰 Por ${dinheiro(produto.preco)} hoje\n⭐ ${avaliacao}\n\n👉 Garanta o seu aqui: ${link}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
+  const prefs = JSON.parse(localStorage.getItem("configuracoesApp") || "{}");
+  const chamada = prefs.chamada || "ACHADINHO DO DIA 💜";
+  const instagram = prefs.instagram ? `\n\nNos siga no Instagram: ${prefs.instagram}` : "";
+  const grupo = prefs.grupo ? `\n💜 ${prefs.grupo}` : "";
+  const de = Number(produto.precoOriginal || produto.precoDe || 0);
+  const precoDe = de > Number(produto.preco || 0) ? `❌ De ~${dinheiro(de)}~\n` : "";
+  if (modelo === "simples") return `🔥 ${produto.nome}\n💰 ${dinheiro(produto.preco)}\n👉 ${link}${instagram}\n#publi`;
+  if (modelo === "urgencia") return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
+  return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nConfira cupom e frete antes de fechar. #publi`;
+}
   if (modelo === "simples") return `🔥 ${produto.nome}\n💰 ${dinheiro(produto.preco)}\n👉 ${link}\n#publi`;
   return `🔥 OFERTA SHOPEE!\n\n${produto.nome}\n\n💰 Por ${dinheiro(produto.preco)} hoje\n⭐ ${avaliacao}\n\n👉 Garanta o seu aqui: ${link}\n\nConfira cupom e frete antes de fechar. #publi`;
 }
