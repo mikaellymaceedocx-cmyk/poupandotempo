@@ -137,10 +137,7 @@ function textoModelo(produto, modelo) {
   if (modelo === "urgencia") return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
   return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nConfira cupom e frete antes de fechar. #publi`;
 }
-  if (modelo === "simples") return `🔥 ${produto.nome}\n💰 ${dinheiro(produto.preco)}\n👉 ${link}\n#publi`;
-  return `🔥 OFERTA SHOPEE!\n\n${produto.nome}\n\n💰 Por ${dinheiro(produto.preco)} hoje\n⭐ ${avaliacao}\n\n👉 Garanta o seu aqui: ${link}\n\nConfira cupom e frete antes de fechar. #publi`;
-}
-
+  
 function buscasTikTok(nome) {
   const palavras = nome.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/gi, " ").split(/\s+/).filter(Boolean);
   const termos = [...new Set([
