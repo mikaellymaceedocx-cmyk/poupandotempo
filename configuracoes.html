@@ -63,6 +63,20 @@
       <option>Simples</option>
     </select>
 
+    <label for="instagram">Seu Instagram (aparece no final da oferta)</label>
+    <input id="instagram" type="text" placeholder="Ex.: @dailyofertaas" autocomplete="off">
+
+    <label for="grupo">Nome do seu grupo de achadinhos</label>
+    <input id="grupo" type="text" placeholder="Ex.: Achadinhos da família" autocomplete="off">
+
+    <label for="chamada">Chamada da oferta</label>
+    <select id="chamada">
+      <option>PREÇO DE BUG, CORRE ❤️</option>
+      <option>ACHADINHO DO DIA 💜</option>
+      <option>OFERTA RELÂMPAGO ⚡</option>
+      <option>PREÇO BAIXOU, APROVEITA 🛍️</option>
+    </select>
+
     <button class="botao" type="button" id="salvar">💾 Salvar configurações</button>
   </div>
   <p class="msg" id="msg"></p>
@@ -90,6 +104,9 @@
     document.getElementById("nicho").value = prefs.nicho;
     document.getElementById("preco").value = prefs.preco;
     document.getElementById("modelo").value = prefs.modelo;
+    if (prefs.instagram) document.getElementById("instagram").value = prefs.instagram;
+    if (prefs.grupo) document.getElementById("grupo").value = prefs.grupo;
+    if (prefs.chamada) document.getElementById("chamada").value = prefs.chamada;
   }
   document.getElementById("salvar").addEventListener("click", function () {
     var nome = document.getElementById("nome").value.trim();
@@ -97,7 +114,10 @@
     localStorage.setItem("configuracoesApp", JSON.stringify({
       nicho: document.getElementById("nicho").value,
       preco: document.getElementById("preco").value,
-      modelo: document.getElementById("modelo").value
+      modelo: document.getElementById("modelo").value,
+      instagram: document.getElementById("instagram").value.trim(),
+      grupo: document.getElementById("grupo").value.trim(),
+      chamada: document.getElementById("chamada").value
     }));
     document.getElementById("msg").textContent = "Configurações salvas 💜";
   });
