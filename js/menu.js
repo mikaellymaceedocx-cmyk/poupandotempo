@@ -9,7 +9,7 @@
     { icone: "🎯", nome: "Nichos", link: "radar.html" },
     { icone: "🤖", nome: "Automações", breve: true },
     { icone: "📸", nome: "Foto do produto", link: "radar.html" },
-    { icone: "🗓️", nome: "Agendamentos", breve: true },
+    { icone: "🗓️", nome: "Agendamentos", link: "agendamentos.html" },
     { icone: "📊", nome: "Relatórios", link: "relatorios.html" },
     { icone: "🎟️", nome: "Cupons", breve: true },
     { icone: "👤", nome: "Conta", breve: true },
