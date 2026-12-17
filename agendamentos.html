@@ -89,10 +89,25 @@
         document.getElementById("msg").textContent = "Horário salvo: " + campoHora.value + " 💜";
       });
       var botoes = cartao.querySelectorAll("button");
-      botoes[0].addEventListener("click", function () {
+      botoes[0].addEventListener("click", async function () {
         var texto = item.texto || (nome + "\n" + precoTexto(item) + "\n" + (item.link || item.offerLink || item.productLink || ""));
-        window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
-        document.getElementById("msg").textContent = "Confira a oferta e toque em enviar no WhatsApp.";
+        var foto = item.imagem || item.imageUrl || item.foto || "";
+        try {
+          if (foto && navigator.share) {
+            var resposta = await fetch(foto);
+            var blob = await resposta.blob();
+            var arquivo = new File([blob], "foto-oferta.jpg", { type: blob.type || "image/jpeg" });
+            if (!navigator.canShare || navigator.canShare({ files: [arquivo] })) {
+              await navigator.share({ files: [arquivo], text: texto });
+              document.getElementById("msg").textContent = "Escolha o grupo no WhatsApp e toque em enviar.";
+              return;
+            }
+          }
+          throw new Error("sem compartilhamento com foto");
+        } catch (e) {
+          window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+          document.getElementById("msg").textContent = "Abri só o texto. Se a foto não for, baixe a foto na oferta e anexe no grupo.";
+        }
       });
       botoes[1].addEventListener("click", function () {
         var f = lerFila();
