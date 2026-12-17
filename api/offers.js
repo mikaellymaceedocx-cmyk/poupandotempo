@@ -27,7 +27,7 @@ module.exports = async (req, res) => {
     const payload = JSON.stringify({
       query:
         "query { productOfferV2(" + argumentos.join(", ") + ") { " +
-        "nodes { itemId shopId productName imageUrl priceMin priceMax shopName productLink offerLink commissionRate sales ratingStar } " +
+        "nodes { itemId shopId productName imageUrl priceMin priceMax priceDiscountRate shopName productLink offerLink commissionRate sales ratingStar } " +
         "pageInfo { page limit hasNextPage } } }",
     });
     const timestamp = Math.floor(Date.now() / 1000);
@@ -111,8 +111,12 @@ module.exports = async (req, res) => {
       (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
 
     const produtos = nodes.map((item) => {
-      const taxa = Number(item.commissionRate || 0);
-      return {
+      const taxa = Number(item.commissionRate ||0);const 
+precoAtual = Number(item.priceMin || item.priceMax || 0);
+      const desconto = Number(item.priceDiscountRate || 0);
+      const precoOriginal = desconto > 0 && desconto < 100 ? precoAtual / (1 - desconto / 100) : 0;
+      return {desconto: Math.round(desconto),
+        precoOriginal: Math.round(precoOriginal * 100) / 100,
         itemId: item.itemId,
         shopId: item.shopId,
         nome: item.productName || "Produto sem nome",
