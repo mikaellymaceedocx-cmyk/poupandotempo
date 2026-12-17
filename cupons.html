@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cupons — Poupador de Tempo do Afiliado</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
+  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
+  header h1 { font-size: 22px; }
+  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
+  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
+  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 12px 0 6px; }
+  input { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; }
+  .codigo { font-size: 22px; font-weight: bold; letter-spacing: 1px; color: #5b21b6; }
+  .desc { font-size: 14px; color: #6b6280; margin-top: 4px; line-height: 1.5; }
+  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
+  .botao-claro { background: #ede9fe; color: #5b21b6; }
+  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
+  .vazio { text-align: center; color: #6b6280; line-height: 1.6; padding: 24px 10px; }
+  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
+  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎟️ Cupons</h1>
+  <p>Seus cupons organizados pra divulgar</p>
+</header>
+
+<main>
+  <div class="aviso">💜 Achou um cupom bom na Shopee? Salva aqui com o desconto e a validade. Na hora de divulgar, é só copiar e colar na oferta. Confira sempre se o cupom ainda vale antes de postar.</div>
+
+  <h2>Adicionar cupom</h2>
+  <div class="cartao">
+    <label for="codigo">Código do cupom</label>
+    <input id="codigo" type="text" placeholder="Ex.: SHOPEE10" autocomplete="off">
+    <label for="desconto">Desconto</label>
+    <input id="desconto" type="text" placeholder="Ex.: 10% OFF ou R$ 15 OFF">
+    <label for="validade">Válido até</label>
+    <input id="validade" type="date">
+    <label for="obs">Observação (opcional)</label>
+    <input id="obs" type="text" placeholder="Ex.: compras acima de R$ 50">
+    <button class="botao" type="button" id="adicionar">➕ Salvar cupom</button>
+  </div>
+
+  <p class="msg" id="msg"></p>
+
+  <h2>Meus cupons</h2>
+  <div id="lista"></div>
+
+  <a class="botao botao-claro" href="https://affiliate.shopee.com.br/" target="_blank" rel="noopener">Ver cupons no painel da Shopee ↗</a>
+</main>
+
+<footer>Um passo de cada vez 💜</footer>
+
+<script>
+  function ler() { return JSON.parse(localStorage.getItem("cuponsSalvos") || "[]"); }
+  function salvar(cupons) { localStorage.setItem("cuponsSalvos", JSON.stringify(cupons)); }
+  function desenhar() {
+    var cupons = ler();
+    var lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    if (!cupons.length) {
+      lista.innerHTML = '<div class="cartao vazio">Nenhum cupom salvo ainda.<br>Adicione o primeiro aqui em cima.</div>';
+      return;
+    }
+    cupons.forEach(function (cupom, indice) {
+      var cartao = document.createElement("div");
+      cartao.className = "cartao";
+      var validade = cupom.validade ? new Date(cupom.validade + "T12:00:00").toLocaleDateString("pt-BR") : "sem data";
+      cartao.innerHTML =
+        '<div class="codigo"></div>' +
+        '<div class="desc"></div>' +
+        '<button class="botao" type="button">📋 Copiar cupom pra oferta</button>' +
+        '<button class="botao botao-claro" type="button">🗑️ Apagar cupom</button>';
+      cartao.querySelector(".codigo").textContent = "🎟️ " + cupom.codigo;
+      cartao.querySelector(".desc").textContent =
+        (cupom.desconto || "") + " • válido até " + validade + (cupom.obs ? " • " + cupom.obs : "");
+      var botoes = cartao.querySelectorAll("button");
+      botoes[0].addEventListener("click", function () {
+        var texto = "🎟️ Use o cupom " + cupom.codigo +
+          (cupom.desconto ? " e ganhe " + cupom.desconto : "") +
+          (cupom.obs ? " (" + cupom.obs + ")" : "") +
+          ". Válido até " + validade + ", confira na página.";
+        if (navigator.clipboard) { navigator.clipboard.writeText(texto); }
+        document.getElementById("msg").textContent = "Cupom copiado. É só colar na oferta 💜";
+      });
+      botoes[1].addEventListener("click", function () {
+        var c = ler();
+        c.splice(indice, 1);
+        salvar(c);
+        desenhar();
+        document.getElementById("msg").textContent = "Cupom apagado.";
+      });
+      lista.appendChild(cartao);
+    });
+  }
+  document.getElementById("adicionar").addEventListener("click", function () {
+    var codigo = document.getElementById("codigo").value.trim().toUpperCase();
+    if (!codigo) {
+      document.getElementById("msg").textContent = "Escreve o código do cupom primeiro.";
+      return;
+    }
+    var cupons = ler();
+    cupons.unshift({
+      codigo: codigo,
+      desconto: document.getElementById("desconto").value.trim(),
+      validade: document.getElementById("validade").value,
+      obs: document.getElementById("obs").value.trim()
+    });
+    salvar(cupons);
+    document.getElementById("codigo").value = "";
+    document.getElementById("desconto").value = "";
+    document.getElementById("validade").value = "";
+    document.getElementById("obs").value = "";
+    desenhar();
+    document.getElementById("msg").textContent = "Cupom salvo 💜";
+  });
+  desenhar();
+</script>
+<script src="js/menu.js"></script>
+</body>
+</html>
