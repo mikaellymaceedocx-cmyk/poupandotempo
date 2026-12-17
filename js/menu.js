@@ -13,7 +13,7 @@
     { icone: "📊", nome: "Relatórios", link: "relatorios.html" },
     { icone: "🎟️", nome: "Cupons", link: "cupons.html"},
     { icone: "👤", nome: "Conta", link: "conta.html" },
-    { icone: "⚙️", nome: "Configurações", link: "configuracoes.html}
+    { icone: "⚙️", nome: "Configurações", link: "configuracoes.html"}
   ];
 
   var estilo = document.createElement("style");
