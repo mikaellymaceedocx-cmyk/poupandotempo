@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automações — Poupador de Tempo do Afiliado</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
+  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
+  header h1 { font-size: 22px; }
+  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
+  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
+  .desc { font-size: 14px; color: #6b6280; line-height: 1.5; }
+  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 14px 0 6px; }
+  select, input[type="time"] { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; background: #fff; }
+  .dois { display: flex; gap: 10px; }
+  .dois > div { flex: 1; }
+  .opcao { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f0eaff; font-size: 15px; }
+  .opcao:last-child { border-bottom: none; }
+  .opcao input { width: 22px; height: 22px; accent-color: #7c3aed; }
+  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
+  .botao-claro { background: #ede9fe; color: #5b21b6; }
+  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
+  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
+  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 Automações</h1>
+  <p>Sua rotina organizada, sem risco pro seu número</p>
+</header>
+
+<main>
+  <div class="aviso">💜 Aqui você monta sua rotina de postagem: horários, intervalo e nichos no rodízio. O aplicativo deixa tudo prontinho na fila e você só toca em publicar. Nada é enviado sozinho, assim seu WhatsApp fica seguro.</div>
+
+  <h2>Minha rotina</h2>
+  <div class="cartao">
+    <label for="canal">Canal principal</label>
+    <select id="canal">
+      <option>WhatsApp — grupo de achadinhos</option>
+      <option>TikTok — carrossel e vídeo</option>
+      <option>Shopee Vídeo — sacolinha</option>
+      <option>Facebook — página e grupos</option>
+    </select>
+
+    <div class="dois">
+      <div>
+        <label for="inicio">Começa às</label>
+        <input id="inicio" type="time" value="09:00">
+      </div>
+      <div>
+        <label for="fim">Termina às</label>
+        <input id="fim" type="time" value="21:00">
+      </div>
+    </div>
+
+    <label for="intervalo">Intervalo entre ofertas</label>
+    <select id="intervalo">
+      <option>A cada 1 hora</option>
+      <option selected>A cada 2 horas</option>
+      <option>A cada 3 horas</option>
+      <option>3 vezes por dia</option>
+      <option>5 vezes por dia</option>
+    </select>
+
+    <label for="quantidade">Ofertas por dia</label>
+    <select id="quantidade">
+      <option>3 ofertas</option>
+      <option selected>5 ofertas</option>
+      <option>8 ofertas</option>
+      <option>10 ofertas</option>
+    </select>
+  </div>
+
+  <h2>Nichos no rodízio</h2>
+  <div class="cartao" id="nichos">
+    <label class="opcao"><input type="checkbox" value="Cozinha prática" checked> 🍳 Cozinha prática</label>
+    <label class="opcao"><input type="checkbox" value="Casa e organização" checked> 🏠 Casa e organização</label>
+    <label class="opcao"><input type="checkbox" value="Maternidade e enxoval" checked> 🤱 Maternidade e enxoval</label>
+    <label class="opcao"><input type="checkbox" value="Beleza e maquiagem"> 💄 Beleza e maquiagem</label>
+    <label class="opcao"><input type="checkbox" value="Moda feminina"> 👗 Moda feminina</label>
+    <label class="opcao"><input type="checkbox" value="Limpeza"> 🧹 Limpeza</label>
+    <label class="opcao"><input type="checkbox" value="Pet"> 🐾 Pet</label>
+    <label class="opcao"><input type="checkbox" value="Eletrônicos e gadgets"> 📱 Eletrônicos e gadgets</label>
+  </div>
+
+  <button class="botao" type="button" id="salvar">💾 Salvar minha rotina</button>
+  <p class="msg" id="msg"></p>
+
+  <a class="botao botao-claro" href="agendamentos.html">🗓️ Ver minha fila de agendamentos</a>
+  <a class="botao botao-claro" href="radar.html">🛍️ Buscar ofertas pra fila</a>
+</main>
+
+<footer>Um passo de cada vez 💜</footer>
+
+<script>
+  var salva = JSON.parse(localStorage.getItem("rotinaAutomacoes") || "null");
+  if (salva) {
+    document.getElementById("canal").value = salva.canal;
+    document.getElementById("inicio").value = salva.inicio;
+    document.getElementById("fim").value = salva.fim;
+    document.getElementById("intervalo").value = salva.intervalo;
+    document.getElementById("quantidade").value = salva.quantidade;
+    document.querySelectorAll("#nichos input").forEach(function (caixa) {
+      caixa.checked = salva.nichos.indexOf(caixa.value) !== -1;
+    });
+  }
+  document.getElementById("salvar").addEventListener("click", function () {
+    var nichos = [];
+    document.querySelectorAll("#nichos input:checked").forEach(function (caixa) {
+      nichos.push(caixa.value);
+    });
+    var rotina = {
+      canal: document.getElementById("canal").value,
+      inicio: document.getElementById("inicio").value,
+      fim: document.getElementById("fim").value,
+      intervalo: document.getElementById("intervalo").value,
+      quantidade: document.getElementById("quantidade").value,
+      nichos: nichos
+    };
+    localStorage.setItem("rotinaAutomacoes", JSON.stringify(rotina));
+    document.getElementById("msg").textContent = "Rotina salva 💜 Agora monta sua fila nos Agendamentos.";
+  });
+</script>
+<script src="js/menu.js"></script>
+</body>
+</html>
