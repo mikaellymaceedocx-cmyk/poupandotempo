@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendamentos — Poupador de Tempo do Afiliado</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
+  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
+  header h1 { font-size: 22px; }
+  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
+  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
+  .topo { display: flex; gap: 12px; }
+  .topo img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: #ede9fe; }
+  .nome { font-weight: bold; font-size: 15px; line-height: 1.35; }
+  .preco { color: #5b21b6; font-weight: bold; margin-top: 4px; }
+  .quando { margin-top: 12px; font-size: 14px; color: #6b6280; }
+  .quando input { font-size: 16px; padding: 10px; border: 2px solid #ddd6fe; border-radius: 10px; margin-left: 6px; }
+  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
+  .botao-verde { background: #16a34a; }
+  .botao-claro { background: #ede9fe; color: #5b21b6; }
+  .vazio { text-align: center; color: #6b6280; line-height: 1.6; padding: 30px 10px; }
+  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
+  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🗓️ Agendamentos</h1>
+  <p>Sua fila organizada: você só toca em publicar</p>
+</header>
+
+<main>
+  <div class="aviso">💜 Tudo fica prontinho aqui, na ordem e no horário que você escolher. Na hora de postar, você confere e toca em <strong>Publicar no WhatsApp</strong>. Nada é enviado sozinho, assim seu número fica seguro.</div>
+
+  <p class="msg" id="msg"></p>
+  <div id="lista"></div>
+
+  <a class="botao" href="radar.html">➕ Adicionar ofertas na fila</a>
+</main>
+
+<footer>Um passo de cada vez 💜</footer>
+
+<script>
+  function lerFila() {
+    return JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
+  }
+  function salvarFila(fila) {
+    localStorage.setItem("filaDivulgacao", JSON.stringify(fila));
+  }
+  function precoTexto(item) {
+    var p = item.preco || item.price || item.precoMin || "";
+    if (!p) return "";
+    var n = Number(p);
+    if (!isNaN(n) && n > 0) return "R$ " + n.toFixed(2).replace(".", ",");
+    return String(p);
+  }
+  function desenhar() {
+    var fila = lerFila();
+    var lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    if (!fila.length) {
+      lista.innerHTML = '<div class="cartao vazio">Sua fila está vazia.<br>Toque em <strong>Adicionar ofertas na fila</strong>, escolha um produto e toque em <strong>Salvar na fila de divulgação</strong>.</div>';
+      return;
+    }
+    fila.forEach(function (item, indice) {
+      var cartao = document.createElement("div");
+      cartao.className = "cartao";
+      var foto = item.imagem || item.imageUrl || item.foto || "";
+      var nome = item.nome || item.productName || item.titulo || "Oferta salva";
+      cartao.innerHTML =
+        '<div class="topo">' +
+          (foto ? '<img src="' + foto + '" alt="">' : "") +
+          '<div><div class="nome"></div><div class="preco"></div></div>' +
+        "</div>" +
+        '<div class="quando">⏰ Publicar às <input type="time" value="' + (item.horario || "") + '"></div>' +
+        '<button class="botao botao-verde" type="button">📲 Publicar no WhatsApp</button>' +
+        '<button class="botao botao-claro" type="button">✅ Já publiquei, tirar da fila</button>';
+      cartao.querySelector(".nome").textContent = (indice + 1) + ". " + nome;
+      cartao.querySelector(".preco").textContent = precoTexto(item);
+      var campoHora = cartao.querySelector("input");
+      campoHora.addEventListener("change", function () {
+        var f = lerFila();
+        f[indice].horario = campoHora.value;
+        salvarFila(f);
+        document.getElementById("msg").textContent = "Horário salvo: " + campoHora.value + " 💜";
+      });
+      var botoes = cartao.querySelectorAll("button");
+      botoes[0].addEventListener("click", function () {
+        var texto = item.texto || (nome + "\n" + precoTexto(item) + "\n" + (item.link || item.offerLink || item.productLink || ""));
+        window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+        document.getElementById("msg").textContent = "Confira a oferta e toque em enviar no WhatsApp.";
+      });
+      botoes[1].addEventListener("click", function () {
+        var f = lerFila();
+        f.splice(indice, 1);
+        salvarFila(f);
+        desenhar();
+        document.getElementById("msg").textContent = "Tirado da fila. Boa! 💜";
+      });
+      lista.appendChild(cartao);
+    });
+  }
+  desenhar();
+</script>
+<script src="js/menu.js"></script>
+</body>
+</html>
