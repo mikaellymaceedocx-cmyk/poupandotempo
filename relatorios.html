@@ -1,48 +1,50 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relatórios — Poupador de Tempo do Afiliado</title>
-  <link rel="stylesheet" href="css/relatorios.css" />
-</head>
-<body>
-  <header class="topo">
-    <div class="marca">🛒 <strong>Poupador de Tempo do Afiliado</strong></div>
-    <nav class="abas">
-      <a href="hoje.html">✅ Meu dia</a>
-      <a href="radar.html">🏷️ Ofertas</a>
-      <a class="ativa" href="relatorios.html">📊 Relatórios</a>
-      <a href="conta.html">🔑 Conta</a>
-    </nav>
-  </header>
-  <main class="conteudo">
-    <section class="painel">
-      <h1>📊 Relatórios</h1>
-      <p class="ajuda">Aqui você acompanha o que já preparou e registra seus resultados. As vendas e comissões oficiais ficam no painel de afiliado da Shopee.</p>
-      <div class="cartoes">
-        <div class="cartao"><strong id="total-fila">0</strong><span>ofertas salvas na fila</span></div>
-        <div class="cartao"><strong id="total-hoje">0</strong><span>ofertas salvas hoje</span></div>
-        <div class="cartao"><strong id="comissao-potencial">R$ 0,00</strong><span>comissão potencial da fila</span></div>
-      </div>
-      <a class="botao" href="https://affiliate.shopee.com.br/" target="_blank" rel="noopener">Ver vendas e comissões na Shopee ↗</a>
-    </section>
-    <section class="painel">
-      <h2>Registrar resultado do dia</h2>
-      <label>Visualizações <input id="visualizacoes" type="number" min="0" placeholder="Ex.: 180" /></label>
-      <label>Cliques <input id="cliques" type="number" min="0" placeholder="Ex.: 12" /></label>
-      <label>Vendas <input id="vendas" type="number" min="0" placeholder="Ex.: 2" /></label>
-      <label>Comissão do dia (R$) <input id="comissao" type="number" min="0" step="0.01" placeholder="Ex.: 15,40" /></label>
-      <button id="salvar" class="principal" type="button">Salvar resultado de hoje</button>
-      <p id="mensagem" class="mensagem"></p>
-      <div id="historico"></div>
-    </section>
-    <section class="painel">
-      <h2>Suas ofertas salvas</h2>
-      <div id="fila"></div>
-    </section>
-  </main>
-  <script src="js/relatorios.js"></script>
-<script src="js/menu.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatórios — Poupador de Tempo do Afiliado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
+main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
+h2{color:#6d28d9;margin:0 0 12px}.periodos{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:12px 14px;background:#ede9fe;color:#5b21b6;font-weight:800;cursor:pointer}
+button.ativo{background:#7c3aed;color:#fff}.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}.numero{background:#f5f3ff;border-radius:14px;padding:14px}
+.numero b{font-size:24px;color:#6d28d9;display:block}.item{border-bottom:1px solid #ede9fe;padding:12px 0}.item:last-child{border:0}
+.selo{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;background:#fef3c7;color:#92400e}
+.selo.ok{background:#dcfce7;color:#166534}.selo.cancelado{background:#fee2e2;color:#991b1b}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
+</style></head><body><header><h1>📊 Relatórios</h1><p>Seus pedidos e comissões da Shopee, sem sair do aplicativo.</p></header><main>
+<section class="card"><h2>Período</h2><div class="periodos" id="periodos">
+<button data-dias="1">Hoje</button><button data-dias="7">7 dias</button><button data-dias="30" class="ativo">30 dias</button><button data-dias="90">90 dias</button></div>
+<p id="mensagem">Buscando seus pedidos na Shopee...</p></section>
+<section class="card"><h2>Resumo</h2><div class="grade">
+<div class="numero"><b id="pedidos">0</b>Pedidos</div><div class="numero"><b id="itens">0</b>Itens vendidos</div>
+<div class="numero"><b id="valor">R$ 0,00</b>Valor dos pedidos</div><div class="numero"><b id="comissao">R$ 0,00</b>Comissão estimada</div></div></section>
+<section class="card"><h2>Pedidos</h2><div id="lista">Nenhum pedido ainda.</div></section>
+<section class="card"><h2>Produtos mais vendidos</h2><div id="top">—</div></section>
+<section class="card"><h2>Origem das vendas</h2><div id="origem">—</div></section>
+<section class="card"><div class="aviso">Comissão estimada pode mudar: a Shopee valida os pedidos e cancela comissão de pedido cancelado ou sinalizado.</div></section>
+</main><script>
+const $=id=>document.getElementById(id);
+const moeda=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+function statusInfo(s){const t=String(s||"").toUpperCase();
+ if(/CANCEL|FRAUD|INVALID|REJECT/.test(t))return["Cancelado / sinalizado","cancelado"];
+ if(/COMPLET|PAID|CONFIRM|DELIVER/.test(t))return["Confirmado","ok"];
+ return[s||"Pendente",""];}
+async function carregar(dias){
+ $("mensagem").textContent="Buscando seus pedidos na Shopee...";
+ try{const r=await fetch("/api/relatorios?dias="+dias);const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.ok)throw new Error(d.mensagem||"Nao foi possivel buscar o relatorio.");
+  const p=d.pedidos||[];$("mensagem").textContent=p.length? p.length+" registro(s) encontrado(s).":"Nenhum pedido nesse periodo.";
+  $("pedidos").textContent=new Set(p.map(x=>x.orderId||x.conversionId)).size;
+  $("itens").textContent=p.reduce((s,x)=>s+Number(x.qty||1),0);
+  $("valor").textContent=moeda(p.reduce((s,x)=>s+Number(x.actualAmount||x.itemPrice||0),0));
+  $("comissao").textContent=moeda(p.reduce((s,x)=>s+Number(x.totalCommission||0),0));
+  $("lista").innerHTML=p.length?p.map(x=>{const[rotulo,classe]=statusInfo(x.orderStatus);
+   const data=x.purchaseTime?new Date(Number(x.purchaseTime)*1000).toLocaleString("pt-BR"):"";
+   return `<div class="item"><b>${x.itemName||"Produto"}</b><br>${data} · ${x.shopName||""}<br>
+   Valor ${moeda(x.actualAmount||x.itemPrice)} · Comissão ${moeda(x.totalCommission)} <span class="selo ${classe}">${rotulo}</span></div>`}).join(""):"Nenhum pedido ainda.";
+  const contar=(chave)=>{const m={};p.forEach(x=>{const k=chave(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const top=contar(x=>x.itemName);$("top").innerHTML=top.length?top.slice(0,10).map(([n,q])=>`<div class="item">${q}x — ${n}</div>`).join(""):"—";
+  const origem=contar(x=>[x.utmContent,x.subId1,x.subId2].filter(Boolean).join(" / ")||"Sem origem marcada");
+  $("origem").innerHTML=origem.length?origem.map(([n,q])=>`<div class="item">${n}: ${q} pedido(s)</div>`).join(""):"—";
+ }catch(e){$("mensagem").textContent=e.message}}
+document.querySelectorAll("#periodos button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#periodos button").forEach(x=>x.classList.toggle("ativo",x===b));carregar(b.dataset.dias)});
+carregar(30);
+</script><script src="js/menu.js"></script></body></html>
