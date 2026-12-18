@@ -8,7 +8,7 @@ module.exports = async (req, res) => {
   const payload = JSON.stringify({ query:
     "query { conversionReport(purchaseTimeStart: "+inicio+", purchaseTimeEnd: "+fim+", limit: 500) { " +
     "nodes { conversionId purchaseTime clickTime utmContent " +
-    "orders { orderId orderStatus shopId shopName itemId itemName itemPrice qty actualAmount totalCommission shopeeCommission sellerCommission } } " +
+    "orders { orderId orderStatus shopName itemId itemName itemPrice qty actualAmount totalCommission shopeeCommission sellerCommission } } " +
     "pageInfo { scrollId hasNextPage } } }"
   });
   const ts = Math.floor(Date.now()/1000);
