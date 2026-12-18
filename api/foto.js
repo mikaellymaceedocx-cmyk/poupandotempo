@@ -1,40 +1,66 @@
-// Servidor (Vercel): gera foto do produto com IA dentro do aplicativo.
-// A chave fica nas variaveis de ambiente da Vercel: GEMINI_API_KEY
-// Nunca coloque a chave no codigo nem mande pelo chat.
+// Servidor (Vercel): gera a foto do produto com IA (Gemini).
+// A chave fica so na Vercel, em GEMINI_API_KEY. Nunca no aplicativo,
+// nunca no chat. Cada foto gerada custa cerca de US$ 0,034 (1K),
+// por isso o aplicativo trabalha com creditos por cliente.
 module.exports = async (req, res) => {
-  if (req.method !== "POST") return res.status(405).json({ ok: false, mensagem: "Use o botão gerar foto." });
+  if (req.method !== "POST") {
+    return res.status(405).json({ ok: false, mensagem: "Use o botao gerar foto no aplicativo." });
+  }
   const chave = process.env.GEMINI_API_KEY;
   if (!chave) {
     return res.status(503).json({
       ok: false,
-      mensagem: "A IA de foto ainda não foi ligada. Falta colocar a chave GEMINI_API_KEY nas variáveis de ambiente da Vercel.",
+      mensagem: "A IA de foto ainda nao foi ligada no servidor. Falta a variavel GEMINI_API_KEY na Vercel.",
     });
   }
   try {
     const { foto, nome, cenario } = req.body || {};
-    if (!foto) return res.status(400).json({ ok: false, mensagem: "Escolha a foto do produto primeiro." });
-    const base64 = String(foto).split(",").pop();
-    const prompt =
-      "Crie uma foto publicitária realista vertical 9:16 do produto da imagem (" + (nome || "produto") + ") " +
-      "em um cenário de " + (cenario || "ambiente bonito") + ". Mantenha o produto exatamente igual: mesma cor, " +
-      "formato e detalhes. Deixe espaço livre na parte de baixo para o preço. Sem texto, sem letras, sem marca d'água.";
+    const partes = String(foto || "").match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/);
+    if (!partes) {
+      return res.status(400).json({ ok: false, mensagem: "Escolha uma foto do produto (JPG, PNG ou WebP) e tente de novo." });
+    }
+    if (partes[2].length > 4000000) {
+      return res.status(413).json({ ok: false, mensagem: "Essa foto esta muito pesada. Tire um print dela ou escolha uma foto menor." });
+    }
+    const produto = String(nome || "produto").slice(0, 120);
+    const onde = String(cenario || "fundo limpo de estudio").slice(0, 80);
+    const pedido =
+      "Coloque exatamente este produto (" + produto + ") em um cenario real de " + onde + ", " +
+      "como foto de anuncio para Stories, vertical 9:16, luz bonita e natural. " +
+      "Mantenha o produto igualzinho: mesma cor, mesmo formato, mesmos detalhes e mesma marca. " +
+      "Nao adicione texto, preco, logo nem pessoas. Mostre uma unica foto do produto no cenario.";
+    const modelo = process.env.GEMINI_IMAGE_MODEL || "gemini-nano-banana-3";
     const resposta = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=" + chave,
+      "https://generativelanguage.googleapis.com/v1beta/models/" + modelo + ":generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
+          contents: [{ parts: [
+            { inlineData: { mimeType: partes[1], data: partes[2] } },
+            { text: pedido },
+          ] }],
+          generationConfig: {
+            responseModalities: ["TEXT", "IMAGE"],
+            imageConfig: { aspectRatio: "9:16", imageSize: "1K" },
+          },
         }),
       }
     );
     const dados = await resposta.json().catch(() => ({}));
-    const partes = dados.candidates?.[0]?.content?.parts || [];
-    const imagem = partes.find((p) => p.inlineData || p.inline_data);
-    const dadosImagem = imagem?.inlineData?.data || imagem?.inline_data?.data;
-    if (!dadosImagem) return res.status(502).json({ ok: false, mensagem: "A IA não devolveu a foto agora. Tente de novo." });
-    return res.status(200).json({ ok: true, imagem: "data:image/png;base64," + dadosImagem });
+    const pedacos = (dados.candidates && dados.candidates[0] &&
+      dados.candidates[0].content && dados.candidates[0].content.parts) || [];
+    const imagem = pedacos.map((p) => p.inlineData || p.inline_data).find((i) => i && i.data);
+    if (!resposta.ok || !imagem) {
+      const detalhe = (dados.error && dados.error.message) || "";
+      return res.status(502).json({
+        ok: false,
+        mensagem: "A IA nao conseguiu gerar agora. Tente de novo." + (detalhe ? " Detalhe: " + detalhe : ""),
+      });
+    }
+    const tipo = imagem.mimeType || imagem.mime_type || "image/png";
+    return res.status(200).json({ ok: true, imagem: "data:" + tipo + ";base64," + imagem.data });
   } catch {
-    return res.status(502).json({ ok: false, mensagem: "Não foi possível gerar a foto agora. Tente de novo em alguns minutos." });
+    return res.status(502).json({ ok: false, mensagem: "Nao foi possivel falar com a IA agora. Tente de novo em alguns minutos." });
   }
 };
