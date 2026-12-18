@@ -1,170 +1,78 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Canais & Templates — Poupador de Tempo do Afiliado</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  .linha { display: flex; align-items: center; gap: 12px; }
-  .icone { font-size: 26px; }
-  .nome { font-weight: bold; font-size: 17px; }
-  .desc { font-size: 14px; color: #6b6280; margin-top: 2px; }
-  .selo { margin-left: auto; font-size: 11px; font-weight: bold; padding: 5px 10px; border-radius: 20px; white-space: nowrap; }
-  .selo-ok { background: #dcfce7; color: #166534; }
-  .selo-breve { background: #ede9fe; color: #5b21b6; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  textarea { width: 100%; min-height: 110px; border: 2px solid #ddd6fe; border-radius: 12px; padding: 12px; font-size: 15px; font-family: inherit; margin-top: 10px; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin-top: 8px; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
-</style>
-</head>
-<body>
-<header>
-  <h1>📣 Canais &amp; Templates</h1>
-  <p>Onde você divulga e os textos prontos pra copiar</p>
-</header>
-
-<main>
-  <h2>Marketplaces</h2>
-
-  <div class="cartao">
-    <div class="linha">
-      <div class="icone">🛍️</div>
-      <div>
-        <div class="nome">Shopee</div>
-        <div class="desc">Conectado pela sua conta de afiliado</div>
-      </div>
-      <span class="selo selo-ok">CONECTADO</span>
-    </div>
-    <a class="botao" href="radar.html">Ver ofertas da Shopee</a>
-  </div>
-
-  <div class="cartao">
-    <div class="linha">
-      <div class="icone">🧡</div>
-      <div>
-        <div class="nome">Mercado Livre</div>
-        <div class="desc">Outros marketplaces chegam depois</div>
-      </div>
-      <span class="selo selo-breve">EM BREVE</span>
-    </div>
-  </div>
-
-  <div class="cartao">
-    <div class="linha">
-      <div class="icone">📦</div>
-      <div>
-        <div class="nome">Amazon, Magalu, Shein e outros</div>
-        <div class="desc">Um de cada vez, sem pressa</div>
-      </div>
-      <span class="selo selo-breve">EM BREVE</span>
-    </div>
-  </div>
-
-  <h2>Seus canais de divulgação</h2>
-
-  <div class="cartao">
-    <div class="linha">
-      <div class="icone">💬</div>
-      <div>
-        <div class="nome">WhatsApp</div>
-        <div class="desc">Grupo de achadinhos: oferta pronta pra revisar e enviar</div>
-      </div>
-    </div>
-    <a class="botao" href="radar.html">Montar oferta pro grupo</a>
-  </div>
-
-  <div class="cartao">
-    <div class="linha">
-      <div class="icone">🎵</div>
-      <div>
-        <div class="nome">TikTok</div>
-        <div class="desc">Carrossel e vídeo chamando pro grupo</div>
-      </div>
-    </div>
-    <a class="botao botao-claro" href="hoje.html">Ver ideia de hoje no Meu dia</a>
-  </div>
-
-  <div class="cartao">
-    <div class="linha">
-      <div class="icone">📘</div>
-      <div>
-        <div class="nome">Facebook</div>
-        <div class="desc">Página e grupos, sem spam</div>
-      </div>
-      <span class="selo selo-breve">EM BREVE</span>
-    </div>
-  </div>
-
-  <h2>Templates de mensagem</h2>
-  <p style="font-size:14px;color:#6b6280;line-height:1.5;">Edite do seu jeito. Fica salvo neste aparelho. Na tela de criar oferta, os modelos já vêm preenchidos com produto, preço e link.</p>
-
-  <div class="cartao">
-    <div class="nome">🎯 Direto</div>
-    <div class="desc">Oferta completa, com aviso de preço</div>
-    <textarea id="tpl-direto"></textarea>
-    <button class="botao botao-claro" type="button" data-copiar="tpl-direto">Copiar modelo</button>
-  </div>
-
-  <div class="cartao">
-    <div class="nome">🔥 Urgência</div>
-    <div class="desc">Chamada mais forte, para grupos</div>
-    <textarea id="tpl-urgencia"></textarea>
-    <button class="botao botao-claro" type="button" data-copiar="tpl-urgencia">Copiar modelo</button>
-  </div>
-
-  <div class="cartao">
-    <div class="nome">✨ Simples</div>
-    <div class="desc">Curto, só o essencial</div>
-    <textarea id="tpl-simples"></textarea>
-    <button class="botao botao-claro" type="button" data-copiar="tpl-simples">Copiar modelo</button>
-  </div>
-
-  <button class="botao" type="button" id="salvar">Salvar meus modelos</button>
-  <p class="msg" id="msg"></p>
-
-  <div class="aviso">⚠️ Nada é enviado automaticamente. Você revisa a oferta, confere preço, cupom e frete, e envia quando quiser. Assim seu número fica seguro.</div>
-</main>
-
-<footer>Um passo de cada vez 💜</footer>
-
-<script>
-  const padroes = {
-    "tpl-direto": "🛍️ {produto}\n💰 Por apenas {preco}\n⭐ {avaliacao} • {vendidos} vendidos\n👉 Garanta o seu: {link}\n⚠️ Preço pode mudar, confira na página.",
-    "tpl-urgencia": "🔥 CORRE QUE TÁ BARATO!\n🛍️ {produto}\n💰 Só {preco}\n👉 {link}\n⏰ Estoque e preço podem mudar a qualquer momento!",
-    "tpl-simples": "🛍️ {produto} — {preco}\n👉 {link}"
-  };
-  const salvos = JSON.parse(localStorage.getItem("templatesCanais") || "{}");
-  Object.keys(padroes).forEach(function (id) {
-    document.getElementById(id).value = salvos[id] || padroes[id];
-  });
-  document.getElementById("salvar").addEventListener("click", function () {
-    const dados = {};
-    Object.keys(padroes).forEach(function (id) {
-      dados[id] = document.getElementById(id).value;
-    });
-    localStorage.setItem("templatesCanais", JSON.stringify(dados));
-    document.getElementById("msg").textContent = "Modelos salvos neste aparelho 💜";
-  });
-  document.querySelectorAll("[data-copiar]").forEach(function (botao) {
-    botao.addEventListener("click", function () {
-      const campo = document.getElementById(botao.getAttribute("data-copiar"));
-      campo.select();
-      if (navigator.clipboard) { navigator.clipboard.writeText(campo.value); }
-      document.getElementById("msg").textContent = "Modelo copiado. É só colar onde quiser.";
-    });
-  });
-</script>
-<script src="js/menu.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canais & Templates — Poupador de Tempo do Afiliado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
+main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
+h2{color:#6d28d9}label{font-weight:700}input,textarea{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 12px}
+button{border:0;border-radius:13px;padding:14px;background:#7c3aed;color:#fff;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
+button.claro{background:#ede9fe;color:#5b21b6}.linha{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ede9fe}
+.selo{background:#dcfce7;color:#166534;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}.breve{background:#fef3c7;color:#92400e}
+</style></head><body><header><h1>📣 Canais & Templates</h1><p>Configure seus canais uma vez.</p></header><main>
+<section class="card"><h2>Marketplaces</h2>
+<div class="linha"><span>🛍️ Shopee</span><span class="selo">CONECTADO</span></div>
+<div class="linha"><span>Mercado Livre</span><span class="selo breve">EM BREVE</span></div>
+<div class="linha"><span>Amazon / Magalu / Shein</span><span class="selo breve">EM BREVE</span></div>
+<button onclick="location.href='radar.html'">Ver ofertas da Shopee</button></section>
+<section class="card"><h2>Seus canais</h2>
+<label>Link do seu grupo de WhatsApp</label><input id="whatsapp" placeholder="https://chat.whatsapp.com/...">
+<label>Link da sua página do Facebook</label><input id="facebook" placeholder="https://facebook.com/suapagina">
+<label>Link do seu TikTok</label><input id="tiktok" placeholder="https://tiktok.com/@seuusuario">
+<label>Seu Instagram</label><input id="instagram" placeholder="@seuusuario">
+<button id="salvar">Salvar meus canais</button><p id="mensagem"></p>
+<button class="claro" id="abrir-whatsapp">Abrir WhatsApp</button>
+<button class="claro" id="abrir-facebook">Abrir Facebook</button>
+<button class="claro" id="abrir-tiktok">Abrir TikTok</button>
+<button class="claro" onclick="window.open('https://www.facebook.com/commerce','_blank')">Abrir Facebook Shopping</button></section>
+<section class="card"><h2>Montar oferta pro grupo</h2>
+<label>Nome do produto</label><input id="oferta-nome" placeholder="Cole o nome do produto">
+<label>Preço</label><input id="oferta-preco" placeholder="R$ 29,90">
+<label>Link da Shopee</label><input id="oferta-link" placeholder="https://s.shopee.com.br/...">
+<label>Foto do produto</label><input id="oferta-foto" type="file" accept="image/*">
+<button id="montar-oferta">Montar oferta pronta</button>
+<textarea id="oferta-pronta" rows="7" placeholder="A oferta pronta aparece aqui"></textarea>
+<button class="claro" id="copiar-oferta">Copiar oferta</button>
+<button class="claro" id="enviar-oferta">Enviar no WhatsApp com foto</button></section>
+<section class="card"><h2>TikTok: ideias de carrossel</h2><p id="ideia-tiktok"></p>
+<button id="outra-ideia">Outra ideia</button><button class="claro" id="copiar-ideia">Copiar ideia</button></section>
+<section class="card"><h2>Templates de mensagem</h2>
+<label>Direto</label><textarea id="direto" rows="3"></textarea>
+<label>Urgência</label><textarea id="urgencia" rows="3"></textarea>
+<label>Simples</label><textarea id="simples" rows="3"></textarea>
+<button id="salvar-templates">Salvar meus templates</button></section>
+</main><script>
+const $=id=>document.getElementById(id);
+const canais=JSON.parse(localStorage.getItem("canaisApp")||"{}");
+["whatsapp","facebook","tiktok","instagram"].forEach(k=>$(k).value=canais[k]||"");
+const templates=JSON.parse(localStorage.getItem("templatesCanais")||"{}");
+$("direto").value=templates.direto||"🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}";
+$("urgencia").value=templates.urgencia||"CORRE QUE PODE ACABAR! 🔥\n🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}";
+$("simples").value=templates.simples||"{nome} por {preco}: {link}";
+$("salvar").onclick=()=>{const c={};["whatsapp","facebook","tiktok","instagram"].forEach(k=>c[k]=$(k).value.trim());
+ localStorage.setItem("canaisApp",JSON.stringify(c));$("mensagem").textContent="Canais salvos 💜";};
+function abrir(id){const url=$(id).value.trim();if(!url)return alert("Cole o link primeiro e salve.");window.open(url,"_blank");}
+$("abrir-whatsapp").onclick=()=>abrir("whatsapp");
+$("abrir-facebook").onclick=()=>abrir("facebook");
+$("abrir-tiktok").onclick=()=>abrir("tiktok");
+$("salvar-templates").onclick=()=>{localStorage.setItem("templatesCanais",JSON.stringify(
+ {direto:$("direto").value,urgencia:$("urgencia").value,simples:$("simples").value}));alert("Templates salvos 💜");};
+const ideias=[
+"Carrossel 5 fotos: capa 'Mãe, olha isso 😍' → problema → produto de perto → usando → preço + EU QUERO",
+"Carrossel achadinhos: capa '3 achadinhos que valem cada centavo' → 1 por foto → última foto chama pro grupo",
+"Carrossel antes/depois: bagunça → produto → organizado → 'link no grupo, comenta EU QUERO'",
+"Carrossel erro x certo: 'Você faz isso errado' → jeito certo com produto → preço",
+"Carrossel top 5 do nicho: capa forte → 5 produtos → favorito no final + CTA grupo",
+"Carrossel preço de bug: capa com preço → prova do desconto → produto usando → corre pro grupo"];
+let indiceIdeia=new Date().getDate()%ideias.length;
+function mostrarIdeia(){$("ideia-tiktok").textContent=ideias[indiceIdeia];}
+mostrarIdeia();
+$("outra-ideia").onclick=()=>{indiceIdeia=(indiceIdeia+1)%ideias.length;mostrarIdeia();};
+$("copiar-ideia").onclick=async()=>{await navigator.clipboard.writeText($("ideia-tiktok").textContent);alert("Ideia copiada 💜");};
+$("montar-oferta").onclick=()=>{const cfg=JSON.parse(localStorage.getItem("configuracoesApp")||"{}");
+ const chamada=cfg.chamada||"ACHADINHO DO DIA 💜";
+ $("oferta-pronta").value=chamada+"\n🛍️ "+$("oferta-nome").value+"\n✅ Por "+$("oferta-preco").value+
+ "\n✨ COMPRE AQUI: "+$("oferta-link").value+(cfg.instagram?"\nNos siga no Instagram: "+cfg.instagram:"")+"\n#publi";};
+$("copiar-oferta").onclick=async()=>{await navigator.clipboard.writeText($("oferta-pronta").value);alert("Oferta copiada 💜");};
+$("enviar-oferta").onclick=async()=>{const foto=$("oferta-foto").files[0];const texto=$("oferta-pronta").value;
+ if(foto&&navigator.canShare&&navigator.canShare({files:[foto]})){await navigator.share({files:[foto],text:texto});}
+ else window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");};
+</script><script src="js/menu.js"></script></body></html>
