@@ -1,74 +1,28 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conta — Poupador de Tempo do Afiliado</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  .linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0eaff; font-size: 15px; }
-  .linha:last-child { border-bottom: none; }
-  .linha span { color: #6b6280; }
-  .linha strong { text-align: right; word-break: break-word; }
-  .ajuda { font-size: 14px; color: #6b6280; line-height: 1.5; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin-top: 8px; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
-</style>
-</head>
-<body>
-<header>
-  <h1>👤 Conta</h1>
-  <p>Sua conexão e seu plano, num lugar só</p>
-</header>
-
-<main>
-  <h2>Conexão com a Shopee</h2>
-  <div class="cartao">
-    <div class="linha"><span>Nome</span><strong id="nome">—</strong></div>
-    <div class="linha"><span>App ID</span><strong>guardado no servidor</strong></div>
-    <div class="linha"><span>Secret</span><strong>••••••••</strong></div>
-    <div class="linha"><span>Endpoint</span><strong>open-api.affiliate.shopee.com.br</strong></div>
-    <div class="linha"><span>Ofertas salvas na fila</span><strong id="fila">0</strong></div>
-    <div class="linha"><span>Plano</span><strong>Teste do criador</strong></div>
-  </div>
-  <div class="aviso">🔒 O Secret nunca aparece aqui e nunca deve ser enviado pelo chat. Ele fica guardado protegido no servidor.</div>
-
-  <a class="botao" href="radar.html">🔄 Atualizar ofertas</a>
-  <a class="botao botao-claro" href="entrar.html">🔑 Trocar de conta</a>
-  <button class="botao botao-claro" type="button" id="sair">➜ Sair</button>
-  <p class="msg" id="msg"></p>
-
-  <h2>Seu plano</h2>
-  <div class="cartao">
-    <div class="linha"><span>Mensal</span><strong>R$ 60,00/mês</strong></div>
-    <div class="linha"><span>Vitalício (lançamento)</span><strong>R$ 97,00</strong></div>
-    <p class="ajuda" style="margin-top:12px;">Na versão de venda, cada cliente entra com login próprio e conecta o próprio App ID e Secret da Shopee, guardados protegidos no servidor.</p>
-  </div>
-</main>
-
-<footer>Um passo de cada vez 💜</footer>
-
-<script>
-  var nome = localStorage.getItem("nomeExibicao");
-  document.getElementById("nome").textContent = nome ? nome.toUpperCase() : "DAILYOFERTAS";
-  var fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
-  document.getElementById("fila").textContent = fila.length;
-  document.getElementById("sair").addEventListener("click", function () {
-    localStorage.removeItem("nomeExibicao");
-    document.getElementById("msg").textContent = "Você saiu. Voltando para a tela Entrar...";
-    setTimeout(function () { window.location.href = "entrar.html"; }, 700);
-  });
-</script>
-<script src="js/menu.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conta — Poupador de Tempo do Afiliado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
+main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
+h2{color:#6d28d9;margin:0 0 12px}.linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ede9fe}
+button{border:0;border-radius:13px;padding:15px 16px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+button.claro{background:#ede9fe;color:#5b21b6}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
+label{display:flex;gap:10px;align-items:center;font-weight:700;padding:12px 0}input{width:22px;height:22px}
+</style></head><body><header><h1>👤 Conta</h1><p>Sua conta Shopee conectada.</p></header><main>
+<section class="card"><h2>Conexão com a Shopee</h2>
+<div class="linha"><span>Nome</span><b id="nome">DAILYOFERTAS</b></div>
+<div class="linha"><span>App ID</span><b>guardado no servidor</b></div>
+<div class="linha"><span>Secret</span><b>••••••••</b></div>
+<div class="linha"><span>Status</span><b>✅ Conectado</b></div>
+<label><input type="checkbox" id="salvar"> Deixar minha conta salva neste aparelho</label>
+<p id="mensagem"></p></section>
+<section class="card"><div class="aviso">Seu Secret nunca aparece aqui e nunca deve ser enviado pelo chat.</div>
+<button class="claro" onclick="location.href='entrar.html'">Trocar de conta</button>
+<button id="sair">Sair</button></section>
+</main><script>
+const $=id=>document.getElementById(id);
+$("nome").textContent=localStorage.getItem("nomeExibicao")||"DAILYOFERTAS";
+$("salvar").checked=localStorage.getItem("contaSalva")==="sim";
+$("salvar").onchange=()=>{localStorage.setItem("contaSalva",$("salvar").checked?"sim":"nao");
+ $("mensagem").textContent=$("salvar").checked?"Conta salva neste aparelho 💜":"Conta não ficará salva.";};
+$("sair").onclick=()=>{if(localStorage.getItem("contaSalva")!=="sim")localStorage.removeItem("nomeExibicao");location.href="entrar.html";};
+</script><script src="js/menu.js"></script></body></html>
