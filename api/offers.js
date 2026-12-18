@@ -1,3 +1,4 @@
+
 const crypto = require("crypto");
 
 // Servidor (Vercel): busca ofertas na Shopee Affiliate Open API.
@@ -270,7 +271,8 @@ module.exports = async (req, res) => {
       const principal = termoCurto(keyword).split(" ")[0].replace(/s$/, "");
       listasPorTermo[0] = listasPorTermo[0].filter((item) =>
         String(item.productName || "").toLowerCase().normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "").includes(principal));
+          .replace(/[\u0300-\u036f]/g, "").split(/\s+/).slice(0, 4)
+          .some((w) => w.includes(principal)));
     }
     let selecionados = selecionarVariados(listasPorTermo, 150);
     if (itemImportado) {
