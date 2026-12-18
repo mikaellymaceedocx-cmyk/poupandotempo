@@ -96,8 +96,29 @@ module.exports = async (req, res) => {
   const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
   const inicio = termosBase.length > 10 ? (diaDoAno * 5) % termosBase.length : 0;
   const termosDoDia = termosBase.slice(inicio).concat(termosBase.slice(0, inicio)).slice(0, 10);
+  // Sazonal entra com equilibrio: no maximo 2 termos, so nos nichos
+  // onde a epoca combina, e depois das subcategorias do nicho.
+  // Sem isso, dezembro enche ate "organizador casa" de Natal e
+  // coloca roupa de festa na frente de "decoracao casa".
+  function termosSazonaisDoNicho() {
+    const doMes = sazonaisPorMes[new Date().getMonth()] || [];
+    const regras = [
+      [/decoracao|organizador|jardim/, /natal|enfeite|arvore|pisca|decoracao|organizador|manta|planta|vaso|jardinagem|pascoa|junina|halloween/],
+      [/moda|calcado/, /roupa|vestido|fantasia|praia|pijama|chapeu/],
+      [/beleza|skincare|cabelo/, /perfume|glitter|maquiagem/],
+      [/brinquedo/, /brinquedo|fantasia/],
+      [/eletronico|celular|game|informatica/, /oferta|eletronico/],
+      [/bolsa|relogio/, /bolsa|relogio|carteira/],
+      [/esporte|saude/, /garrafa|academia/],
+      [/utilidades|limpeza/, /organizador|forma/],
+    ];
+    for (const [nicho, combina] of regras) {
+      if (nicho.test(keyword)) return doMes.filter((t) => combina.test(t)).slice(0, 2);
+    }
+    return [];
+  }
   const termos = keyword && variacoes[keyword]
-    ? [...(sazonaisPorMes[new Date().getMonth()] || []), ...termosDoDia]
+    ? [...termosDoDia, ...termosSazonaisDoNicho()]
     : termosBase;
 
   // Tipo do produto = primeira palavra útil do nome.
@@ -124,21 +145,29 @@ module.exports = async (req, res) => {
   // na frente. Se faltar produto pra encher a grade, completa depois
   // com o resto, sem perder quantidade.
   function selecionarVariados(listasPorTermo, limite) {
+    // Em alta dentro de cada subcategoria: vendas, avaliacao e
+    // desconto ordenam a lista daquele termo. A frente continua em
+    // rodizio de subcategorias, sem um tema so tomar os primeiros.
+    const nota = (item) => Math.min(Number(item.sales || 0), 5000) / 50 + Number(item.ratingStar || 0) * 10 + Number(item.priceDiscountRate || 0);
+    const listas = listasPorTermo.map((lista) => [...lista].sort((a, b) => nota(b) - nota(a)));
     const fila = [];
-    const maior = Math.max(0, ...listasPorTermo.map((lista) => lista.length));
+    const maior = Math.max(0, ...listas.map((lista) => lista.length));
     for (let i = 0; i < maior; i++) {
-      for (const lista of listasPorTermo) {
+      for (const lista of listas) {
         if (lista[i]) fila.push(lista[i]);
       }
     }
     const vistos = new Set();
     const nomesVistos = new Set();
+    const fotosVistas = new Set();
     const unicos = [];
     for (const item of fila) {
       const chave = chaveNome(item.productName);
-      if (vistos.has(item.itemId) || nomesVistos.has(chave)) continue;
+      const foto = String(item.imageUrl || "");
+      if (vistos.has(item.itemId) || nomesVistos.has(chave) || (foto && fotosVistas.has(foto))) continue;
       vistos.add(item.itemId);
       nomesVistos.add(chave);
+      if (foto) fotosVistas.add(foto);
       unicos.push(item);
     }
     const porTipo = {};
@@ -152,9 +181,20 @@ module.exports = async (req, res) => {
       else if (porTipo[tipo] <= 8) meio.push(item);
       else resto.push(item);
     }
-    const nota = (item) => Math.min(Number(item.sales || 0), 5000) / 50 + Number(item.ratingStar || 0) * 10 + Number(item.priceDiscountRate || 0);
-    frente.sort((a, b) => nota(b) - nota(a));
-    return frente.concat(meio, resto).slice(0, limite);
+    // Ticket variado na frente: mistura preco baixo, medio e alto
+    // em rodizio, sem encher de produto caro nem so de baratinho.
+    const precoDe = (item) => Number(item.priceMin || item.priceMax || 0);
+    const faixas = [
+      frente.filter((i) => precoDe(i) <= 30),
+      frente.filter((i) => precoDe(i) > 30 && precoDe(i) <= 80),
+      frente.filter((i) => precoDe(i) > 80),
+    ];
+    const frenteVariada = [];
+    const maiorFaixa = Math.max(0, ...faixas.map((f) => f.length));
+    for (let i = 0; i < maiorFaixa; i++) {
+      for (const faixa of faixas) if (faixa[i]) frenteVariada.push(faixa[i]);
+    }
+    return frenteVariada.concat(meio, resto).slice(0, limite);
   }
 
   try {
