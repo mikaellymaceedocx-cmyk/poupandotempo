@@ -1,27 +1,24 @@
 const crypto = require("crypto");
 const API_URL = "https://open-api.affiliate.shopee.com.br/graphql";
-module.exports = async (req, res) => {
+async function shopee(query) {
   const appId = process.env.SHOPEE_APP_ID, secret = process.env.SHOPEE_SECRET;
-  if (!appId || !secret) return res.status(503).json({ ok:false, mensagem:"API da Shopee nao conectada no servidor." });
-  const dias = Math.min(90, Math.max(1, Number(req.query?.dias || 30)));
-  const fim = Math.floor(Date.now()/1000), inicio = fim - dias*86400;
-  const payload = JSON.stringify({ query:
-    "query { conversionReport(purchaseTimeStart: "+inicio+", purchaseTimeEnd: "+fim+", limit: 500) { " +
-    "nodes { conversionId purchaseTime clickTime utmContent " +
-    "orders { orderId orderStatus shopName itemId itemName itemPrice qty actualAmount totalCommission shopeeCommission sellerCommission } } " +
-    "pageInfo { scrollId hasNextPage } } }"
-  });
+  const payload = JSON.stringify({ query });
   const ts = Math.floor(Date.now()/1000);
   const assinatura = crypto.createHash("sha256").update(String(appId)+ts+payload+String(secret)).digest("hex");
+  const r = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json",
+    Authorization:"SHA256 Credential="+appId+", Timestamp="+ts+", Signature="+assinatura},body:payload});
+  return r.json().catch(()=>({}));
+}
+module.exports = async (req, res) => {
+  if (!process.env.SHOPEE_APP_ID || !process.env.SHOPEE_SECRET)
+    return res.status(503).json({ ok:false, mensagem:"API da Shopee nao conectada no servidor." });
   try {
-    const r = await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json",
-      Authorization:"SHA256 Credential="+appId+", Timestamp="+ts+", Signature="+assinatura},body:payload});
-    const dados = await r.json().catch(()=>({}));
-    if (!r.ok || dados.errors) {
-      const detalhe = dados.errors?.[0]?.message || "";
-      return res.status(502).json({ ok:false, mensagem:"A Shopee nao devolveu o relatorio agora."+(detalhe?" Detalhe: "+detalhe:"") });
+    const tipos = ["ConversionReport","ConversionReportOrder","ConversionReportItem"];
+    const campos = {};
+    for (const tipo of tipos) {
+      const d = await shopee('query { __type(name:"'+tipo+'") { fields { name } } }');
+      campos[tipo] = d.data?.__type?.fields?.map(f=>f.name) || d.errors?.[0]?.message || null;
     }
-    const nodes = (dados.data?.conversionReport?.nodes || []).flatMap(n => (n.orders||[]).map(o => ({...n, ...o})));
-    return res.status(200).json({ ok:true, pedidos:nodes });
+    return res.status(200).json({ ok:true, campos });
   } catch { return res.status(502).json({ ok:false, mensagem:"Nao foi possivel falar com a Shopee agora." }); }
 };
