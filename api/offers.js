@@ -255,14 +255,22 @@ module.exports = async (req, res) => {
     const listasPorTermo = termos.map(() => []);
     // Busca pagina 1 e 2 de cada termo para chegar a 100 ofertas
     // diferentes, sem repetir produto nem encher a frente de um tipo só.
-    for (const pagina of [1, 2]) {
+    for (const pagina of itemImportado ? [1, 2, 3, 4, 5] : [1, 2]) {
       for (let i = 0; i < termos.length; i++) {
         const r = await tentar(termos[i], pagina);
         resposta = r.resposta; dados = r.dados;
         const nodes = (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
         listasPorTermo[i].push(...nodes);
       }
-      if (selecionarVariados(listasPorTermo, 150).length >= 130) break;
+      if (!itemImportado && selecionarVariados(listasPorTermo, 150).length >= 130) break;
+    }
+    // Busca por nome/link: segura so produto que tem a palavra
+    // principal no nome, para nao vir colher quando procurou panela.
+    if (keyword && !variacoes[keyword]) {
+      const principal = termoCurto(keyword).split(" ")[0].replace(/s$/, "");
+      listasPorTermo[0] = listasPorTermo[0].filter((item) =>
+        String(item.productName || "").toLowerCase().normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "").includes(principal));
     }
     let selecionados = selecionarVariados(listasPorTermo, 150);
     if (itemImportado) {
