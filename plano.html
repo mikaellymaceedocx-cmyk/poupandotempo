@@ -2,24 +2,20 @@
 <title>Seu plano — Poupador de Tempo do Afiliado</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
 header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
-main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
-.atual{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff}.atual b{font-size:30px}
-.preco{font-size:34px;font-weight:900;color:#6d28d9}button{border:0;border-radius:13px;padding:15px;background:#7c3aed;color:#fff;font-weight:900;font-size:17px;width:100%;cursor:pointer}
-.selo{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:4px 10px;font-weight:800}
-li{margin:8px 0}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
-</style></head><body><header><h1>💎 Seu plano</h1><p>Escolha como quer usar o Poupador de Tempo.</p></header><main>
-<section class="card atual"><p>Plano atual</p><b id="atual">Teste do criador</b><p id="info">Quando comprar, aqui aparece Mensal ou Vitalício.</p></section>
-<section class="card"><h2>Mensal</h2><p class="preco">R$ 60,00<span style="font-size:16px">/mês</span></p>
-<ul><li>✅ Ofertas e nichos variados</li><li>✅ Meu dia mastigado</li><li>✅ Relatórios reais da Shopee</li><li>✅ Fila pronta pra publicar</li><li>✅ Créditos de foto com IA</li></ul>
-<button onclick="comprar('Mensal')">Quero o Mensal</button></section>
-<section class="card"><span class="selo">Lançamento</span><h2>Vitalício</h2><p class="preco">R$ 97,00<span style="font-size:16px"> uma vez</span></p>
-<ul><li>✅ Tudo do Mensal</li><li>✅ Acesso vitalício</li><li>✅ Sem mensalidade</li><li>✅ Créditos de foto com IA</li></ul>
-<button onclick="comprar('Vitalício')">Quero o Vitalício</button></section>
-<section class="card"><div class="aviso" id="mensagem">Pagamento e liberação automática entram na área de membros. Não pague fora do link oficial.</div></section>
+main{max-width:760px;margin:auto;padding:16px}.card{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px #6d28d944}
+.card b{font-size:34px;display:block;margin:8px 0}.selo{display:inline-block;background:#facc15;color:#713f12;border-radius:999px;padding:6px 14px;font-weight:900}
+.linha{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff44}
+</style></head><body><header><h1>💎 Seu plano</h1></header><main>
+<section class="card"><span class="selo" id="selo">ATIVO</span><b id="plano">Plano Mensal</b>
+<div class="linha"><span>Valor</span><strong id="valor">R$ 60,00/mês</strong></div>
+<div class="linha"><span>Vencimento</span><strong id="vencimento">—</strong></div>
+<div class="linha"><span>Status</span><strong>✅ Ativo</strong></div></section>
 </main><script>
-const atual=localStorage.getItem("planoAtual");
-if(atual){document.getElementById("atual").textContent=atual;
- document.getElementById("info").textContent=atual==="Vitalício"?"Acesso vitalício ativo 💜":"Plano mensal ativo 💜";}
-function comprar(plano){document.getElementById("mensagem").textContent=
- "Você escolheu o plano "+plano+". O link oficial de pagamento será ligado aqui na área de membros.";}
+const plano=localStorage.getItem("planoAtual")||"Mensal";
+const venc=localStorage.getItem("planoVencimento")||"—";
+if(plano==="Vitalício"){document.getElementById("plano").textContent="Plano Vitalício";
+ document.getElementById("selo").textContent="💎 VITALÍCIO";
+ document.getElementById("valor").textContent="R$ 97,00 uma vez";
+ document.getElementById("vencimento").textContent="Sem vencimento";}
+else{document.getElementById("vencimento").textContent=venc;}
 </script><script src="js/menu.js"></script></body></html>
