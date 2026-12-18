@@ -1,4 +1,3 @@
-
 const crypto = require("crypto");
 
 // Servidor (Vercel): busca ofertas na Shopee Affiliate Open API.
@@ -103,7 +102,7 @@ module.exports = async (req, res) => {
     "moda feminina": ["vestido feminino", "blusa feminina", "conjunto feminino", "saia longa", "macacao feminino", "calca pantalona", "vestido festa", "moda praia feminina", "pijama feminino", "bolsa feminina", "sandalia feminina", "bijuteria feminina", "oculos sol feminino"],
     "moda masculina": ["camiseta masculina", "bermuda masculina", "calca jeans masculina", "moletom masculino", "camisa social masculina", "conjunto masculino", "tenis masculino", "relogio masculino", "carteira masculina", "bone masculino", "perfume masculino"],
     "calcado tenis": ["tenis feminino", "tenis masculino", "sandalia feminina", "chinelo slide", "bota feminina", "sapato social masculino", "salto feminino", "pantufa"],
-    "bolsa mochila": ["bolsa feminina", "mochila escolar", "bolsa transversal", "mochila viagem", "carteira feminina", "necessaire viagem", "bolsa termica", "porta joias"],
+    "bolsa mochila": ["mochila escolar", "mochila feminina", "mochila masculina", "mochila infantil", "mochila viagem", "mochila notebook", "mochila impermeavel", "mochila rodinha", "bolsa feminina", "bolsa transversal", "carteira feminina", "necessaire viagem", "bolsa termica", "porta joias"],
     "relogio acessorio": ["relogio feminino", "relogio masculino", "colar feminino", "brinco", "oculos sol", "pulseira feminina", "cinto feminino", "acessorio cabelo"],
     "celular acessorio": ["capa celular", "carregador celular", "fone bluetooth", "suporte celular", "pelicula celular", "power bank", "tripe celular", "ring light", "microfone lapela"],
     "eletronico gadget": ["caixa som bluetooth", "smartwatch", "lampada inteligente", "mini projetor", "umidificador ar", "camera seguranca wifi", "fechadura inteligente", "gadget criativo", "fone bluetooth", "teclado bluetooth"],
@@ -138,7 +137,7 @@ module.exports = async (req, res) => {
     const pular = ["jogo", "kit", "conjunto", "de", "da", "do", "para", "com", "e"];
     const palavras = String(nome || "").toLowerCase().normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
-      .split(/\s+/).filter((w) => w && !pular.includes(w));
+      .split(/\s+/).filter((w) => w && !pular.includes(w) && !/^\d+$/.test(w));
     return palavras.slice(0, 2).join(" ") || nome;
   }
   const termosBase = variacoes[keyword] || (keyword ? [termoCurto(keyword)] : [""]);
@@ -256,7 +255,7 @@ module.exports = async (req, res) => {
     const listasPorTermo = termos.map(() => []);
     // Busca pagina 1 e 2 de cada termo para chegar a 100 ofertas
     // diferentes, sem repetir produto nem encher a frente de um tipo só.
-    for (const pagina of itemImportado ? [1, 2, 3, 4, 5] : [1, 2]) {
+    for (const pagina of itemImportado ? [1, 2, 3, 4, 5] : (keyword && !variacoes[keyword] ? [1, 2, 3, 4] : [1, 2])) {
       for (let i = 0; i < termos.length; i++) {
         const r = await tentar(termos[i], pagina);
         resposta = r.resposta; dados = r.dados;
@@ -268,11 +267,12 @@ module.exports = async (req, res) => {
     // Busca por nome/link: segura so produto que tem a palavra
     // principal no nome, para nao vir colher quando procurou panela.
     if (keyword && !variacoes[keyword]) {
-      const principal = termoCurto(keyword).split(" ")[0].replace(/s$/, "");
-      listasPorTermo[0] = listasPorTermo[0].filter((item) =>
-        String(item.productName || "").toLowerCase().normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "").split(/\s+/).slice(0, 4)
-          .some((w) => w.includes(principal)));
+      const palavrasBusca = termoCurto(keyword).split(" ").map((w) => w.replace(/s$/, ""));
+      listasPorTermo[0] = listasPorTermo[0].filter((item) => {
+        const inicioNome = String(item.productName || "").toLowerCase().normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "").split(/\s+/).slice(0, 6);
+        return palavrasBusca.every((palavra) => inicioNome.some((w) => w.includes(palavra)));
+      });
     }
     let selecionados = selecionarVariados(listasPorTermo, 150);
     if (itemImportado) {
