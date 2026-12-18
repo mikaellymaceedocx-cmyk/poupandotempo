@@ -1,131 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foto do produto — Poupador de Tempo do Afiliado</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 14px 0 6px; }
-  input, select, textarea { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; background: #fff; }
-  textarea { min-height: 150px; font-size: 14px; line-height: 1.5; }
-  .creditos { display: flex; align-items: center; justify-content: space-between; font-weight: bold; }
-  .creditos strong { color: #5b21b6; font-size: 20px; }
-  .previa { width: 100%; max-width: 300px; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 20px; overflow: hidden; position: relative; background: linear-gradient(160deg, #ede9fe, #ddd6fe); display: flex; align-items: center; justify-content: center; text-align: center; color: #6b6280; padding: 16px; }
-  .previa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .previa .preco { position: absolute; left: 14px; right: 14px; bottom: 16px; background: #7c3aed; color: #fff; font-weight: bold; font-size: 20px; padding: 12px; border-radius: 14px; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
-</style>
-</head>
-<body>
-<header>
-  <h1>📸 Foto do produto</h1>
-  <p>Foto linda pra Stories, com IA e cenário</p>
-</header>
-
-<main>
-  <div class="cartao creditos">
-    <span>✨ Créditos de foto com IA</span>
-    <strong id="creditos">10</strong>
-  </div>
-
-  <h2>1. Escolha a foto do produto</h2>
-  <div class="cartao">
-    <input id="arquivo" type="file" accept="image/*">
-    <label for="nome">Nome do produto</label>
-    <input id="nome" type="text" placeholder="Ex.: Organizador de geladeira">
-    <label for="preco">Preço da oferta</label>
-    <input id="preco" type="text" placeholder="Ex.: R$ 29,90">
-  </div>
-
-  <h2>2. Escolha o cenário</h2>
-  <div class="cartao">
-    <select id="cenario">
-      <option value="cozinha moderna e iluminada, bancada limpa, luz natural da janela">🍳 Cozinha moderna</option>
-      <option value="quarto de bebê aconchegante, tons suaves, luz macia">🤱 Quarto de bebê</option>
-      <option value="banheiro organizado e spa, toalhas brancas, plantas">🛁 Banheiro spa</option>
-      <option value="sala de estar aconchegante e organizada, sofá e plantas">🛋️ Sala aconchegante</option>
-      <option value="mesa de ofertas vibrante, fundo roxo elegante, confetes discretos">🛍️ Mesa de ofertas</option>
-      <option value="quarto de casal arrumado, cama feita, luz da manhã">🛏️ Quarto arrumado</option>
-    </select>
-    <div class="previa" id="previa" style="margin-top:14px;">
-      <span>Sua foto aparece aqui<br>em formato Stories 9:16</span>
-    </div>
-  </div>
-
-  <h2>3. Prompt pronto pro Gemini</h2>
-  <div class="cartao">
-    <textarea id="prompt" readonly></textarea>
-    <button class="botao" type="button" id="copiar">📋 Copiar prompt</button>
-    <a class="botao botao-claro" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ Abrir o Gemini</a>
-    <button class="botao botao-claro" type="button" id="usar">✅ Já gerei a foto, usar 1 crédito</button>
-  </div>
-  <p class="msg" id="msg"></p>
-
-  <div class="aviso">💜 Passo a passo: copie o prompt, abra o Gemini, envie a foto do produto junto com o prompt colado, espere a imagem ficar pronta e baixe. Confira se o produto continua igualzinho antes de postar.</div>
-</main>
-
-<footer>Um passo de cada vez 💜</footer>
-
-<script>
-  var creditos = Number(localStorage.getItem("creditosFotoIA") || "10");
-  function mostrarCreditos() {
-    document.getElementById("creditos").textContent = creditos;
-  }
-  function montarPrompt() {
-    var nome = document.getElementById("nome").value.trim() || "este produto";
-    var preco = document.getElementById("preco").value.trim();
-    var cenario = document.getElementById("cenario").value;
-    var texto = "Crie uma foto realista de propaganda para Stories, formato vertical 9:16. " +
-      "Use o produto da foto enviada (" + nome + ") exatamente como ele é, sem mudar cor, formato nem detalhes. " +
-      "Coloque o produto em destaque em um cenário de " + cenario + ". " +
-      "Iluminação bonita de foto profissional, produto grande e centralizado, espaço livre na parte de baixo" +
-      (preco ? " para o preço " + preco : "") + ". " +
-      "Não coloque texto, letras nem marca d'água na imagem.";
-    document.getElementById("prompt").value = texto;
-  }
-  ["nome", "preco", "cenario"].forEach(function (id) {
-    document.getElementById(id).addEventListener("input", montarPrompt);
-    document.getElementById(id).addEventListener("change", montarPrompt);
-  });
-  document.getElementById("arquivo").addEventListener("change", function (evento) {
-    var arquivo = evento.target.files[0];
-    if (!arquivo) return;
-    var url = URL.createObjectURL(arquivo);
-    var preco = document.getElementById("preco").value.trim();
-    document.getElementById("previa").innerHTML =
-      '<img src="' + url + '" alt="">' + (preco ? '<div class="preco">' + preco + "</div>" : "");
-  });
-  document.getElementById("copiar").addEventListener("click", function () {
-    var campo = document.getElementById("prompt");
-    campo.select();
-    if (navigator.clipboard) navigator.clipboard.writeText(campo.value);
-    document.getElementById("msg").textContent = "Prompt copiado. Agora abre o Gemini e cola junto com a foto 💜";
-  });
-  document.getElementById("usar").addEventListener("click", function () {
-    if (creditos <= 0) {
-      document.getElementById("msg").textContent = "Seus créditos acabaram. Na versão de venda, dá pra comprar pacote extra.";
-      return;
-    }
-    creditos--;
-    localStorage.setItem("creditosFotoIA", String(creditos));
-    mostrarCreditos();
-    document.getElementById("msg").textContent = "Foto gerada! Restam " + creditos + " créditos 💜";
-  });
-  mostrarCreditos();
-  montarPrompt();
-</script>
-<script src="js/menu.js"></script>
-</body>
-</html>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}h2{color:#6d28d9;margin:0 0 12px}label{font-weight:700}input{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 12px}button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;cursor:pointer}.opcoes{display:flex;flex-wrap:wrap;gap:9px}.opcoes button{background:#ede9fe;color:#5b21b6}.opcoes button.ativo{background:#7c3aed;color:#fff}.previa{aspect-ratio:9/16;max-height:560px;margin:auto;background:#ede9fe;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}.previa img{width:100%;height:100%;object-fit:cover}.preco{position:absolute;left:14px;right:14px;bottom:16px;background:#7c3aed;color:#fff;border-radius:14px;padding:13px;font-size:24px;font-weight:900}.creditos{font-size:20px;font-weight:900;color:#6d28d9}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}</style></head>
+<body><header><h1>📸 Foto do produto com IA</h1><p>Gere a foto aqui dentro, sem sair do aplicativo.</p></header><main>
+<section class="card"><p class="creditos">✨ Seus créditos: <span id="creditos">10</span></p><p>1 foto gerada usa 1 crédito. Acabou? Assine o plano ou compre pacote extra.</p></section>
+<section class="card"><h2>1. Escolha a foto do produto</h2><input id="arquivo" type="file" accept="image/*"><label>Nome do produto</label><input id="nome" placeholder="Ex.: Jogo de panelas antiaderente"><label>Preço da oferta</label><input id="preco" placeholder="Ex.: R$ 89,90"></section>
+<section class="card"><h2>2. Escolha o cenário</h2><div class="opcoes" id="cenarios">
+<button data-cenario="cozinha moderna e clara">🍳 Cozinha moderna</button><button data-cenario="quarto de bebê aconchegante">👶 Quarto de bebê</button><button data-cenario="banheiro spa relaxante">🛁 Banheiro spa</button><button data-cenario="sala de estar aconchegante">🛋️ Sala aconchegante</button><button data-cenario="mesa de ofertas de loja">🛍️ Mesa de ofertas</button><button data-cenario="quarto arrumado e bonito">🛏️ Quarto arrumado</button><button data-cenario="jardim ensolarado">🌿 Jardim</button><button data-cenario="fundo limpo de estúdio">✨ Fundo de estúdio</button></div></section>
+<section class="card"><h2>3. Prévia Stories 9:16</h2><div class="previa"><img id="previa" alt="" style="display:none"><span id="sem-foto">Sua foto aparece aqui</span><div class="preco" id="preco-previa">R$ 0,00</div></div></section>
+<section class="card"><h2>4. Gerar a foto</h2><div class="aviso" id="mensagem">Confira se o produto continua igualzinho depois de gerar. Se mudar cor, formato ou detalhe, gere de novo antes de postar.</div><br><button id="gerar" style="width:100%">✨ Começar agora — gerar foto</button><br><br><button id="baixar" style="width:100%;background:#16a34a">Baixar foto pronta</button></section>
+</main><script>
+let cenario="cozinha moderna e clara",fotoBase64="";
+let creditos=Number(localStorage.getItem("creditosFotoIA")||10);
+const $=id=>document.getElementById(id);$("creditos").textContent=creditos;
+document.querySelectorAll("#cenarios button").forEach((b,i)=>{if(i===0)b.classList.add("ativo");b.onclick=()=>{cenario=b.dataset.cenario;document.querySelectorAll("#cenarios button").forEach(x=>x.classList.toggle("ativo",x===b))}});
+$("arquivo").onchange=()=>{const f=$("arquivo").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{fotoBase64=r.result;$("previa").src=fotoBase64;$("previa").style.display="block";$("sem-foto").style.display="none"};r.readAsDataURL(f)};
+$("preco").oninput=()=>$("preco-previa").textContent=$("preco").value||"R$ 0,00";
+$("gerar").onclick=async()=>{
+ if(!fotoBase64)return alert("Escolha a foto do produto primeiro.");
+ if(creditos<=0)return alert("Seus créditos acabaram. Assine o plano ou compre pacote extra.");
+ $("mensagem").textContent="Gerando sua foto... espera um pouquinho 💜";
+ try{
+  const resposta=await fetch("/api/foto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({foto:fotoBase64,nome:$("nome").value,cenario})});
+  const dados=await resposta.json().catch(()=>({}));
+  if(!resposta.ok||!dados.ok)throw new Error(dados.mensagem||"A IA de foto ainda não foi ligada no servidor.");
+  fotoBase64=dados.imagem;$("previa").src=fotoBase64;
+  creditos--;localStorage.setItem("creditosFotoIA",creditos);$("creditos").textContent=creditos;
+  $("mensagem").textContent="Foto pronta! Confira se o produto continua igual antes de postar.";
+ }catch(e){$("mensagem").textContent=e.message}
+};
+$("baixar").onclick=()=>{if(!fotoBase64)return alert("Escolha ou gere uma foto primeiro.");const a=document.createElement("a");a.href=fotoBase64;a.download="foto-produto.jpg";a.click()};
+</script><script src="js/menu.js"></script></body></html>
