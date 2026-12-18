@@ -21,8 +21,8 @@ module.exports = async (req, res) => {
 
   const keyword = String((req.query && req.query.keyword) || "").slice(0, 80).trim();
 
-  async function tentar(termo) {
-    const argumentos = ["limit: 50"];
+  async function tentar(termo, pagina) {
+    const argumentos = ["limit: 50", "page: " + (pagina || 1)];
     if (termo) argumentos.push("keyword: " + JSON.stringify(termo));
     const payload = JSON.stringify({
       query:
@@ -48,46 +48,132 @@ module.exports = async (req, res) => {
   // Cada nicho busca vários produtos diferentes e mistura tudo,
   // para não aparecer só talher, só um tipo de coisa.
   const variacoes = {
-    "utilidades cozinha": ["organizador cozinha", "pote hermetico", "fatiador legumes", "escorredor louca", "forma gelo", "dispenser sabao"],
-    "organizador casa": ["caixa organizadora", "organizador gaveta", "prateleira banheiro", "cabide organizador", "cesto roupa"],
-    "decoracao casa": ["quadro decorativo", "luminaria", "cortina sala", "tapete sala", "vaso decorativo"],
-    "enxoval bebe maternidade": ["bolsa maternidade", "kit enxoval bebe", "mamadeira", "fralda ecologica", "almofada amamentacao"],
-    "brinquedo infantil": ["brinquedo educativo", "pelucia", "carrinho brinquedo", "blocos montar", "boneca"],
-    "pet cachorro gato": ["comedouro pet", "cama pet", "brinquedo cachorro", "arranhador gato", "bebedouro pet"],
-    "limpeza casa": ["mop giratorio", "esponja magica", "dispenser detergente", "rodo magico", "aspirador portatil"],
-    "ferramentas casa": ["furadeira", "kit ferramentas", "trena laser", "chave fenda eletrica", "lanterna recarregavel"],
-    "beleza maquiagem": ["batom", "base maquiagem", "mascara cilios", "paleta sombra", "pincel maquiagem"],
-    "skincare cuidado pele": ["serum facial", "protetor solar", "hidratante facial", "mascara facial", "sabonete facial"],
-    "cabelo": ["escova secadora", "chapinha cabelo", "oleo capilar", "mascara capilar", "secador cabelo"],
-    "moda feminina": ["vestido feminino", "blusa feminina", "conjunto feminino", "saia longa", "macacao feminino"],
-    "moda masculina": ["camiseta masculina", "bermuda masculina", "calca jeans masculina", "moletom masculino", "camisa social masculina"],
-    "calcado tenis": ["tenis feminino", "tenis masculino", "sandalia feminina", "chinelo slide", "bota feminina"],
-    "bolsa mochila": ["bolsa feminina", "mochila escolar", "bolsa transversal", "mochila viagem", "carteira feminina"],
-    "relogio acessorio": ["relogio feminino", "relogio masculino", "colar feminino", "brinco", "oculos sol"],
-    "celular acessorio": ["capa celular", "carregador celular", "fone bluetooth", "suporte celular", "pelicula celular"],
-    "eletronico gadget": ["caixa som bluetooth", "smartwatch", "lampada inteligente", "mini projetor", "umidificador ar"],
-    "informatica computador": ["teclado gamer", "mouse sem fio", "headset", "suporte notebook", "webcam"],
-    "game gamer": ["controle ps5", "cadeira gamer", "teclado mecanico", "mouse gamer", "headset gamer"],
-    "esporte fitness academia": ["legging academia", "garrafa termica", "elastico exercicio", "tapete yoga", "luva academia"],
-    "saude bem estar": ["massageador eletrico", "termometro digital", "balanca digital", "almofada ortopedica", "oximetro"],
-    "papelaria escritorio": ["caderno", "caneta colorida", "organizador mesa", "planner", "estojo escolar"],
-    "automotivo carro moto": ["suporte celular carro", "aspirador carro", "capa banco carro", "capacete moto", "organizador porta malas"],
-    "jardim planta": ["vaso planta", "kit jardinagem", "regador planta", "suporte planta", "semente horta"],
-    "viagem mala": ["mala viagem", "organizador mala", "necessaire viagem", "almofada pescoco", "mochila viagem"],
+    "utilidades cozinha": ["air fryer acessorio", "panela antiaderente", "jogo utensilios cozinha", "forma silicone", "cortador legumes", "processador alimentos", "garrafa termica", "jogo copos", "marmita termica", "organizador geladeira", "pote hermetico", "tabua corte", "kit facas", "acessorio confeitaria", "mesa posta", "acessorio churrasco"],
+    "organizador casa": ["caixa organizadora", "organizador gaveta", "prateleira banheiro", "cabide organizador", "cesto roupa", "sapateira", "organizador geladeira", "gancho parede adesivo", "suporte papel higienico", "organizador maquiagem", "organizador guarda roupa", "organizador lavanderia", "dispenser sabao", "organizador sapatos"],
+    "decoracao casa": ["jarro decorativo", "quadro decorativo", "espelho decorativo", "almofada sofa", "luminaria mesa", "cortina sala", "tapete sala", "planta artificial", "relogio parede", "vela aromatica", "bandeja decorativa", "abajur", "fita led", "nicho parede", "centro mesa decorativo", "fonte agua decorativa", "decoracao luxo", "puff decorativo"],
+    "enxoval bebe maternidade": ["bolsa maternidade", "kit enxoval bebe", "mamadeira", "fralda ecologica", "almofada amamentacao", "carrinho bebe", "berco portatil", "cama montessoriana", "poltrona amamentacao", "roupinha recem nascido", "organizador fraldas", "banheira bebe", "cadeira alimentacao bebe", "tapete atividades bebe", "mobile berco", "trocador bebe"],
+    "brinquedo infantil": ["brinquedo educativo", "pelucia", "carrinho brinquedo", "blocos montar", "boneca", "jogo tabuleiro infantil", "brinquedo sensorial", "livro infantil", "mochila escolar infantil", "kit pintura infantil", "lousa infantil", "brinquedo ar livre"],
+    "pet cachorro gato": ["comedouro pet", "cama pet", "brinquedo cachorro", "arranhador gato", "bebedouro pet", "fonte agua pet", "coleira pet", "roupinha pet", "bolsa transporte pet", "tapete higienico pet", "caixa areia gato", "casinha pet"],
+    "limpeza casa": ["mop giratorio", "esponja magica", "dispenser detergente", "rodo magico", "aspirador portatil", "escova limpeza eletrica", "limpa estofado", "organizador lavanderia", "dispenser sabao liquido", "vassoura eletrica"],
+    "ferramentas casa": ["furadeira", "kit ferramentas", "trena laser", "chave fenda eletrica", "lanterna recarregavel", "parafusadeira", "nivel laser", "caixa ferramentas"],
+    "beleza maquiagem": ["batom", "base maquiagem", "mascara cilios", "paleta sombra", "pincel maquiagem", "gloss labial", "corretivo maquiagem", "esponja maquiagem", "necessaire maquiagem", "espelho led maquiagem", "acessorio unha", "cabine unha", "perfume feminino", "body splash"],
+    "skincare cuidado pele": ["serum facial", "protetor solar", "hidratante facial", "mascara facial", "sabonete facial", "aparelho limpeza facial", "massageador facial", "agua micelar"],
+    "cabelo": ["escova secadora", "chapinha cabelo", "oleo capilar", "mascara capilar", "secador cabelo", "modelador cachos", "touca cetim", "escova desembaracante"],
+    "moda feminina": ["vestido feminino", "blusa feminina", "conjunto feminino", "saia longa", "macacao feminino", "calca pantalona", "vestido festa", "moda praia feminina", "pijama feminino", "bolsa feminina", "sandalia feminina", "bijuteria feminina", "oculos sol feminino"],
+    "moda masculina": ["camiseta masculina", "bermuda masculina", "calca jeans masculina", "moletom masculino", "camisa social masculina", "conjunto masculino", "tenis masculino", "relogio masculino", "carteira masculina", "bone masculino", "perfume masculino"],
+    "calcado tenis": ["tenis feminino", "tenis masculino", "sandalia feminina", "chinelo slide", "bota feminina", "sapato social masculino", "salto feminino", "pantufa"],
+    "bolsa mochila": ["bolsa feminina", "mochila escolar", "bolsa transversal", "mochila viagem", "carteira feminina", "necessaire viagem", "bolsa termica", "porta joias"],
+    "relogio acessorio": ["relogio feminino", "relogio masculino", "colar feminino", "brinco", "oculos sol", "pulseira feminina", "cinto feminino", "acessorio cabelo"],
+    "celular acessorio": ["capa celular", "carregador celular", "fone bluetooth", "suporte celular", "pelicula celular", "power bank", "tripe celular", "ring light", "microfone lapela"],
+    "eletronico gadget": ["caixa som bluetooth", "smartwatch", "lampada inteligente", "mini projetor", "umidificador ar", "camera seguranca wifi", "fechadura inteligente", "gadget criativo", "fone bluetooth", "teclado bluetooth"],
+    "informatica computador": ["teclado gamer", "mouse sem fio", "headset", "suporte notebook", "webcam", "cadeira escritorio", "luminaria estudo", "organizador mesa escritorio"],
+    "game gamer": ["controle ps5", "cadeira gamer", "teclado mecanico", "mouse gamer", "headset gamer", "mousepad gamer", "luminaria gamer", "suporte controle"],
+    "esporte fitness academia": ["legging academia", "garrafa termica", "elastico exercicio", "tapete yoga", "luva academia", "haltere", "colchonete exercicio", "massageador eletrico", "bolsa esportiva", "acessorio pilates"],
+    "saude bem estar": ["massageador eletrico", "termometro digital", "balanca digital", "almofada ortopedica", "oximetro", "almofada ergonomica", "corretor postura", "bolsa agua quente"],
+    "papelaria escritorio": ["caderno", "caneta colorida", "organizador mesa", "planner", "estojo escolar", "agenda 2026", "marca texto", "impressora etiquetas", "kit desenho", "caneta gel"],
+    "automotivo carro moto": ["suporte celular carro", "aspirador carro", "capa banco carro", "capacete moto", "organizador porta malas", "camera veicular", "tapete automotivo", "limpeza automotiva", "bolsa moto"],
+    "jardim planta": ["vaso planta", "kit jardinagem", "regador planta", "suporte planta", "semente horta", "jardim vertical", "planta artificial", "iluminacao solar jardim", "rede descanso", "fonte decorativa jardim"],
+    "viagem mala": ["mala viagem", "organizador mala", "necessaire viagem", "almofada pescoco", "mochila viagem", "bolsa termica viagem", "acessorio praia", "barraca camping", "cadeira dobravel", "lanterna camping"],
   };
-  const termos = variacoes[keyword] || (keyword ? [keyword] : [""]);
+  // Tendencia sazonal do Brasil: termos da epoca entram na frente da busca.
+  const sazonaisPorMes = {
+    0: ["organizador casa", "moda praia", "garrafa termica academia"],
+    1: ["fantasia carnaval", "acessorio carnaval", "glitter maquiagem"],
+    2: ["decoracao pascoa", "ovo pascoa forma", "organizador casa"],
+    3: ["decoracao pascoa", "presente dia das maes", "organizador casa"],
+    4: ["presente dia das maes", "bolsa feminina presente", "perfume feminino"],
+    5: ["decoracao festa junina", "vestido festa junina", "chapeu festa junina"],
+    6: ["manta sofa", "aquecedor portatil", "pijama inverno"],
+    7: ["presente dia dos pais", "relogio masculino", "carteira masculina"],
+    8: ["planta artificial", "vaso decorativo", "kit jardinagem"],
+    9: ["brinquedo infantil presente", "fantasia halloween", "decoracao halloween"],
+    10: ["oferta black friday", "eletronico promocao", "decoracao natal"],
+    11: ["arvore natal", "enfeite natalino", "pisca pisca natal", "presente natal", "roupa festa ano novo"],
+  };
+  const termosBase = variacoes[keyword] || (keyword ? [keyword] : [""]);
+  // A cada dia uma parte diferente das subcategorias entra, para a
+  // busca nao ficar lenta e sempre aparecer descoberta nova.
+  const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+  const inicio = termosBase.length > 10 ? (diaDoAno * 5) % termosBase.length : 0;
+  const termosDoDia = termosBase.slice(inicio).concat(termosBase.slice(0, inicio)).slice(0, 10);
+  const termos = keyword && variacoes[keyword]
+    ? [...(sazonaisPorMes[new Date().getMonth()] || []), ...termosDoDia]
+    : termosBase;
+
+  // Tipo do produto = primeira palavra útil do nome.
+  // "Kit 2 potes" e "Pote hermético" contam como o mesmo tipo: pote.
+  function tipoDoProduto(nome) {
+    const genericas = ["kit", "jogo", "conjunto", "box", "combo", "par", "unidade", "pecas", "peca"];
+    const palavras = String(nome || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
+      .split(/\s+/).filter(Boolean);
+    for (const palavra of palavras) {
+      if (/^\d+$/.test(palavra) || genericas.includes(palavra)) continue;
+      return palavra.replace(/s$/, "");
+    }
+    return "outro";
+  }
+
+  function chaveNome(nome) {
+    return String(nome || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
+      .split(/\s+/).filter(Boolean).slice(0, 3).join(" ");
+  }
+
+  // Mistura os termos em rodízio e segura no máximo 3 do mesmo tipo
+  // na frente. Se faltar produto pra encher a grade, completa depois
+  // com o resto, sem perder quantidade.
+  function selecionarVariados(listasPorTermo, limite) {
+    const fila = [];
+    const maior = Math.max(0, ...listasPorTermo.map((lista) => lista.length));
+    for (let i = 0; i < maior; i++) {
+      for (const lista of listasPorTermo) {
+        if (lista[i]) fila.push(lista[i]);
+      }
+    }
+    const vistos = new Set();
+    const nomesVistos = new Set();
+    const unicos = [];
+    for (const item of fila) {
+      const chave = chaveNome(item.productName);
+      if (vistos.has(item.itemId) || nomesVistos.has(chave)) continue;
+      vistos.add(item.itemId);
+      nomesVistos.add(chave);
+      unicos.push(item);
+    }
+    const porTipo = {};
+    const frente = [];
+    const meio = [];
+    const resto = [];
+    for (const item of unicos) {
+      const tipo = tipoDoProduto(item.productName);
+      porTipo[tipo] = (porTipo[tipo] || 0) + 1;
+      if (porTipo[tipo] <= 3) frente.push(item);
+      else if (porTipo[tipo] <= 8) meio.push(item);
+      else resto.push(item);
+    }
+    const nota = (item) => Math.min(Number(item.sales || 0), 5000) / 50 + Number(item.ratingStar || 0) * 10 + Number(item.priceDiscountRate || 0);
+    frente.sort((a, b) => nota(b) - nota(a));
+    return frente.concat(meio, resto).slice(0, limite);
+  }
 
   try {
     let resposta, dados;
-    const todos = [];
-    for (const termo of termos) {
-      const r = await tentar(termo);
-      resposta = r.resposta; dados = r.dados;
-      const nodes = (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
-      todos.push(...nodes);
+    const listasPorTermo = termos.map(() => []);
+    // Busca pagina 1 e 2 de cada termo para chegar a 100 ofertas
+    // diferentes, sem repetir produto nem encher a frente de um tipo só.
+    for (const pagina of [1, 2]) {
+      for (let i = 0; i < termos.length; i++) {
+        const r = await tentar(termos[i], pagina);
+        resposta = r.resposta; dados = r.dados;
+        const nodes = (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
+        listasPorTermo[i].push(...nodes);
+      }
+      if (selecionarVariados(listasPorTermo, 150).length >= 130) break;
     }
-    if (todos.length) {
-      dados = { data: { productOfferV2: { nodes: [...new Map(todos.map((n) => [n.itemId, n])).values()] } } };
+    const selecionados = selecionarVariados(listasPorTermo, 150);
+    if (selecionados.length) {
+      dados = { data: { productOfferV2: { nodes: selecionados } } };
       resposta = { ok: true };
     }
     // Alguns nichos com várias palavras são recusados: tenta a primeira palavra e depois sem termo.
@@ -111,11 +197,12 @@ module.exports = async (req, res) => {
       (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
 
     const produtos = nodes.map((item) => {
-      const taxa = Number(item.commissionRate ||0);const 
-precoAtual = Number(item.priceMin || item.priceMax || 0);
+      const taxa = Number(item.commissionRate || 0);
+      const precoAtual = Number(item.priceMin || item.priceMax || 0);
       const desconto = Number(item.priceDiscountRate || 0);
       const precoOriginal = desconto > 0 && desconto < 100 ? precoAtual / (1 - desconto / 100) : 0;
-      return {desconto: Math.round(desconto),
+      return {
+        desconto: Math.round(desconto),
         precoOriginal: Math.round(precoOriginal * 100) / 100,
         itemId: item.itemId,
         shopId: item.shopId,
