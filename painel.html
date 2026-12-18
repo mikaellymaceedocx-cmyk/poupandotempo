@@ -1,13 +1,12 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone.svg"><meta name="theme-color" content="#6d28d9">
 <title>Painel — Poupador de Tempo do Afiliado</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
 header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
 main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
 h2{color:#6d28d9}.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}a.item{background:#f5f3ff;border-radius:16px;padding:16px;color:#241243;text-decoration:none}
 a.item b{display:block;font-size:18px;margin-bottom:6px}.comecar{display:block;background:#7c3aed;color:#fff;text-align:center;border-radius:16px;padding:18px;font-size:20px;font-weight:900;text-decoration:none}
-.plano{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff}.plano b{font-size:28px}.plano p{margin:6px 0}
 </style></head><body><header><h1>💜 Poupador de Tempo do Afiliado</h1><p>Encontre. Compartilhe. Ganhe.</p></header><main>
-<section class="card plano"><p>Seu plano</p><b id="plano">Teste do criador</b><p id="plano-info">Quando comprar, aqui aparece Mensal ou Vitalício.</p></section>
 <a class="comecar" href="hoje.html">▶ Começar meu dia</a>
 <section class="card"><h2>Vender</h2><div class="grade">
 <a class="item" href="radar.html"><b>🛍️ Produtos / Ofertas</b>Buscar na Shopee e criar oferta com foto</a>
@@ -21,8 +20,4 @@ a.item b{display:block;font-size:18px;margin-bottom:6px}.comecar{display:block;b
 <a class="item" href="foto.html"><b>📸 Foto do produto</b>Foto com IA em cenário</a>
 <a class="item" href="conta.html"><b>👤 Conta</b>Sua conexão Shopee</a>
 <a class="item" href="configuracoes.html"><b>⚙️ Configurações</b>Instagram, grupo e chamada</a></div></section>
-</main><script>
-const plano=localStorage.getItem("planoAtual");
-if(plano){document.getElementById("plano").textContent=plano;
- document.getElementById("plano-info").textContent=plano==="Vitalício"?"Acesso vitalício ativo 💜":"Plano mensal ativo 💜";}
-</script><script src="js/menu.js"></script></body></html>
+</main><script src="js/menu.js"></script></body></html>
