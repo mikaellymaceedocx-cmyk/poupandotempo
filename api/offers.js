@@ -35,9 +35,28 @@ module.exports = async (req, res) => {
   if (/shopee\.|s\.shopee|shp\.ee/i.test(keyword)) {
     const ids = keyword.match(/i\.(\d+)\.(\d+)/);
     if (ids) itemImportado = ids[2];
+    const enderecoProduto = keyword;
     const caminho = keyword.split("?")[0].split("/").filter(Boolean).pop() || "";
     keyword = decodeURIComponent(caminho)
       .replace(/-i\.\d+\.\d+.*$/, "").replace(/[-_]+/g, " ").trim().slice(0, 80);
+    // Link encurtado cai em /product/loja/item, sem nome no
+    // endereco: le o titulo da pagina do produto.
+    const produtoNumerico = enderecoProduto.match(/product\/(\d+)\/(\d+)/);
+    if (produtoNumerico) {
+      itemImportado = produtoNumerico[2];
+      try {
+        const paginaProduto = await fetch(enderecoProduto, {
+          redirect: "follow",
+          headers: { "User-Agent": "Mozilla/5.0" },
+        });
+        const html = await paginaProduto.text();
+        const titulo = html.match(/property="og:title" content="([^"]+)"/) ||
+          html.match(/<title>([^<]+)<\/title>/);
+        keyword = titulo ? titulo[1].replace(/\|.*$/, "").trim().slice(0, 80) : "";
+      } catch {
+        keyword = "";
+      }
+    }
   } else {
     keyword = keyword.slice(0, 80);
   }
