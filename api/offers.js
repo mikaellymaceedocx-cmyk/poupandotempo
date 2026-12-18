@@ -19,7 +19,20 @@ module.exports = async (req, res) => {
     });
   }
 
-  const keyword = String((req.query && req.query.keyword) || "").slice(0, 80).trim();
+  let keyword = String((req.query && req.query.keyword) || "").slice(0, 300).trim();
+  // Importar produto colando o link da Shopee: tira o nome do
+  // endereco e os numeros da loja/produto, busca pelo nome e
+  // coloca o produto exato na frente quando ele aparecer.
+  let itemImportado = "";
+  if (/shopee\.|s\.shopee|shp\.ee/i.test(keyword)) {
+    const ids = keyword.match(/i\.(\d+)\.(\d+)/);
+    if (ids) itemImportado = ids[2];
+    const caminho = keyword.split("?")[0].split("/").filter(Boolean).pop() || "";
+    keyword = decodeURIComponent(caminho)
+      .replace(/-i\.\d+\.\d+.*$/, "").replace(/[-_]+/g, " ").trim().slice(0, 80);
+  } else {
+    keyword = keyword.slice(0, 80);
+  }
 
   async function tentar(termo, pagina) {
     const argumentos = ["limit: 50", "page: " + (pagina || 1)];
@@ -90,7 +103,17 @@ module.exports = async (req, res) => {
     10: ["oferta black friday", "eletronico promocao", "decoracao natal"],
     11: ["arvore natal", "enfeite natalino", "pisca pisca natal", "presente natal", "roupa festa ano novo"],
   };
-  const termosBase = variacoes[keyword] || (keyword ? [keyword] : [""]);
+  // Busca por nome/link: a Shopee recusa nome comprido e devolve
+  // lista generica. Encurta para as 2 palavras que importam,
+  // pulando "jogo", "kit", "de" e parecidas.
+  function termoCurto(nome) {
+    const pular = ["jogo", "kit", "conjunto", "de", "da", "do", "para", "com", "e"];
+    const palavras = String(nome || "").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ")
+      .split(/\s+/).filter((w) => w && !pular.includes(w));
+    return palavras.slice(0, 2).join(" ") || nome;
+  }
+  const termosBase = variacoes[keyword] || (keyword ? [termoCurto(keyword)] : [""]);
   // A cada dia uma parte diferente das subcategorias entra, para a
   // busca nao ficar lenta e sempre aparecer descoberta nova.
   const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
@@ -177,7 +200,10 @@ module.exports = async (req, res) => {
     for (const item of unicos) {
       const tipo = tipoDoProduto(item.productName);
       porTipo[tipo] = (porTipo[tipo] || 0) + 1;
-      if (porTipo[tipo] <= 3) frente.push(item);
+      const precoItem = Number(item.priceMin || item.priceMax || 0);
+      // Produto muito caro nao toma a frente: fica mais pra tras.
+      if (porTipo[tipo] <= 3 && precoItem <= 150) frente.push(item);
+      else if (precoItem > 150) meio.push(item);
       else if (porTipo[tipo] <= 8) meio.push(item);
       else resto.push(item);
     }
@@ -211,7 +237,25 @@ module.exports = async (req, res) => {
       }
       if (selecionarVariados(listasPorTermo, 150).length >= 130) break;
     }
-    const selecionados = selecionarVariados(listasPorTermo, 150);
+    let selecionados = selecionarVariados(listasPorTermo, 150);
+    if (itemImportado) {
+      selecionados = [...selecionados].sort((a, b) =>
+        (String(b.itemId) === itemImportado ? 1 : 0) - (String(a.itemId) === itemImportado ? 1 : 0));
+    }
+    // Nome comprido colado da Shopee pode voltar vazio: tenta
+    // encurtar o nome aos poucos ate achar produto parecido.
+    if (!selecionados.length && keyword.includes(" ")) {
+      const palavras = keyword.split(/\s+/).filter(Boolean);
+      for (const qtd of [6, 4, 3, 2]) {
+        if (palavras.length <= qtd) continue;
+        const r = await tentar(palavras.slice(0, qtd).join(" "));
+        const nodes = (r.dados.data && r.dados.data.productOfferV2 && r.dados.data.productOfferV2.nodes) || [];
+        if (nodes.length) {
+          selecionados = selecionarVariados([nodes], 150);
+          break;
+        }
+      }
+    }
     if (selecionados.length) {
       dados = { data: { productOfferV2: { nodes: selecionados } } };
       resposta = { ok: true };
