@@ -7,8 +7,8 @@ module.exports = async (req, res) => {
   const fim = Math.floor(Date.now()/1000), inicio = fim - dias*86400;
   const payload = JSON.stringify({ query:
     "query { conversionReport(purchaseTimeStart: "+inicio+", purchaseTimeEnd: "+fim+", limit: 500) { " +
-    "nodes { conversionId purchaseTime clickTime orderId orderStatus shopId shopName itemId itemName itemPrice qty " +
-    "actualAmount totalCommission shopeeCommission sellerCommission utmContent subId1 subId2 subId3 subId4 subId5 } " +
+    "nodes { conversionId purchaseTime clickTime shopId utmContent subId1 subId2 subId3 subId4 subId5 " +
+    "orders { orderId orderStatus shopName itemId itemName itemPrice qty actualAmount totalCommission shopeeCommission sellerCommission } } " +
     "pageInfo { scrollId hasNextPage } } }"
   });
   const ts = Math.floor(Date.now()/1000);
@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
       const detalhe = dados.errors?.[0]?.message || "";
       return res.status(502).json({ ok:false, mensagem:"A Shopee nao devolveu o relatorio agora."+(detalhe?" Detalhe: "+detalhe:"") });
     }
-    const nodes = dados.data?.conversionReport?.nodes || [];
+    const nodes = (dados.data?.conversionReport?.nodes || []).flatMap(n => (n.orders||[]).map(o => ({...n, ...o})));
     return res.status(200).json({ ok:true, pedidos:nodes });
   } catch { return res.status(502).json({ ok:false, mensagem:"Nao foi possivel falar com a Shopee agora." }); }
 };
