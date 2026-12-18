@@ -10,7 +10,7 @@ var itens=[{ icone:"🏠", nome:"Painel", link:"painel.html" },
 { icone:"🗓️", nome:"Agendamentos", link:"agendamentos.html" },
 { icone:"📊", nome:"Relatórios", link:"relatorios.html" },
 { icone:"🎟️", nome:"Cupons", link:"cupons.html" },
-{ icone:"💎", nome:"Seu plano", link:"painel.html" },
+{ icone:"💎", nome:"Seu plano", link:"plano.html" },
 { icone:"👤", nome:"Conta", link:"conta.html" },
 { icone:"⚙️", nome:"Configurações", link:"configuracoes.html" }];
 var estilo=document.createElement("style");
