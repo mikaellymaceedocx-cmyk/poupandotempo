@@ -24,6 +24,14 @@ module.exports = async (req, res) => {
   // endereco e os numeros da loja/produto, busca pelo nome e
   // coloca o produto exato na frente quando ele aparecer.
   let itemImportado = "";
+  // Link curtinho de compartilhamento: abre ele no servidor para
+  // descobrir o endereco completo do produto.
+  if (/s\.shopee|shp\.ee/i.test(keyword)) {
+    try {
+      const abertura = await fetch(keyword, { redirect: "follow" });
+      if (abertura.url) keyword = abertura.url;
+    } catch {}
+  }
   if (/shopee\.|s\.shopee|shp\.ee/i.test(keyword)) {
     const ids = keyword.match(/i\.(\d+)\.(\d+)/);
     if (ids) itemImportado = ids[2];
