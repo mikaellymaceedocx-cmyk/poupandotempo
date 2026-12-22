@@ -1,7 +1,7 @@
-/* Poupador de Tempo do Afiliado — menu original + papel de fundo
-   Mantém a ferramenta do jeito que estava: fundo lilás claro, cartões
-   claros e menu gaveta no botão ☰. O único acréscimo é o desenho de
-   fundo (unicórnio, rosa roxa e borboleta dourada) atrás de tudo,
+/* Poupador de Tempo do Afiliado — menu original + fundo único da rosa roxa
+   Mantém a ferramenta do jeito que estava, com a mesma paleta de cores:
+   fundo lilás claro, cartões claros e menu gaveta no botão ☰.
+   O único acréscimo é um fundo só, o da rosa roxa, atrás de tudo,
    bem suave, como um papel de parede. */
 (function () {
   var itens = [
@@ -22,7 +22,7 @@
 
   var estilo = document.createElement("style");
   estilo.textContent =
-    "body{background-color:#f3efff;background-image:linear-gradient(rgba(243,239,255,.86),rgba(238,228,255,.90)),url('assets/avatares/unicornio.jpg'),url('assets/avatares/rosa-roxa.jpg'),url('assets/avatares/borboleta-dourada.jpg');background-repeat:no-repeat;background-size:auto,520px,380px,300px;background-position:center,right -120px top -60px,left -100px bottom -120px,right 10% bottom -90px;background-attachment:fixed}"
+    "body{background-color:#f3efff;background-image:linear-gradient(rgba(243,239,255,.82),rgba(238,228,255,.88)),url('assets/avatares/rosa-roxa.jpg');background-repeat:no-repeat;background-size:auto,cover;background-position:center,center;background-attachment:fixed}"
     + ".card,.cartao,section.painel,.secao,.indicador,.atalho,.atividade,.notificacoes{background-color:rgba(255,255,255,.93)}"
     + "#botao-menu{position:fixed;top:14px;left:14px;z-index:9998;width:48px;height:48px;border:none;border-radius:14px;background:#6d28d9;color:#fff;font-size:24px;cursor:pointer}"
     + "#fundo-menu{position:fixed;inset:0;background:rgba(43,23,69,.45);z-index:9998;display:none}"
@@ -37,37 +37,4 @@
     + "#menu-lateral a span{width:26px;text-align:center;font-size:20px}";
   document.head.appendChild(estilo);
 
-  var botao = document.createElement("button");
-  botao.id = "botao-menu";
-  botao.textContent = "☰";
-
-  var fundo = document.createElement("div");
-  fundo.id = "fundo-menu";
-
-  var menu = document.createElement("nav");
-  menu.id = "menu-lateral";
-
-  var plano = localStorage.getItem("planoAtual") || "Teste do criador";
-
-  var html = '<div class="topo"><button class="fechar" type="button">✕</button><strong>💜 Poupador de Tempo do Afiliado</strong><br><span>Encontre. Compartilhe. Ganhe.</span></div>'
-    + '<div class="plano">💎 Seu plano: ' + plano + "</div>";
-
-  itens.forEach(function (item) {
-    html += '<a href="' + item.link + '"><span>' + item.icone + "</span>" + item.nome + "</a>";
-  });
-
-  html += '<div style="padding:16px 18px;color:#6b5b84">Um passo de cada vez 💜</div>';
-
-  menu.innerHTML = html;
-
-  function abrir() { menu.classList.add("aberto"); fundo.style.display = "block"; }
-  function fechar() { menu.classList.remove("aberto"); fundo.style.display = "none"; }
-
-  botao.addEventListener("click", abrir);
-  fundo.addEventListener("click", fechar);
-  menu.querySelector(".fechar").addEventListener("click", fechar);
-
-  document.body.appendChild(botao);
-  document.body.appendChild(fundo);
-  document.body.appendChild(menu);
-})();
+  var botao = document.createElement("
