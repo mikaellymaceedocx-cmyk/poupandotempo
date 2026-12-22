@@ -20,9 +20,13 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
 .opcoes{display:flex;flex-wrap:wrap;gap:9px}
 .opcoes button{background:#ede9fe;color:#5b21b6;border:2px solid transparent}
 .opcoes button.ativo{background:#7c3aed;color:#fff;border-color:#d8a63f}
+#cenarios button{padding:8px;width:calc(33.333% - 6px)}
+#cenarios img{width:100%;height:110px;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px}
+input[type=text]{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 4px;background:#fff}
 #tela{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 10px 26px #4c1d9533;touch-action:none;background:#ede9fe}
 .dica{color:#6b5b84;line-height:1.45;margin:10px 2px 0}
 #baixar{width:100%;background:#16a34a;font-size:18px;padding:17px}
+#instagram{width:100%;background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);font-size:18px;padding:17px;margin-bottom:10px}
 #centralizar{width:100%;background:#ede9fe;color:#5b21b6;margin-top:10px}
 .aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
 .gratis{color:#6d28d9;font-weight:900}
@@ -49,24 +53,37 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
 <section class="card">
 <h2>2. Escolha o cenário</h2>
 <div class="opcoes" id="cenarios">
-<button data-cenario="roxo" class="ativo">💜 Roxo premium</button>
-<button data-cenario="dourado">✨ Dourado</button>
-<button data-cenario="lilas">🌸 Lilás delicado</button>
-<button data-cenario="neutro">🤍 Neutro claro</button>
-<button data-cenario="rosa">🌹 Rosa roxa</button>
-<button data-cenario="borboleta">🦋 Borboleta dourada</button>
-<button data-cenario="unicornio">🦄 Unicórnio</button>
-<button data-cenario="noite">🌙 Noite roxa</button>
+<button data-cenario="sala-aconchegante" class="ativo"><img src="assets/cenarios/sala-aconchegante.jpg" alt="">🛋️ Sala aconchegante</button>
+<button data-cenario="cozinha-dos-sonhos"><img src="assets/cenarios/cozinha-dos-sonhos.jpg" alt="">🍳 Cozinha dos sonhos</button>
+<button data-cenario="quarto-elegante"><img src="assets/cenarios/quarto-elegante.jpg" alt="">🛏️ Quarto elegante</button>
+<button data-cenario="banheiro-spa"><img src="assets/cenarios/banheiro-spa.jpg" alt="">🛁 Banheiro e spa</button>
+<button data-cenario="cantinho-beleza"><img src="assets/cenarios/cantinho-beleza.jpg" alt="">💄 Cantinho de beleza</button>
 </div>
 </section>
 
 <section class="card">
-<h2>3. Formato da imagem</h2>
+<h2>3. Escolha o modelo</h2>
+<div class="opcoes" id="modelos">
+<button data-modelo="stories" class="ativo">📸 Stories — Comente QUERO</button>
+<button data-modelo="shopee">🛍️ Shopee Vídeo — imagem limpa</button>
+</div>
+<p class="dica" id="modelo-dica">Stories: formato 9:16 com a chamada “Comente QUERO” na imagem, pronto para preparar para o Instagram.</p>
+</section>
+
+<section class="card">
+<h2>Formato da imagem</h2>
 <div class="opcoes" id="formatos">
 <button data-formato="1x1">⬛ 1:1 Feed</button>
-<button data-formato="4x5" class="ativo">▭ 4:5 Feed</button>
-<button data-formato="9x16">📱 9:16 Stories</button>
+<button data-formato="4x5">▭ 4:5 Feed</button>
+<button data-formato="9x16" class="ativo">📱 9:16 Stories</button>
 </div>
+</section>
+
+<section class="card">
+<h2>Texto promocional</h2>
+<label for="texto">Chamada que aparece na imagem</label>
+<input id="texto" type="text" value="Gostou? Comente QUERO 💜" maxlength="60">
+<p class="dica">Apague o texto se não quiser chamada na imagem.</p>
 </section>
 
 <section class="card">
@@ -79,10 +96,12 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
 </section>
 
 <section class="card">
-<h2>5. Baixe a imagem pronta</h2>
-<div class="aviso">Confira se o produto continua igualzinho ao original antes de postar. O processamento acontece todo no seu aparelho, sem custo.</div>
+<h2>5. Prepare para o Instagram ou baixe</h2>
+<div class="aviso">Confira se o produto continua igualzinho ao original antes de postar. Para Stories, use o formato 9:16. O processamento acontece todo no seu aparelho, sem custo.</div>
 <br>
+<button id="instagram" type="button">📸 Preparar para Instagram</button>
 <button id="baixar" type="button">⬇️ Baixar imagem em PNG</button>
+<p class="dica">Ao tocar no botão do Instagram, o celular abre as opções de compartilhamento: escolha Instagram e depois Stories, já na conta de achadinhos que estiver aberta no seu aparelho. Não precisa digitar senha na ferramenta.</p>
 </section>
 
 </main>
@@ -92,16 +111,17 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
   var ctx = tela.getContext("2d");
   var foto = null;
   var fotoProduzida = null;
-  var cenario = "roxo";
-  var formato = "4x5";
+  var cenario = "sala-aconchegante";
+  var formato = "9x16";
+  var modelo = "stories";
   var zoom = 0.92;
   var posX = 0, posY = 0;
   var imagensCenario = {};
 
-  ["rosa-roxa", "borboleta-dourada", "unicornio"].forEach(function (nome) {
+  ["sala-aconchegante", "cozinha-dos-sonhos", "quarto-elegante", "banheiro-spa", "cantinho-beleza"].forEach(function (nome) {
     var img = new Image();
     img.onload = desenhar;
-    img.src = "assets/avatares/" + nome + ".jpg";
+    img.src = "assets/cenarios/" + nome + ".jpg";
     imagensCenario[nome] = img;
   });
 
@@ -149,14 +169,40 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
   }
 
   function desenharFundo() {
-    if (cenario === "roxo") { fundoGradiente(["#5a168e", "#2a0a52", "#160526"]); brilhos("rgba(244,215,140,.8)"); pedestal("rgba(216,166,63,.35)"); }
-    else if (cenario === "dourado") { fundoGradiente(["#fff7e0", "#f4d78c", "#d8a63f"]); brilhos("rgba(255,255,255,.9)"); pedestal("rgba(255,255,255,.55)"); }
-    else if (cenario === "lilas") { fundoGradiente(["#faf5ff", "#e9d5ff", "#d8b4fe"]); brilhos("rgba(255,255,255,.95)"); pedestal("rgba(255,255,255,.7)"); }
-    else if (cenario === "neutro") { fundoGradiente(["#ffffff", "#f5f3ff", "#ede9fe"]); pedestal("rgba(124,58,237,.14)"); }
-    else if (cenario === "rosa") { fundoImagem("rosa-roxa", "rgba(243,239,255,.45)"); }
-    else if (cenario === "borboleta") { fundoImagem("borboleta-dourada", "rgba(255,247,224,.42)"); }
-    else if (cenario === "unicornio") { fundoImagem("unicornio", "rgba(243,239,255,.45)"); }
-    else if (cenario === "noite") { fundoGradiente(["#1e0638", "#160526", "#0d0318"]); brilhos("rgba(255,255,255,.9)"); pedestal("rgba(124,58,237,.4)"); }
+    fundoGradiente(["#f3efff", "#e9d5ff"]);
+    var img = imagensCenario[cenario];
+    if (img && img.complete && img.naturalWidth) {
+      var escala = Math.max(tela.width / img.naturalWidth, tela.height / img.naturalHeight);
+      var w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.drawImage(img, (tela.width - w) / 2, (tela.height - h) / 2, w, h);
+    }
+  }
+
+  function desenharTexto() {
+    if (modelo === "shopee") return;
+    var texto = document.getElementById("texto").value.trim();
+    if (!texto) return;
+    ctx.font = "800 52px Arial";
+    var largura = Math.min(tela.width - 80, ctx.measureText(texto).width + 90);
+    var x = (tela.width - largura) / 2;
+    var y = tela.height - 150;
+    ctx.save();
+    ctx.shadowColor = "rgba(22,5,38,.45)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    retanguloArredondado(x, y, largura, 96, 48);
+    ctx.fillStyle = "rgba(109,40,217,.94)";
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "#d8a63f";
+    ctx.lineWidth = 4;
+    retanguloArredondado(x, y, largura, 96, 48);
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(texto, tela.width / 2, y + 50, largura - 50);
+    ctx.textBaseline = "alphabetic";
   }
 
   function retanguloArredondado(x, y, w, h, r) {
@@ -288,6 +334,7 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
       ctx.shadowOffsetY = 14;
       ctx.drawImage(fonte, x, y, w, h);
       ctx.restore();
+      desenharTexto();
       return;
     }
     ctx.save();
@@ -307,6 +354,7 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
     ctx.lineWidth = 6;
     retanguloArredondado(x, y, w, h, 36);
     ctx.stroke();
+    desenharTexto();
   }
 
   document.getElementById("arquivo").addEventListener("change", function (evento) {
@@ -332,8 +380,20 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
     });
   }
   ligarOpcoes("cenarios", function (b) { cenario = b.dataset.cenario; });
+  ligarOpcoes("modelos", function (b) {
+    modelo = b.dataset.modelo;
+    formato = "9x16";
+    document.querySelectorAll("#formatos button").forEach(function (f) {
+      f.classList.toggle("ativo", f.dataset.formato === "9x16");
+    });
+    document.getElementById("modelo-dica").textContent = modelo === "stories"
+      ? "Stories: formato 9:16 com a chamada “Comente QUERO” na imagem, pronto para preparar para o Instagram."
+      : "Shopee Vídeo: formato 9:16 só com a imagem limpa do produto no cenário, sem texto nenhum.";
+    posX = 0; posY = 0;
+  });
   ligarOpcoes("formatos", function (b) { formato = b.dataset.formato; posX = 0; posY = 0; });
 
+  document.getElementById("texto").addEventListener("input", desenhar);
   document.getElementById("producao").addEventListener("change", recortarProduto);
   document.getElementById("sensibilidade").addEventListener("change", recortarProduto);
 
@@ -367,13 +427,35 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
     tela.addEventListener(tipo, function () { arrastando = false; });
   });
 
+  document.getElementById("instagram").addEventListener("click", function () {
+    if (!foto) { alert("Envie a foto do produto primeiro."); return; }
+    desenhar();
+    tela.toBlob(async function (blob) {
+      var arquivo = new File([blob], "estudio-" + modelo + "-" + formato + ".png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+        try {
+          await navigator.share({ files: [arquivo], title: "Imagem produzida", text: "Achadinho produzido no Poupador de Tempo 💜" });
+        } catch (erro) {
+          if (erro.name !== "AbortError") alert("Não consegui abrir o compartilhamento. Baixe a imagem e poste pelo Instagram.");
+        }
+      } else {
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = arquivo.name;
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
+        alert("Seu navegador não abriu o compartilhamento direto, então baixei a imagem. Abra o Instagram de achadinhos e poste a imagem baixada nos Stories.");
+      }
+    }, "image/png");
+  });
+
   document.getElementById("baixar").addEventListener("click", function () {
     if (!foto) { alert("Envie a foto do produto primeiro."); return; }
     desenhar();
     tela.toBlob(function (blob) {
       var link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "estudio-produto-" + formato + ".png";
+      link.download = "estudio-" + modelo + "-" + formato + ".png";
       link.click();
       setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
     }, "image/png");
