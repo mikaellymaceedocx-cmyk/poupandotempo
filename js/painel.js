@@ -1,9 +1,12 @@
+
 (function () {
   const $ = (id) => document.getElementById(id);
 
   function ler(chave, padrao) {
     try {
-      return JSON.parse(localStorage.getItem(chave) || JSON.stringify(padrao));
+      return JSON.parse(
+        localStorage.getItem(chave) || JSON.stringify(padrao)
+      );
     } catch {
       return padrao;
     }
@@ -18,65 +21,100 @@
 
   // Nome da conta
   const nome = localStorage.getItem("nomeExibicao");
-  if (nome) $("nome-usuario").textContent = nome;
+
+  if (nome && $("nome-usuario")) {
+    $("nome-usuario").textContent = nome;
+  }
 
   // Plano atual
-  $("nome-plano").textContent =
-    localStorage.getItem("planoAtual") || "Plano de teste";
+  if ($("nome-plano")) {
+    $("nome-plano").textContent =
+      localStorage.getItem("planoAtual") || "Plano de teste";
+  }
 
-  // Avatar escolhido pelo usuário
-  const avatares = ["🦄", "🐱", "🐶", "🦋", "🌸", "🐼", "👑", "💜"];
-  let avatarAtual = localStorage.getItem("avatarUsuario") || "🦄";
-  $("avatar").textContent = avatarAtual;
+  // Avatar personalizado da galeria
+  const botaoAvatar = $("avatar");
 
-  $("avatar").addEventListener("click", () => {
-    let indice = avatares.indexOf(avatarAtual);
-    avatarAtual = avatares[(indice + 1) % avatares.length];
-    localStorage.setItem("avatarUsuario", avatarAtual);
-    $("avatar").textContent = avatarAtual;
-  });
+  function atualizarAvatar() {
+    if (!botaoAvatar) return;
 
-  // Notificações informativas
-  $("notificacoes").addEventListener("click", () => {
-    $("painel-notificacoes").hidden =
-      !$("painel-notificacoes").hidden;
-  });
+    const imagem = localStorage.getItem("avatarUsuarioImagem");
 
-  $("fechar-notificacoes").addEventListener("click", () => {
-    $("painel-notificacoes").hidden = true;
-  });
+    if (imagem) {
+      botaoAvatar.innerHTML = "";
 
-  // Fila de divulgação
-  const fila = ler("filaDivulgacao", []);
-  $("total-fila").textContent = fila.length;
+      const img = document.createElement("img");
+      img.src = imagem;
+      img.alt = "Meu avatar";
+      img.className = "imagem-avatar";
 
-  const atividade = $("atividade");
+      botaoAvatar.appendChild(img);
+    } else {
+      botaoAvatar.textContent = "🦄";
+    }
+  }
 
-  if (!fila.length) {
-    atividade.textContent =
-      "Nenhum produto salvo na fila ainda. Escolha um produto e prepare sua primeira divulgação!";
-  } else {
-    atividade.innerHTML = "";
+  atualizarAvatar();
 
-    fila.slice().reverse().slice(0, 5).forEach((item) => {
-      const div = document.createElement("div");
-      div.className = "item";
-
-      const nomeProduto = document.createElement("strong");
-      nomeProduto.textContent = item.nome || "Produto";
-
-      const detalhe = document.createElement("div");
-      detalhe.textContent =
-        dinheiro(item.preco) + " · Comissão estimada " +
-        Number(item.comissao || 0) + "%";
-
-      div.append(nomeProduto, detalhe);
-      atividade.appendChild(div);
+  if (botaoAvatar) {
+    botaoAvatar.addEventListener("click", () => {
+      window.location.href = "perfil.html";
     });
   }
 
-  // Dados reais da Shopee: consulta das últimas 24 horas
+  // Notificações informativas
+  if ($("notificacoes")) {
+    $("notificacoes").addEventListener("click", () => {
+      $("painel-notificacoes").hidden =
+        !$("painel-notificacoes").hidden;
+    });
+  }
+
+  if ($("fechar-notificacoes")) {
+    $("fechar-notificacoes").addEventListener("click", () => {
+      $("painel-notificacoes").hidden = true;
+    });
+  }
+
+  // Fila de divulgação
+  const fila = ler("filaDivulgacao", []);
+
+  if ($("total-fila")) {
+    $("total-fila").textContent = fila.length;
+  }
+
+  const atividade = $("atividade");
+
+  if (atividade) {
+    if (!fila.length) {
+      atividade.textContent =
+        "Nenhum produto salvo na fila ainda. Escolha um produto e prepare sua primeira divulgação!";
+    } else {
+      atividade.innerHTML = "";
+
+      fila.slice().reverse().slice(0, 5).forEach((item) => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        const nomeProduto = document.createElement("strong");
+        nomeProduto.textContent = item.nome || "Produto";
+
+        const detalhe = document.createElement("div");
+        detalhe.textContent =
+          dinheiro(item.preco) +
+          " · Comissão estimada " +
+          Number(item.comissao || 0) + "%";
+
+        div.append(nomeProduto, detalhe);
+        atividade.appendChild(div);
+      });
+    }
+  }
+
+  // Dados reais da Shopee: últimas 24 horas
   async function carregarResumo() {
+    if (!$("status-relatorio")) return;
+
     $("status-relatorio").textContent =
       "Consultando os dados da Shopee...";
 
@@ -85,7 +123,9 @@
       const dados = await resposta.json();
 
       if (!resposta.ok || !dados.ok) {
-        throw new Error(dados.mensagem || "Relatório indisponível.");
+        throw new Error(
+          dados.mensagem || "Relatório indisponível."
+        );
       }
 
       const pedidos = dados.pedidos || [];
@@ -97,21 +137,22 @@
       $("pedidos").textContent = idsPedidos.size;
 
       $("itens").textContent = pedidos.reduce(
-        (total, p) => total + Number(p.qty || 1), 0
+        (total, p) => total + Number(p.qty || 1),
+        0
       );
 
       const valor = pedidos.reduce(
-        (total, p) => total + Number(p.actualAmount || p.itemPrice || 0), 0
+        (total, p) =>
+          total + Number(p.actualAmount || p.itemPrice || 0),
+        0
       );
 
-      $("comissao").textContent = dinheiro(valor * 0) ;
-
       // Evita somar repetidamente a comissão da conversão
-      // quando o retorno contém vários itens.
       const conversoes = new Map();
 
       pedidos.forEach((p) => {
         const id = p.conversionId || p.orderId;
+
         if (!id || conversoes.has(id)) return;
 
         conversoes.set(id, Number(p.totalCommission || 0));
@@ -124,13 +165,15 @@
 
       $("status-relatorio").textContent =
         pedidos.length
-          ? "Dados recebidos da Shopee. Valor dos pedidos: " + dinheiro(valor)
+          ? "Dados recebidos da Shopee. Valor dos pedidos: " +
+            dinheiro(valor)
           : "Nenhum pedido encontrado nas últimas 24 horas.";
 
     } catch (erro) {
       $("pedidos").textContent = "—";
       $("itens").textContent = "—";
       $("comissao").textContent = "—";
+
       $("status-relatorio").textContent =
         erro.message + " Confira a conexão da Shopee.";
     }
