@@ -1,32 +1,284 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Foto do produto — Poupador de Tempo do Afiliado</title>
-<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}h2{color:#6d28d9;margin:0 0 12px}label{font-weight:700}input{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 12px}button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;cursor:pointer}.opcoes{display:flex;flex-wrap:wrap;gap:9px}.opcoes button{background:#ede9fe;color:#5b21b6}.opcoes button.ativo{background:#7c3aed;color:#fff}.previa{aspect-ratio:9/16;max-height:560px;margin:auto;background:#ede9fe;border-radius:20px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center}.previa img{width:100%;height:100%;object-fit:cover}.preco{position:absolute;left:14px;right:14px;bottom:16px;background:#7c3aed;color:#fff;border-radius:14px;padding:13px;font-size:24px;font-weight:900}.creditos{font-size:20px;font-weight:900;color:#6d28d9}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}</style></head>
-<body><header><h1>📸 Foto do produto com IA</h1><p>Gere a foto aqui dentro, sem sair do aplicativo.</p></header><main>
-<section class="card"><p class="creditos">✨ Seus créditos: <span id="creditos">10</span></p><p>1 foto gerada usa 1 crédito. Acabou? Assine o plano ou compre pacote extra.</p></section>
-<section class="card"><h2>1. Escolha a foto do produto</h2><input id="arquivo" type="file" accept="image/*"></section>
-<section class="card"><h2>2. Escolha o cenário</h2><div class="opcoes" id="cenarios">
-<button data-cenario="ensaio fotográfico em cozinha bonita com luz natural">📸 Ensaio na cozinha</button><button data-cenario="ensaio fotográfico em quarto com flores e luz suave">🌸 Quarto com flores</button><button data-cenario="ensaio fotográfico em banheiro bonito estilo spa">🛁 Banheiro spa</button><button data-cenario="ensaio fotográfico em sala bonita e aconchegante">🛋️ Sala aconchegante</button><button data-cenario="ensaio fotográfico sobre mesa bonita com decoração">🪴 Mesa decorada</button><button data-cenario="ensaio fotográfico em quarto arrumado com flores">🛏️ Quarto arrumado</button><button data-cenario="ensaio fotográfico em jardim ensolarado com flores">🌿 Jardim</button><button data-cenario="ensaio fotográfico em estúdio com fundo limpo">✨ Fundo de estúdio</button></div></section>
-<section class="card"><h2>3. Prévia Stories 9:16</h2><div class="previa"><img id="previa" alt="" style="display:none"><span id="sem-foto">Sua foto aparece aqui</span></div></section>
-<section class="card"><h2>4. Gerar a foto</h2><div class="aviso" id="mensagem">Confira se o produto continua igualzinho depois de gerar. Se mudar cor, formato ou detalhe, gere de novo antes de postar.</div><br><button id="gerar" style="width:100%">✨ Começar agora — gerar foto</button><br><br><button id="baixar" style="width:100%;background:#16a34a">Baixar foto pronta</button></section>
-</main><script>
-let cenario="ensaio fotográfico em cozinha bonita com luz natural",fotoBase64="";
-let creditos=Number(localStorage.getItem("creditosFotoIA")||10);
-const $=id=>document.getElementById(id);$("creditos").textContent=creditos;
-document.querySelectorAll("#cenarios button").forEach((b,i)=>{if(i===0)b.classList.add("ativo");b.onclick=()=>{cenario=b.dataset.cenario;document.querySelectorAll("#cenarios button").forEach(x=>x.classList.toggle("ativo",x===b))}});
-$("arquivo").onchange=()=>{const f=$("arquivo").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{fotoBase64=r.result;$("previa").src=fotoBase64;$("previa").style.display="block";$("sem-foto").style.display="none"};r.readAsDataURL(f)};
-$("gerar").onclick=async()=>{
- if(!fotoBase64)return alert("Escolha a foto do produto primeiro.");
- if(creditos<=0)return alert("Seus créditos acabaram. Assine o plano ou compre pacote extra.");
- $("mensagem").textContent="Gerando sua foto... espera um pouquinho 💜";
- try{
-  const resposta=await fetch("/api/foto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({foto:fotoBase64,cenario})});
-  const dados=await resposta.json().catch(()=>({}));
-  if(!resposta.ok||!dados.ok)throw new Error(dados.mensagem||"A IA de foto ainda não foi ligada no servidor.");
-  fotoBase64=dados.imagem;$("previa").src=fotoBase64;
-  creditos--;localStorage.setItem("creditosFotoIA",creditos);$("creditos").textContent=creditos;
-  $("mensagem").textContent="Foto pronta! Confira se o produto continua igual antes de postar.";
- }catch(e){$("mensagem").textContent=e.message}
-};
-$("baixar").onclick=()=>{if(!fotoBase64)return alert("Escolha ou gere uma foto primeiro.");const a=document.createElement("a");a.href=fotoBase64;a.download="foto-produto.jpg";a.click()};
-</script><script src="js/menu.js"></script></body></html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio de Imagens — Poupador de Tempo do Afiliado</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 74px}
+header h1{margin:0;font-size:25px}
+header p{margin:6px 0 0;color:#ead7ff}
+main{max-width:720px;margin:auto;padding:16px}
+.card{background:rgba(255,255,255,.95);border:2px solid #e9d5ff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
+h2{color:#6d28d9;margin:0 0 12px;font-size:19px}
+label{font-weight:700}
+input[type=file]{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 4px;background:#fff}
+input[type=range]{width:100%;accent-color:#7c3aed;height:36px}
+button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.opcoes{display:flex;flex-wrap:wrap;gap:9px}
+.opcoes button{background:#ede9fe;color:#5b21b6;border:2px solid transparent}
+.opcoes button.ativo{background:#7c3aed;color:#fff;border-color:#d8a63f}
+#tela{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 10px 26px #4c1d9533;touch-action:none;background:#ede9fe}
+.dica{color:#6b5b84;line-height:1.45;margin:10px 2px 0}
+#baixar{width:100%;background:#16a34a;font-size:18px;padding:17px}
+#centralizar{width:100%;background:#ede9fe;color:#5b21b6;margin-top:10px}
+.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
+.gratis{color:#6d28d9;font-weight:900}
+</style>
+</head>
+<body>
+<header>
+<h1>📸 Estúdio de Imagens</h1>
+<p>Prepare a foto do produto sem sair do aplicativo. <span class="gratis">100% gratuito, sem créditos.</span></p>
+</header>
+<main>
+
+<section class="card">
+<h2>1. Envie a foto do produto</h2>
+<label for="arquivo">Foto da galeria do celular ou do computador</label>
+<input id="arquivo" type="file" accept="image/*">
+<p class="dica">A foto original permanece intacta: sem alteração de cor, formato, embalagem, marca ou proporções. Só o cenário ao redor muda.</p>
+</section>
+
+<section class="card">
+<h2>2. Escolha o cenário</h2>
+<div class="opcoes" id="cenarios">
+<button data-cenario="roxo" class="ativo">💜 Roxo premium</button>
+<button data-cenario="dourado">✨ Dourado</button>
+<button data-cenario="lilas">🌸 Lilás delicado</button>
+<button data-cenario="neutro">🤍 Neutro claro</button>
+<button data-cenario="rosa">🌹 Rosa roxa</button>
+<button data-cenario="borboleta">🦋 Borboleta dourada</button>
+<button data-cenario="unicornio">🦄 Unicórnio</button>
+<button data-cenario="noite">🌙 Noite roxa</button>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Formato da imagem</h2>
+<div class="opcoes" id="formatos">
+<button data-formato="1x1">⬛ 1:1 Feed</button>
+<button data-formato="4x5" class="ativo">▭ 4:5 Feed</button>
+<button data-formato="9x16">📱 9:16 Stories</button>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Ajuste e veja o resultado</h2>
+<canvas id="tela" width="1080" height="1350"></canvas>
+<p class="dica">👆 Arraste a foto com o dedo para posicionar. Use o controle abaixo para aproximar ou afastar.</p>
+<label for="zoom">Zoom da foto</label>
+<input id="zoom" type="range" min="40" max="160" value="92">
+<button id="centralizar" type="button">Centralizar a foto</button>
+</section>
+
+<section class="card">
+<h2>5. Baixe a imagem pronta</h2>
+<div class="aviso">Confira se o produto continua igualzinho ao original antes de postar. O processamento acontece todo no seu aparelho, sem custo.</div>
+<br>
+<button id="baixar" type="button">⬇️ Baixar imagem em PNG</button>
+</section>
+
+</main>
+<script>
+(function () {
+  var tela = document.getElementById("tela");
+  var ctx = tela.getContext("2d");
+  var foto = null;
+  var cenario = "roxo";
+  var formato = "4x5";
+  var zoom = 0.92;
+  var posX = 0, posY = 0;
+  var imagensCenario = {};
+
+  ["rosa-roxa", "borboleta-dourada", "unicornio"].forEach(function (nome) {
+    var img = new Image();
+    img.onload = desenhar;
+    img.src = "assets/avatares/" + nome + ".jpg";
+    imagensCenario[nome] = img;
+  });
+
+  function alturaFormato() {
+    if (formato === "1x1") return 1080;
+    if (formato === "9x16") return 1920;
+    return 1350;
+  }
+
+  function fundoGradiente(cores) {
+    var g = ctx.createLinearGradient(0, 0, 0, tela.height);
+    cores.forEach(function (cor, i) { g.addColorStop(i / (cores.length - 1), cor); });
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, tela.width, tela.height);
+  }
+
+  function brilhos(cor) {
+    ctx.fillStyle = cor;
+    var pontos = [[120,180],[300,90],[880,150],[980,420],[90,700],[950,900],[200,1050],[760,80],[540,220],[420,980]];
+    pontos.forEach(function (p, i) {
+      var r = 5 + (i % 3) * 4;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1] % tela.height, r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function pedestal(cor) {
+    ctx.fillStyle = cor;
+    ctx.beginPath();
+    ctx.ellipse(tela.width / 2, tela.height * 0.88, tela.width * 0.42, tela.height * 0.055, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function fundoImagem(nome, veu) {
+    var img = imagensCenario[nome];
+    fundoGradiente(["#f3efff", "#e9d5ff"]);
+    if (img && img.complete && img.naturalWidth) {
+      var escala = Math.max(tela.width / img.naturalWidth, tela.height / img.naturalHeight);
+      var w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.drawImage(img, (tela.width - w) / 2, (tela.height - h) / 2, w, h);
+    }
+    ctx.fillStyle = veu;
+    ctx.fillRect(0, 0, tela.width, tela.height);
+  }
+
+  function desenharFundo() {
+    if (cenario === "roxo") { fundoGradiente(["#5a168e", "#2a0a52", "#160526"]); brilhos("rgba(244,215,140,.8)"); pedestal("rgba(216,166,63,.35)"); }
+    else if (cenario === "dourado") { fundoGradiente(["#fff7e0", "#f4d78c", "#d8a63f"]); brilhos("rgba(255,255,255,.9)"); pedestal("rgba(255,255,255,.55)"); }
+    else if (cenario === "lilas") { fundoGradiente(["#faf5ff", "#e9d5ff", "#d8b4fe"]); brilhos("rgba(255,255,255,.95)"); pedestal("rgba(255,255,255,.7)"); }
+    else if (cenario === "neutro") { fundoGradiente(["#ffffff", "#f5f3ff", "#ede9fe"]); pedestal("rgba(124,58,237,.14)"); }
+    else if (cenario === "rosa") { fundoImagem("rosa-roxa", "rgba(243,239,255,.45)"); }
+    else if (cenario === "borboleta") { fundoImagem("borboleta-dourada", "rgba(255,247,224,.42)"); }
+    else if (cenario === "unicornio") { fundoImagem("unicornio", "rgba(243,239,255,.45)"); }
+    else if (cenario === "noite") { fundoGradiente(["#1e0638", "#160526", "#0d0318"]); brilhos("rgba(255,255,255,.9)"); pedestal("rgba(124,58,237,.4)"); }
+  }
+
+  function retanguloArredondado(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function desenhar() {
+    tela.height = alturaFormato();
+    desenharFundo();
+    if (!foto) {
+      ctx.fillStyle = "rgba(255,255,255,.92)";
+      retanguloArredondado(90, tela.height / 2 - 190, tela.width - 180, 380, 36);
+      ctx.fill();
+      ctx.fillStyle = "#6d28d9";
+      ctx.font = "800 54px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("📸", tela.width / 2, tela.height / 2 - 40);
+      ctx.font = "700 42px Arial";
+      ctx.fillText("Envie a foto do produto", tela.width / 2, tela.height / 2 + 40);
+      ctx.font = "400 34px Arial";
+      ctx.fillStyle = "#6b5b84";
+      ctx.fillText("Ela aparece aqui, intacta,", tela.width / 2, tela.height / 2 + 105);
+      ctx.fillText("sobre o cenário escolhido.", tela.width / 2, tela.height / 2 + 155);
+      return;
+    }
+    var larguraMax = tela.width * zoom;
+    var alturaMax = tela.height * 0.86 * zoom;
+    var escala = Math.min(larguraMax / foto.naturalWidth, alturaMax / foto.naturalHeight);
+    var w = foto.naturalWidth * escala;
+    var h = foto.naturalHeight * escala;
+    var x = (tela.width - w) / 2 + posX;
+    var y = (tela.height - h) / 2 + posY;
+    ctx.save();
+    ctx.shadowColor = "rgba(22,5,38,.45)";
+    ctx.shadowBlur = 45;
+    ctx.shadowOffsetY = 18;
+    retanguloArredondado(x, y, w, h, 36);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    retanguloArredondado(x, y, w, h, 36);
+    ctx.clip();
+    ctx.drawImage(foto, x, y, w, h);
+    ctx.restore();
+    ctx.strokeStyle = "#d8a63f";
+    ctx.lineWidth = 6;
+    retanguloArredondado(x, y, w, h, 36);
+    ctx.stroke();
+  }
+
+  document.getElementById("arquivo").addEventListener("change", function (evento) {
+    var arquivo = evento.target.files[0];
+    if (!arquivo) return;
+    var leitor = new FileReader();
+    leitor.onload = function () {
+      var img = new Image();
+      img.onload = function () { foto = img; posX = 0; posY = 0; desenhar(); };
+      img.src = leitor.result;
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+
+  function ligarOpcoes(id, aplicar) {
+    var botoes = document.querySelectorAll("#" + id + " button");
+    botoes.forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        botoes.forEach(function (b) { b.classList.toggle("ativo", b === botao); });
+        aplicar(botao);
+        desenhar();
+      });
+    });
+  }
+  ligarOpcoes("cenarios", function (b) { cenario = b.dataset.cenario; });
+  ligarOpcoes("formatos", function (b) { formato = b.dataset.formato; posX = 0; posY = 0; });
+
+  document.getElementById("zoom").addEventListener("input", function (evento) {
+    zoom = Number(evento.target.value) / 100;
+    desenhar();
+  });
+
+  document.getElementById("centralizar").addEventListener("click", function () {
+    posX = 0; posY = 0; desenhar();
+  });
+
+  var arrastando = false, ultimoX = 0, ultimoY = 0;
+  tela.addEventListener("pointerdown", function (evento) {
+    if (!foto) return;
+    arrastando = true;
+    ultimoX = evento.clientX;
+    ultimoY = evento.clientY;
+    tela.setPointerCapture(evento.pointerId);
+  });
+  tela.addEventListener("pointermove", function (evento) {
+    if (!arrastando) return;
+    var escalaTela = tela.width / tela.getBoundingClientRect().width;
+    posX += (evento.clientX - ultimoX) * escalaTela;
+    posY += (evento.clientY - ultimoY) * escalaTela;
+    ultimoX = evento.clientX;
+    ultimoY = evento.clientY;
+    desenhar();
+  });
+  ["pointerup", "pointercancel"].forEach(function (tipo) {
+    tela.addEventListener(tipo, function () { arrastando = false; });
+  });
+
+  document.getElementById("baixar").addEventListener("click", function () {
+    if (!foto) { alert("Envie a foto do produto primeiro."); return; }
+    desenhar();
+    tela.toBlob(function (blob) {
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "estudio-produto-" + formato + ".png";
+      link.click();
+      setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
+    }, "image/png");
+  });
+
+  desenhar();
+})();
+</script>
+<script src="js/menu.js"></script>
+</body>
+</html>
