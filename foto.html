@@ -40,6 +40,10 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
 <label for="arquivo">Foto da galeria do celular ou do computador</label>
 <input id="arquivo" type="file" accept="image/*">
 <p class="dica">A foto original permanece intacta: sem alteração de cor, formato, embalagem, marca ou proporções. Só o cenário ao redor muda.</p>
+<label><input id="producao" type="checkbox" checked style="width:auto"> ✨ Produção automática: recortar o produto e montar no cenário</label>
+<p class="dica" id="status">Envie a foto e ela volta pronta, produzida no cenário escolhido.</p>
+<label for="sensibilidade">Força do recorte do fundo</label>
+<input id="sensibilidade" type="range" min="18" max="90" value="42">
 </section>
 
 <section class="card">
@@ -87,6 +91,7 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
   var tela = document.getElementById("tela");
   var ctx = tela.getContext("2d");
   var foto = null;
+  var fotoProduzida = null;
   var cenario = "roxo";
   var formato = "4x5";
   var zoom = 0.92;
@@ -164,6 +169,85 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
     ctx.closePath();
   }
 
+  function recortarProduto() {
+    fotoProduzida = null;
+    if (!foto || !document.getElementById("producao").checked) { desenhar(); return; }
+    var status = document.getElementById("status");
+    status.textContent = "Produzindo sua foto... recortando o produto e montando no cenário ✨";
+    setTimeout(function () {
+      try {
+        var maxLado = 1200;
+        var escala = Math.min(1, maxLado / Math.max(foto.naturalWidth, foto.naturalHeight));
+        var w = Math.round(foto.naturalWidth * escala);
+        var h = Math.round(foto.naturalHeight * escala);
+        var trabalho = document.createElement("canvas");
+        trabalho.width = w; trabalho.height = h;
+        var tctx = trabalho.getContext("2d");
+        tctx.drawImage(foto, 0, 0, w, h);
+        var dados = tctx.getImageData(0, 0, w, h);
+        var px = dados.data;
+        function corEm(x, y) { var i = (y * w + x) * 4; return [px[i], px[i + 1], px[i + 2]]; }
+        var cantos = [corEm(2, 2), corEm(w - 3, 2), corEm(2, h - 3), corEm(w - 3, h - 3)];
+        var fundo = [0, 1, 2].map(function (c) {
+          return cantos.reduce(function (s, cor) { return s + cor[c]; }, 0) / cantos.length;
+        });
+        var tolerancia = Number(document.getElementById("sensibilidade").value);
+        var visitado = new Uint8Array(w * h);
+        var fila = [];
+        function empurrar(x, y) {
+          if (x < 0 || y < 0 || x >= w || y >= h) return;
+          var indice = y * w + x;
+          if (visitado[indice]) return;
+          var i = indice * 4;
+          var distancia = Math.sqrt(
+            Math.pow(px[i] - fundo[0], 2) +
+            Math.pow(px[i + 1] - fundo[1], 2) +
+            Math.pow(px[i + 2] - fundo[2], 2)
+          );
+          if (distancia > tolerancia) return;
+          visitado[indice] = 1;
+          fila.push(indice);
+        }
+        for (var x = 0; x < w; x++) { empurrar(x, 0); empurrar(x, h - 1); }
+        for (var y = 0; y < h; y++) { empurrar(0, y); empurrar(w - 1, y); }
+        while (fila.length) {
+          var atual = fila.pop();
+          var ax = atual % w, ay = Math.floor(atual / w);
+          px[atual * 4 + 3] = 0;
+          empurrar(ax + 1, ay); empurrar(ax - 1, ay);
+          empurrar(ax, ay + 1); empurrar(ax, ay - 1);
+        }
+        var minX = w, minY = h, maxX = 0, maxY = 0, restantes = 0;
+        for (var yy = 0; yy < h; yy++) {
+          for (var xx = 0; xx < w; xx++) {
+            if (px[(yy * w + xx) * 4 + 3] > 0) {
+              restantes++;
+              if (xx < minX) minX = xx;
+              if (yy < minY) minY = yy;
+              if (xx > maxX) maxX = xx;
+              if (yy > maxY) maxY = yy;
+            }
+          }
+        }
+        if (restantes < w * h * 0.03 || restantes > w * h * 0.97) {
+          status.textContent = "Não consegui recortar esse fundo com segurança, então mantive a foto inteira emoldurada. Tente uma foto com fundo liso ou ajuste a força do recorte.";
+          desenhar();
+          return;
+        }
+        tctx.putImageData(dados, 0, 0);
+        var recorte = document.createElement("canvas");
+        recorte.width = maxX - minX + 1;
+        recorte.height = maxY - minY + 1;
+        recorte.getContext("2d").drawImage(trabalho, minX, minY, recorte.width, recorte.height, 0, 0, recorte.width, recorte.height);
+        fotoProduzida = recorte;
+        status.textContent = "Foto produzida! ✨ O produto foi recortado sem alteração e montado no cenário. Arraste, ajuste o zoom e baixe.";
+      } catch (erro) {
+        status.textContent = "Não consegui produzir essa foto automaticamente, então mantive a foto inteira emoldurada.";
+      }
+      desenhar();
+    }, 30);
+  }
+
   function desenhar() {
     tela.height = alturaFormato();
     desenharFundo();
@@ -183,13 +267,29 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
       ctx.fillText("sobre o cenário escolhido.", tela.width / 2, tela.height / 2 + 155);
       return;
     }
+    var fonte = fotoProduzida || foto;
+    var fonteW = fonte.naturalWidth || fonte.width;
+    var fonteH = fonte.naturalHeight || fonte.height;
     var larguraMax = tela.width * zoom;
     var alturaMax = tela.height * 0.86 * zoom;
-    var escala = Math.min(larguraMax / foto.naturalWidth, alturaMax / foto.naturalHeight);
-    var w = foto.naturalWidth * escala;
-    var h = foto.naturalHeight * escala;
+    var escala = Math.min(larguraMax / fonteW, alturaMax / fonteH);
+    var w = fonteW * escala;
+    var h = fonteH * escala;
     var x = (tela.width - w) / 2 + posX;
     var y = (tela.height - h) / 2 + posY;
+    if (fotoProduzida) {
+      ctx.fillStyle = "rgba(22,5,38,.35)";
+      ctx.beginPath();
+      ctx.ellipse(x + w / 2, y + h + 18, w * 0.38, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      ctx.shadowColor = "rgba(22,5,38,.35)";
+      ctx.shadowBlur = 35;
+      ctx.shadowOffsetY = 14;
+      ctx.drawImage(fonte, x, y, w, h);
+      ctx.restore();
+      return;
+    }
     ctx.save();
     ctx.shadowColor = "rgba(22,5,38,.45)";
     ctx.shadowBlur = 45;
@@ -215,7 +315,7 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
     var leitor = new FileReader();
     leitor.onload = function () {
       var img = new Image();
-      img.onload = function () { foto = img; posX = 0; posY = 0; desenhar(); };
+      img.onload = function () { foto = img; posX = 0; posY = 0; recortarProduto(); };
       img.src = leitor.result;
     };
     leitor.readAsDataURL(arquivo);
@@ -233,6 +333,9 @@ button{border:0;border-radius:13px;padding:14px 16px;background:#7c3aed;color:#f
   }
   ligarOpcoes("cenarios", function (b) { cenario = b.dataset.cenario; });
   ligarOpcoes("formatos", function (b) { formato = b.dataset.formato; posX = 0; posY = 0; });
+
+  document.getElementById("producao").addEventListener("change", recortarProduto);
+  document.getElementById("sensibilidade").addEventListener("change", recortarProduto);
 
   document.getElementById("zoom").addEventListener("input", function (evento) {
     zoom = Number(evento.target.value) / 100;
