@@ -1,0 +1,363 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --roxo: #351064;
+  --roxo-claro: #7620c8;
+  --lilas: #ead7ff;
+  --dourado: #e7b94e;
+  --texto: #35105f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 22px;
+  color: var(--texto);
+  font-family: 'DM Sans', Arial, sans-serif;
+  background:
+    radial-gradient(
+      ellipse at 20% 5%,
+      #5a168e 0,
+      #23083f 48%,
+      #160526 100%
+    );
+}
+
+/* CABEÇALHO */
+
+.perfil-hero {
+  max-width: 1180px;
+  margin: 0 auto 18px;
+  min-height: 190px;
+  border: 2px solid #d9a8ff;
+  border-radius: 26px;
+  padding: 28px 34px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(42, 8, 77, .97),
+      rgba(105, 24, 169, .82)
+    );
+  box-shadow: 0 12px 34px #09001499;
+}
+
+.perfil-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -5% -58px;
+  height: 100px;
+  border-top: 3px solid #e8bd60;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+}
+
+.voltar {
+  z-index: 1;
+  color: #fff;
+  text-decoration: none;
+  font-size: 58px;
+  line-height: 1;
+}
+
+.hero-copy {
+  z-index: 1;
+  max-width: 650px;
+}
+
+.sobretitulo {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #f4d78c;
+  font-weight: 800;
+}
+
+h1,
+h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  margin: 5px 0;
+}
+
+.hero-copy p {
+  font-size: 17px;
+  margin: 0;
+  color: #f4e9ff;
+}
+
+.hero-unicornio {
+  margin-left: auto;
+  font-size: clamp(70px, 12vw, 130px);
+  filter: drop-shadow(0 8px 10px #10001f);
+}
+
+/* ÁREA PRINCIPAL */
+
+.perfil-wrap {
+  max-width: 1180px;
+  margin: auto;
+  background: linear-gradient(145deg, #fff7ff, #eedcff);
+  border: 3px solid #d6a2f4;
+  border-radius: 28px;
+  padding: 26px;
+  box-shadow: 0 14px 38px #0d001d88;
+}
+
+.perfil-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #d7b4e9;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.perfil-intro h2 {
+  margin: 0;
+  color: #48117e;
+  font-size: 27px;
+}
+
+.perfil-intro p {
+  margin: 5px 0 0;
+  color: #704c8c;
+}
+
+.selo {
+  border: 1px solid #d49bf1;
+  border-radius: 30px;
+  padding: 10px 16px;
+  background: #f6e8ff;
+  color: #57128e;
+  font-weight: 700;
+}
+
+/* GALERIA */
+
+.perfil-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.65fr)
+    minmax(230px, .8fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.grade-avatares {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.avatar-opcao {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border: 2px solid #d5a6f3;
+  border-radius: 22px;
+  padding: 5px;
+  background: linear-gradient(145deg, #f7eaff, #dfc0fa);
+  cursor: pointer;
+  transition: .18s;
+  box-shadow: 0 4px 10px #541b7b20;
+}
+
+.avatar-opcao img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #d8a63f;
+}
+
+.avatar-opcao[aria-pressed="true"] {
+  border: 4px solid #8a20e9;
+  box-shadow:
+    0 0 0 3px #e7c4ff,
+    0 0 18px #a02bff88;
+  transform: translateY(-2px);
+}
+
+.avatar-opcao[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: -5px;
+  top: -7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #7420ce;
+  color: #fff;
+  border: 3px solid #fff;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+/* BOTÃO SALVAR */
+
+.salvar {
+  display: block;
+  width: min(100%, 560px);
+  margin: 22px auto 8px;
+  padding: 17px 22px;
+  border: 3px solid #f0c85f;
+  border-radius: 40px;
+  background: linear-gradient(
+    100deg,
+    #4a087f,
+    #8c18e9,
+    #4b087f
+  );
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow:
+    0 6px 0 #3a075e,
+    0 10px 18px #5b168b55;
+}
+
+.salvar:active,
+.restaurar:active {
+  transform: translateY(2px);
+}
+
+.mensagem {
+  text-align: center;
+  min-height: 22px;
+  color: #4c137b;
+  font-weight: 700;
+}
+
+/* AVATAR ATUAL */
+
+.preview-card {
+  border: 2px solid #d6a348;
+  border-radius: 22px;
+  background: #fff8ff;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 18px;
+  box-shadow: 0 8px 18px #53157b18;
+}
+
+.preview-card h2 {
+  margin: 0 0 18px;
+  padding: 14px 8px;
+  background: linear-gradient(
+    90deg,
+    #a85d0b,
+    #f0c65d,
+    #a85d0b
+  );
+  color: white;
+  font-size: 20px;
+}
+
+.avatar-preview {
+  width: min(78%, 230px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid #d7a53d;
+  box-shadow: 0 0 0 5px #f2d6ff;
+  margin: 0 auto;
+}
+
+.status-avatar {
+  margin: 18px 14px 12px;
+  padding: 12px;
+  border: 1px solid #d7a0f2;
+  border-radius: 14px;
+  background: #f2e2ff;
+  color: #4e1680;
+  font-weight: 700;
+}
+
+.restaurar {
+  border: 1px solid #8c36c7;
+  border-radius: 28px;
+  padding: 11px 18px;
+  background: #4b087d;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* CELULAR */
+
+@media (max-width: 760px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .perfil-hero {
+    min-height: 150px;
+    padding: 20px 14px;
+  }
+
+  .hero-unicornio {
+    font-size: 65px;
+  }
+
+  .hero-copy p {
+    font-size: 14px;
+  }
+
+  .perfil-wrap {
+    padding: 16px;
+  }
+
+  .perfil-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    grid-row: 1;
+  }
+
+  .avatar-preview {
+    width: 150px;
+  }
+
+  .grade-avatares {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .avatar-opcao {
+    border-radius: 17px;
+  }
+
+  .perfil-intro h2 {
+    font-size: 23px;
+  }
+
+  .salvar {
+    font-size: 18px;
+  }
+
+  .selo {
+    font-size: 12px;
+  }
+
+}
