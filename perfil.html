@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#351064">
+
+  <title>Meu Perfil - Poupador de Tempo do Afiliado</title>
+
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+
+<body>
+
+  <header class="perfil-hero">
+
+    <a href="painel.html" class="voltar" aria-label="Voltar">
+      ‹
+    </a>
+
+    <div class="hero-copy">
+      <span class="sobretitulo">
+        POUPADOR DE TEMPO DO AFILIADO
+      </span>
+
+      <h1>Meu Perfil</h1>
+
+      <p>
+        Personalize seu avatar e deixe seu painel
+        ainda mais especial! 💜
+      </p>
+    </div>
+
+    <div class="hero-unicornio" aria-hidden="true">
+      🦄
+    </div>
+
+  </header>
+
+  <main class="perfil-wrap">
+
+    <section class="perfil-intro">
+
+      <div>
+        <h2>⭐ Galeria de Avatares</h2>
+
+        <p>
+          Toque na sua imagem favorita:
+        </p>
+      </div>
+
+      <span class="selo">
+        ⭐ Deixe seu perfil único!
+      </span>
+
+    </section>
+
+    <div class="perfil-layout">
+
+      <section class="galeria">
+
+        <div
+          id="grade-avatares"
+          class="grade-avatares"
+        ></div>
+
+        <button
+          id="salvar-avatar"
+          class="salvar"
+          type="button"
+        >
+          ▣ Salvar meu avatar
+        </button>
+
+        <p
+          id="mensagem-avatar"
+          class="mensagem"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+      <aside class="preview-card">
+
+        <h2>⭐ Seu avatar atual</h2>
+
+        <img
+          id="avatar-preview"
+          class="avatar-preview"
+          src="assets/avatares/unicornio.jpg"
+          alt="Avatar selecionado"
+        >
+
+        <p
+          id="status-avatar"
+          class="status-avatar"
+        >
+          Escolha uma imagem para personalizar seu perfil.
+        </p>
+
+        <button
+          id="restaurar-avatar"
+          class="restaurar"
+          type="button"
+        >
+          ↻ Restaurar padrão
+        </button>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+  <script src="js/perfil.js"></script>
+
+</body>
+</html>
