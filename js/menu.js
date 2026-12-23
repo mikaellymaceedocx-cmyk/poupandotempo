@@ -10,7 +10,7 @@
     { icone: "✅", nome: "Meu dia", link: "hoje.html" },
     { icone: "📣", nome: "Canais & Templates", link: "canais.html" },
     { icone: "🛍️", nome: "Produtos / Ofertas", link: "radar.html" },
-    { icone: "🎯", nome: "Nichos", link: "radar.html" },
+    { icone: "🎯", nome: "Nichos", link: "nichos.html" },
     { icone: "🤖", nome: "Automações", link: "automacoes.html" },
     { icone: "📸", nome: "Foto do produto", link: "foto.html" },
     { icone: "🗓️", nome: "Agendamentos", link: "agendamentos.html" },
@@ -113,8 +113,5 @@
       '<a class="topo-saudacao" href="perfil.html">Olá, ' + nome + "! 💜 ⌄</a></div>" +
     "</header>";
 
-  document.body.insertAdjacentHTML("afterbegin", html);
-  var ativo=document.querySelector(".menu-itens a.ativo");
-  var faixa=document.querySelector(".menu-itens");
-  if(ativo&&faixa){faixa.scrollLeft=ativo.offsetLeft-(faixa.clientWidth-ativo.offsetWidth)/2;}
+  document.body.insertAdjacentHTML("afterbegin", html);if(paginaAtual!=="painel.html"){var t=document.querySelector(".topo-ferramenta");if(t)t.remove();}var a=document.querySelector(".menu-itens a.ativo");if(a)a.scrollIntoView({block:"nearest",inline:"center"});
 })();
