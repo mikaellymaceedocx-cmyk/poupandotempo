@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nichos — Poupador de Tempo do Afiliado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
+main{max-width:760px;margin:auto;padding:16px}.nicho{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px #6d28d922}
+.nicho h2{color:#6d28d9;margin:0 0 6px}.subs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sub{background:#ede9fe;color:#5b21b6;border:0;border-radius:999px;padding:9px 13px;font-weight:700;cursor:pointer}
+button.ver{border:0;border-radius:13px;padding:14px;background:#7c3aed;color:#fff;font-weight:800;width:100%;cursor:pointer}
+</style></head><body><header><h1>🎯 Nichos</h1><p>Escolha o nicho, veja os subnichos e vá pros produtos.</p></header><main id="lista"></main>
+<script>
+const nichos=[
+["Cozinha prática","cozinha","Utensílios do dia a dia, comissão boa e pouca concorrência.",["Panelas","Potes herméticos","Utensílios","Forma de gelo","Organizador de geladeira"]],
+["Casa e organização","organizador casa","Casa arrumada sem gastar muito.",["Organizadores","Limpeza","Banheiro","Quarto","Lavanderia"]],
+["Decoração","decoracao","Jarro, espelho, iluminação e mesa posta.",["Jarro","Espelho","Luminária","Quadro","Mesa posta","Tapete"]],
+["Maternidade e enxoval","maternidade bebe","Só maternidade, pro grupo de mães.",["Enxoval","Amamentação","Banho do bebê","Bolsa maternidade","Ninho redutor"]],
+["Pet","pet","Cachorro e gato, uso diário.",["Comedouro","Brinquedo pet","Higiene pet","Caminha"]],
+["Beleza e maquiagem","beleza maquiagem","Beleza com ticket variado.",["Maquiagem","Skincare","Cabelo","Unha"]],
+["Moda feminina","moda feminina","Roupa e acessório que gira.",["Vestido","Blusa","Conjunto","Acessórios"]],
+["Eletrônicos e gadgets","eletronicos gadget","Achadinho tech útil.",["Fone","Carregador","Suporte celular","Luminária LED"]],
+["Limpeza","limpeza casa","Produto que resolve e vende sempre.",["Mop","Esponja","Organizador","Produto de limpeza"]],
+["Fitness","fitness academia","Treino em casa e academia.",["Faixa elástica","Garrafa","Tapete yoga","Acessórios"]]];
+document.getElementById("lista").innerHTML=nichos.map(n=>
+`<section class="nicho"><h2>${n[0]}</h2><p>${n[2]}</p><div class="subs">`+
+n[3].map(s=>`<button class="sub" onclick="location.href='radar.html?nicho=${encodeURIComponent(n[1])}&busca=${encodeURIComponent(s)}'">${s}</button>`).join("")+
+`</div><button class="ver" onclick="location.href='radar.html?nicho=${encodeURIComponent(n[1])}'">Ver produtos de ${n[0]}</button></section>`).join("");
+</script><script src="js/menu.js"></script></body></html>
