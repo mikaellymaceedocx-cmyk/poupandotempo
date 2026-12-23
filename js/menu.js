@@ -114,4 +114,7 @@
     "</header>";
 
   document.body.insertAdjacentHTML("afterbegin", html);
+  var ativo=document.querySelector(".menu-itens a.ativo");
+  var faixa=document.querySelector(".menu-itens");
+  if(ativo&&faixa){faixa.scrollLeft=ativo.offsetLeft-(faixa.clientWidth-ativo.offsetWidth)/2;}
 })();
