@@ -10,7 +10,7 @@
     { icone: "✅", nome: "Meu dia", link: "hoje.html" },
     { icone: "📣", nome: "Canais & Templates", link: "canais.html" },
     { icone: "🛍️", nome: "Produtos / Ofertas", link: "radar.html" },
-    { icone: "🎯", nome: "Nichos", link: "radar.html" },
+    { icone: "🎯", nome: "Nichos", link: "nichos.html" },
     { icone: "🤖", nome: "Automações", link: "automacoes.html" },
     { icone: "📸", nome: "Foto do produto", link: "foto.html" },
     { icone: "🗓️", nome: "Agendamentos", link: "agendamentos.html" },
