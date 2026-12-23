@@ -2,154 +2,99 @@
 <html lang="pt-BR">
 <head>
 <style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meu dia — Poupador de Tempo do Afiliado</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
-header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}
-header h1{margin:0;font-size:25px}header p{margin:6px 0 0;opacity:.92}
-main{max-width:760px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 4px 18px #6d28d922}
-h2{margin:0 0 12px;color:#6d28d9;font-size:21px}
-button,.botao{border:0;border-radius:13px;padding:13px 16px;background:#7c3aed;color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
-button.claro{background:#ede9fe;color:#5b21b6}button.verde{background:#16a34a}button.vermelho{background:#fee2e2;color:#991b1b}
-.opcoes{display:flex;flex-wrap:wrap;gap:9px}.opcoes button{background:#ede9fe;color:#5b21b6}.opcoes button.ativo{background:#7c3aed;color:#fff}
-.calendario{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-.dia{padding:12px 2px;background:#ede9fe;color:#5b21b6;border-radius:11px;font-weight:700}
-.dia.hoje{outline:3px solid #f59e0b}.dia.selecionado{background:#7c3aed;color:#fff}.dia small{display:block;font-size:11px}
-.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center;font-weight:700;color:#6d28d9;margin-bottom:7px}
-input,select,textarea{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 12px}
-label{font-weight:700}.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tarefa{border:2px solid #ede9fe;border-radius:15px;padding:15px;margin:12px 0}
-.tarefa.feita{opacity:.62;background:#f0fdf4}.tarefa h3{margin:0 0 8px}
-.tarefa p{margin:7px 0;line-height:1.45}.rotulo{font-weight:800;color:#6d28d9}
-.progresso{height:18px;background:#ede9fe;border-radius:99px;overflow:hidden}.progresso div{height:100%;background:#22c55e;width:0;transition:.3s}
-.pequeno{font-size:14px;color:#5b5470}.acoes{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#2a0752;color:#fff}
+main{max-width:980px;margin:auto;padding:16px}
+.cartao{background:linear-gradient(160deg,#3b0a6e,#24054a);border:2px solid #d8a63f;border-radius:24px;padding:20px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.cartao h1{font-family:Georgia,serif;font-size:38px;margin:0}.cartao h1 span{background:#22c55e;border-radius:10px;padding:2px 8px}
+.cartao p{color:#f1e6ff;font-size:17px}
+.data{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#5b21b6,#7c3aed);border:2px solid #d8a63f;border-radius:999px;padding:12px 18px;margin:16px 0;text-align:center}
+.data button{background:transparent;border:0;color:#fff;font-size:30px;cursor:pointer}.data strong{font-size:20px}.data small{display:block;color:#ead7ff}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
+.semana{font-weight:700;margin-bottom:8px}.dia{background:#3b0a6e;border:1px solid #7c3aed;border-radius:14px;padding:14px 2px;color:#fff;font-size:18px;cursor:pointer}
+.dia.hoje{background:#7c3aed;border:2px solid #d8a63f;font-weight:900}
+.mes{display:block;width:100%;margin-top:16px;background:linear-gradient(90deg,#5b21b6,#7c3aed);border:2px solid #d8a63f;color:#fff;border-radius:999px;padding:15px;font-size:18px;font-weight:800;cursor:pointer}
+h2{font-size:25px;margin:22px 0 12px}.acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.acao{background:linear-gradient(160deg,#f5efff,#e9d5ff);color:#35105f;border:2px solid #d8a63f;border-radius:20px;padding:18px 8px;text-align:center;text-decoration:none;font-weight:800}
+.acao span{display:block;font-size:34px;margin-bottom:8px}
+.grade{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.claro{background:linear-gradient(160deg,#fff7ff,#f3e8ff);color:#35105f;border:2px solid #d8a63f;border-radius:22px;padding:18px;margin-bottom:14px}
+.claro h3{margin:0 0 12px;font-size:20px}.tarefa{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e9d5ff;font-size:17px}
+.tarefa input{width:24px;height:24px;accent-color:#7c3aed}.tarefa.feita label{text-decoration:line-through;opacity:.65}
+.adicionar{float:right;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+textarea{width:100%;min-height:82px;border:2px solid #d8b4fe;border-radius:16px;padding:12px;font-size:16px;background:#f5efff;color:#35105f}
+.barra{height:18px;background:#e9d5ff;border-radius:999px;overflow:hidden}.barra div{height:100%;background:#7c3aed;width:0;transition:.3s}
+.meta{background:linear-gradient(160deg,#fff7d6,#fde68a)}
+.dica{background:linear-gradient(160deg,#fff7d6,#fde68a);color:#35105f;border:2px solid #d8a63f;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.dica span{font-size:42px}.dica button{margin-left:auto;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;white-space:nowrap}
+@media(max-width:700px){.acoes{grid-template-columns:repeat(2,1fr)}.grade{grid-template-columns:1fr}.cartao h1{font-size:32px}}
 </style>
 </head>
 <body>
-<header><h1>✅ Meu dia mastigado</h1><p>Um passo de cada vez. O aplicativo explica o que fazer e como fazer.</p></header>
 <main>
-<section class="card"><h2>📅 Calendário</h2><div class="linha"><button class="claro" id="mes-anterior">← Mês anterior</button><button class="claro" id="mes-seguinte">Mês seguinte →</button></div><h3 id="titulo-mes"></h3><div class="semana"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div><div class="calendario" id="calendario"></div><p class="pequeno">Toque em qualquer dia para ver e montar o checklist daquele dia.</p></section>
+<section class="cartao">
+<h1><span>✓</span> Meu Dia</h1>
+<p>Planeje, organize e execute suas tarefas diárias.</p>
+<div class="data"><button id="anterior" aria-label="Semana anterior">‹</button><div>🗓️ <strong id="data-hoje"></strong><small id="dia-semana"></small></div><button id="seguinte" aria-label="Próxima semana">›</button></div>
+<div class="semana"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+<div class="dias" id="dias"></div>
+<button class="mes" id="ver-mes">Ver mês completo &nbsp; ›</button>
+</section>
 
-<section class="card"><h2>👤 Como você trabalha?</h2><p>Responda uma vez. O checklist muda conforme suas respostas.</p>
-<label>Você tem grupo de achadinhos?</label><div class="opcoes" data-campo="grupo"><button data-valor="sim">Sim, tenho</button><button data-valor="criar">Quero criar</button><button data-valor="nao">Não quero grupo</button></div><br>
-<label>Quais redes você usa?</label><div class="opcoes" id="redes"><button data-rede="TikTok">TikTok</button><button data-rede="Instagram">Instagram</button><button data-rede="Facebook">Facebook</button><button data-rede="Pinterest">Pinterest</button><button data-rede="Shopee Vídeo">Shopee Vídeo</button></div><br>
-<label>Você já publica conteúdo?</label><div class="opcoes" data-campo="publica"><button data-valor="sim">Já publico</button><button data-valor="comecando">Estou começando</button></div><br>
-<label>Quanto tempo você tem hoje?</label><div class="opcoes" data-campo="tempo"><button data-valor="15">15 minutos</button><button data-valor="30">30 minutos</button><button data-valor="60">1 hora</button><button data-valor="120">2 horas ou mais</button></div><br>
-<label>Qual nicho vai trabalhar?</label><select id="nicho"><option value="utilidades cozinha">Cozinha prática</option><option value="organizador casa">Casa e organização</option><option value="decoracao casa">Decoração</option><option value="enxoval bebe maternidade">Maternidade e enxoval</option><option value="beleza maquiagem">Beleza e maquiagem</option><option value="moda feminina">Moda feminina</option><option value="pet cachorro gato">Pet</option><option value="eletronico gadget">Eletrônicos e gadgets</option><option value="bolsa mochila">Bolsas e mochilas</option><option value="limpeza casa">Limpeza</option></select>
-<label>Como está sua energia?</label><div class="opcoes" data-campo="energia"><button data-valor="baixa">Baixa</button><button data-valor="media">Média</button><button data-valor="alta">Alta</button></div><br>
-<button id="montar" style="width:100%">Montar meu checklist 💜</button></section>
+<h2>⚡ Ações Rápidas</h2>
+<div class="acoes">
+<a class="acao" href="foto.html"><span>🖼️</span>Criar Imagem</a>
+<a class="acao" href="#tarefas"><span>🗓️</span>Ver Meu Checklist</a>
+<a class="acao" href="relatorios.html"><span>📊</span>Meus Relatórios</a>
+<a class="acao" href="#dica"><span>💡</span>Dicas de Produtividade</a>
+</div>
 
-<section class="card"><h2>💡 Inspiração do dia</h2><p id="inspiracao"></p><p><strong>Título pronto:</strong> <span id="titulo-pronto"></span></p><p><strong>Chamada:</strong> <span id="chamada-pronta"></span></p><div class="acoes"><button class="claro" id="outra-ideia">Outra ideia</button><button class="claro" id="copiar-ideia">Copiar ideia</button><a class="botao" id="abrir-ofertas" href="radar.html">Abrir nas ofertas →</a></div></section>
+<div class="grade" style="margin-top:18px">
+<div>
+<section class="claro" id="tarefas"><button class="adicionar" id="adicionar">+ Adicionar</button><h3>✓ Minhas Tarefas do Dia</h3><div id="lista"></div></section>
+<section class="claro"><h3>🎯 Meu Progresso de Hoje</h3><div class="barra"><div id="barra"></div></div><p><strong id="porcentagem">0%</strong> · <span id="resumo"></span></p></section>
+</div>
+<div>
+<section class="claro"><h3>📝 Bloco de Anotações</h3><textarea id="notas" placeholder="Anote aqui suas ideias, lembretes e planos... 💜"></textarea></section>
+<section class="claro"><h3>🗓️ Meu Planejamento</h3><p>Próximos compromissos:</p><ul><li>Criar novas artes (amanhã)</li></ul></section>
+<section class="claro meta"><h3>🏆 Minhas Metas ⭐</h3><p>Atingir 100 vendas este mês</p><div class="barra"><div style="width:70%"></div></div><p><strong>70%</strong></p></section>
+</div>
+</div>
 
-<section class="card"><h2 id="titulo-checklist">✅ Checklist do dia</h2><div class="progresso"><div id="barra"></div></div><p id="texto-progresso"></p><div id="checklist"></div></section>
-
-<section class="card"><h2>➕ Minha tarefa</h2><label>O que você precisa fazer?</label><input id="tarefa-nome" placeholder="Ex.: responder comentários"><div class="linha"><div><label>Horário</label><input id="tarefa-hora" type="time"></div><div><label>Tipo</label><select id="tarefa-tipo"><option value="profissional">Trabalho</option><option value="pessoal">Pessoal</option><option value="descanso">Descanso</option></select></div></div><button id="adicionar-tarefa" style="width:100%">Adicionar ao dia escolhido</button><div id="minhas-tarefas"></div></section>
-
-<section class="card"><h2>📈 Seu progresso</h2><p id="resumo-progresso"></p><p class="pequeno">Sem pressão: tarefa não feita pode ser reagendada. Descansar também faz parte do plano.</p></section>
+<section class="dica" id="dica"><span>💡</span><div><strong>Dica do Dia:</strong><br>Divulgue produtos com maior demanda no final do mês. As vendas costumam aumentar!</div><button>Você consegue! 💜</button></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const hoje=new Date();let ano=hoje.getFullYear(),mes=hoje.getMonth();
-let selecionado=chaveData(hoje);
-let perfil=JSON.parse(localStorage.getItem("meuDiaPerfil")||'{"grupo":"criar","redes":["TikTok"],"publica":"comecando","tempo":"30","energia":"media","nicho":"utilidades cozinha"}');
-let dias=JSON.parse(localStorage.getItem("meuDiaDias")||"{}");
-const ideias=[
-["Achadinho que resolve um problema","Esse produto resolve um problema que todo mundo tem em casa","Comenta EU QUERO que te mando o link"],
-["Top 3 do nicho","3 achadinhos que eu compraria de novo","Salva esse vídeo pra não perder"],
-["Comparação simples","Qual vale mais a pena: o barato ou o completo?","Me conta nos comentários qual você escolheria"],
-["Produto diferente","Você já viu isso funcionando?","Segue pra ver achadinhos todo dia"],
-["Econômico de verdade","Achadinho bom sem gastar muito","Corre porque o preço pode mudar"],
-["Antes e depois","Olha a diferença que isso faz na rotina","Compartilha com quem precisa ver isso"],
-["Lista rápida","5 coisas úteis que facilitam sua vida","Comenta QUERO pra receber os links"]];
-let ideiaAtual=(hoje.getDate()-1)%ideias.length;
-function chaveData(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function salvar(){localStorage.setItem("meuDiaPerfil",JSON.stringify(perfil));localStorage.setItem("meuDiaDias",JSON.stringify(dias))}
-function diaAtual(){if(!dias[selecionado])dias[selecionado]={feitas:{},minhas:[]};return dias[selecionado]}
-function desenharCalendario(){
- $("titulo-mes").textContent=new Date(ano,mes,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
- const primeiro=new Date(ano,mes,1).getDay(),total=new Date(ano,mes+1,0).getDate();let html="";
- for(let i=0;i<primeiro;i++)html+="<span></span>";
- for(let d=1;d<=total;d++){const data=new Date(ano,mes,d),chave=chaveData(data),qtd=(dias[chave]?.minhas||[]).length;
-  html+=`<button class="dia ${chave===chaveData(hoje)?"hoje":""} ${chave===selecionado?"selecionado":""}" data-dia="${chave}">${d}${qtd?`<small>${qtd} tarefa(s)</small>`:""}</button>`}
- $("calendario").innerHTML=html;
- document.querySelectorAll("[data-dia]").forEach(b=>b.onclick=()=>{selecionado=b.dataset.dia;desenharTudo()});
+var base=new Date();base.setDate(base.getDate()-base.getDay());
+var tarefas=JSON.parse(localStorage.getItem('meuDiaTarefas')||'[{"nome":"Postar nos Stories","feita":true},{"nome":"Divulgar 3 produtos da Shopee","feita":false},{"nome":"Responder seguidores","feita":false},{"nome":"Planejar conteúdo da semana","feita":false}]');
+function salvar(){localStorage.setItem('meuDiaTarefas',JSON.stringify(tarefas))}
+function desenharDias(){
+ var hoje=new Date();
+ document.getElementById('data-hoje').textContent='Hoje, '+hoje.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+ document.getElementById('dia-semana').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'long'});
+ var html='';
+ for(var i=0;i<7;i++){var d=new Date(base);d.setDate(base.getDate()+i);
+ html+='<button class="dia'+(d.toDateString()===hoje.toDateString()?' hoje':'')+'">'+d.getDate()+'</button>';}
+ document.getElementById('dias').innerHTML=html;
 }
-function marcarOpcoes(){
- document.querySelectorAll("[data-campo]").forEach(grupo=>grupo.querySelectorAll("button").forEach(b=>b.classList.toggle("ativo",perfil[grupo.dataset.campo]===b.dataset.valor)));
- document.querySelectorAll("#redes button").forEach(b=>b.classList.toggle("ativo",perfil.redes.includes(b.dataset.rede)));
- $("nicho").value=perfil.nicho;
+function desenharTarefas(){
+ document.getElementById('lista').innerHTML=tarefas.map(function(t,i){
+ return '<div class="tarefa'+(t.feita?' feita':'')+'"><input type="checkbox" data-i="'+i+'"'+(t.feita?' checked':'')+'><label>'+t.nome+'</label></div>';}).join('');
+ document.querySelectorAll('#lista input').forEach(function(c){c.onchange=function(){tarefas[c.dataset.i].feita=c.checked;salvar();desenharTarefas();};});
+ var feitas=tarefas.filter(function(t){return t.feita}).length;
+ var pct=tarefas.length?Math.round(feitas/tarefas.length*100):0;
+ document.getElementById('barra').style.width=pct+'%';
+ document.getElementById('porcentagem').textContent=pct+'%';
+ document.getElementById('resumo').textContent=feitas+' de '+tarefas.length+' tarefas concluídas';
 }
-document.querySelectorAll("[data-campo]").forEach(grupo=>grupo.querySelectorAll("button").forEach(b=>b.onclick=()=>{perfil[grupo.dataset.campo]=b.dataset.valor;salvar();marcarOpcoes();desenharChecklist()}));
-document.querySelectorAll("#redes button").forEach(b=>b.onclick=()=>{const r=b.dataset.rede;perfil.redes=perfil.redes.includes(r)?perfil.redes.filter(x=>x!==r):[...perfil.redes,r];salvar();marcarOpcoes();desenharChecklist()});
-$("nicho").onchange=e=>{perfil.nicho=e.target.value;salvar();desenharInspiracao()};
-function tarefasSugeridas(){
- const redes=perfil.redes.length?perfil.redes.join(", "):"uma rede social";
- const grupo=perfil.grupo==="sim"
- ?["Divulgar no seu grupo","Levar a oferta pronta para quem já está no grupo.","Abra Agendamentos, confira foto e texto e toque em publicar.","Use a fila do aplicativo.","Oferta com foto, preço conferido e link.","Postar muitas ofertas seguidas.","Uma oferta boa vale mais que dez repetidas."]
- :perfil.grupo==="criar"
- ?["Criar e encher seu grupo","Começar a juntar pessoas interessadas nos achadinhos.","Crie o grupo no WhatsApp, coloque nome claro e divulgue com a chamada EU QUERO nos conteúdos.","WhatsApp e suas redes: "+redes+".","Um nicho só no começo.","Prometer preço que você não conferiu.","Quem comentar EU QUERO recebe o link do grupo."]
- :["Divulgar sem grupo","Vender usando só suas redes sociais.","Publique a oferta com link e responda os comentários.","Suas redes: "+redes+".","Conteúdo que mostra o produto funcionando.","Depender de uma rede só.","Reaproveite o mesmo conteúdo em todas as redes."];
- let lista=[
- ["1. Encontrar produtos","Achar produtos com chance de venda.","Abra Ofertas, escolha seu nicho e olhe novidades e produtos em alta.","Botão Abrir nas ofertas, aqui no aplicativo.","Produto que resolve problema e dá pra mostrar.","Produto sem foto boa ou sem avaliação.","Comece pelos que chamam atenção na foto."],
- ["2. Selecionar produtos","Separar os melhores candidatos.","Compare preço, avaliação, vendas e comissão.","Nos cartões das Ofertas.","Avaliação alta, preço justo e comissão boa.","Produto caro demais para seu público.","Separe 3 candidatos, não 30."],
- ["3. Escolher a oferta","Decidir o produto de hoje.","Confira preço, cupom e frete antes de divulgar.","Toque em Ver na Shopee.","Oferta verificada e com desconto real.","Chamar de preço de bug sem confirmar.","Um produto bem escolhido rende o dia."],
- ["4. Preparar a divulgação","Deixar foto e texto prontos.","Toque em CRIAR OFERTA, escolha o modelo e confira a mensagem.","No cartão do produto, em Ofertas.","Foto clara e chamada forte.","Texto enorme e confuso.","Foto em cima, preço e link embaixo."],
- ["5. Publicar conteúdo","Mostrar o produto para pessoas novas.","Use a ideia do dia e grave ou monte um carrossel curto.","Suas redes: "+redes+".","Gancho nos primeiros segundos.","Começar o vídeo sem mostrar o produto.","Mostre funcionando, não só a foto."],
- ["6. "+grupo[0],grupo[1],grupo[2],grupo[3],grupo[4],grupo[5],grupo[6]],
- ["7. Atrair audiência","Trazer seguidores e participantes novos.","Responda comentários e faça uma chamada simples.","Comentários das suas publicações.","Responder todo mundo com carinho.","Ignorar quem comentou.","Pergunte: você usaria isso em casa?"],
- ["8. Acompanhar resultados","Saber o que funcionou.","Anote visualizações, cliques e vendas do dia.","Tela Relatórios do aplicativo.","Anotar no mesmo dia.","Confiar só na memória.","Número pequeno também ensina."],
- ["9. Organizar o próximo dia","Terminar o dia sem bagunça na cabeça.","Escolha o nicho e a primeira tarefa de amanhã.","Calendário aqui em cima.","Uma primeira tarefa bem clara.","Planejar o dia inteiro de uma vez.","Amanhã você só segue o passo 1."]];
- const limite=perfil.tempo==="15"?3:perfil.tempo==="30"?5:perfil.tempo==="60"?7:9;
- if(perfil.energia==="baixa")return lista.slice(0,Math.min(3,limite));
- return lista.slice(0,limite);
-}
-function desenharChecklist(){
- const data=new Date(selecionado+"T12:00:00");
- $("titulo-checklist").textContent="✅ Checklist de "+data.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
- const lista=tarefasSugeridas(),estado=diaAtual();
- $("checklist").innerHTML=lista.map((t,i)=>`<article class="tarefa ${estado.feitas[i]?"feita":""}"><h3>${t[0]}</h3>
- <p><span class="rotulo">Objetivo:</span> ${t[1]}</p><p><span class="rotulo">O que fazer:</span> ${t[2]}</p>
- <p><span class="rotulo">Onde encontrar:</span> ${t[3]}</p><p><span class="rotulo">O que escolher:</span> ${t[4]}</p>
- <p><span class="rotulo">Evite:</span> ${t[5]}</p><p><span class="rotulo">Dica prática:</span> ${t[6]}</p>
- <div class="acoes"><button class="${estado.feitas[i]?"claro":"verde"}" data-feita="${i}">${estado.feitas[i]?"Desmarcar":"Marcar como feita ✓"}</button>
- <button class="claro" data-agendar="${i}">Adicionar ao calendário</button></div></article>`).join("");
- document.querySelectorAll("[data-feita]").forEach(b=>b.onclick=()=>{estado.feitas[b.dataset.feita]=!estado.feitas[b.dataset.feita];salvar();desenharChecklist();desenharProgresso()});
- document.querySelectorAll("[data-agendar]").forEach(b=>b.onclick=()=>{estado.minhas.push({nome:lista[b.dataset.agendar][0],hora:"",tipo:"profissional",feita:false});salvar();desenharMinhas();desenharCalendario()});
- const feitas=lista.filter((_,i)=>estado.feitas[i]).length;
- $("barra").style.width=(lista.length?feitas/lista.length*100:0)+"%";
- $("texto-progresso").textContent=feitas+" de "+lista.length+" tarefas feitas neste dia.";
-}
-function desenharMinhas(){
- const estado=diaAtual();
- $("minhas-tarefas").innerHTML=estado.minhas.length?estado.minhas.map((t,i)=>`<article class="tarefa ${t.feita?"feita":""}"><h3>${t.hora?t.hora+" · ":""}${t.nome}</h3><p class="pequeno">${t.tipo==="pessoal"?"Compromisso pessoal":t.tipo==="descanso"?"Descanso":"Trabalho"}</p><div class="acoes"><button class="${t.feita?"claro":"verde"}" data-minha-feita="${i}">${t.feita?"Desmarcar":"Feita ✓"}</button><button class="claro" data-amanha="${i}">Reagendar pra amanhã</button><button class="vermelho" data-apagar="${i}">Excluir</button></div></article>`).join(""):"<p class='pequeno'>Nenhuma tarefa sua neste dia ainda.</p>";
- document.querySelectorAll("[data-minha-feita]").forEach(b=>b.onclick=()=>{estado.minhas[b.dataset.minhaFeita].feita=!estado.minhas[b.dataset.minhaFeita].feita;salvar();desenharMinhas();desenharProgresso()});
- document.querySelectorAll("[data-apagar]").forEach(b=>b.onclick=()=>{estado.minhas.splice(b.dataset.apagar,1);salvar();desenharMinhas();desenharCalendario()});
- document.querySelectorAll("[data-amanha]").forEach(b=>b.onclick=()=>{const t=estado.minhas.splice(b.dataset.amanha,1)[0];const d=new Date(selecionado+"T12:00:00");d.setDate(d.getDate()+1);const chave=chaveData(d);if(!dias[chave])dias[chave]={feitas:{},minhas:[]};dias[chave].minhas.push(t);salvar();desenharMinhas();desenharCalendario()});
-}
-function desenharInspiracao(){
- const ideia=ideias[ideiaAtual];
- $("inspiracao").textContent=ideia[0]+" — escolha um produto do seu nicho e mostre o uso real.";
- $("titulo-pronto").textContent=ideia[1];$("chamada-pronta").textContent=ideia[2];
- $("abrir-ofertas").href="radar.html?nicho="+encodeURIComponent(perfil.nicho);
-}
-function desenharProgresso(){
- let feitas=0,total=0,publicados=0;
- Object.values(dias).forEach(d=>{const f=Object.values(d.feitas||{}).filter(Boolean).length;feitas+=f;total+=Object.keys(d.feitas||{}).length;publicados+=f});
- const pendentes=(diaAtual().minhas||[]).filter(t=>!t.feita).length;
- $("resumo-progresso").textContent=`Você já concluiu ${feitas} tarefa(s) do checklist. Hoje tem ${pendentes} tarefa(s) sua(s) pendente(s) no dia escolhido. Continue um passo de cada vez 💜`;
-}
-function desenharTudo(){desenharCalendario();marcarOpcoes();desenharInspiracao();desenharChecklist();desenharMinhas();desenharProgresso()}
-$("mes-anterior").onclick=()=>{mes--;if(mes<0){mes=11;ano--}desenharCalendario()};
-$("mes-seguinte").onclick=()=>{mes++;if(mes>11){mes=0;ano++}desenharCalendario()};
-$("montar").onclick=()=>{salvar();desenharChecklist();$("titulo-checklist").scrollIntoView({behavior:"smooth"})};
-$("outra-ideia").onclick=()=>{ideiaAtual=(ideiaAtual+1)%ideias.length;desenharInspiracao()};
-$("copiar-ideia").onclick=async()=>{const i=ideias[ideiaAtual];await navigator.clipboard.writeText(i[0]+"\n"+i[1]+"\n"+i[2]);$("copiar-ideia").textContent="Copiado ✓"};
-$("adicionar-tarefa").onclick=()=>{const nome=$("tarefa-nome").value.trim();if(!nome)return alert("Escreva o nome da tarefa.");diaAtual().minhas.push({nome,hora:$("tarefa-hora").value,tipo:$("tarefa-tipo").value,feita:false});$("tarefa-nome").value="";salvar();desenharMinhas();desenharCalendario();desenharProgresso()};
-desenharTudo();
+document.getElementById('anterior').onclick=function(){base.setDate(base.getDate()-7);desenharDias();};
+document.getElementById('seguinte').onclick=function(){base.setDate(base.getDate()+7);desenharDias();};
+document.getElementById('ver-mes').onclick=function(){base=new Date();base.setDate(1);desenharDias();alert('Mês atual: use as setas para navegar pelas semanas.');};
+document.getElementById('adicionar').onclick=function(){var n=prompt('Qual tarefa você quer adicionar?');if(n){tarefas.push({nome:n,feita:false});salvar();desenharTarefas();}};
+var notas=document.getElementById('notas');notas.value=localStorage.getItem('meuDiaNotas')||'';
+notas.oninput=function(){localStorage.setItem('meuDiaNotas',notas.value);};
+desenharDias();desenharTarefas();
 </script>
 <script src="js/menu.js"></script>
 </body>
