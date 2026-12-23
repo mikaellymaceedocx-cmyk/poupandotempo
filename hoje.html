@@ -58,8 +58,8 @@ textarea{width:100%;min-height:82px;border:2px solid #d8b4fe;border-radius:16px;
 </div>
 <div>
 <section class="claro"><h3>📝 Bloco de Anotações</h3><textarea id="notas" placeholder="Anote aqui suas ideias, lembretes e planos... 💜"></textarea></section>
-<section class="claro"><h3>🗓️ Meu Planejamento</h3><p>Próximos compromissos:</p><ul><li>Criar novas artes (amanhã)</li></ul></section>
-<section class="claro meta"><h3>🏆 Minhas Metas ⭐</h3><p>Atingir 100 vendas este mês</p><div class="barra"><div style="width:70%"></div></div><p><strong>70%</strong></p></section>
+<section class="claro"><h3>🗓️ Meu Planejamento</h3><p>Próximos compromissos:</p><textarea id="planejamento" placeholder="Escreva aqui o planejamento de amanhã..."></textarea></section>
+<section class="claro meta"><h3>🏆 Minhas Metas ⭐</h3><label>Minha meta</label><input id="meta-texto" style="width:100%;padding:12px;border:2px solid #d8b4fe;border-radius:14px;font-size:16px;margin:6px 0 10px"><div class="barra"><div id="meta-barra"></div></div><p><strong id="meta-pct"></strong></p><label>Quanto já avancei: <strong id="meta-valor"></strong>%</label><input id="meta-range" type="range" min="0" max="100" step="5" style="width:100%;accent-color:#7c3aed"></section>
 </div>
 </div>
 
@@ -94,6 +94,16 @@ document.getElementById('ver-mes').onclick=function(){base=new Date();base.setDa
 document.getElementById('adicionar').onclick=function(){var n=prompt('Qual tarefa você quer adicionar?');if(n){tarefas.push({nome:n,feita:false});salvar();desenharTarefas();}};
 var notas=document.getElementById('notas');notas.value=localStorage.getItem('meuDiaNotas')||'';
 notas.oninput=function(){localStorage.setItem('meuDiaNotas',notas.value);};
+var planejamento=document.getElementById('planejamento');
+planejamento.value=localStorage.getItem('meuDiaPlanejamento')||'Criar novas artes (amanhã)';
+planejamento.oninput=function(){localStorage.setItem('meuDiaPlanejamento',planejamento.value);};
+var metaTexto=document.getElementById('meta-texto'),metaRange=document.getElementById('meta-range');
+metaTexto.value=localStorage.getItem('meuDiaMeta')||'Atingir 100 vendas este mês';
+metaRange.value=localStorage.getItem('meuDiaMetaPct')||70;
+function desenharMeta(){document.getElementById('meta-barra').style.width=metaRange.value+'%';document.getElementById('meta-pct').textContent=metaRange.value+'%';document.getElementById('meta-valor').textContent=metaRange.value;}
+metaTexto.oninput=function(){localStorage.setItem('meuDiaMeta',metaTexto.value);};
+metaRange.oninput=function(){localStorage.setItem('meuDiaMetaPct',metaRange.value);desenharMeta();};
+desenharMeta();
 desenharDias();desenharTarefas();
 </script>
 <script src="js/menu.js"></script>
