@@ -113,6 +113,5 @@
       '<a class="topo-saudacao" href="perfil.html">Olá, ' + nome + "! 💜 ⌄</a></div>" +
     "</header>";
 
-  document.body.insertAdjacentHTML("afterbegin", html);if(paginaAtual!=="painel.html"){var t=document.querySelector(".topo-ferramenta");if(t)t.remove();}
+  document.body.insertAdjacentHTML("afterbegin", html);if(paginaAtual!=="painel.html"){var t=document.querySelector(".topo-ferramenta");if(t)t.remove();}var a=document.querySelector(".menu-itens a.ativo");if(a)a.scrollIntoView({block:"nearest",inline:"center"});
 })();
-
