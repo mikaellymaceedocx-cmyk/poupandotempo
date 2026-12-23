@@ -36,7 +36,6 @@ function notaOportunidade(produto) {
 }
 
 function poucaConcorrencia(produto) {
-  // Estimativa transparente: vende, paga bem, é bem avaliado e tem preço acessível.
   return Number(produto.vendas || 0) >= 20 &&
     Number(produto.comissao || 0) >= 8 &&
     Number(produto.avaliacao || 0) >= 4.6 &&
@@ -53,14 +52,12 @@ function aplicarFiltros(lista) {
   const comissaoMin = Number(document.getElementById("comissao-min").value || 0);
   const vendasMin = Number(document.getElementById("vendas-min").value || 0);
   const avaliacaoMin = Number(document.getElementById("avaliacao-min").value || 0);
-
   let resultado = lista.filter((p) =>
     (!precoMax || p.preco <= precoMax) &&
     (!comissaoMin || p.comissao >= comissaoMin) &&
     (!vendasMin || p.vendas >= vendasMin) &&
     (!avaliacaoMin || p.avaliacao >= avaliacaoMin)
   );
-
   const ordem = document.getElementById("ordenar").value;
   const ordenadores = {
     comissaoValor: (a, b) => ganho(b) - ganho(a),
@@ -70,7 +67,6 @@ function aplicarFiltros(lista) {
     preco: (a, b) => a.preco - b.preco,
     oportunidade: (a, b) => notaOportunidade(b) - notaOportunidade(a),
   };
-
   return resultado.sort(ordenadores[ordem] || ordenadores.comissaoValor);
 }
 
@@ -78,20 +74,16 @@ function desenhar() {
   const lista = aplicarFiltros([...produtos]);
   resumo.textContent = lista.length + (lista.length === 1 ? " oferta" : " ofertas");
   grade.innerHTML = "";
-
   if (!lista.length) {
     grade.innerHTML = "<p>Nenhuma oferta com esses filtros. Afrouxe um filtro e tente de novo.</p>";
     return;
   }
-
   lista.forEach((produto) => {
     const cartao = document.createElement("article");
     cartao.className = "cartao";
-
     const foto = produto.imagem
       ? `<img src="${produto.imagem}" alt="" loading="lazy" onerror="this.outerHTML='<span aria-hidden=\'true\'>🛍️</span>'" />`
       : `<span aria-hidden="true">${produto.emoji || "🛍️"}</span>`;
-
     cartao.innerHTML = `
       <div class="foto">
         ${foto}
@@ -114,7 +106,6 @@ function desenhar() {
         </div>
       </div>
     `;
-
     cartao.querySelector(".nome").textContent = produto.nome;
     cartao.querySelector(".loja").textContent = produto.loja || "";
     cartao.querySelector(".criar").addEventListener("click", () => abrirOferta(produto));
@@ -152,7 +143,6 @@ function abrirOferta(produto) {
   produtoAtual = produto;
   modeloAtual = "direto";
   document.querySelectorAll("[data-modelo]").forEach((b) => b.classList.toggle("ativo", b.dataset.modelo === "direto"));
-
   const foto = document.getElementById("modal-foto");
   foto.src = produto.imagem || "";
   foto.style.display = produto.imagem ? "block" : "none";
@@ -164,7 +154,6 @@ function abrirOferta(produto) {
     (produto.vendas ? " · " + produto.vendas + " vendidos" : "");
   document.getElementById("modal-comissao").textContent =
     "Comissão " + produto.comissao + "% · ~" + dinheiro(ganho(produto));
-
   const caixa = document.getElementById("tiktok-buscas");
   caixa.innerHTML = "";
   buscasTikTok(produto.nome).forEach((termo) => {
@@ -174,7 +163,6 @@ function abrirOferta(produto) {
     a.textContent = termo + " ↗";
     caixa.appendChild(a);
   });
-
   document.getElementById("texto-oferta").value = textoModelo(produto, modeloAtual);
   const ver = document.getElementById("ver-na-shopee");
   ver.href = produto.link || "#";
@@ -194,7 +182,6 @@ document.querySelectorAll("[data-modelo]").forEach((botao) => {
 
 document.getElementById("fechar-modal").addEventListener("click", () => { modal.hidden = true; });
 modal.addEventListener("click", (evento) => { if (evento.target === modal) modal.hidden = true; });
-
 document.getElementById("copiar-oferta").addEventListener("click", async () => {
   const campo = document.getElementById("texto-oferta");
   try {
@@ -248,6 +235,7 @@ document.getElementById("baixar-foto").addEventListener("click", async () => {
     document.getElementById("modal-mensagem").textContent = "Abri a foto. Segure nela para salvar no celular.";
   }
 });
+
 document.getElementById("salvar-fila").addEventListener("click", () => {
   if (!produtoAtual) return;
   const fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
@@ -260,21 +248,16 @@ async function buscar() {
   const termoBusca = document.getElementById("busca").value.trim();
   const nicho = document.getElementById("nicho").value;
   const palavraChave = termoBusca || nicho;
-
   mostrarMensagem("Buscando ofertas na Shopee...");
   resumo.textContent = "Carregando...";
-
   try {
     const parametros = new URLSearchParams();
     if (palavraChave) parametros.set("keyword", palavraChave);
-
     const resposta = await fetch("/api/offers?" + parametros.toString());
     const dados = await resposta.json().catch(() => ({}));
-
     if (!resposta.ok || !dados.ok) {
       throw new Error(dados.mensagem || "Não foi possível buscar agora.");
     }
-
     produtos = dados.produtos || [];
     mostrarMensagem(produtos.length ? "Ofertas carregadas." : "Nenhuma oferta encontrada para essa busca.", "sucesso");
     desenhar();
@@ -296,6 +279,7 @@ document.getElementById("form-busca").addEventListener("submit", (evento) => {
 
 document.getElementById("nicho").addEventListener("change", buscar);
 document.getElementById("ordenar").addEventListener("change", desenhar);
+
 ["preco-max", "comissao-min", "vendas-min", "avaliacao-min"].forEach((id) => {
   document.getElementById(id).addEventListener("input", desenhar);
 });
@@ -303,10 +287,8 @@ document.getElementById("ordenar").addEventListener("change", desenhar);
 document.getElementById("atalhos").addEventListener("click", (evento) => {
   const botao = evento.target.closest("button[data-atalho]");
   if (!botao) return;
-
   document.querySelectorAll("#atalhos button").forEach((b) => b.classList.remove("ativo"));
   botao.classList.add("ativo");
-
   const atalho = botao.dataset.atalho;
   document.getElementById("preco-max").value = ["20", "50", "100"].includes(atalho) ? atalho : "";
   document.getElementById("avaliacao-min").value = atalho === "avaliados" ? "4.7" : "";
@@ -316,14 +298,12 @@ document.getElementById("atalhos").addEventListener("click", (evento) => {
     atalho === "vendidos" ? "vendas" :
     atalho === "avaliados" ? "avaliacao" :
     atalho === "concorrencia" ? "oportunidade" : "comissaoValor";
-
   if (atalho === "concorrencia") {
     document.getElementById("comissao-min").value = "8";
     document.getElementById("vendas-min").value = "20";
     document.getElementById("avaliacao-min").value = "4.6";
     document.getElementById("preco-max").value = "100";
   }
-
   if (produtos.length) desenhar();
   else buscar();
 });
@@ -334,16 +314,24 @@ document.getElementById("carregar-exemplos").addEventListener("click", () => {
   desenhar();
 });
 
-// Primeira carga: tenta buscar; se o servidor ainda não estiver publicado,
-// a mensagem explica e o botão de exemplos mostra a tela.
 buscar();
 
-// Se veio do Meu dia com um nicho escolhido, já abre filtrado nele.
+// Se veio de Nichos/Meu dia, já abre no nicho ou subnicho escolhido.
 (function () {
-  const nichoUrl = new URLSearchParams(location.search).get("nicho");
+  const params = new URLSearchParams(location.search);
+  const nichoUrl = params.get("nicho");
+  const buscaUrl = params.get("busca");
+  if (buscaUrl) {
+    document.getElementById("busca").value = buscaUrl;
+    document.getElementById("preco-max").value = "";
+    buscar();
+    return;
+  }
   if (!nichoUrl) return;
   const seletor = document.getElementById("nicho");
   const opcao = [...seletor.options].find((o) => o.value === nichoUrl || o.textContent.toLowerCase().includes(nichoUrl.toLowerCase()));
   if (opcao) seletor.value = opcao.value;
+  else document.getElementById("busca").value = nichoUrl;
+  document.getElementById("preco-max").value = "";
   buscar();
 })();
