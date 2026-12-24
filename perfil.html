@@ -4,73 +4,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#351064">
-  <title>Meu Perfil | Poupador de Tempo</title>
+  <title>Meu Perfil | Poupador de Tempo do Afiliado</title>
+
   <link rel="stylesheet" href="css/perfil.css">
 </head>
+
 <body>
 
   <header class="perfil-topo">
-    <a href="painel.html" class="voltar" aria-label="Voltar ao painel">‹</a>
     <div class="topo-titulo">
-      <span>POUPADOR DE TEMPO</span>
       <h1>Meu Perfil</h1>
+      <p>Escolha o avatar que representa você.</p>
     </div>
-    <span class="topo-detalhe">✦</span>
   </header>
 
   <main class="perfil-container">
 
     <section class="perfil-apresentacao">
-      <span class="etiqueta">SUA IDENTIDADE</span>
-      <h2>Seu estilo, sua personalidade 💜</h2>
-      <p>Escolha um avatar para representar você no aplicativo.</p>
-    </section>
+      <div class="avatar-atual">
+        <div class="avatar-moldura">
+          <img
+            id="avatarAtual"
+            src="assets/avatares/unicornio.jpg"
+            alt="Avatar selecionado"
+          >
+        </div>
 
-    <section class="avatar-atual">
-      <div class="avatar-moldura">
-        <img id="avatarAtual"
-             src="assets/avatares/unicornio.jpg"
-             alt="Seu avatar atual">
+        <div>
+          <h2>Seu avatar</h2>
+          <p>Este é o avatar que aparece na sua ferramenta.</p>
+        </div>
       </div>
-      <h3>Seu avatar atual</h3>
-      <p>Esse é o avatar que representa seu perfil.</p>
     </section>
 
     <section class="galeria-container">
-      <div class="secao-titulo">
-        <div>
-          <span class="etiqueta">PERSONALIZAÇÃO</span>
-          <h2>Galeria de avatares</h2>
-        </div>
-        <span class="estrela">✧</span>
+      <div class="galeria-cabecalho">
+        <h2>Escolha seu avatar</h2>
+        <p>Selecione uma das opções abaixo.</p>
       </div>
 
-      <p class="descricao">
-        Escolha sua imagem favorita e visualize antes de salvar.
-      </p>
-
-      <div id="galeriaAvatares" class="galeria-avatares">
-        <!-- Os 15 avatares serão carregados pelo perfil.js -->
-      </div>
+      <div id="galeriaAvatares" class="galeria-avatares"></div>
 
       <div class="botoes-perfil">
-        <button type="button" id="btnEscolherOutro" class="btn-secundario">
-          ↻ Escolher outro avatar
+        <button
+          type="button"
+          id="btnEscolherOutro"
+          class="btn-secundario"
+        >
+          Restaurar avatar salvo
         </button>
 
-        <button type="button" id="btnSalvarAvatar" class="btn-principal">
-          ✦ Salvar meu avatar
+        <button
+          type="button"
+          id="btnSalvarAvatar"
+          class="btn-principal"
+        >
+          Salvar meu avatar
         </button>
       </div>
 
-      <p id="mensagemPerfil" class="mensagem-perfil" aria-live="polite"></p>
+      <p
+        id="mensagemPerfil"
+        class="mensagem-perfil"
+        role="status"
+        aria-live="polite"
+      ></p>
     </section>
-
-    <a href="painel.html" class="link-voltar">← Voltar ao painel</a>
 
   </main>
 
+  <script src="menu.js"></script>
   <script src="js/perfil.js"></script>
+
 </body>
 </html>
