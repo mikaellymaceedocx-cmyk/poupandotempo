@@ -1,104 +1,342 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}@media(max-width:680px){body{padding-left:0!important}}header.topo{background:radial-gradient(circle at 85% 10%,#7c3aed,#2a0752 65%)!important;color:#fff!important}header.topo{margin:0}.topo-linha{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#zoom-avatar[hidden]{display:none!important}</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4c1d95">
+<meta name="theme-color" content="#210638">
 <title>Painel — Poupador de Tempo do Afiliado</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="ampulheta.png">
-<style>
-body{background:radial-gradient(circle at 80% 0,#a855f7,#4c1d95 35%,#160526 85%)!important;font-family:Georgia,serif;color:#fff}
-header.topo{background:radial-gradient(circle at 85% 10%,#7c3aed,#2a0752 65%)!important;color:#fff;border-bottom:3px solid #d8a63f;border-radius:0 0 28px 28px;padding:22px 18px!important;position:relative;overflow:hidden}
 
-.boas-vindas{color:#ffd98a;letter-spacing:2px;font-size:12px}
-header.topo h1{font-size:32px;max-width:52vw;font-weight:bold;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);margin:6px 0;color:#fff}
-header.topo p{color:#e9d5ff}
-.acoes-topo{display:flex;gap:8px;flex-shrink:0}
-.avatar,.icone-topo{width:52px;height:52px;border-radius:50%;border:none;padding:0;overflow:hidden;background:#3b0764;color:#fff;font-size:26px;box-shadow:0 0 16px rgba(216,166,63,.55)}
-.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-main.conteudo{max-width:980px;margin:auto;padding:18px 16px 30px}header.topo{max-width:980px;margin:auto}
-.plano-card{background:radial-gradient(circle at 88% 30%,#7c3aed,#2a0752 65%);padding:28px 24px;color:#fff;border:2px solid #d8a63f;border-radius:26px;padding:24px;position:relative;overflow:hidden;box-shadow:0 16px 40px rgba(168,85,247,.55),0 0 24px rgba(216,166,63,.45)}
-.plano-card:before{content:"";position:absolute;left:12px;top:16px;width:52px;height:52px;border-radius:50%;background:url("assets/avatares/coroa-real.jpg") center/cover;border:3px solid #d8a63f;box-shadow:0 0 18px rgba(216,166,63,.8)}
-.plano-card .etiqueta{background:#ffd98a;color:#3b0764;border-radius:999px;padding:5px 14px;font-weight:bold;font-size:12px;margin-left:76px}
-.plano-card h2{font-size:30px;margin:12px 96px 6px 76px;position:relative;z-index:1}
-.plano-card p{margin-left:76px;color:#fff;max-width:55%;position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.plano-card a{display:inline-block;margin:14px 0 0 76px;border:2px solid #ffd98a;color:#ffd98a;border-radius:999px;padding:10px 20px;text-decoration:none;font-weight:bold}
-.diamante{position:absolute;right:14px;top:44px;width:88px;height:88px;z-index:0;opacity:.95;object-fit:cover;border-radius:50%;border:3px solid #d8a63f;box-shadow:0 0 28px rgba(192,132,252,.9),0 0 18px rgba(216,166,63,.8)}
-.secao,.notificacoes{background:linear-gradient(160deg,#5b21b6,#2a0752);color:#fff;border:2px solid #d8a63f;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,217,138,.5);border-radius:26px;padding:20px;margin-top:18px;box-shadow:0 8px 24px rgba(76,29,149,.12)}
-.titulo-secao{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.titulo-secao h2{color:#fff;margin:0;font-size:30px;font-weight:bold;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-.titulo-secao a{color:#ffd98a;font-weight:bold;text-decoration:none}
-.indicadores{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
-.indicador{border-radius:20px;padding:16px;border:2px solid #d8a63f;background:rgba(124,58,237,.35);color:#fff}
-.indicador.rosa{background:rgba(219,39,119,.28)}.indicador.verde{background:rgba(22,163,74,.25)}.indicador.amarelo{background:rgba(216,166,63,.28)}
-.indicador span{font-size:40px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}.indicador small{display:block;color:#e9d5ff;margin-top:6px}.indicador strong{font-size:32px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.atalho{background:rgba(124,58,237,.35);border:2px solid #d8a63f;border-radius:20px;padding:16px 8px;text-align:center;text-decoration:none;color:#fff;font-weight:bold}
-.atalho span{display:block;font-size:42px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));margin-bottom:8px}
-.atividade{background:rgba(124,58,237,.35);border-radius:18px;padding:16px;color:#fff}
-@media(max-width:680px){main.conteudo{padding:14px 12px 26px}.diamante{width:88px;height:88px;right:10px;top:34px}.plano-card h2{font-size:27px}.atalhos{grid-template-columns:repeat(3,1fr)}}
+<style>
+:root{
+  --roxo:#210638;
+  --roxo2:#390967;
+  --roxo3:#6416a5;
+  --dourado:#f6c65b;
+  --lavanda:#e9d5ff;
+  --borda:rgba(255,211,112,.85);
+}
+*{box-sizing:border-box}
+html{background:var(--roxo)}
+body{
+  margin:0;
+  color:white;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 85% 0%,#7625ad 0,transparent 35%),
+    radial-gradient(ellipse at 0% 45%,#4b1379 0,transparent 40%),
+    linear-gradient(145deg,#160423,#2b0847 55%,#170426);
+  min-height:100vh;
+}
+button,a{-webkit-tap-highlight-color:transparent}
+.painel-container{max-width:1100px;margin:auto;padding:20px 16px 40px}
+.boas-vindas{
+  min-height:245px;
+  padding:28px;
+  border:1px solid var(--borda);
+  border-radius:28px;
+  background:
+    radial-gradient(circle at 90% 20%,rgba(174,76,255,.55),transparent 35%),
+    linear-gradient(115deg,#25063e,#4a0878 65%,#26063e);
+  box-shadow:0 15px 38px #09001488,inset 0 1px 0 #ffffff55;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  overflow:hidden;
+  position:relative;
+}
+.boas-vindas:after{
+  content:"✦";
+  position:absolute;
+  right:35%;
+  top:20px;
+  color:#ffd878;
+  font-size:24px;
+  opacity:.7;
+}
+.marca{
+  color:#ffdc91;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.boas-vindas h1{
+  font-family:Georgia,serif;
+  font-size:clamp(30px,5vw,46px);
+  margin:12px 0;
+  line-height:1.1;
+}
+.boas-vindas h1 span{color:#ffd16b}
+.boas-vindas p{color:#f0dcff;font-size:16px}
+.acoes-topo{display:flex;gap:10px;position:absolute;right:20px;top:18px}
+.icone-topo,.avatar{
+  width:48px;height:48px;border-radius:50%;
+  border:1px solid #f5cc71;
+  color:white;background:linear-gradient(145deg,#8626c8,#30064e);
+  box-shadow:0 5px 18px #09001488,0 0 12px #c084fc66;
+  display:grid;place-items:center;
+  font-size:21px;text-decoration:none;cursor:pointer;
+}
+.avatar{padding:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.mascote{
+  width:220px;
+  max-width:38%;
+  height:205px;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 10px 20px #09001499);
+  align-self:flex-end;
+}
+.assinatura{color:#f9d77e;font-size:13px;font-weight:bold;letter-spacing:1px}
+
+.plano-card,.secao,.notificacoes{
+  margin-top:18px;
+  padding:22px;
+  border:1px solid var(--borda);
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 90% 20%,#7022a8aa,transparent 45%),
+    linear-gradient(140deg,#4b1179,#26063f 75%);
+  box-shadow:0 12px 30px #08001277,inset 0 1px 0 #ffffff44;
+  position:relative;
+  overflow:hidden;
+}
+.plano-card{min-height:180px;padding-left:95px}
+.plano-card:before{
+  content:"👑";
+  position:absolute;left:22px;top:35px;
+  width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#ffdf85,#a85c08);
+  font-size:27px;
+  box-shadow:0 0 18px #f5c65b88;
+}
+.etiqueta{
+  display:inline-block;
+  padding:7px 17px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ffe9a3,#e7a82c);
+  color:#321044;font-weight:900;font-size:12px;
+}
+.plano-card h2{
+  font: bold 30px Georgia,serif;
+  margin:12px 0 5px;
+}
+.plano-card p{color:#f0ddff;margin:5px 0}
+.plano-card a,.botao-dourado{
+  display:inline-block;
+  margin-top:12px;
+  padding:12px 21px;
+  border-radius:30px;
+  color:#351044;
+  background:linear-gradient(135deg,#fff0ad,#f6bd42,#d88b13);
+  border:1px solid #fff0a5;
+  font-weight:900;
+  text-decoration:none;
+  box-shadow:0 5px 15px #09001466,inset 0 1px 2px white;
+}
+.diamante{
+  position:absolute;right:25px;top:35px;
+  width:115px;height:115px;object-fit:contain;
+  filter:drop-shadow(0 0 18px #d7a5ff);
+}
+
+.titulo-secao{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+}
+.titulo-secao h2{
+  font: bold 27px Georgia,serif;
+  margin:0;color:#fff;
+}
+.titulo-secao a{color:#ffdc8b;text-decoration:none;font-weight:bold}
+.subtitulo{color:#e8d6fa;margin:8px 0 16px}
+.indicadores{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-top:16px;
+}
+.indicador{
+  min-height:135px;padding:16px 10px;
+  border:1px solid #d8a5ff;
+  border-radius:20px;text-align:center;
+  background:linear-gradient(145deg,#8525cf,#38066c);
+  box-shadow:0 7px 18px #09001466,inset 0 1px 0 #ffffff55;
+}
+.indicador.rosa{background:linear-gradient(145deg,#e72c91,#75094d)}
+.indicador.verde{background:linear-gradient(145deg,#21a66b,#075338)}
+.indicador.amarelo{background:linear-gradient(145deg,#f6a51d,#8c3907)}
+.indicador span{display:block;font-size:30px;margin-bottom:8px}
+.indicador small{display:block;color:#fff0d9;font-size:13px}
+.indicador strong{display:block;font-size:27px;margin-top:7px;overflow-wrap:anywhere}
+#status-relatorio{font-size:13px;color:#ead8ff;margin:14px 0 0}
+
+.atalhos{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-top:16px;
+}
+.atalho{
+  min-height:105px;
+  display:flex;align-items:center;gap:12px;
+  padding:14px;
+  color:#fff;text-decoration:none;font-weight:bold;
+  border:1px solid #d9a6ff;border-radius:19px;
+  background:linear-gradient(145deg,#7021ad,#30064e);
+  box-shadow:0 7px 17px #09001466,inset 0 1px 0 #ffffff44;
+  transition:transform .2s,filter .2s;
+}
+.atalho:hover{transform:translateY(-3px);filter:brightness(1.2)}
+.atalho span{font-size:35px;filter:drop-shadow(0 4px 5px #09001488)}
+.atalho small{display:block;color:#e8d5fa;font-weight:normal;margin-top:5px;line-height:1.3}
+.atividade{
+  margin-top:15px;padding:17px;
+  border:1px solid #c68af4;border-radius:18px;
+  background:#26063f99;color:#fff;
+}
+.atividade .item{padding:10px 0;border-bottom:1px solid #ffffff22}
+.atividade .item:last-child{border-bottom:0}
+.notificacoes[hidden]{display:none!important}
+.notificacoes button{
+  background:#f4c45b;color:#351044;
+  border:0;border-radius:20px;padding:9px 15px;font-weight:bold;
+}
+.zoom-avatar[hidden]{display:none!important}
+
+@media(max-width:700px){
+  .painel-container{padding:14px 11px 28px}
+  .boas-vindas{padding:25px 18px;min-height:220px}
+  .boas-vindas h1{font-size:29px;max-width:65%}
+  .boas-vindas p{max-width:65%;font-size:14px}
+  .mascote{width:135px;height:155px;max-width:40%}
+  .acoes-topo{right:12px;top:12px;gap:6px}
+  .icone-topo,.avatar{width:39px;height:39px;font-size:17px}
+  .marca{font-size:10px;letter-spacing:1px}
+  .plano-card{padding:20px 18px 20px 76px;min-height:175px}
+  .plano-card:before{left:13px;width:45px;height:45px}
+  .plano-card h2{font-size:23px;margin-right:70px}
+  .plano-card p{font-size:13px;max-width:75%}
+  .diamante{width:70px;height:70px;right:8px;top:55px}
+  .secao,.notificacoes{padding:16px}
+  .titulo-secao h2{font-size:21px}
+  .indicadores{grid-template-columns:repeat(2,1fr);gap:9px}
+  .indicador{min-height:120px;padding:12px 6px}
+  .indicador strong{font-size:23px}
+  .atalhos{grid-template-columns:repeat(2,1fr);gap:9px}
+  .atalho{min-height:90px;padding:10px;font-size:13px}
+  .atalho span{font-size:29px}
+}
+@media(max-width:360px){
+  .boas-vindas h1{font-size:25px}
+  .mascote{width:110px}
+  .atalho{gap:7px;font-size:12px}
+}
 </style>
 </head>
+
 <body>
-<header class="topo">
-<div class="topo-linha">
-<div>
-<span class="boas-vindas">SEJA BEM-VINDA(A) 💜</span>
-<h1>Olá, <span id="nome-usuario">Afiliado</span>!</h1>
-<p style="white-space:nowrap">Vamos organizar suas divulgações? 💜</p>
-</div>
-<div class="acoes-topo">
-<button id="avatar" class="avatar" title="Ver foto" onclick="document.getElementById('zoom-avatar').hidden=false"><img src="assets/avatares/unicornio.jpg" alt="Meu avatar"></button>
-<button id="notificacoes" class="icone-topo" aria-label="Notificações">🔔</button>
-<a class="icone-topo" href="configuracoes.html" aria-label="Configurações" style="display:grid;place-items:center;text-decoration:none">⚙️</a>
-</div>
-</div>
+<main class="painel-container">
+
+<header class="boas-vindas">
+  <div>
+    <div class="marca">POUPADOR DE TEMPO DO AFILIADO</div>
+    <div class="assinatura">SEJA BEM-VINDA(A) 💜</div>
+    <h1>Olá, <span id="nome-usuario">Afiliado</span>!</h1>
+    <p>Vamos organizar suas divulgações e fazer seu trabalho render mais?</p>
+    <div class="assinatura">TRABALHE COM INTELIGÊNCIA E LUCRE MAIS!</div>
+  </div>
+
+  <!-- Coloque a imagem da mascote em assets/mascote-3d.png -->
+  <img class="mascote" src="assets/mascote-3d.png" alt="Mascote do Poupador de Tempo">
+
+  <div class="acoes-topo">
+    <button id="avatar" class="avatar" title="Meu perfil" aria-label="Abrir meu perfil">
+      <img src="assets/avatares/unicornio.jpg" alt="Meu avatar">
+    </button>
+    <button id="notificacoes" class="icone-topo" aria-label="Notificações">🔔</button>
+    <a class="icone-topo" href="configuracoes.html" aria-label="Configurações">⚙️</a>
+  </div>
 </header>
-<main class="conteudo">
+
 <section class="plano-card">
-<span class="etiqueta">SEU PLANO</span>
-<h2 id="nome-plano">Seu plano atual</h2>
-<p>Confira os recursos disponíveis na sua conta.</p>
-<a href="plano.html">Ver meu plano →</a>
-<img class="diamante" src="assets/avatares/diamante.jpg" alt="Diamante roxo com dourado">
+  <span class="etiqueta">SEU PLANO</span>
+  <h2 id="nome-plano">Seu plano atual</h2>
+  <p>Confira os recursos disponíveis na sua conta.</p>
+  <a href="plano.html">Ver meu plano →</a>
+  <img class="diamante" src="assets/avatares/diamante.jpg" alt="Diamante roxo">
 </section>
+
 <section class="secao">
-<div class="titulo-secao"><h2>📈 Seu desempenho</h2><a href="relatorios.html">Ver relatórios →</a></div>
-<p>Resumo das últimas 24 horas</p>
-<div class="indicadores">
-<article class="indicador"><span>🛍️</span><small>Pedidos</small><strong id="pedidos">—</strong></article>
-<article class="indicador rosa"><span>📦</span><small>Itens vendidos</small><strong id="itens">—</strong></article>
-<article class="indicador verde"><span>💰</span><small>Comissão estimada</small><strong id="comissao">—</strong></article>
-<article class="indicador amarelo"><span>📋</span><small>Na fila</small><strong id="total-fila">—</strong></article>
-</div>
-<p id="status-relatorio"></p>
+  <div class="titulo-secao">
+    <h2>📈 Seu desempenho</h2>
+    <a href="relatorios.html">Ver relatórios →</a>
+  </div>
+  <p class="subtitulo">Resumo das últimas 24 horas</p>
+
+  <div class="indicadores">
+    <article class="indicador">
+      <span>🛍️</span><small>Pedidos</small>
+      <strong id="pedidos">—</strong>
+    </article>
+    <article class="indicador rosa">
+      <span>📦</span><small>Itens vendidos</small>
+      <strong id="itens">—</strong>
+    </article>
+    <article class="indicador verde">
+      <span>💰</span><small>Comissão estimada</small>
+      <strong id="comissao">—</strong>
+    </article>
+    <article class="indicador amarelo">
+      <span>📋</span><small>Na fila</small>
+      <strong id="total-fila">—</strong>
+    </article>
+  </div>
+  <p id="status-relatorio">Carregando informações do relatório...</p>
 </section>
+
 <section class="secao">
-<div class="titulo-secao"><h2>🚀 Comece por aqui</h2></div>
-<p>Seus atalhos principais</p>
-<div class="atalhos">
-<a class="atalho" href="hoje.html"><span>📅</span>Meu dia</a>
-<a class="atalho" href="radar.html"><span>🛍️</span>Produtos</a>
-<a class="atalho" href="nichos.html"><span>🎯</span>Nichos</a>
-<a class="atalho" href="canais.html"><span>📣</span>Canais &amp; Templates</a>
-<a class="atalho" href="foto.html"><span>📸</span>Estúdio de imagens</a>
-<a class="atalho" href="cupons.html"><span>🎟️</span>Cupons</a>
-</div>
+  <div class="titulo-secao">
+    <h2>🚀 Comece por aqui</h2>
+  </div>
+  <p class="subtitulo">Tudo o que você precisa para organizar suas divulgações.</p>
+
+  <div class="atalhos">
+    <a class="atalho" href="hoje.html"><span>📅</span><div>Meu dia<small>Organize suas tarefas</small></div></a>
+    <a class="atalho" href="radar.html"><span>🛍️</span><div>Produtos<small>Encontre oportunidades</small></div></a>
+    <a class="atalho" href="nichos.html"><span>🎯</span><div>Nichos<small>Explore mercados</small></div></a>
+    <a class="atalho" href="canais.html"><span>📣</span><div>Canais &amp; Templates<small>Prepare suas divulgações</small></div></a>
+    <a class="atalho" href="foto.html"><span>📸</span><div>Estúdio de imagens<small>Crie imagens incríveis</small></div></a>
+    <a class="atalho" href="cupons.html"><span>🎟️</span><div>Cupons<small>Consulte ofertas</small></div></a>
+  </div>
 </section>
+
 <section class="secao">
-<div class="titulo-secao"><h2>⭐ Atividade recente</h2><a href="agendamentos.html">Ver fila →</a></div>
-<div id="atividade" class="atividade">Produtos que você preparou</div>
+  <div class="titulo-secao">
+    <h2>⭐ Atividade recente</h2>
+    <a href="agendamentos.html">Ver fila →</a>
+  </div>
+  <div id="atividade" class="atividade">Produtos que você preparou aparecerão aqui.</div>
 </section>
+
 <section id="painel-notificacoes" class="notificacoes" hidden>
-<div class="titulo-secao"><h2>Notificações</h2><button id="fechar-notificacoes">Fechar</button></div>
-<p>Você está acompanhando as atualizações do seu aplicativo.</p>
-<p>Confira sua fila, seus relatórios e suas configurações para acompanhar suas atividades.</p>
+  <div class="titulo-secao">
+    <h2>🔔 Notificações</h2>
+    <button id="fechar-notificacoes" type="button">Fechar</button>
+  </div>
+  <p>Você está acompanhando as atualizações do seu aplicativo.</p>
+  <p>Confira sua fila, seus relatórios e suas configurações para acompanhar suas atividades.</p>
 </section>
-<div id="zoom-avatar" hidden style="position:fixed;inset:0;background:rgba(22,5,38,.92);z-index:99;display:grid;place-items:center" onclick="this.hidden=true"><img src="assets/avatares/unicornio.jpg" style="width:min(86vw,420px);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.6)"></div></main>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="ampulheta.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-<script src="js/painel.js"></script>
+
+</main>
+
+<script>
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
 <script src="js/menu.js"></script>
+<script src="js/painel.js"></script>
 </body>
 </html>
