@@ -1,88 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#351064">
-  <title>Meu Perfil - Poupador de Tempo do Afiliado</title>
+  <title>Meu Perfil | Poupador de Tempo</title>
   <link rel="stylesheet" href="css/perfil.css">
 </head>
 <body>
-  <aside class="menu-lateral">
-    <div class="menu-perfil">
-      <div class="menu-avatar-wrap">
-        <img id="avatar-menu" class="menu-avatar" src="assets/avatares/unicornio.jpg" alt="Meu avatar">
-        <span class="menu-avatar-check" aria-hidden="true">✓</span>
-      </div>
-      <strong>Meu Perfil</strong>
-      <span>Personalize seu avatar</span>
+
+  <header class="perfil-topo">
+    <a href="painel.html" class="voltar" aria-label="Voltar ao painel">‹</a>
+    <div class="topo-titulo">
+      <span>POUPADOR DE TEMPO</span>
+      <h1>Meu Perfil</h1>
     </div>
+    <span class="topo-detalhe">✦</span>
+  </header>
 
-    <nav class="menu-itens" aria-label="Menu principal">
-      <a href="painel.html"><span>🏠</span>Painel</a>
-      <a href="hoje.html"><span>✅</span>Meu dia</a>
-      <a href="canais.html"><span>📣</span>Canais &amp; Templates</a>
-      <a href="radar.html"><span>🛍️</span>Produtos / Ofertas</a>
-      <a href="radar.html"><span>🎯</span>Nichos</a>
-      <a href="automacoes.html"><span>🤖</span>Automações</a>
-      <a href="foto.html"><span>📸</span>Foto do produto</a>
-      <a href="agendamentos.html"><span>🗓️</span>Agendamentos</a>
-      <a href="relatorios.html"><span>📊</span>Relatórios</a>
-      <a href="cupons.html"><span>🎟️</span>Cupons</a>
-      <a href="plano.html"><span>💎</span>Seu plano</a>
-      <a href="conta.html"><span>👤</span>Conta</a>
-      <a href="configuracoes.html"><span>⚙️</span>Configurações</a>
-    </nav>
+  <main class="perfil-container">
 
-    <p class="menu-frase">Um passo de<br>cada vez 💜</p>
-  </aside>
+    <section class="perfil-apresentacao">
+      <span class="etiqueta">SUA IDENTIDADE</span>
+      <h2>Seu estilo, sua personalidade 💜</h2>
+      <p>Escolha um avatar para representar você no aplicativo.</p>
+    </section>
 
-  <div class="area-principal">
-    <header class="topo">
-      <div class="topo-marca">
-        <span class="topo-ampulheta" aria-hidden="true">⏳</span>
+    <section class="avatar-atual">
+      <div class="avatar-moldura">
+        <img id="avatarAtual"
+             src="assets/avatares/unicornio.jpg"
+             alt="Seu avatar atual">
+      </div>
+      <h3>Seu avatar atual</h3>
+      <p>Esse é o avatar que representa seu perfil.</p>
+    </section>
+
+    <section class="galeria-container">
+      <div class="secao-titulo">
         <div>
-          <strong>Poupador de Tempo<br><em>do Afiliado</em></strong>
-          <span>Encontre. Compartilhe. Ganhe.</span>
+          <span class="etiqueta">PERSONALIZAÇÃO</span>
+          <h2>Galeria de avatares</h2>
         </div>
-      </div>
-      <img class="topo-unicornio" src="assets/avatares/unicornio.jpg" alt="" aria-hidden="true">
-      <div class="topo-acoes">
-        <span class="sino" aria-label="3 notificações">🔔<b>3</b></span>
-        <span id="saudacao" class="saudacao">Olá, Afiliada! 💜 <span aria-hidden="true">⌄</span></span>
-      </div>
-    </header>
-
-    <main class="perfil-wrap">
-      <section class="perfil-cabecalho">
-        <span class="perfil-icone" aria-hidden="true">👤</span>
-        <div>
-          <h1>Meu Perfil</h1>
-          <p>Personalize seu avatar e deixe seu painel ainda mais especial! 💜</p>
-        </div>
-      </section>
-
-      <div class="perfil-layout">
-        <section class="galeria">
-          <div class="galeria-topo">
-            <h2>⭐ Galeria de Avatares</h2>
-            <span class="selo">⭐ Deixe seu perfil único!</span>
-          </div>
-          <div id="grade-avatares" class="grade-avatares" aria-label="Escolher avatar"></div>
-        </section>
-
-        <aside class="preview-card">
-          <h2>⭐ Seu avatar atual</h2>
-          <img id="avatar-preview" class="avatar-preview" src="assets/avatares/unicornio.jpg" alt="Avatar selecionado">
-          <p id="status-avatar" class="status-avatar">Escolha uma imagem para personalizar seu perfil.</p>
-          <button id="restaurar-avatar" class="restaurar" type="button">↻ Escolher outro avatar</button>
-        </aside>
+        <span class="estrela">✧</span>
       </div>
 
-      <button id="salvar-avatar" class="salvar" type="button">▣ Salvar meu avatar</button>
-      <p id="mensagem-avatar" class="mensagem" role="status" aria-live="polite"></p>
-    </main>
-  </div>
+      <p class="descricao">
+        Escolha sua imagem favorita e visualize antes de salvar.
+      </p>
+
+      <div id="galeriaAvatares" class="galeria-avatares">
+        <!-- Os 15 avatares serão carregados pelo perfil.js -->
+      </div>
+
+      <div class="botoes-perfil">
+        <button type="button" id="btnEscolherOutro" class="btn-secundario">
+          ↻ Escolher outro avatar
+        </button>
+
+        <button type="button" id="btnSalvarAvatar" class="btn-principal">
+          ✦ Salvar meu avatar
+        </button>
+      </div>
+
+      <p id="mensagemPerfil" class="mensagem-perfil" aria-live="polite"></p>
+    </section>
+
+    <a href="painel.html" class="link-voltar">← Voltar ao painel</a>
+
+  </main>
 
   <script src="js/perfil.js"></script>
 </body>
