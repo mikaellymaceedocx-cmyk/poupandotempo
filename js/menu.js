@@ -32,7 +32,7 @@
     "body.tema-ferramenta h1,body.tema-ferramenta h2{font-family:'Playfair Display',Georgia,serif}",
     /* menu lateral */
     ".menu-lateral{position:fixed;top:0;left:0;bottom:0;width:220px;overflow-y:auto;padding:22px 16px;color:#fff;background:linear-gradient(180deg,#2a0a52,#160526);border-right:3px solid #d8a63f;z-index:900;font-family:'DM Sans',Arial,sans-serif}",
-    ".menu-perfil{text-align:center;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.2)}",
+    ".menu-perfil{position:relative}.menu-estrelas{position:absolute;top:6px;right:14px;color:#f5c86b;font-size:15px;letter-spacing:6px;text-shadow:0 0 10px rgba(245,200,107,.85)}.menu-perfil{text-align:center;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.2)}",
     ".menu-avatar-wrap{position:relative;width:118px;margin:0 auto 10px;display:block}",
     ".menu-avatar{width:118px;height:118px;display:block;object-fit:cover;border-radius:50%;border:4px solid #d8a63f;box-shadow:0 0 0 4px #7b2cbf}",
     ".menu-avatar-check{position:absolute;right:2px;bottom:4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#7420ce;color:#fff;border:3px solid #fff;font-weight:900}",
@@ -98,7 +98,7 @@
           '<img class="menu-avatar" src="' + avatar + '" alt="Meu avatar">' +
           '<span class="menu-avatar-check" aria-hidden="true">✓</span>' +
         "</a>" +
-        "<strong>Meu Perfil</strong><span>Personalize seu avatar</span>" +
+        "<span class=\"menu-estrelas\" aria-hidden=\"true\">✦ ✦ ✦</span><strong>Meu Perfil</strong><span>Personalize seu avatar</span>" +
       "</div>" +
       '<nav class="menu-itens" aria-label="Menu principal">' + links + "</nav>" +
       '<p class="menu-frase">Um passo de<br>cada vez 💜</p>' +
@@ -114,4 +114,4 @@
     "</header>";
 
   document.body.insertAdjacentHTML("afterbegin", html);if(paginaAtual!=="painel.html"){var t=document.querySelector(".topo-ferramenta");if(t)t.remove();}var a=document.querySelector(".menu-itens a.ativo");if(a)a.scrollIntoView({block:"nearest",inline:"center"});
-var est=document.createElement("div");est.className="estrelas-topo";est.textContent="✦ ✦ ✦";est.setAttribute("aria-hidden","true");document.body.appendChild(est);var st=document.createElement("style");st.textContent=".estrelas-topo{position:fixed;top:70px;right:14px;z-index:60;color:#f5c86b;font-size:16px;letter-spacing:6px;text-shadow:0 0 10px rgba(245,200,107,.85);pointer-events:none}";document.head.appendChild(st);})();
+})();
