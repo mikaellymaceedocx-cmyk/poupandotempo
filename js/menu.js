@@ -36,7 +36,7 @@
     ".menu-avatar-wrap{position:relative;width:118px;margin:0 auto 10px;display:block}",
     ".menu-avatar{width:118px;height:118px;display:block;object-fit:cover;border-radius:50%;border:4px solid #d8a63f;box-shadow:0 0 0 4px #7b2cbf}",
     ".menu-avatar-check{position:absolute;right:2px;bottom:4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#7420ce;color:#fff;border:3px solid #fff;font-weight:900}",
-    ".menu-perfil strong{display:block;font-size:21px;color:#fff}",
+    ".menu-perfil strong{font-family:Georgia,serif;font-size:26px;letter-spacing:1px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.65);display:block;font-size:21px;color:#fff}",
     ".menu-perfil span{font-size:13px;color:#ead7ff}",
     ".menu-itens{display:grid;gap:4px;margin-top:16px}",
     ".menu-itens a{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600}",
