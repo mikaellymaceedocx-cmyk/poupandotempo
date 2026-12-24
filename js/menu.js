@@ -114,4 +114,4 @@
     "</header>";
 
   document.body.insertAdjacentHTML("afterbegin", html);if(paginaAtual!=="painel.html"){var t=document.querySelector(".topo-ferramenta");if(t)t.remove();}var a=document.querySelector(".menu-itens a.ativo");if(a)a.scrollIntoView({block:"nearest",inline:"center"});
-})();
+var est=document.createElement("div");est.className="estrelas-topo";est.textContent="✦ ✦ ✦";est.setAttribute("aria-hidden","true");document.body.appendChild(est);var st=document.createElement("style");st.textContent=".estrelas-topo{position:fixed;top:70px;right:14px;z-index:60;color:#f5c86b;font-size:16px;letter-spacing:6px;text-shadow:0 0 10px rgba(245,200,107,.85);pointer-events:none}";document.head.appendChild(st);})();
