@@ -1,32 +1,300 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painel — Poupador de Tempo do Afiliado</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icone.svg"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script><style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(180deg,#2b0754,#f3e8ff 38%);color:#2b0754}
-.topo{position:relative;padding:28px 18px 54px;color:#fff;background:radial-gradient(circle at 85% 10%,#a855f7,transparent 35%),linear-gradient(135deg,#1e043d,#5b21b6 60%,#7e22ce);border-bottom:3px solid #d4af37;border-radius:0 0 34px 34px;overflow:hidden}
-.topo:after{content:"✦ ✧ ✦";position:absolute;right:20px;bottom:14px;color:#facc15;letter-spacing:8px}
-.menu{font-size:28px;background:#2b0754;color:#fff;border:2px solid #d4af37;border-radius:16px;padding:8px 14px}
-h1{color:#fde68a;margin:18px 0 4px;font-size:30px}.sub{font-family:Arial,sans-serif;font-size:18px}
-.avatar{position:absolute;right:18px;top:22px;width:118px;height:118px;border-radius:50%;border:4px solid #d4af37;object-fit:cover;box-shadow:0 0 28px #a855f7}
-.sino{position:absolute;right:142px;top:28px;font-size:30px}.eng{position:absolute;right:8px;top:28px;font-size:28px}
-main{padding:16px;max-width:760px;margin:auto}.card{background:#fff;border-radius:26px;padding:18px;margin:16px 0;box-shadow:0 10px 30px #7e22ce33;border:1px solid #e9d5ff}
-.plano{color:#fff;background:radial-gradient(circle at 88% 30%,#e879f9,transparent 28%),linear-gradient(135deg,#3b0764,#7e22ce);border:2px solid #d4af37}
-.selo{display:inline-block;background:linear-gradient(#fde68a,#d4af37);color:#3b0764;padding:6px 14px;border-radius:999px;font-family:Arial;font-weight:bold}
-.plano h2{font-size:36px;margin:12px 0 4px}.btn{display:inline-block;margin-top:14px;color:#fde68a;border:2px solid #d4af37;border-radius:999px;padding:12px 20px;text-decoration:none;font-family:Arial;font-weight:bold}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{border-radius:20px;padding:16px;font-family:Arial}.mini b{font-size:30px;display:block}
-.a{background:#ede9fe}.b{background:#fce7f3}.c{background:#dcfce7}.d{background:#fef3c7}
-.atalhos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.atalhos a{background:#f5f3ff;border-radius:20px;padding:16px 6px;text-align:center;color:#3b0764;text-decoration:none;font-family:Arial;font-weight:bold}.atalhos span{font-size:36px;display:block}
-.fila{background:#ede9fe;border-radius:20px;padding:18px;font-family:Arial}
-@media(max-width:520px){.avatar{width:92px;height:92px}h1{font-size:24px;max-width:58%}}
-</style></head><body>
-<header class="topo"><button class="menu">☰</button><span class="sino">🔔</span><span class="eng">⚙️</span><img class="avatar" src="assets/avatares/unicornio.jpg" alt="Avatar"><h1>Olá, <span id="nome">DAILYOFERTAS</span>! 💜</h1><div class="sub">Vamos organizar suas divulgações?</div></header>
-<main>
-<section class="card plano"><span class="selo">SEU PLANO</span><h2>👑 Plano de teste 💎</h2><p>Confira os recursos disponíveis na sua conta.</p><a class="btn" href="plano.html">Ver meu plano →</a></section>
-<section class="card"><h2>📈 Seu desempenho</h2><p>Resumo das últimas 24 horas · <a href="relatorios.html">Ver relatórios →</a></p><div class="grade">
-<div class="mini a">🛍️ Pedidos<b id="pedidos">0</b></div><div class="mini b">📦 Itens vendidos<b id="itens">0</b></div>
-<div class="mini c">🪙 Comissão estimada<b id="comissao">R$ 0,00</b></div><div class="mini d">📋 Na fila<b id="fila">0</b></div></div></section>
-<section class="card"><h2>🚀 Comece por aqui</h2><p>Seus atalhos principais</p><div class="atalhos">
-<a href="hoje.html"><span>📅</span>Meu dia</a><a href="radar.html"><span>🛍️</span>Produtos</a><a href="nichos.html"><span>🎯</span>Nichos</a>
-<a href="canais.html"><span>📣</span>Canais & Templates</a><a href="foto.html"><span>📸</span>Estúdio de imagens</a><a href="cupons.html"><span>🎟️</span>Cupons</a></div></section>
-<section class="card"><h2>⭐ Atividade recente</h2><p>Produtos que você preparou · <a href="agendamentos.html">Ver fila →</a></p><div class="fila" id="atividade">🎁 Nenhum produto salvo na fila ainda.<br>Escolha um produto e prepare sua primeira divulgação!</div></section>
-</main><script>
-try{var f=JSON.parse(localStorage.getItem('filaDivulgacao')||'[]');document.getElementById('fila').textContent=f.length;if(f.length)document.getElementById('atividade').textContent='🎁 '+f.length+' produto(s) na fila. Toque em Ver fila.';}catch(e){}
-fetch('/api/relatorios?dias=1').then(r=>r.json()).then(d=>{var p=d.pedidos||[];document.getElementById('pedidos').textContent=p.length;document.getElementById('itens').textContent=p.reduce((s,x)=>s+(x.quantidade||1),0);var c=p.reduce((s,x)=>s+(x.comissao||0),0);document.getElementById('comissao').textContent='R$ '+c.toFixed(2).replace('.',',');}).catch(function(){});
-</script></body></html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Poupador de Tempo do Afiliado</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icone.svg">
+  <link rel="stylesheet" href="css/painel.css">
+
+  <meta name="theme-color" content="#351064">
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</head>
+
+<body>
+
+<header class="topo">
+  <div class="topo-linha">
+
+    <div class="identidade">
+      <div class="boas-vindas">✦ SEJA BEM-VINDA ✦</div>
+
+      <h1>
+        Olá, <span id="nome">DAILYOFERTAS</span>!
+      </h1>
+
+      <p>Vamos organizar suas divulgações? 💜</p>
+    </div>
+
+    <div class="acoes-topo">
+      <a class="icone-topo" href="notificacoes.html" aria-label="Notificações">🔔</a>
+      <a class="icone-topo" href="configuracoes.html" aria-label="Configurações">⚙️</a>
+
+      <a class="avatar" href="perfil.html" aria-label="Meu perfil">
+        <img
+          src="assets/avatares/unicornio.jpg"
+          alt="Meu avatar"
+          onerror="this.style.display='none'"
+        >
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<main class="conteudo">
+
+  <!-- PLANO -->
+
+  <section class="plano-card">
+
+    <div class="plano-conteudo">
+      <div class="etiqueta">✦ SEU PLANO ✦</div>
+
+      <h2>👑 Plano de teste</h2>
+
+      <p>
+        Aproveite os recursos disponíveis
+        na sua conta.
+      </p>
+
+      <a href="plano.html">
+        Ver meu plano →
+      </a>
+    </div>
+
+    <div class="diamante" aria-hidden="true">💎</div>
+
+  </section>
+
+  <!-- DESEMPENHO -->
+
+  <section class="secao">
+
+    <div class="titulo-secao">
+      <div>
+        <h2>Seu desempenho</h2>
+        <p>Resumo das últimas 24 horas</p>
+      </div>
+
+      <a href="relatorios.html">Ver relatórios →</a>
+    </div>
+
+    <div class="indicadores">
+
+      <div class="indicador roxo">
+        <span>🛍️</span>
+        <small>Pedidos</small>
+        <strong id="pedidos">0</strong>
+      </div>
+
+      <div class="indicador rosa">
+        <span>📦</span>
+        <small>Itens vendidos</small>
+        <strong id="itens">0</strong>
+      </div>
+
+      <div class="indicador verde">
+        <span>🪙</span>
+        <small>Comissão estimada</small>
+        <strong id="comissao">R$ 0,00</strong>
+      </div>
+
+      <div class="indicador amarelo">
+        <span>📋</span>
+        <small>Na fila</small>
+        <strong id="fila">0</strong>
+      </div>
+
+    </div>
+
+    <p class="status">
+      Seus resultados são atualizados conforme os dados disponíveis.
+    </p>
+
+  </section>
+
+  <!-- ATALHOS -->
+
+  <section class="secao">
+
+    <div class="titulo-secao">
+      <div>
+        <h2>Comece por aqui</h2>
+        <p>Seus atalhos principais</p>
+      </div>
+    </div>
+
+    <div class="atalhos">
+
+      <a class="atalho" href="hoje.html">
+        <span>📅</span>
+        <b>Meu dia</b>
+        <small>Organize sua rotina</small>
+      </a>
+
+      <a class="atalho" href="radar.html">
+        <span>🛍️</span>
+        <b>Produtos</b>
+        <small>Encontre ofertas</small>
+      </a>
+
+      <a class="atalho" href="nichos.html">
+        <span>🎯</span>
+        <b>Nichos</b>
+        <small>Explore categorias</small>
+      </a>
+
+      <a class="atalho" href="canais.html">
+        <span>📣</span>
+        <b>Canais &amp; Templates</b>
+        <small>Prepare divulgações</small>
+      </a>
+
+      <a class="atalho" href="foto.html">
+        <span>📸</span>
+        <b>Estúdio de imagens</b>
+        <small>Prepare suas imagens</small>
+      </a>
+
+      <a class="atalho" href="cupons.html">
+        <span>🎟️</span>
+        <b>Cupons</b>
+        <small>Consulte ofertas</small>
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ATIVIDADE -->
+
+  <section class="secao">
+
+    <div class="titulo-secao">
+      <div>
+        <h2>Atividade recente</h2>
+        <p>Produtos que você preparou</p>
+      </div>
+
+      <a href="agendamentos.html">Ver fila →</a>
+    </div>
+
+    <div class="atividade" id="atividade">
+      <div class="item">
+        🎁 Nenhum produto salvo na fila ainda.
+        <br>
+        Escolha um produto e prepare sua primeira divulgação!
+      </div>
+    </div>
+
+  </section>
+
+  <!-- DICA -->
+
+  <section class="dica">
+    <span>✨</span>
+
+    <div>
+      <strong>Um passo de cada vez!</strong>
+      <p>
+        Organize seus produtos, prepare suas divulgações
+        e acompanhe sua rotina em um só lugar.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+
+/* NOME DO USUÁRIO */
+
+try {
+  const nomeSalvo =
+    localStorage.getItem('nomeUsuario');
+
+  if (nomeSalvo) {
+    document.getElementById('nome').textContent =
+      nomeSalvo;
+  }
+} catch (e) {
+  console.warn('Não foi possível carregar o nome.');
+}
+
+
+/* FILA DE DIVULGAÇÃO */
+
+try {
+  const fila = JSON.parse(
+    localStorage.getItem('filaDivulgacao') || '[]'
+  );
+
+  document.getElementById('fila').textContent =
+    fila.length;
+
+  if (fila.length > 0) {
+    document.getElementById('atividade').innerHTML = `
+      <div class="item">
+        🎁 ${fila.length} produto(s) na sua fila.
+        <br>
+        <a href="agendamentos.html">Visualizar fila →</a>
+      </div>
+    `;
+  }
+
+} catch (e) {
+  console.error('Erro ao carregar fila:', e);
+}
+
+
+/* RELATÓRIOS */
+
+fetch('/api/relatorios?dias=1')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Erro ao consultar relatórios');
+    }
+
+    return response.json();
+  })
+
+  .then(data => {
+    const pedidos = data.pedidos || [];
+
+    document.getElementById('pedidos').textContent =
+      pedidos.length;
+
+    document.getElementById('itens').textContent =
+      pedidos.reduce(
+        (total, item) => total + (item.quantidade || 1),
+        0
+      );
+
+    const comissao = pedidos.reduce(
+      (total, item) => total + (item.comissao || 0),
+      0
+    );
+
+    document.getElementById('comissao').textContent =
+      'R$ ' + comissao.toFixed(2).replace('.', ',');
+
+  })
+
+  .catch(error => {
+    console.error('Erro nos relatórios:', error);
+  });
+
+</script>
+
+</body>
+</html>
