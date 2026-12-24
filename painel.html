@@ -45,12 +45,12 @@ main.conteudo{max-width:980px;margin:auto;padding:18px 16px 30px}header.topo{max
 <header class="topo">
 <div class="topo-linha">
 <div>
-<div style="font-size:15px;letter-spacing:2px;color:#ffd98a;font-weight:bold">⏳ POUPADOR DE TEMPO DO AFILIADO</div><span class="boas-vindas">SEJA BEM-VINDA(A) 💜</span>
+<div style="font-size:15px;letter-spacing:2px;color:#ffd98a;font-weight:bold"><img src="ampulheta.png" alt="" style="width:34px;height:34px;vertical-align:middle;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))"> POUPADOR DE TEMPO DO AFILIADO</div><span class="boas-vindas">SEJA BEM-VINDA(A) 💜</span>
 <h1>Olá, <span id="nome-usuario">Afiliado</span>!</h1>
-<p>Vamos organizar suas divulgações?</p>
+<p style="white-space:nowrap">Vamos organizar suas divulgações? 💜</p>
 </div>
 <div class="acoes-topo">
-<button id="avatar" class="avatar" title="Trocar avatar"><img src="assets/avatares/unicornio.jpg" alt="Meu avatar"></button>
+<button id="avatar" class="avatar" title="Ver foto" onclick="document.getElementById('zoom-avatar').hidden=false"><img src="assets/avatares/unicornio.jpg" alt="Meu avatar"></button>
 <button id="notificacoes" class="icone-topo" aria-label="Notificações">🔔</button>
 <a class="icone-topo" href="configuracoes.html" aria-label="Configurações" style="display:grid;place-items:center;text-decoration:none">⚙️</a>
 </div>
@@ -96,7 +96,7 @@ main.conteudo{max-width:980px;margin:auto;padding:18px 16px 30px}header.topo{max
 <p>Você está acompanhando as atualizações do seu aplicativo.</p>
 <p>Confira sua fila, seus relatórios e suas configurações para acompanhar suas atividades.</p>
 </section>
-</main>
+<div id="zoom-avatar" hidden style="position:fixed;inset:0;background:rgba(22,5,38,.92);z-index:99;display:grid;place-items:center" onclick="this.hidden=true"><img src="assets/avatares/unicornio.jpg" style="width:min(86vw,420px);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.6)"></div></main>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="ampulheta.png"><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 <script src="js/painel.js"></script>
 <script src="js/menu.js"></script>
