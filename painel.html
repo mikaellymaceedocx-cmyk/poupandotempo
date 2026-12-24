@@ -26,7 +26,7 @@ main{padding:16px;max-width:760px;margin:auto}.card{background:#fff;border-radiu
 <a href="hoje.html"><span>📅</span>Meu dia</a><a href="radar.html"><span>🛍️</span>Produtos</a><a href="nichos.html"><span>🎯</span>Nichos</a>
 <a href="canais.html"><span>📣</span>Canais & Templates</a><a href="foto.html"><span>📸</span>Estúdio de imagens</a><a href="cupons.html"><span>🎟️</span>Cupons</a></div></section>
 <section class="card"><h2>⭐ Atividade recente</h2><p>Produtos que você preparou · <a href="agendamentos.html">Ver fila →</a></p><div class="fila" id="atividade">🎁 Nenhum produto salvo na fila ainda.<br>Escolha um produto e prepare sua primeira divulgação!</div></section>
-</main><script src="js/menu.js"></script><script>
+</main><script>
 try{var f=JSON.parse(localStorage.getItem('filaDivulgacao')||'[]');document.getElementById('fila').textContent=f.length;if(f.length)document.getElementById('atividade').textContent='🎁 '+f.length+' produto(s) na fila. Toque em Ver fila.';}catch(e){}
 fetch('/api/relatorios?dias=1').then(r=>r.json()).then(d=>{var p=d.pedidos||[];document.getElementById('pedidos').textContent=p.length;document.getElementById('itens').textContent=p.reduce((s,x)=>s+(x.quantidade||1),0);var c=p.reduce((s,x)=>s+(x.comissao||0),0);document.getElementById('comissao').textContent='R$ '+c.toFixed(2).replace('.',',');}).catch(function(){});
 </script></body></html>
