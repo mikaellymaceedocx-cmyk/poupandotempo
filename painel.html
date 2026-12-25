@@ -48,16 +48,56 @@ a:focus-visible{outline:3px solid #f6d995;outline-offset:3px}
 @media(max-width:760px){main{padding:10px 13px 28px}.hero{padding:22px 18px}.hero:after{font-size:17px;right:13px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:137px;padding:14px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}.section-head h2{font-size:21px}}
 @media(max-width:380px){.tiles{grid-template-columns:1fr}.tile{min-height:112px}.hero h1{font-size:27px}.hero-actions .primary{width:100%}}
 </style>
+
+<style>
+/* Apresentação da plataforma e perfil antes do espaço de produtividade */
+.intro{position:relative;overflow:hidden;margin:10px 0 16px;padding:25px 24px 22px;border:2px solid #d8a63f;border-radius:26px;background:radial-gradient(circle at 92% 8%,#7d35ad 0,transparent 28%),linear-gradient(135deg,#3b0a6e,#210638 78%);box-shadow:0 12px 30px #08001166}
+.intro .eyebrow{color:#f3d58e;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.intro h1{font:700 clamp(28px,5vw,40px)/1.12 'Playfair Display',Georgia,serif;margin:10px 0;color:#fff;max-width:760px}
+.intro>p{max-width:720px;color:#f0e2ff;font-size:15px;line-height:1.65;margin:0 0 18px}
+.intro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.intro-item{padding:13px 12px;border:1px solid #9b69bd;border-radius:17px;background:#4a2074;color:#fff;min-height:112px}
+.intro-item .ico{display:block;font-size:23px;margin-bottom:7px}
+.intro-item strong{display:block;font-size:14px;margin-bottom:4px}
+.intro-item small{display:block;color:#eadcf6;font-size:11px;line-height:1.4}
+.profile-strip{display:flex;align-items:center;gap:14px;margin:0 0 23px;padding:13px 17px;border:1px solid #d8a63f;border-radius:20px;background:linear-gradient(120deg,#fffaff,#f0e3ff);color:#35105f;box-shadow:0 7px 18px #09001444}
+.profile-avatar{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:3px solid #d8a63f;border-radius:50%;background:linear-gradient(145deg,#6b20a5,#35105f);font-size:27px;color:white}
+.profile-copy{flex:1;min-width:0}.profile-copy strong{display:block;font-size:16px}.profile-copy small{display:block;color:#74578c;font-size:12px;margin-top:3px}
+.profile-link{padding:10px 14px;border:1px solid #8b55b4;border-radius:999px;color:#5a168c;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.workspace-title{margin:24px 3px 12px}.workspace-title .eyebrow{color:#f3d58e;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.workspace-title h2{font:700 25px 'Playfair Display',Georgia,serif;margin:5px 0;color:#fff}.workspace-title p{margin:0;color:#e4d1f4;font-size:13px;line-height:1.5}
+@media(max-width:760px){.intro{padding:22px 17px}.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-strip{gap:10px;padding:11px}.profile-avatar{width:50px;height:50px;flex-basis:50px}.profile-link{padding:9px 11px;font-size:11px}.workspace-title h2{font-size:23px}}
+@media(max-width:380px){.intro-grid{grid-template-columns:1fr 1fr}.intro-item{min-height:105px;padding:11px 9px}.profile-copy small{font-size:11px}}
+</style>
+
 </head>
 <body>
 <main>
+  <section class="intro" aria-label="Conheça o Poupador de Tempo">
+    <div class="eyebrow">Sua central de apoio ao afiliado</div>
+    <h1>Mais facilidade para divulgar. Mais tempo para você. 💜</h1>
+    <p>Encontre ofertas com mais agilidade, prepare imagens para seus produtos e crie conteúdos para suas divulgações. Ferramentas para deixar sua rotina de afiliado mais prática e organizada.</p>
+    <div class="intro-grid">
+      <div class="intro-item"><span class="ico">🔎</span><strong>Encontre ofertas</strong><small>Localize produtos e oportunidades com mais rapidez.</small></div>
+      <div class="intro-item"><span class="ico">🖼️</span><strong>Crie imagens</strong><small>Prepare imagens para apresentar seus produtos.</small></div>
+      <div class="intro-item"><span class="ico">✍️</span><strong>Crie conteúdo</strong><small>Tenha apoio para suas ideias e publicações.</small></div>
+      <div class="intro-item"><span class="ico">⏳</span><strong>Poupe tempo</strong><small>Organize tarefas e facilite seu dia a dia.</small></div>
+    </div>
+  </section>
+
+  <a class="profile-strip" href="perfil.html" aria-label="Abrir meu perfil">
+    <span class="profile-avatar">👤</span>
+    <span class="profile-copy"><strong>Meu Perfil</strong><small>Personalize seu avatar e deixe seu espaço com a sua identidade.</small></span>
+    <span class="profile-link">Personalizar ↗</span>
+  </a>
+
+  <div class="workspace-title"><div class="eyebrow">Agora é com você</div><h2>Seu Espaço de Produtividade</h2><p>Suas ferramentas para planejar, encontrar, criar e divulgar em um só lugar.</p></div>
   <section class="hero">
-    <div class="kicker">Seu espaço de produtividade</div>
+    <div class="kicker">Vamos começar?</div>
     <h1>Olá! Vamos fazer seu dia render? 💜</h1>
-    <p>Organize suas tarefas, encontre boas ofertas e mantenha sua rotina de divulgação em movimento. Tudo em um só lugar, no seu ritmo.</p>
+    <p>Escolha por onde começar e avance no seu ritmo. Seu trabalho de afiliado fica mais simples quando tudo está organizado.</p>
     <div class="hero-actions">
       <a class="primary" href="hoje.html">✓ &nbsp; Começar meu dia <span aria-hidden="true">›</span></a>
-      <a class="secondary" href="perfil.html">Personalizar meu perfil ↗</a>
+      <a class="secondary" href="radar.html">Encontrar ofertas ↗</a>
     </div>
     <div class="date-chip">🗓️ <span id="data-atual">Seu painel de hoje</span></div>
   </section>
