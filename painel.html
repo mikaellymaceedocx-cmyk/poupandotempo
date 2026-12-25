@@ -1,107 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#180B2B">
-<title>Painel — Poupador de Tempo</title>
+<meta name="theme-color" content="#160526">
+<title>Painel | Poupador de Tempo</title>
 <style>
-:root{--fundo:#180B2B;--profundo:#291344;--menu:#492477;--destaque:#7545B5;--texto:#fff;--card:#F7F4FC;--tinta:#2b1745;--suave:#75658a;--linha:#e8def3}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--bg:#160526;--deep:#21083b;--purple:#4b087d;--violet:#7620c8;--gold:#d8a63f;--cream:#fff8ed;--muted:#ead7ff}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 75% 0%,#392052 0,#211033 42%,var(--fundo) 100%);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-/* Identidade do menu compartilhado, limitada ao painel */
-body.tema-ferramenta .menu-lateral{background:linear-gradient(180deg,#291344,#180B2B)!important;border-right:1px solid rgba(190,153,232,.28)!important;padding-top:20px}
-body.tema-ferramenta .menu-avatar{border:3px solid #a77bdd!important;box-shadow:0 0 0 3px #492477!important}
-body.tema-ferramenta .menu-avatar-check{background:#7545B5!important;border-color:#291344!important}
-body.tema-ferramenta .menu-itens a.ativo{background:linear-gradient(100deg,#7545B5,#492477)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
-body.tema-ferramenta .menu-frase{color:#d9c4f3!important}
-body.tema-ferramenta .topo-ferramenta{min-height:112px;padding:18px clamp(18px,4vw,48px)!important;background:rgba(24,11,43,.34);border-bottom:1px solid rgba(255,255,255,.08)}
-body.tema-ferramenta .topo-ampulheta{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#9c72ce,#492477);box-shadow:inset 0 2px 5px #d8c2f3,0 12px 30px #10071d;font-size:35px!important}
-body.tema-ferramenta .topo-marca strong{font-family:system-ui,sans-serif!important;font-size:clamp(21px,2.5vw,29px)!important;letter-spacing:-.7px}
-body.tema-ferramenta .topo-marca em{color:#d7b9f5!important}
-body.tema-ferramenta .topo-marca>div>span{color:#d8c9e9!important}
-body.tema-ferramenta .topo-unicornio{display:none}
-body.tema-ferramenta .topo-saudacao{background:#492477!important;border:1px solid #8f68bd!important;border-radius:999px!important}
-main{width:min(1160px,100%);margin:0 auto;padding:24px clamp(16px,3vw,34px) 36px}
-.boas-vindas{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 170px;align-items:center;gap:20px;padding:30px 34px;border:1px solid rgba(213,188,240,.23);border-radius:28px;background:linear-gradient(115deg,#392052 0%,#291344 58%,#492477 100%);box-shadow:0 20px 48px rgba(0,0,0,.2)}
-.boas-vindas:after{content:"";position:absolute;width:280px;height:280px;right:70px;top:-190px;border-radius:50%;background:rgba(201,168,239,.12);filter:blur(5px)}
-.boas-texto{position:relative;z-index:1}.eyebrow{margin:0 0 9px;color:#d7b9f5;font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
-.boas-vindas h1{margin:0;font-size:clamp(27px,4vw,39px);line-height:1.12;letter-spacing:-1px}.boas-vindas p{margin:10px 0 20px;color:#e2d7ee;font-size:15px;max-width:570px;line-height:1.55}
-.comecar{display:inline-flex;align-items:center;gap:10px;padding:13px 19px;border-radius:14px;background:linear-gradient(135deg,#9469c9,#7545B5);color:white;text-decoration:none;font-weight:800;box-shadow:0 9px 22px rgba(10,4,18,.25);transition:transform .2s,filter .2s}.comecar:hover,.atalho:hover{transform:translateY(-3px);filter:brightness(1.06)}
-.relogio-hero{position:relative;z-index:1;width:148px;height:148px;object-fit:contain;justify-self:center;filter:drop-shadow(0 15px 17px rgba(0,0,0,.35))}
-.secao-topo{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 13px}.secao-topo h2{margin:0;font-size:19px;letter-spacing:-.3px}.secao-topo p{margin:4px 0 0;color:#c8b8d9;font-size:13px}
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.atalho{display:flex;min-height:145px;flex-direction:column;align-items:flex-start;padding:17px 17px 16px;border:1px solid var(--linha);border-radius:19px;background:var(--card);color:var(--tinta);text-decoration:none;box-shadow:0 8px 22px rgba(9,3,17,.13);transition:transform .2s,filter .2s}
-.icone{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:#ece3f7;color:#492477;font-size:22px}.atalho strong{margin-top:12px;font-size:15px}.atalho small{margin-top:5px;color:var(--suave);font-size:12px;line-height:1.4}
-.painel-inferior{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:18px}.bloco{padding:20px;border:1px solid rgba(226,208,245,.2);border-radius:21px;background:rgba(41,19,68,.78);box-shadow:0 12px 30px rgba(0,0,0,.13)}.bloco h3{margin:0 0 5px;font-size:16px}.sub{margin:0 0 15px;color:#cbbbdc;font-size:12px}
-.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metrica{padding:13px;border:1px solid rgba(224,205,244,.16);border-radius:15px;background:rgba(117,69,181,.18)}.metrica span{display:block;color:#d2c3e1;font-size:11px}.metrica strong{display:block;margin-top:5px;font-size:21px;letter-spacing:-.5px}.status{margin:13px 0 0;color:#d3c5e1;font-size:12px;line-height:1.45}
-.atividade{min-height:70px;color:#e4d9ef;font-size:13px;line-height:1.5}.atividade .item{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.atividade .item:last-child{border:0}.atividade .item strong{display:block;color:#fff}
-.dica{display:flex;align-items:center;gap:13px;margin-top:15px;padding:15px 17px;border:1px solid rgba(219,194,244,.2);border-radius:18px;background:linear-gradient(100deg,rgba(117,69,181,.25),rgba(41,19,68,.8));color:#eee5f6;font-size:13px;line-height:1.5}.dica b{color:#fff}.dica-icone{font-size:25px}
-.notificacoes{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.notificacoes button,.fechar{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 12px;background:#492477;color:#fff;font-weight:700;cursor:pointer}.painel-notificacoes{margin-top:10px;padding:12px;border-radius:13px;background:rgba(117,69,181,.18);color:#e8def2;font-size:12px;line-height:1.5}.painel-notificacoes[hidden]{display:none}
-footer{padding:12px 16px 28px;text-align:center;color:#bba9ce;font-size:12px}
-@media(max-width:900px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.boas-vindas{grid-template-columns:minmax(0,1fr) 125px}.relogio-hero{width:120px;height:120px}}
-@media(max-width:680px){body.tema-ferramenta .topo-ferramenta{min-height:86px!important;padding:10px 15px!important}.boas-vindas{grid-template-columns:1fr;padding:23px 21px}.relogio-hero{position:absolute;right:8px;bottom:5px;width:90px;height:90px;opacity:.72}.boas-vindas p{max-width:75%;font-size:14px}.grade{gap:10px}.atalho{min-height:137px;padding:14px}.painel-inferior{grid-template-columns:1fr}.metricas{gap:7px}.metrica{padding:11px 9px}.metrica strong{font-size:18px}.secao-topo{margin-top:23px}}
-@media(max-width:390px){.grade{grid-template-columns:1fr 1fr}.atalho small{font-size:11px}.boas-vindas h1{font-size:26px}}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#5a168e 0,#23083f 48%,#160526 100%);color:#fff;font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+main{width:min(1080px,100%);margin:0 auto;padding:12px 20px 38px}
+.hero{position:relative;overflow:hidden;margin:10px 0 22px;padding:25px 26px 24px;border:2px solid var(--gold);border-radius:26px;background:radial-gradient(circle at 90% 15%,#8b3dc0 0,transparent 28%),linear-gradient(135deg,#3b0a6e,#260747 75%);box-shadow:0 12px 30px #08001166}
+.hero:after{content:'✧  ✦  ✧';position:absolute;right:22px;top:16px;color:#f6d995;font-size:22px;letter-spacing:7px;text-shadow:0 0 14px #ffd98a}
+.kicker{color:#f3d58e;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font:700 clamp(28px,5vw,39px)/1.12 'Playfair Display',Georgia,serif;margin:9px 0;color:#fff}
+.hero p{max-width:620px;color:#f0e2ff;font-size:15px;line-height:1.6;margin:0 0 19px}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:12px 22px;border:2px solid #f0c85f;border-radius:999px;background:linear-gradient(100deg,#5b16a4,#8b32e7);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 7px 18px #17002d66;transition:.2s}
+.primary:hover,.tile:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.secondary{color:#f5e8ff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 4px}
+.date-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;margin-top:17px;border:1px solid #a66acb;border-radius:999px;background:#21083b99;color:#f8eaff;font-size:13px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 3px 12px}
+.section-head h2{font:700 23px 'Playfair Display',Georgia,serif;margin:0;color:#fff}
+.section-head span{font-size:12px;color:#d9c1ee}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tile{position:relative;display:flex;min-height:142px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:7px;padding:17px 17px 16px;border:1.5px solid #d8a63f;border-radius:21px;background:linear-gradient(150deg,#fffaff,#f0e3ff);color:#35105f;text-decoration:none;box-shadow:0 8px 20px #09001455;transition:transform .2s,filter .2s}
+.tile .icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#5c169b,#8b35d3);color:white;font-size:23px;box-shadow:0 4px 10px #5b168c44}
+.tile strong{font-size:16px;line-height:1.2;font-weight:800}
+.tile small{font-size:12px;line-height:1.4;color:#74578c}
+.tile .arrow{position:absolute;right:15px;top:17px;color:#8b5ab0;font-size:19px;font-weight:800}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.quick a{display:flex;align-items:center;gap:10px;min-height:68px;padding:12px;border:1px solid #a66acb;border-radius:17px;background:linear-gradient(135deg,#35105f,#4c1680);color:#fff;text-decoration:none;font-weight:700;font-size:13px;box-shadow:0 6px 16px #09001444}
+.quick b{font-size:23px}
+.bottom-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin-top:19px}
+.panel{border:1.5px solid var(--gold);border-radius:22px;padding:19px;background:linear-gradient(145deg,#fffaff,#f0e3ff);color:#35105f;box-shadow:0 8px 20px #09001444}
+.panel h3{margin:0 0 9px;font:700 20px 'Playfair Display',Georgia,serif;color:#4b1378}
+.panel p{margin:0;color:#68458a;font-size:14px;line-height:1.6}
+.tip-icon{float:left;margin:0 13px 5px 0;font-size:31px}
+.tip-link{display:inline-block;margin-top:13px;color:#6c1ca4;font-size:13px;font-weight:800;text-decoration:none}
+.status-list{display:grid;gap:10px;margin-top:13px}
+.status-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:13px;background:#f5edfc;color:#4b1378;font-size:13px;font-weight:700}
+.status-row span{font-size:19px}
+footer{text-align:center;color:#d8c2eb;font-size:12px;padding:20px 10px 30px}
+a:focus-visible{outline:3px solid #f6d995;outline-offset:3px}
+@media(max-width:760px){main{padding:10px 13px 28px}.hero{padding:22px 18px}.hero:after{font-size:17px;right:13px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:137px;padding:14px}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom-grid{grid-template-columns:1fr}.section-head h2{font-size:21px}}
+@media(max-width:380px){.tiles{grid-template-columns:1fr}.tile{min-height:112px}.hero h1{font-size:27px}.hero-actions .primary{width:100%}}
 </style>
 </head>
 <body>
 <main>
-  <section class="boas-vindas">
-    <div class="boas-texto">
-      <p class="eyebrow">Seu espaço de produtividade</p>
-      <h1>Olá, <span id="nome-usuario">afiliada</span>! 💜</h1>
-      <p>Seu trabalho mais organizado começa aqui. Encontre oportunidades, prepare suas divulgações e acompanhe seus resultados em um só lugar.</p>
-      <a class="comecar" href="hoje.html">▶&nbsp; Começar meu dia</a>
+  <section class="hero">
+    <div class="kicker">Seu espaço de produtividade</div>
+    <h1>Olá! Vamos fazer seu dia render? 💜</h1>
+    <p>Organize suas tarefas, encontre boas ofertas e mantenha sua rotina de divulgação em movimento. Tudo em um só lugar, no seu ritmo.</p>
+    <div class="hero-actions">
+      <a class="primary" href="hoje.html">✓ &nbsp; Começar meu dia <span aria-hidden="true">›</span></a>
+      <a class="secondary" href="perfil.html">Personalizar meu perfil ↗</a>
     </div>
-    <img class="relogio-hero" src="ampulheta.png" alt="Ampulheta, símbolo do Poupador de Tempo">
+    <div class="date-chip">🗓️ <span id="data-atual">Seu painel de hoje</span></div>
   </section>
 
-  <div class="secao-topo"><div><h2>Atalhos principais</h2><p>Acesse rapidamente o que você precisa para vender e se organizar.</p></div></div>
-  <section class="grade" aria-label="Atalhos principais">
-    <a class="atalho" href="radar.html"><span class="icone">🛍️</span><strong>Produtos / Ofertas</strong><small>Busque produtos, filtre e prepare suas ofertas.</small></a>
-    <a class="atalho" href="nichos.html"><span class="icone">🎯</span><strong>Nichos</strong><small>Explore ideias e produtos por categoria.</small></a>
-    <a class="atalho" href="cupons.html"><span class="icone">🎟️</span><strong>Cupons</strong><small>Consulte cupons e oportunidades.</small></a>
-    <a class="atalho" href="canais.html"><span class="icone">📣</span><strong>Canais &amp; Templates</strong><small>Organize seus canais e modelos de mensagem.</small></a>
-    <a class="atalho" href="automacoes.html"><span class="icone">🤖</span><strong>Automações</strong><small>Gerencie sua fila de ofertas para revisar.</small></a>
-    <a class="atalho" href="agendamentos.html"><span class="icone">🗓️</span><strong>Agendamentos</strong><small>Organize o que publicar e quando.</small></a>
-    <a class="atalho" href="relatorios.html"><span class="icone">📊</span><strong>Relatórios</strong><small>Acompanhe cliques, pedidos e comissão.</small></a>
-    <a class="atalho" href="foto.html"><span class="icone">📸</span><strong>Foto do produto</strong><small>Prepare imagens para suas divulgações.</small></a>
+  <div class="section-head"><h2>✨ Acesse suas ferramentas</h2><span>Tudo pronto para usar</span></div>
+  <section class="tiles" aria-label="Ferramentas principais">
+    <a class="tile" href="radar.html"><span class="arrow">›</span><span class="icon">🛍️</span><strong>Produtos / Ofertas</strong><small>Encontre produtos e prepare suas ofertas.</small></a>
+    <a class="tile" href="nichos.html"><span class="arrow">›</span><span class="icon">🎯</span><strong>Nichos</strong><small>Explore categorias e oportunidades.</small></a>
+    <a class="tile" href="cupons.html"><span class="arrow">›</span><span class="icon">🎟️</span><strong>Cupons</strong><small>Consulte cupons e ofertas disponíveis.</small></a>
+    <a class="tile" href="canais.html"><span class="arrow">›</span><span class="icon">📣</span><strong>Canais &amp; Templates</strong><small>Organize seus canais e mensagens.</small></a>
+    <a class="tile" href="automacoes.html"><span class="arrow">›</span><span class="icon">🤖</span><strong>Automações</strong><small>Revise sua fila de ofertas.</small></a>
+    <a class="tile" href="agendamentos.html"><span class="arrow">›</span><span class="icon">🗓️</span><strong>Agendamentos</strong><small>Planeje o que divulgar e quando.</small></a>
+    <a class="tile" href="relatorios.html"><span class="arrow">›</span><span class="icon">📊</span><strong>Relatórios</strong><small>Acompanhe seus resultados.</small></a>
+    <a class="tile" href="foto.html"><span class="arrow">›</span><span class="icon">📸</span><strong>Foto do produto</strong><small>Prepare imagens para compartilhar.</small></a>
+    <a class="tile" href="conta.html"><span class="arrow">›</span><span class="icon">👤</span><strong>Minha conta</strong><small>Veja seus dados e conexão.</small></a>
   </section>
 
-  <div class="secao-topo"><div><h2>Seu acompanhamento</h2><p>Informações para manter sua rotina em dia.</p></div></div>
-  <section class="painel-inferior">
-    <div class="bloco">
-      <h3>Resumo da Shopee</h3><p class="sub">Dados das últimas 24 horas</p>
-      <div class="metricas">
-        <div class="metrica"><span>Pedidos</span><strong id="pedidos">—</strong></div>
-        <div class="metrica"><span>Itens</span><strong id="itens">—</strong></div>
-        <div class="metrica"><span>Comissão</span><strong id="comissao">—</strong></div>
+  <div class="section-head"><h2>⚡ Atalhos rápidos</h2><span>Um toque para continuar</span></div>
+  <section class="quick" aria-label="Atalhos rápidos">
+    <a href="hoje.html"><b>✅</b> Meu dia</a>
+    <a href="radar.html"><b>🔎</b> Buscar ofertas</a>
+    <a href="relatorios.html"><b>📈</b> Meus resultados</a>
+    <a href="plano.html"><b>💎</b> Meu plano</a>
+  </section>
+
+  <section class="bottom-grid">
+    <article class="panel">
+      <span class="tip-icon">💡</span>
+      <h3>Um passo de cada vez</h3>
+      <p>Comece pelo seu planejamento diário, escolha uma tarefa e avance com consistência. Pequenas ações feitas todos os dias ajudam a manter sua rotina organizada.</p>
+      <a class="tip-link" href="hoje.html">Abrir meu planejamento →</a>
+    </article>
+    <article class="panel">
+      <h3>Seu espaço, suas escolhas 💜</h3>
+      <p>Deixe a ferramenta com a sua identidade e mantenha seus acessos sempre à mão.</p>
+      <div class="status-list">
+        <a class="status-row" href="perfil.html"><span>🦄</span> Personalizar avatar</a>
+        <a class="status-row" href="configuracoes.html"><span>⚙️</span> Configurações</a>
+        <a class="status-row" href="conta.html"><span>👤</span> Minha conta</a>
       </div>
-      <p class="status" id="status-relatorio">O resumo será carregado ao abrir o painel.</p>
-    </div>
-    <div class="bloco">
-      <div class="notificacoes"><div><h3>Fila de divulgação</h3><p class="sub" style="margin:4px 0 0">Produtos salvos para preparar</p></div><span class="icone">📦</span></div>
-      <div class="metrica"><span>Total na fila</span><strong id="total-fila">0</strong></div>
-      <p class="atividade" id="atividade">Carregando sua atividade...</p>
-    </div>
-  </section>
-
-  <section class="bloco" style="margin-top:14px">
-    <div class="notificacoes"><div><h3>Central de avisos</h3><p class="sub" style="margin:4px 0 0">Mensagens úteis sobre sua rotina</p></div><button id="notificacoes" type="button">Ver avisos</button></div>
-    <div class="painel-notificacoes" id="painel-notificacoes" hidden>💜 Mantenha sua rotina leve: escolha uma tarefa, conclua e depois siga para a próxima.</div>
-  </section>
-
-  <div class="dica"><span class="dica-icone">💡</span><div><b>Dica de produtividade</b><br>Comece pelo que é mais importante hoje. Um passo de cada vez já coloca seu trabalho em movimento.</div></div>
-  <div class="secao-topo"><div><h2>Minha conta</h2><p>Acesse seus dados e preferências.</p></div></div>
-  <section class="grade">
-    <a class="atalho" href="conta.html"><span class="icone">👤</span><strong>Conta</strong><small>Veja sua conexão e assinatura.</small></a>
-    <a class="atalho" href="plano.html"><span class="icone">💎</span><strong>Meu plano</strong><small>Consulte seu plano atual.</small></a>
-    <a class="atalho" href="configuracoes.html"><span class="icone">⚙️</span><strong>Configurações</strong><small>Gerencie suas preferências.</small></a>
-    <a class="atalho" href="perfil.html"><span class="icone">✨</span><strong>Meu perfil</strong><small>Personalize seu avatar.</small></a>
+    </article>
   </section>
 </main>
-<footer>Poupador de Tempo · Encontre. Compartilhe. Ganhe. 💜</footer>
-<script src="js/painel.js"></script>
+<footer>POUPADOR DE TEMPO · Encontre. Compartilhe. Ganhe. 💜</footer>
 <script src="js/menu.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('data-atual');
+  if(el){var d=new Date();el.textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});}
+})();
+</script>
 </body>
 </html>
