@@ -3,113 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#180B2B">
+<meta name="theme-color" content="#1d0536">
 <title>Painel — Poupador de Tempo do Afiliado Shô</title>
 <link rel="icon" href="ampulheta.png">
 <link rel="apple-touch-icon" href="ampulheta.png">
 <style>
-:root{--fundo:#180B2B;--profundo:#291344;--menu:#492477;--destaque:#7545B5;--dourado:#e5bd62;--texto:#fff;--card:#F7F4FC;--tinta:#2b1745;--suave:#75658a;--linha:#e8def3}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 75% 0%,#392052 0,#211033 42%,var(--fundo) 100%);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-body.tema-ferramenta .topo-ampulheta{width:58px;height:58px;flex:0 0 58px;color:transparent;background:url("ampulheta.png") center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
-body.tema-ferramenta .topo-sino{position:relative}
-body.tema-ferramenta .topo-sino:after{content:"3";position:absolute;top:-7px;right:-10px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#e0245e;color:#fff;font-size:11px;font-weight:800;border:2px solid #2a0a52}
-main{width:min(1100px,100%);margin:0 auto;padding:20px clamp(14px,3vw,30px) 34px}
-.icone3d{display:block;width:80px;height:80px;border-radius:18px;background-color:#fff;background-image:url("assets/painel/elementos-3d.png");background-repeat:no-repeat;background-size:324px 346px;box-shadow:inset 0 0 0 1px var(--linha),0 6px 14px rgba(43,23,69,.14)}
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,#7b2cbf 0,#3b0a63 45%,#1d0536 100%);min-height:100vh}
+h1,h2,h3,.logo-nome{font-family:"Playfair Display",Georgia,serif}
+main{width:min(1060px,100%);margin:0 auto;padding:14px 16px 34px}
+.linha-dourada{height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#f5d98c,transparent);box-shadow:0 0 10px rgba(243,213,142,.5)}
+.logo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:11px;text-align:center}
+.logo img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.logo-nome{font-size:17px;font-weight:700}.logo-nome em{color:#f0c65d;font-style:normal}
+.estrelas{color:#f6d995;font-size:12px;letter-spacing:2px;text-shadow:0 0 10px #ffd98a}
+.slogan{text-align:center;font-size:11.5px;color:#ead7ff;margin-top:3px}
+.topo-acoes{display:flex;justify-content:flex-end;gap:9px;margin-top:-34px}
+.topo-acoes a{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(245,217,140,.6);background:rgba(41,19,68,.75);color:#fff;text-decoration:none;font-size:18px}
+.sino:after{content:"3";position:absolute;top:-5px;right:-5px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#e0245e;border:2px solid #2a0a52;font-size:10px;font-weight:800}
+.perfil{margin-top:22px;text-align:center;padding:20px 16px;border:1px solid rgba(245,217,140,.55);border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.15),rgba(255,255,255,.04));box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.foto-perfil{width:118px;height:118px;object-fit:cover;border-radius:50%;border:3px solid #e5bd62;box-shadow:0 0 0 4px rgba(123,44,191,.65),0 12px 24px rgba(0,0,0,.4)}
+.perfil h1{margin:13px 0 4px;font-size:29px}.perfil h1 em{color:#f0c65d;font-style:normal}
+.perfil p{margin:0;color:#f1e5ff;font-size:13px}
+.avatares{display:flex;gap:10px;overflow-x:auto;padding:15px 4px 6px;scrollbar-width:none}
+.avatares::-webkit-scrollbar{display:none}
+.avatar-opcao{flex:0 0 auto;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:none;cursor:pointer;overflow:hidden}
+.avatar-opcao img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-opcao.selecionado{border:3px solid #e5bd62;box-shadow:0 0 0 3px rgba(123,44,191,.7)}
+#mensagem-avatar{min-height:17px;margin-top:7px;color:#ffe4a3;font-size:12px}
+.comecar{display:inline-block;margin-top:9px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#f5d98c,#d8a63f);color:#3b0a63;font-weight:800;text-decoration:none;box-shadow:0 9px 20px rgba(0,0,0,.3)}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid rgba(225,205,246,.35);background:rgba(41,19,68,.72);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.menu a.ativo{background:linear-gradient(90deg,#7620c8,#4b087d);border-color:#e5bd62}
+.icone3d{display:block;width:72px;height:72px;border-radius:16px;background-color:#fff;background-image:url("assets/painel/elementos-3d.png");background-repeat:no-repeat;background-size:324px 346px}
 .i-sacola{background-position:calc(50% - 39px) calc(50% - 44px)}.i-caixa{background-position:calc(50% - 124px) calc(50% - 44px)}.i-moedas{background-position:calc(50% - 204px) calc(50% - 44px)}.i-prancheta{background-position:calc(50% - 286px) calc(50% - 44px)}
 .i-calendario{background-position:calc(50% - 41px) calc(50% - 135px)}.i-alvo{background-position:calc(50% - 204px) calc(50% - 135px)}.i-megafone{background-position:calc(50% - 286px) calc(50% - 135px)}
 .i-camera{background-position:calc(50% - 47px) calc(50% - 223px)}.i-cupom{background-position:calc(50% - 150px) calc(50% - 223px)}.i-presente{background-position:calc(50% - 254px) calc(50% - 223px)}
-.i-lirio{background-position:calc(50% - 39px) calc(50% - 308px)}.i-diamante{background-position:calc(50% - 121px) calc(50% - 308px)}.i-coroa{background-position:calc(50% - 204px) calc(50% - 308px)}.i-unicornio{background-position:calc(50% - 286px) calc(50% - 308px)}
-.apresentacao{position:relative;overflow:hidden;padding:26px clamp(18px,3vw,32px);border:1px solid rgba(229,189,98,.45);border-radius:26px;background:radial-gradient(circle at 95% 0%,rgba(142,91,190,.4),transparent 34%),linear-gradient(120deg,#392052,#291344 62%,#492477);box-shadow:0 18px 40px rgba(0,0,0,.28)}
-.apresentacao:after{content:"✧ ✦ ✧";position:absolute;top:14px;right:20px;color:#f6d995;letter-spacing:6px;text-shadow:0 0 12px #ffd98a}
-.selo{color:#f0dca8;font-size:11px;font-weight:800;letter-spacing:1.8px}
-.apresentacao h1{margin:10px 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.6vw,38px);line-height:1.15}
-.apresentacao h1 em{color:var(--dourado);font-style:normal}
-.apresentacao>p{max-width:720px;margin:0 0 18px;color:#e5d9f0;font-size:14.5px;line-height:1.6}
-.pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.pilar{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid rgba(225,205,246,.25);border-radius:17px;background:rgba(117,69,181,.22);color:#fff;text-decoration:none;transition:transform .2s,filter .2s}
-.pilar:hover,.atalho:hover{transform:translateY(-3px);filter:brightness(1.05)}
-.pilar .icone3d{width:58px;height:58px;flex:0 0 58px;border-radius:14px}
-.pilar b,.pilar span{display:block}.pilar b{font-size:13.5px}.pilar span{margin-top:3px;color:#d9c9e8;font-size:11.5px;line-height:1.35}
-.boas-vindas{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:18px;margin-top:16px;padding:26px clamp(18px,3vw,32px);border:1px solid rgba(213,188,240,.25);border-radius:26px;background:linear-gradient(115deg,#392052,#291344 58%,#492477);box-shadow:0 16px 36px rgba(0,0,0,.22)}
-.eyebrow{margin:0 0 8px;color:#d7b9f5;font-size:11.5px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
-.boas-vindas h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(25px,3.4vw,35px);line-height:1.15}
-.boas-vindas p{margin:9px 0 18px;color:#e2d7ee;font-size:14.5px;line-height:1.55;max-width:560px}
-.comecar{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:14px;background:linear-gradient(135deg,#9469c9,#7545B5);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 9px 22px rgba(10,4,18,.3)}
-.relogio-hero{width:140px;height:140px;object-fit:contain;justify-self:center;filter:drop-shadow(0 15px 17px rgba(0,0,0,.4))}
-.secao-topo{margin:27px 2px 13px}.secao-topo h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:21px}.secao-topo p{margin:4px 0 0;color:#c8b8d9;font-size:13px}
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.atalho{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid var(--linha);border-radius:20px;background:linear-gradient(160deg,#fff,var(--card));color:var(--tinta);text-decoration:none;box-shadow:0 8px 22px rgba(9,3,17,.16);transition:transform .2s,filter .2s}
-.atalho strong{margin-top:12px;font-size:15px}.atalho small{margin-top:5px;color:var(--suave);font-size:12px;line-height:1.4}
-.painel-inferior{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
-.bloco{padding:20px;border:1px solid rgba(226,208,245,.22);border-radius:21px;background:rgba(41,19,68,.82);box-shadow:0 12px 30px rgba(0,0,0,.16)}
-.bloco h3{margin:0 0 5px;font-size:16px}.sub{margin:0 0 15px;color:#cbbbdc;font-size:12px}
-.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.metrica{padding:13px;border:1px solid rgba(224,205,244,.16);border-radius:15px;background:rgba(117,69,181,.2)}
-.metrica span{display:block;color:#d2c3e1;font-size:11px}.metrica strong{display:block;margin-top:5px;font-size:21px}
-.status{margin:13px 0 0;color:#d3c5e1;font-size:12px;line-height:1.45}
-.atividade{min-height:64px;color:#e4d9ef;font-size:13px;line-height:1.5}
-.atividade .item{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.atividade .item:last-child{border:0}.atividade .item strong{display:block;color:#fff}
-.cabecalho-bloco{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.cabecalho-bloco .icone3d{width:56px;height:56px;flex:0 0 56px;border-radius:14px}
-.cabecalho-bloco button{border:1px solid rgba(229,189,98,.6);border-radius:999px;padding:9px 15px;background:#492477;color:#fff;font-weight:700;cursor:pointer}
-.painel-notificacoes{margin-top:10px;padding:13px;border-radius:13px;background:rgba(117,69,181,.22);color:#e8def2;font-size:12.5px;line-height:1.55}
-.painel-notificacoes[hidden]{display:none}
-.plano{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;margin-top:16px;padding:23px clamp(18px,3vw,30px);border:2px solid var(--dourado);border-radius:24px;background:radial-gradient(circle at 90% 40%,rgba(166,75,213,.55),transparent 32%),linear-gradient(125deg,#321064,#5920a0,#7736bd);box-shadow:0 14px 32px rgba(0,0,0,.25)}
-.plano-texto{flex:1;min-width:0}
-.etiqueta{display:inline-block;padding:7px 15px;border-radius:999px;background:linear-gradient(#fff0b1,#d4af37);color:#4b2600;font-size:11px;font-weight:900;letter-spacing:1.4px}
-.plano h3{margin:12px 0 7px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,2.8vw,29px)}
-.plano p{margin:0 0 15px;color:#ede9fe;font-size:13.5px;line-height:1.55}
-.botao-plano{display:inline-block;padding:11px 19px;border:2px solid var(--dourado);border-radius:999px;background:rgba(48,0,68,.45);color:#ffe4a3;text-decoration:none;font-weight:800}
-.plano-imagens{display:flex;align-items:flex-end;gap:10px}
-.plano-imagens .icone3d{width:104px;height:104px;border-radius:22px}
-.plano-imagens .i-coroa{width:76px;height:76px;margin-bottom:26px}
-.dica{display:flex;align-items:center;gap:14px;margin-top:16px;padding:15px 17px;border:1px solid rgba(219,194,244,.22);border-radius:18px;background:linear-gradient(100deg,rgba(117,69,181,.28),rgba(41,19,68,.85));color:#eee5f6;font-size:13px;line-height:1.5}
-.dica .icone3d{width:58px;height:58px;flex:0 0 58px;border-radius:14px}.dica b{color:#fff}
-footer{padding:8px 16px 28px;text-align:center;color:#bba9ce;font-size:12px}
-@media(max-width:900px){.pilares,.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.boas-vindas{grid-template-columns:minmax(0,1fr) 118px}.relogio-hero{width:112px;height:112px}}
-@media(max-width:680px){main{padding-top:14px}.apresentacao:after{display:none}.pilar{padding:10px}.pilar .icone3d{width:48px;height:48px;flex-basis:48px}.boas-vindas{grid-template-columns:1fr;padding:22px 20px}.relogio-hero{position:absolute;right:6px;bottom:4px;width:86px;height:86px;opacity:.75}.boas-vindas p{max-width:76%}.grade{gap:10px}.atalho{padding:13px}.atalho .icone3d{width:66px;height:66px}.painel-inferior{grid-template-columns:1fr}.metricas{gap:7px}.metrica{padding:11px 9px}.metrica strong{font-size:17px}.plano-imagens .icone3d{width:78px;height:78px}.plano-imagens .i-coroa{display:none}body.tema-ferramenta .topo-ampulheta{width:44px;height:44px;flex-basis:44px}}
+.i-lirio{background-position:calc(50% - 39px) calc(50% - 308px)}.i-diamante{background-position:calc(50% - 121px) calc(50% - 308px)}.i-coroa{background-position:calc(50% - 204px) calc(50% - 308px)}
+.destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.destaque{background:linear-gradient(160deg,#fff,#f7f4fc);color:#2b1745;border-radius:20px;padding:16px 10px;text-align:center;text-decoration:none;box-shadow:0 12px 24px rgba(0,0,0,.3);transition:transform .2s}
+.destaque:hover,.atalho:hover{transform:translateY(-3px)}
+.destaque .icone3d{margin:0 auto}.destaque b{display:block;margin-top:10px;font-size:15px}.destaque span{display:block;margin-top:4px;color:#75658a;font-size:12px}
+.secao{margin:28px 2px 13px}.secao h2{margin:0;font-size:22px}.secao p{margin:4px 0 0;color:#d9c9e8;font-size:13px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.atalho{display:flex;flex-direction:column;align-items:flex-start;padding:15px;border-radius:19px;background:linear-gradient(160deg,#fff,#f7f4fc);color:#2b1745;text-decoration:none;box-shadow:0 9px 20px rgba(0,0,0,.25);transition:transform .2s}
+.atalho .icone3d{width:62px;height:62px}.atalho b{margin-top:11px;font-size:14.5px}.atalho span{margin-top:4px;color:#75658a;font-size:12px;line-height:1.4}
+.duas{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}
+.bloco{padding:19px;border:1px solid rgba(226,208,245,.25);border-radius:21px;background:rgba(41,19,68,.84);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.bloco h3{margin:0 0 5px;font-size:17px}.sub{margin:0 0 14px;color:#cbbbdc;font-size:12px}
+.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.metrica{padding:12px;border:1px solid rgba(224,205,244,.18);border-radius:15px;background:rgba(117,69,181,.22)}
+.metrica span{display:block;color:#d2c3e1;font-size:11px}.metrica strong{display:block;margin-top:5px;font-size:20px}
+.status,.atividade{color:#e4d9ef;font-size:12.5px;line-height:1.5}.atividade .item{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}.atividade .item strong{display:block;color:#fff}
+.cabecalho{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.cabecalho .icone3d{width:54px;height:54px;flex:0 0 54px}
+.cabecalho button{padding:9px 15px;border-radius:999px;border:1px solid rgba(229,189,98,.65);background:#492477;color:#fff;font-weight:700;cursor:pointer}
+.avisos{margin-top:10px;padding:13px;border-radius:13px;background:rgba(117,69,181,.25);color:#e8def2;font-size:12.5px;line-height:1.55}.avisos[hidden]{display:none}
+.plano{display:flex;align-items:center;gap:16px;margin-top:15px;padding:21px;border:2px solid #e5bd62;border-radius:23px;background:radial-gradient(circle at 90% 40%,rgba(166,75,213,.55),transparent 32%),linear-gradient(125deg,#321064,#5920a0,#7736bd);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.plano-texto{flex:1;min-width:0}.etiqueta{display:inline-block;padding:6px 14px;border-radius:999px;background:linear-gradient(#fff0b1,#d4af37);color:#4b2600;font-size:10.5px;font-weight:900;letter-spacing:1.4px}
+.plano h3{margin:11px 0 6px;font-size:26px}.plano p{margin:0 0 14px;color:#ede9fe;font-size:13px;line-height:1.5}
+.botao-plano{display:inline-block;padding:10px 18px;border:2px solid #e5bd62;border-radius:999px;background:rgba(48,0,68,.45);color:#ffe4a3;text-decoration:none;font-weight:800}
+.plano .icone3d{width:96px;height:96px;flex:0 0 96px;border-radius:20px}
+.dica{display:flex;align-items:center;gap:13px;margin-top:15px;padding:14px 16px;border:1px solid rgba(219,194,244,.25);border-radius:18px;background:linear-gradient(100deg,rgba(117,69,181,.3),rgba(41,19,68,.88));font-size:13px;line-height:1.5}
+.dica .icone3d{width:56px;height:56px;flex:0 0 56px}
+footer{text-align:center;color:#c8b8d9;font-size:12px;padding:4px 16px 28px}
+@media(max-width:760px){.grade{grid-template-columns:repeat(2,1fr)}.duas{grid-template-columns:1fr}.destaque b{font-size:13.5px}.destaque .icone3d{width:60px;height:60px}.topo-acoes{margin-top:8px}.perfil{margin-top:14px}.plano .icone3d{width:76px;height:76px;flex-basis:76px}.metricas{gap:7px}.metrica strong{font-size:16px}}
 </style>
 </head>
 <body>
 <main>
-  <section class="apresentacao
-  <section class="apresentacao" aria-label="Conheça o Poupador de Tempo do Afiliado Shô">
-    <div class="selo">SUA CENTRAL DE APOIO AO AFILIADO SHÔ</div>
-    <h1>Mais facilidade para vender.<br>Mais <em>tempo</em> para você. 💜</h1>
-    <p>Encontre as melhores ofertas, crie imagens bonitas para seus produtos e monte conteúdos para suas divulgações, tudo em um só lugar, sem complicação.</p>
-    <div class="pilares">
-      <a class="pilar" href="radar.html"><span class="icone3d i-sacola"></span><span><b>Encontre ofertas</b><span>Produtos e oportunidades com rapidez.</span></span></a>
-      <a class="pilar" href="foto.html"><span class="icone3d i-camera"></span><span><b>Crie imagens</b><span>Prepare a foto do produto para divulgar.</span></span></a>
-      <a class="pilar" href="canais.html"><span class="icone3d i-megafone"></span><span><b>Crie conteúdo</b><span>Modelos e ideias para suas publicações.</span></span></a>
-      <a class="pilar" href="hoje.html"><span class="icone3d i-calendario"></span><span><b>Poupe tempo</b><span>Organize seu dia um passo de cada vez.</span></span></a>
-    </div>
+  <div class="linha-dourada"></div>
+  <div class="logo">
+    <img src="ampulheta.png" alt="Ampulheta dourada">
+    <span class="logo-nome">Poupador de Tempo <em>do Afiliado Shô</em></span>
+    <span class="estrelas">✧ ✦ ✧</span>
+  </div>
+  <div class="slogan">Encontre. Compartilhe. Ganhe.</div>
+  <div class="topo-acoes">
+    <a class="sino" href="#avisos" aria-label="Avisos">🔔</a>
+    <a href="configuracoes.html" aria-label="Configurações">⚙️</a>
+  </div>
+
+  <section class="perfil" aria-label="Meu perfil">
+    <img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil">
+    <h1>Olá, <em id="nome-usuario">Morenashô</em>!</h1>
+    <p>Meu Perfil · Personalize seu avatar</p>
+    <div class="avatares" id="avatares" aria-label="Escolher avatar"></div>
+    <div id="mensagem-avatar"></div>
+    <a class="comecar" href="hoje.html">Começar meu dia</a>
   </section>
 
-  <section class="boas-vindas">
-    <div>
-      <p class="eyebrow">Seja bem-vinda 💜</p>
-      <h2>Olá, <span id="nome-usuario">Morenashô</span>!</h2>
-      <p>Vamos organizar suas divulgações? Encontre oportunidades, prepare suas ofertas e acompanhe seus resultados aqui no seu Painel.</p>
-      <a class="comecar" href="hoje.html">▶&nbsp; Começar meu dia</a>
-    </div>
-    <img class="relogio-hero" src="ampulheta.png" alt="Ampulheta dourada, símbolo do Poupador de Tempo">
+  <nav class="menu" aria-label="Menu principal">
+    <a class="ativo" href="painel.html">🏠 Painel</a>
+    <a href="hoje.html">✅ Meu dia</a>
+    <a href="canais.html">📣 Canais &amp; Templates</a>
+    <a href="radar.html">🛍️ Produtos / Ofertas</a>
+    <a href="nichos.html">🎯 Nichos</a>
+    <a href="automacoes.html">🤖 Automações</a>
+    <a href="foto.html">📸 Foto do produto</a>
+    <a href="agendamentos.html">🗓️ Agendamentos</a>
+    <a href="relatorios.html">📊 Relatórios</a>
+    <a href="cupons.html">🎟️ Cupons</a>
+    <a href="plano.html">💎 Seu plano</a>
+    <a href="conta.html">👤 Conta</a>
+    <a href="configuracoes.html">⚙️ Configurações</a>
+    <a href="entrar.html">Sair</a>
+  </nav>
+
+  <section class="destaques" aria-label="O que você quer fazer hoje">
+    <a class="destaque" href="radar.html"><span class="icone3d i-sacola"></span><b>Melhores ofertas</b><span>Achar produtos para divulgar</span></a>
+    <a class="destaque" href="foto.html"><span class="icone3d i-camera"></span><b>Criar imagens</b><span>Preparar a foto do produto</span></a>
+    <a class="destaque" href="canais.html"><span class="icone3d i-megafone"></span><b>Criar conteúdo</b><span>Legendas, posts e modelos</span></a>
   </section>
 
-  <div class="secao-topo"><h2>Atalhos principais</h2><p>Acesse rapidinho o que você precisa para vender e se organizar.</p></div>
+  <div class="secao"><h2>Atalhos principais</h2><p>Acesse rapidinho o que você precisa para vender e se organizar.</p></div>
   <section class="grade" aria-label="Atalhos principais">
-    <a class="atalho" href="radar.html"><span class="icone3d i-sacola"></span><strong>Produtos / Ofertas</strong><small>Busque produtos, filtre e prepare suas ofertas.</small></a>
-    <a class="atalho" href="nichos.html"><span class="icone3d i-alvo"></span><strong>Nichos</strong><small>Explore ideias e produtos por categoria.</small></a>
-    <a class="atalho" href="cupons.html"><span class="icone3d i-cupom"></span><strong>Cupons</strong><small>Consulte cupons e oportunidades.</small></a>
-    <a class="atalho" href="canais.html"><span class="icone3d i-megafone"></span><strong>Canais &amp; Templates</strong><small>Organize seus canais e modelos de mensagem.</small></a>
-    <a class="atalho" href="automacoes.html"><span class="icone3d i-prancheta"></span><strong>Automações</strong><small>Gerencie sua fila de ofertas para revisar.</small></a>
-    <a class="atalho" href="agendamentos.html"><span class="icone3d i-calendario"></span><strong>Agendamentos</strong><small>Organize o que publicar e quando.</small></a>
-    <a class="atalho" href="relatorios.html"><span class="icone3d i-moedas"></span><strong>Relatórios</strong><small>Acompanhe cliques, pedidos e comissão.</small></a>
-    <a class="atalho" href="foto.html"><span class="icone3d i-camera"></span><strong>Foto do produto</strong><small>Crie imagens para suas divulgações.</small></a>
+    <a class="atalho" href="radar.html"><span class="icone3d i-sacola"></span><b>Produtos / Ofertas</b><span>Busque produtos e prepare ofertas.</span></a>
+    <a class="atalho" href="nichos.html"><span class="icone3d i-alvo"></span><b>Nichos</b><span>Ideias e produtos por categoria.</span></a>
+    <a class="atalho" href="cupons.html"><span class="icone3d i-cupom"></span><b>Cupons</b><span>Cupons e oportunidades.</span></a>
+    <a class="atalho" href="canais.html"><span class="icone3d i-megafone"></span><b>Canais &amp; Templates</b><span>Canais e modelos de mensagem.</span></a>
+    <a class="atalho" href="automacoes.html"><span class="icone3d i-prancheta"></span><b>Automações</b><span>Sua fila de ofertas para revisar.</span></a>
+    <a class="atalho" href="agendamentos.html"><span class="icone3d i-calendario"></span><b>Agendamentos</b><span>O que publicar e quando.</span></a>
+    <a class="atalho" href="relatorios.html"><span class="icone3d i-moedas"></span><b>Relatórios</b><span>Cliques, pedidos e comissão.</span></a>
+    <a class="atalho" href="foto.html"><span class="icone3d i-camera"></span><b>Foto do produto</b><span>Imagens para suas divulgações.</span></a>
   </section>
 
-  <div class="secao-topo"><h2>Seu acompanhamento</h2><p>Informações para manter sua rotina em dia.</p></div>
-  <section class="painel-inferior">
+  <div class="secao"><h2>Seu acompanhamento</h2><p>Informações para manter sua rotina em dia.</p></div>
+  <section class="duas">
     <div class="bloco">
       <h3>Resumo da Shopee</h3><p class="sub">Dados das últimas 24 horas</p>
       <div class="metricas">
@@ -120,7 +139,7 @@ footer{padding:8px 16px 28px;text-align:center;color:#bba9ce;font-size:12px}
       <p class="status" id="status-relatorio">O resumo será carregado ao abrir o painel.</p>
     </div>
     <div class="bloco">
-      <div class="cabecalho-bloco"><div><h3>Fila de divulgação</h3><p class="sub" style="margin:4px 0 0">Produtos salvos para preparar</p></div><span class="icone3d i-caixa"></span></div>
+      <div class="cabecalho"><div><h3>Fila de divulgação</h3><p class="sub" style="margin:4px 0 0">Produtos salvos para preparar</p></div><span class="icone3d i-caixa"></span></div>
       <div class="metrica"><span>Total na fila</span><strong id="total-fila">0</strong></div>
       <p class="atividade" id="atividade">Carregando sua atividade...</p>
     </div>
@@ -133,25 +152,55 @@ footer{padding:8px 16px 28px;text-align:center;color:#bba9ce;font-size:12px}
       <p>Veja os detalhes do seu plano e tudo o que ele libera para você divulgar com mais tranquilidade.</p>
       <a class="botao-plano" href="plano.html">Ver meu plano</a>
     </div>
-    <div class="plano-imagens"><span class="icone3d i-coroa"></span><span class="icone3d i-diamante"></span></div>
+    <span class="icone3d i-diamante"></span>
   </section>
 
-  <section class="bloco" style="margin-top:16px">
-    <div class="cabecalho-bloco"><div><h3>Central de avisos 🔔</h3><p class="sub" style="margin:4px 0 0">Atualizações da ferramenta e da sua rotina</p></div><button id="notificacoes" type="button">Ver avisos</button></div>
-    <div class="painel-notificacoes" id="painel-notificacoes" hidden>💜 Mantenha sua rotina leve: escolha uma tarefa, conclua e depois siga para a próxima. Um passo de cada vez.</div>
+  <section class="bloco" id="avisos" style="margin-top:15px">
+    <div class="cabecalho"><div><h3>Central de avisos 🔔</h3><p class="sub" style="margin:4px 0 0">Atualizações da ferramenta e da sua rotina</p></div><button id="notificacoes" type="button">Ver avisos</button></div>
+    <div class="avisos" id="painel-notificacoes" hidden>💜 Mantenha sua rotina leve: escolha uma tarefa, conclua e depois siga para a próxima. Um passo de cada vez.</div>
   </section>
 
   <div class="dica"><span class="icone3d i-lirio"></span><div><b>Dica de produtividade</b><br>Comece pelo que é mais importante hoje. Um passo de cada vez já coloca seu trabalho em movimento.</div></div>
 
-  <div class="secao-topo"><h2>Minha conta</h2><p>Acesse seus dados e preferências.</p></div>
+  <div class="secao"><h2>Minha conta</h2><p>Acesse seus dados e preferências.</p></div>
   <section class="grade">
-    <a class="atalho" href="perfil.html"><span class="icone3d i-unicornio"></span><strong>Meu Perfil</strong><small>Personalize seu avatar.</small></a>
-    <a class="atalho" href="conta.html"><span class="icone3d i-presente"></span><strong>Conta</strong><small>Veja sua conexão e assinatura.</small></a>
-    <a class="atalho" href="configuracoes.html"><span class="icone3d i-prancheta"></span><strong>Configurações</strong><small>Gerencie suas preferências.</small></a>
+    <a class="atalho" href="perfil.html"><span class="icone3d i-coroa"></span><b>Meu Perfil</b><span>Personalize seu avatar.</span></a>
+    <a class="atalho" href="conta.html"><span class="icone3d i-presente"></span><b>Conta</b><span>Sua conexão e assinatura.</span></a>
+    <a class="atalho" href="configuracoes.html"><span class="icone3d i-prancheta"></span><b>Configurações</b><span>Gerencie suas preferências.</span></a>
   </section>
 </main>
-<footer>Poupador de Tempo do Afiliado Shô · Encontre. Compartilhe. Ganhe. 💜</footer>
+<footer>Poupador de Tempo do Afiliado Shô · Encontre. Compartilhe. Ganhe. 💜<br>Um passo de cada vez 💜</footer>
+<script>
+(function(){
+  var avatares=[["unicornio","Unicórnio"],["rosa-roxa","Rosa roxa"],["lirio","Lírio"],["borboleta-roxa","Borboleta roxa"],["coroa-real","Coroa real"],["diamante","Diamante"],["coracao-dourado","Coração dourado"],["buque-flores","Buquê de flores"],["flor-de-lotus","Flor de lótus"],["borboleta-dourada","Borboleta dourada"],["rosa-dourada","Rosa dourada"],["orquideas","Orquídeas"],["coroa-joias","Coroa com joias"],["coracao-cristal","Coração de cristal"],["laco-roxo","Laço roxo"]];
+  var foto=document.getElementById("foto-perfil");
+  var grade=document.getElementById("avatares");
+  var mensagem=document.getElementById("mensagem-avatar");
+  var salvo=localStorage.getItem("avatarUsuarioId")||"unicornio";
+  function caminho(id){return "assets/avatares/"+id+".jpg";}
+  function mostrar(id){
+    foto.src=caminho(id);
+    grade.querySelectorAll(".avatar-opcao").forEach(function(botao){
+      botao.classList.toggle("selecionado",botao.dataset.id===id);
+    });
+  }
+  avatares.forEach(function(item){
+    var botao=document.createElement("button");
+    botao.type="button";botao.className="avatar-opcao";botao.dataset.id=item[0];
+    botao.setAttribute("aria-label",item[1]);
+    var img=document.createElement("img");img.src=caminho(item[0]);img.alt=item[1];img.loading="lazy";
+    botao.appendChild(img);
+    botao.addEventListener("click",function(){
+      localStorage.setItem("avatarUsuarioId",item[0]);
+      localStorage.setItem("avatarUsuarioImagem",caminho(item[0]));
+      mostrar(item[0]);
+      mensagem.textContent="✓ Avatar "+item[1]+" salvo!";
+    });
+    grade.appendChild(botao);
+  });
+  mostrar(avatares.some(function(i){return i[0]===salvo;})?salvo:"unicornio");
+})();
+</script>
 <script src="js/painel.js"></script>
-<script src="js/menu.js"></script>
 </body>
 </html>
