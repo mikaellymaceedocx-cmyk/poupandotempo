@@ -60,18 +60,23 @@ a:focus-visible{outline:3px solid #f6d995;outline-offset:3px}
 .intro-item .ico{display:block;font-size:23px;margin-bottom:7px}
 .intro-item strong{display:block;font-size:14px;margin-bottom:4px}
 .intro-item small{display:block;color:#eadcf6;font-size:11px;line-height:1.4}
-.profile-strip{display:flex;align-items:center;gap:14px;margin:0 0 23px;padding:13px 17px;border:1px solid #d8a63f;border-radius:20px;background:linear-gradient(120deg,#fffaff,#f0e3ff);color:#35105f;box-shadow:0 7px 18px #09001444}
-.profile-avatar{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:3px solid #d8a63f;border-radius:50%;background:linear-gradient(145deg,#6b20a5,#35105f);font-size:27px;color:white}
-.profile-copy{flex:1;min-width:0}.profile-copy strong{display:block;font-size:16px}.profile-copy small{display:block;color:#74578c;font-size:12px;margin-top:3px}
-.profile-link{padding:10px 14px;border:1px solid #8b55b4;border-radius:999px;color:#5a168c;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.profile-strip{position:relative;display:flex;align-items:center;gap:14px;margin:8px 0 18px;padding:15px 18px;border:1.5px solid #d8a63f;border-radius:20px;background:linear-gradient(120deg,#35105f,#210638);color:#fff;text-decoration:none;box-shadow:0 7px 18px #09001455;overflow:hidden}
+.profile-avatar{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:3px solid #d8a63f;border-radius:50%;background:linear-gradient(145deg,#8b32c4,#35105f);font-size:27px;color:white;box-shadow:0 0 0 4px #8b55b455}
+.profile-copy{flex:1;min-width:0}.profile-copy strong{display:block;font-size:17px}.profile-copy small{display:block;color:#f0dca8;font-size:13px;margin-top:4px}.profile-ornament{color:#f3d58e;font-size:20px;letter-spacing:4px;text-shadow:0 0 12px #f3d58e88;white-space:nowrap}
 .workspace-title{margin:24px 3px 12px}.workspace-title .eyebrow{color:#f3d58e;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.workspace-title h2{font:700 25px 'Playfair Display',Georgia,serif;margin:5px 0;color:#fff}.workspace-title p{margin:0;color:#e4d1f4;font-size:13px;line-height:1.5}
-@media(max-width:760px){.intro{padding:22px 17px}.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-strip{gap:10px;padding:11px}.profile-avatar{width:50px;height:50px;flex-basis:50px}.profile-link{padding:9px 11px;font-size:11px}.workspace-title h2{font-size:23px}}
+@media(max-width:760px){.intro{padding:22px 17px}.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-strip{gap:10px;padding:11px}.profile-avatar{width:50px;height:50px;flex-basis:50px}.profile-ornament{font-size:17px;letter-spacing:2px}.workspace-title h2{font-size:23px}}
 @media(max-width:380px){.intro-grid{grid-template-columns:1fr 1fr}.intro-item{min-height:105px;padding:11px 9px}.profile-copy small{font-size:11px}}
 </style>
 
 </head>
 <body>
 <main>
+  <a class="profile-strip" href="perfil.html" aria-label="Meu Perfil — personalize seu avatar">
+    <span class="profile-avatar">👤</span>
+    <span class="profile-copy"><strong>Meu Perfil</strong><small>Personalize seu avatar</small></span>
+    <span class="profile-ornament" aria-hidden="true">✧ ✦ ✧</span>
+  </a>
+
   <section class="intro" aria-label="Conheça o Poupador de Tempo">
     <div class="eyebrow">Sua central de apoio ao afiliado</div>
     <h1>Mais facilidade para divulgar. Mais tempo para você. 💜</h1>
@@ -83,12 +88,6 @@ a:focus-visible{outline:3px solid #f6d995;outline-offset:3px}
       <div class="intro-item"><span class="ico">⏳</span><strong>Poupe tempo</strong><small>Organize tarefas e facilite seu dia a dia.</small></div>
     </div>
   </section>
-
-  <a class="profile-strip" href="perfil.html" aria-label="Abrir meu perfil">
-    <span class="profile-avatar">👤</span>
-    <span class="profile-copy"><strong>Meu Perfil</strong><small>Personalize seu avatar e deixe seu espaço com a sua identidade.</small></span>
-    <span class="profile-link">Personalizar ↗</span>
-  </a>
 
   <div class="workspace-title"><div class="eyebrow">Agora é com você</div><h2>Seu Espaço de Produtividade</h2><p>Suas ferramentas para planejar, encontrar, criar e divulgar em um só lugar.</p></div>
   <section class="hero">
@@ -134,7 +133,6 @@ a:focus-visible{outline:3px solid #f6d995;outline-offset:3px}
       <h3>Seu espaço, suas escolhas 💜</h3>
       <p>Deixe a ferramenta com a sua identidade e mantenha seus acessos sempre à mão.</p>
       <div class="status-list">
-        <a class="status-row" href="perfil.html"><span>🦄</span> Personalizar avatar</a>
         <a class="status-row" href="configuracoes.html"><span>⚙️</span> Configurações</a>
         <a class="status-row" href="conta.html"><span>👤</span> Minha conta</a>
       </div>
