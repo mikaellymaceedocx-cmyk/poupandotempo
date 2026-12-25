@@ -1,49 +1,76 @@
-
-<!-- CABEÇALHO ORIGINAL -->
-<header class="topo-ferramenta">
-
-  <!-- 1. Linha dourada primeiro -->
-  <div class="topo-linha-dourada"></div>
-
-  <!-- 2. Logo abaixo da linha -->
-  <div class="topo-cabecalho-conteudo">
-
-    <div class="topo-marca">
-      <span class="topo-ampulheta">⏳</span>
-      <span class="topo-ornamento">✧ ✦ ✧</span>
-
-      <div>
-        <strong>
-          Poupador de Tempo<br>
-          <em>do Afiliado</em>
-        </strong>
-        <span>Encontre. Compartilhe. Ganhe.</span>
-      </div>
-    </div>
-
-    <!-- 3. Identificação verdadeira do afiliado -->
-    <div class="topo-acoes">
-      <a class="topo-identidade" href="perfil.html">
-        <img
-          class="topo-avatar"
-          src="AVATAR_ORIGINAL"
-          alt="Avatar do afiliado"
-        >
-        <span>
-          <strong>NOME_DINAMICO_DO_AFILIADO</strong>
-          <small>Personalize seu avatar</small>
-        </span>
-      </a>
-    </div>
-
-  </div>
-</header>
-
-<!-- 4. Apresentação abaixo do cabeçalho -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#180B2B">
+<title>Painel — Poupador de Tempo do Afiliado Shô</title>
+<link rel="icon" href="ampulheta.png">
+<link rel="apple-touch-icon" href="ampulheta.png">
+<style>
+:root{--fundo:#180B2B;--profundo:#291344;--menu:#492477;--destaque:#7545B5;--dourado:#e5bd62;--texto:#fff;--card:#F7F4FC;--tinta:#2b1745;--suave:#75658a;--linha:#e8def3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#392052 0,#211033 42%,var(--fundo) 100%);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body.tema-ferramenta .topo-ampulheta{width:58px;height:58px;flex:0 0 58px;color:transparent;background:url("ampulheta.png") center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+body.tema-ferramenta .topo-sino{position:relative}
+body.tema-ferramenta .topo-sino:after{content:"3";position:absolute;top:-7px;right:-10px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#e0245e;color:#fff;font-size:11px;font-weight:800;border:2px solid #2a0a52}
+main{width:min(1100px,100%);margin:0 auto;padding:20px clamp(14px,3vw,30px) 34px}
+.icone3d{display:block;width:80px;height:80px;border-radius:18px;background-color:#fff;background-image:url("assets/painel/elementos-3d.png");background-repeat:no-repeat;background-size:324px 346px;box-shadow:inset 0 0 0 1px var(--linha),0 6px 14px rgba(43,23,69,.14)}
+.i-sacola{background-position:calc(50% - 39px) calc(50% - 44px)}.i-caixa{background-position:calc(50% - 124px) calc(50% - 44px)}.i-moedas{background-position:calc(50% - 204px) calc(50% - 44px)}.i-prancheta{background-position:calc(50% - 286px) calc(50% - 44px)}
+.i-calendario{background-position:calc(50% - 41px) calc(50% - 135px)}.i-alvo{background-position:calc(50% - 204px) calc(50% - 135px)}.i-megafone{background-position:calc(50% - 286px) calc(50% - 135px)}
+.i-camera{background-position:calc(50% - 47px) calc(50% - 223px)}.i-cupom{background-position:calc(50% - 150px) calc(50% - 223px)}.i-presente{background-position:calc(50% - 254px) calc(50% - 223px)}
+.i-lirio{background-position:calc(50% - 39px) calc(50% - 308px)}.i-diamante{background-position:calc(50% - 121px) calc(50% - 308px)}.i-coroa{background-position:calc(50% - 204px) calc(50% - 308px)}.i-unicornio{background-position:calc(50% - 286px) calc(50% - 308px)}
+.apresentacao{position:relative;overflow:hidden;padding:26px clamp(18px,3vw,32px);border:1px solid rgba(229,189,98,.45);border-radius:26px;background:radial-gradient(circle at 95% 0%,rgba(142,91,190,.4),transparent 34%),linear-gradient(120deg,#392052,#291344 62%,#492477);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.apresentacao:after{content:"✧ ✦ ✧";position:absolute;top:14px;right:20px;color:#f6d995;letter-spacing:6px;text-shadow:0 0 12px #ffd98a}
+.selo{color:#f0dca8;font-size:11px;font-weight:800;letter-spacing:1.8px}
+.apresentacao h1{margin:10px 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.6vw,38px);line-height:1.15}
+.apresentacao h1 em{color:var(--dourado);font-style:normal}
+.apresentacao>p{max-width:720px;margin:0 0 18px;color:#e5d9f0;font-size:14.5px;line-height:1.6}
+.pilares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.pilar{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid rgba(225,205,246,.25);border-radius:17px;background:rgba(117,69,181,.22);color:#fff;text-decoration:none;transition:transform .2s,filter .2s}
+.pilar:hover,.atalho:hover{transform:translateY(-3px);filter:brightness(1.05)}
+.pilar .icone3d{width:58px;height:58px;flex:0 0 58px;border-radius:14px}
+.pilar b,.pilar span{display:block}.pilar b{font-size:13.5px}.pilar span{margin-top:3px;color:#d9c9e8;font-size:11.5px;line-height:1.35}
+.boas-vindas{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:18px;margin-top:16px;padding:26px clamp(18px,3vw,32px);border:1px solid rgba(213,188,240,.25);border-radius:26px;background:linear-gradient(115deg,#392052,#291344 58%,#492477);box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.eyebrow{margin:0 0 8px;color:#d7b9f5;font-size:11.5px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.boas-vindas h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(25px,3.4vw,35px);line-height:1.15}
+.boas-vindas p{margin:9px 0 18px;color:#e2d7ee;font-size:14.5px;line-height:1.55;max-width:560px}
+.comecar{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border-radius:14px;background:linear-gradient(135deg,#9469c9,#7545B5);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 9px 22px rgba(10,4,18,.3)}
+.relogio-hero{width:140px;height:140px;object-fit:contain;justify-self:center;filter:drop-shadow(0 15px 17px rgba(0,0,0,.4))}
+.secao-topo{margin:27px 2px 13px}.secao-topo h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:21px}.secao-topo p{margin:4px 0 0;color:#c8b8d9;font-size:13px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.atalho{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border:1px solid var(--linha);border-radius:20px;background:linear-gradient(160deg,#fff,var(--card));color:var(--tinta);text-decoration:none;box-shadow:0 8px 22px rgba(9,3,17,.16);transition:transform .2s,filter .2s}
+.atalho strong{margin-top:12px;font-size:15px}.atalho small{margin-top:5px;color:var(--suave);font-size:12px;line-height:1.4}
+.painel-inferior{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.bloco{padding:20px;border:1px solid rgba(226,208,245,.22);border-radius:21px;background:rgba(41,19,68,.82);box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.bloco h3{margin:0 0 5px;font-size:16px}.sub{margin:0 0 15px;color:#cbbbdc;font-size:12px}
+.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metrica{padding:13px;border:1px solid rgba(224,205,244,.16);border-radius:15px;background:rgba(117,69,181,.2)}
+.metrica span{display:block;color:#d2c3e1;font-size:11px}.metrica strong{display:block;margin-top:5px;font-size:21px}
+.status{margin:13px 0 0;color:#d3c5e1;font-size:12px;line-height:1.45}
+.atividade{min-height:64px;color:#e4d9ef;font-size:13px;line-height:1.5}
+.atividade .item{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.atividade .item:last-child{border:0}.atividade .item strong{display:block;color:#fff}
+.cabecalho-bloco{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.cabecalho-bloco .icone3d{width:56px;height:56px;flex:0 0 56px;border-radius:14px}
+.cabecalho-bloco button{border:1px solid rgba(229,189,98,.6);border-radius:999px;padding:9px 15px;background:#492477;color:#fff;font-weight:700;cursor:pointer}
+.painel-notificacoes{margin-top:10px;padding:13px;border-radius:13px;background:rgba(117,69,181,.22);color:#e8def2;font-size:12.5px;line-height:1.55}
+.painel-notificacoes[hidden]{display:none}
+.plano{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;margin-top:16px;padding:23px clamp(18px,3vw,30px);border:2px solid var(--dourado);border-radius:24px;background:radial-gradient(circle at 90% 40%,rgba(166,75,213,.55),transparent 32%),linear-gradient(125deg,#321064,#5920a0,#7736bd);box-shadow:0 14px 32px rgba(0,0,0,.25)}
+.plano-texto{flex:1;min-width:0}
+.etiqueta{display:inline-block;padding:7px 15px;border-radius:999px;background:linear-gradient(#fff0b1,#d4af37);color:#4b2600;font-size:11px;font-weight:900;letter-spacing:1.4px}
+.plano h3{margin:12px 0 7px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,2.8vw,29px)}
+.plano p{margin:0 0 15px;color:#ede9fe;font-size:13.5px;line-height:1.55}
+.botao-plano{display:inline-block;padding:11px 19px;border:2px solid var(--dourado);border-radius:999px;background:rgba(48,0,68,.45);color:#ffe4a3;text-decoration:none;font-weight:800}
+.plano-imagens{display:flex;align-items:flex-end;gap:10px}
+.plano-imagens .icone3d{width:104px;height:104px;border-radius:22px}
+.plano-imagens .i-coroa{width:76px;height:76px;margin-bottom:26px}
+.dica{display:flex;align-items:center;gap:14px;margin-top:16px;padding:15px 17px;border:1px solid rgba(219,194,244,.22);border-radius:18px;background:linear-gradient(100deg,rgba(117,69,181,.28),rgba(41,19,68,.85));color:#eee5f6;font-size:13px;line-height:1.5}
+.dica .icone3d{width:58px;height:58px;flex:0 0 58px;border-radius:14px}.dica b{color:#fff}
+footer{padding:8px 16px 28px;text-align:center;color:#bba9ce;font-size:12px}
+@media(max-width:900px){.pilares,.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.boas-vindas{grid-template-columns:minmax(0,1fr) 118px}.relogio-hero{width:112px;height:112px}}
+@media(max-width:680px){main{padding-top:14px}.apresentacao:after{display:none}.pilar{padding:10px}.pilar .icone3d{width:48px;height:48px;flex-basis:48px}.boas-vindas{grid-template-columns:1fr;padding:22px 20px}.relogio-hero{position:absolute;right:6px;bottom:4px;width:86px;height:86px;opacity:.75}.boas-vindas p{max-width:76%}.grade{gap:10px}.atalho{padding:13px}.atalho .icone3d{width:66px;height:66px}.painel-inferior{grid-template-columns:1fr}.metricas{gap:7px}.metrica{padding:11px 9px}.metrica strong{font-size:17px}.plano-imagens .icone3d{width:78px;height:78px}.plano-imagens .i-coroa{display:none}body.tema-ferramenta .topo-ampulheta{width:44px;height:44px;flex-basis:44px}}
+</style>
+</head>
+<body>
 <main>
-  <section class="apresentacao-plataforma">
-    <!-- Conteúdo institucional do Poupador de Tempo -->
-  </section>
-
-  <!-- Restante do painel e seus atalhos -->
-</main>
+  <section class="apresentacao
