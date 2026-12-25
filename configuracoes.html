@@ -1,136 +1,30 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<!DOCTYPE html><html lang="pt-BR"><head>
 <style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Configurações — Poupador de Tempo do Afiliado</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  .desc { font-size: 14px; color: #6b6280; line-height: 1.5; }
-  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 14px 0 6px; }
-  input, select { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; background: #fff; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .botao-perigo { background: #fee2e2; color: #991b1b; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
-</style>
-</head>
-<body>
-<header>
-  <h1>⚙️ Configurações</h1>
-  <p>Do seu jeito, um passo de cada vez</p>
-</header>
-
-<main>
-  <h2>Suas preferências</h2>
-  <div class="cartao">
-    <label for="nome">Nome que aparece no aplicativo</label>
-    <input id="nome" type="text" placeholder="Ex.: DAILYOFERTAS" autocomplete="off">
-
-    <label for="nicho">Nicho favorito</label>
-    <select id="nicho">
-      <option>Cozinha prática</option>
-      <option>Casa e organização</option>
-      <option>Maternidade e enxoval</option>
-      <option>Beleza e maquiagem</option>
-      <option>Moda feminina</option>
-      <option>Limpeza</option>
-      <option>Pet</option>
-      <option>Eletrônicos e gadgets</option>
-    </select>
-
-    <label for="preco">Preço máximo favorito nas ofertas</label>
-    <select id="preco">
-      <option value="20">Até R$ 20</option>
-      <option value="50">Até R$ 50</option>
-      <option value="100" selected>Até R$ 100</option>
-      <option value="200">Até R$ 200</option>
-    </select>
-
-    <label for="modelo">Modelo de mensagem favorito</label>
-    <select id="modelo">
-      <option>Direto</option>
-      <option>Urgência</option>
-      <option>Simples</option>
-    </select>
-
-    <label for="instagram">Seu Instagram (aparece no final da oferta)</label>
-    <input id="instagram" type="text" placeholder="Ex.: @dailyofertaas" autocomplete="off">
-
-    <label for="grupo">Nome do seu grupo de achadinhos</label>
-    <input id="grupo" type="text" placeholder="Ex.: Achadinhos da família" autocomplete="off">
-
-    <label for="chamada">Chamada da oferta</label>
-    <select id="chamada">
-      <option>PREÇO DE BUG, CORRE ❤️</option>
-      <option>ACHADINHO DO DIA 💜</option>
-      <option>OFERTA RELÂMPAGO ⚡</option>
-      <option>PREÇO BAIXOU, APROVEITA 🛍️</option>
-    </select>
-
-    <button class="botao" type="button" id="salvar">💾 Salvar configurações</button>
-  </div>
-  <p class="msg" id="msg"></p>
-
-  <h2>Conta e conexão</h2>
-  <a class="botao botao-claro" href="conta.html">👤 Ver minha conta</a>
-  <a class="botao botao-claro" href="entrar.html">🔑 Trocar de conta Shopee</a>
-
-  <h2>Limpeza</h2>
-  <div class="cartao">
-    <p class="desc">Apaga só o que está salvo neste aparelho: fila de ofertas, cupons e rotina. Sua conta da Shopee não é afetada.</p>
-    <button class="botao botao-perigo" type="button" id="limpar">🗑️ Limpar dados salvos neste aparelho</button>
-  </div>
-
-  <div class="aviso">🔒 O Secret da Shopee nunca aparece aqui e nunca deve ser enviado pelo chat. Ele fica guardado protegido no servidor.</div>
-<section style="background:linear-gradient(160deg,#5b21b6,#2a0752);color:#fff;border:2px solid #d8a63f;border-radius:24px;padding:20px;margin:16px 0"><h2>📸 Conectar Instagram</h2><p>Conecte seu Instagram para preparar Stories e divulgar ofertas. A conexão oficial é pela Meta, sem senha dentro da ferramenta.</p><a href="https://www.instagram.com/accounts/login/" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#d8a63f,#7c3aed);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Conectar Instagram</a></section><section style="background:linear-gradient(160deg,#5b21b6,#2a0752);color:#fff;border:2px solid #d8a63f;border-radius:24px;padding:20px;margin:16px 0"><h2>🗺️ Tendências por região</h2><p>Busque o produto pela palavra-chave no Google Trends, veja onde está em alta e crie o conteúdo para sua região.</p><input id="palavra-chave-trends" type="text" placeholder="Ex.: organizador de gavetas" style="width:100%;padding:13px;border-radius:14px;border:2px solid #d8a63f"><button type="button" onclick="window.open('https://trends.google.com.br/trends/explore?geo=BR&q='+encodeURIComponent(document.getElementById('palavra-chave-trends').value||'ofertas shopee'),'_blank')" style="margin-top:12px;background:linear-gradient(135deg,#d8a63f,#7c3aed);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:bold">Buscar no Google Trends</button></section></main>
-
-<footer>Um passo de cada vez 💜</footer>
-
-<script>
-  var nomeSalvo = localStorage.getItem("nomeExibicao");
-  if (nomeSalvo) document.getElementById("nome").value = nomeSalvo;
-  var prefs = JSON.parse(localStorage.getItem("configuracoesApp") || "null");
-  if (prefs) {
-    document.getElementById("nicho").value = prefs.nicho;
-    document.getElementById("preco").value = prefs.preco;
-    document.getElementById("modelo").value = prefs.modelo;
-    if (prefs.instagram) document.getElementById("instagram").value = prefs.instagram;
-    if (prefs.grupo) document.getElementById("grupo").value = prefs.grupo;
-    if (prefs.chamada) document.getElementById("chamada").value = prefs.chamada;
-  }
-  document.getElementById("salvar").addEventListener("click", function () {
-    var nome = document.getElementById("nome").value.trim();
-    if (nome) localStorage.setItem("nomeExibicao", nome);
-    localStorage.setItem("configuracoesApp", JSON.stringify({
-      nicho: document.getElementById("nicho").value,
-      preco: document.getElementById("preco").value,
-      modelo: document.getElementById("modelo").value,
-      instagram: document.getElementById("instagram").value.trim(),
-      grupo: document.getElementById("grupo").value.trim(),
-      chamada: document.getElementById("chamada").value
-    }));
-    document.getElementById("msg").textContent = "Configurações salvas 💜";
-  });
-  document.getElementById("limpar").addEventListener("click", function () {
-    if (!confirm("Tem certeza? Isso apaga a fila, os cupons e a rotina salvos neste aparelho.")) return;
-    localStorage.removeItem("filaDivulgacao");
-    localStorage.removeItem("cuponsSalvos");
-    localStorage.removeItem("rotinaAutomacoes");
-    document.getElementById("msg").textContent = "Dados deste aparelho apagados.";
-  });
-</script>
-<script src="js/menu.js"></script>
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conta — Poupador de Tempo do Afiliado</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
+header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
+main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
+h2{color:#6d28d9;margin:0 0 12px}.linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ede9fe}
+button{border:0;border-radius:13px;padding:15px 16px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+button.claro{background:#ede9fe;color:#5b21b6}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
+label{display:flex;gap:10px;align-items:center;font-weight:700;padding:12px 0}input{width:22px;height:22px}
+</style></head><body><header><h1>👤 Conta</h1><p>Sua conta Shopee conectada.</p></header><main>
+<section class="card"><h2>Conexão com a Shopee</h2>
+<div class="linha"><span>Nome</span><b id="nome">DAILYOFERTAS</b></div>
+<div class="linha"><span>App ID</span><b>guardado no servidor</b></div>
+<div class="linha"><span></span><b>••••••••</b></div>
+<div class="linha"><span>Status</span><b>✅ Conectado</b></div>
+<label><input type="checkbox" id="salvar"> Deixar minha conta salva neste aparelho</label>
+<p id="mensagem"></p></section>
+<section class="card"><div class="aviso"></div>
+<button class="claro" onclick="location.href='entrar.html'">Trocar de conta</button>
+<button id="sair">Sair</button></section>
+</main><script>
+const $=id=>document.getElementById(id);
+$("nome").textContent=localStorage.getItem("nomeExibicao")||"DAILYOFERTAS";
+$("salvar").checked=localStorage.getItem("contaSalva")==="sim";
+$("salvar").onchange=()=>{localStorage.setItem("contaSalva",$("salvar").checked?"sim":"nao");
+ $("mensagem").textContent=$("salvar").checked?"Conta salva neste aparelho 💜":"Conta não ficará salva.";};
+$("sair").onclick=()=>{if(localStorage.getItem("contaSalva")!=="sim")localStorage.removeItem("nomeExibicao");location.href="entrar.html";};
+</script><script src="js/menu.js"></script></body></html>
