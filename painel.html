@@ -7,49 +7,65 @@
 <title>Painel — Poupador de Tempo do Afiliado Shô</title>
 <link rel="icon" href="ampulheta.png">
 <link rel="apple-touch-icon" href="ampulheta.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,#7b2cbf 0,#3b0a63 45%,#1d0536 100%);min-height:100vh}
-h1,h2,h3,.logo-nome{font-family:"Playfair Display",Georgia,serif}
-main{width:min(1060px,100%);margin:0 auto;padding:14px 16px 34px}
-.linha-dourada{height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,#f5d98c,transparent);box-shadow:0 0 10px rgba(243,213,142,.5)}
-.logo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:11px;text-align:center}
-.logo img{width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
-.logo-nome{font-size:17px;font-weight:700}.logo-nome em{color:#f0c65d;font-style:normal}
-.estrelas{color:#f6d995;font-size:12px;letter-spacing:2px;text-shadow:0 0 10px #ffd98a}
-.slogan{text-align:center;font-size:11.5px;color:#ead7ff;margin-top:3px}
-.topo-acoes{display:flex;justify-content:flex-end;gap:9px;margin-top:-34px}
-.topo-acoes a{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(245,217,140,.6);background:rgba(41,19,68,.75);color:#fff;text-decoration:none;font-size:18px}
-.sino:after{content:"3";position:absolute;top:-5px;right:-5px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#e0245e;border:2px solid #2a0a52;font-size:10px;font-weight:800}
-.perfil{margin-top:22px;text-align:center;padding:20px 16px;border:1px solid rgba(245,217,140,.55);border-radius:24px;background:linear-gradient(120deg,rgba(255,255,255,.15),rgba(255,255,255,.04));box-shadow:0 16px 34px rgba(0,0,0,.35)}
-.foto-perfil{width:118px;height:118px;object-fit:cover;border-radius:50%;border:3px solid #e5bd62;box-shadow:0 0 0 4px rgba(123,44,191,.65),0 12px 24px rgba(0,0,0,.4)}
-.perfil h1{margin:13px 0 4px;font-size:29px}.perfil h1 em{color:#f0c65d;font-style:normal}
-.perfil p{margin:0;color:#f1e5ff;font-size:13px}
-.avatares{display:flex;gap:10px;overflow-x:auto;padding:15px 4px 6px;scrollbar-width:none}
-.avatares::-webkit-scrollbar{display:none}
-.avatar-opcao{flex:0 0 auto;width:56px;height:56px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:none;cursor:pointer;overflow:hidden}
-.avatar-opcao img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar-opcao.selecionado{border:3px solid #e5bd62;box-shadow:0 0 0 3px rgba(123,44,191,.7)}
-#mensagem-avatar{min-height:17px;margin-top:7px;color:#ffe4a3;font-size:12px}
-.comecar{display:inline-block;margin-top:9px;padding:11px 20px;border-radius:999px;background:linear-gradient(135deg,#f5d98c,#d8a63f);color:#3b0a63;font-weight:800;text-decoration:none;box-shadow:0 9px 20px rgba(0,0,0,.3)}
-.menu{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}
-.menu a{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid rgba(225,205,246,.35);background:rgba(41,19,68,.72);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
-.menu a.ativo{background:linear-gradient(90deg,#7620c8,#4b087d);border-color:#e5bd62}
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#1d0536;min-height:100vh}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+a{-webkit-tap-highlight-color:transparent}
+.topo{position:relative;text-align:center;padding:26px 16px 14px;background:linear-gradient(180deg,#2a0a52,#1d0536)}
+.estrelas{position:absolute;top:24px;right:22px;color:#e8cfa0;font-size:21px;letter-spacing:7px;text-shadow:0 0 12px #ffd98a}
+.avatar-wrap{position:relative;display:inline-block}
+.foto-perfil{width:132px;height:132px;object-fit:cover;border-radius:50%;border:4px solid #d8a63f;box-shadow:0 0 0 4px #7b2cbf,0 14px 28px rgba(0,0,0,.45)}
+.check{position:absolute;right:2px;bottom:6px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:3px solid #fff;font-size:20px;font-weight:900}
+.topo h1{margin:14px 0 5px;font-family:"DM Sans",Arial,sans-serif;font-size:29px;font-weight:800}
+.topo p{margin:0;color:#ead7ff;font-size:15px}
+.divisor{height:1px;background:rgba(255,255,255,.22);margin:22px 4px 0}
+.menu{display:flex;gap:20px;overflow-x:auto;padding:18px 16px 8px;scrollbar-width:none;background:#1d0536}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:19px;font-weight:700;padding:11px 8px}
+.menu a.ativo{padding:11px 22px;border-radius:16px;border:2px solid #d8a63f;background:linear-gradient(100deg,#8e2de2,#5a168e);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.sair{display:inline-block;margin:8px 16px 16px;color:#fff;text-decoration:none;font-size:19px;font-weight:700}
+.linha-dourada{height:3px;background:linear-gradient(90deg,#9b7027,#f5d98c,#9b7027);box-shadow:0 0 10px rgba(243,213,142,.45)}
+.conteudo{background:radial-gradient(ellipse at 70% 0%,#6d1bb0 0,#3b0a63 48%,#23083f 100%);padding:24px 16px 36px}
+.dentro{width:min(1060px,100%);margin:0 auto}
+.marca{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ampulheta{width:58px;height:78px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.marca-nome{font-size:clamp(30px,6vw,42px);line-height:1.12;font-weight:700}
+.marca-nome em{color:#f0c65d;font-style:normal}
+.marca-slogan{margin-top:8px;color:#f4e9ff;font-size:16px;line-height:1.55}
+.marca-direita{margin-left:auto;display:flex;align-items:center;gap:14px}
+.sino{position:relative;font-size:42px;text-decoration:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.sino:after{content:"3";position:absolute;top:-7px;right:-9px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#e0245e;color:#fff;font-size:14px;font-weight:800}
+.saudacao-pill{padding:13px 20px;border:1.5px solid #d6a2f4;border-radius:999px;background:rgba(42,10,82,.82);color:#fff;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap}
+.bem-vinda{margin-top:34px;color:#f0dca8;font-size:13px;font-weight:800;letter-spacing:2.2px}
+.ola-linha{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.ola-linha h2{margin:0;font-size:clamp(31px,6vw,42px)}
+.ola-icones{margin-left:auto;display:flex;gap:10px;align-items:center}
+.ola-icones img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2.5px solid #d8a63f}
+.ola-icones a{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;border:1.5px solid rgba(214,162,244,.65);background:rgba(117,69,181,.35);font-size:29px;text-decoration:none}
+.organizar{margin:10px 0 0;color:#f1e5ff;font-size:17px}
+.plano{position:relative;overflow:hidden;margin-top:24px;padding:24px;border:2px solid #e5bd62;border-radius:24px;background:linear-gradient(125deg,#6d1bb0,#8e2de2);box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.plano .estrela{position:absolute;top:20px;right:110px;color:#f6d995;font-size:30px;text-shadow:0 0 12px #ffd98a}
+.plano-selo{color:#ffe4a3;font-size:13px;font-weight:800;letter-spacing:2.2px}
+.plano h3{margin:12px 0 9px;font-size:34px}
+.plano p{margin:0 0 18px;max-width:620px;color:#f4e9ff;font-size:16.5px;line-height:1.5}
+.diamante{position:absolute;right:26px;bottom:34px;font-size:72px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.botao-plano{display:inline-block;padding:11px 20px;border:2px solid #e5bd62;border-radius:999px;background:rgba(48,0,68,.45);color:#ffe4a3;text-decoration:none;font-weight:800}
 .icone3d{display:block;width:72px;height:72px;border-radius:16px;background-color:#fff;background-image:url("assets/painel/elementos-3d.png");background-repeat:no-repeat;background-size:324px 346px}
 .i-sacola{background-position:calc(50% - 39px) calc(50% - 44px)}.i-caixa{background-position:calc(50% - 124px) calc(50% - 44px)}.i-moedas{background-position:calc(50% - 204px) calc(50% - 44px)}.i-prancheta{background-position:calc(50% - 286px) calc(50% - 44px)}
 .i-calendario{background-position:calc(50% - 41px) calc(50% - 135px)}.i-alvo{background-position:calc(50% - 204px) calc(50% - 135px)}.i-megafone{background-position:calc(50% - 286px) calc(50% - 135px)}
 .i-camera{background-position:calc(50% - 47px) calc(50% - 223px)}.i-cupom{background-position:calc(50% - 150px) calc(50% - 223px)}.i-presente{background-position:calc(50% - 254px) calc(50% - 223px)}
-.i-lirio{background-position:calc(50% - 39px) calc(50% - 308px)}.i-diamante{background-position:calc(50% - 121px) calc(50% - 308px)}.i-coroa{background-position:calc(50% - 204px) calc(50% - 308px)}
-.destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.destaque{background:linear-gradient(160deg,#fff,#f7f4fc);color:#2b1745;border-radius:20px;padding:16px 10px;text-align:center;text-decoration:none;box-shadow:0 12px 24px rgba(0,0,0,.3);transition:transform .2s}
-.destaque:hover,.atalho:hover{transform:translateY(-3px)}
+.i-lirio{background-position:calc(50% - 39px) calc(50% - 308px)}.i-coroa{background-position:calc(50% - 204px) calc(50% - 308px)}
+.destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.destaque{background:linear-gradient(160deg,#fff,#f7f4fc);color:#2b1745;border-radius:20px;padding:16px 10px;text-align:center;text-decoration:none;box-shadow:0 12px 24px rgba(0,0,0,.3)}
 .destaque .icone3d{margin:0 auto}.destaque b{display:block;margin-top:10px;font-size:15px}.destaque span{display:block;margin-top:4px;color:#75658a;font-size:12px}
-.secao{margin:28px 2px 13px}.secao h2{margin:0;font-size:22px}.secao p{margin:4px 0 0;color:#d9c9e8;font-size:13px}
+.secao{margin:28px 2px 13px}.secao h2{margin:0;font-size:23px}.secao p{margin:4px 0 0;color:#d9c9e8;font-size:13px}
 .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.atalho{display:flex;flex-direction:column;align-items:flex-start;padding:15px;border-radius:19px;background:linear-gradient(160deg,#fff,#f7f4fc);color:#2b1745;text-decoration:none;box-shadow:0 9px 20px rgba(0,0,0,.25);transition:transform .2s}
+.atalho{display:flex;flex-direction:column;align-items:flex-start;padding:15px;border-radius:19px;background:linear-gradient(160deg,#fff,#f7f4fc);color:#2b1745;text-decoration:none;box-shadow:0 9px 20px rgba(0,0,0,.25)}
 .atalho .icone3d{width:62px;height:62px}.atalho b{margin-top:11px;font-size:14.5px}.atalho span{margin-top:4px;color:#75658a;font-size:12px;line-height:1.4}
 .duas{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}
-.bloco{padding:19px;border:1px solid rgba(226,208,245,.25);border-radius:21px;background:rgba(41,19,68,.84);box-shadow:0 12px 28px rgba(0,0,0,.25)}
-.bloco h3{margin:0 0 5px;font-size:17px}.sub{margin:0 0 14px;color:#cbbbdc;font-size:12px}
+.bloco{padding:19px;border:1px solid rgba(226,208,245,.25);border-radius:21px;background:rgba(41,19,68,.86);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.bloco h3{margin:0 0 5px;font-size:18px}.sub{margin:0 0 14px;color:#cbbbdc;font-size:12px}
 .metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .metrica{padding:12px;border:1px solid rgba(224,205,244,.18);border-radius:15px;background:rgba(117,69,181,.22)}
 .metrica span{display:block;color:#d2c3e1;font-size:11px}.metrica strong{display:block;margin-top:5px;font-size:20px}
@@ -58,56 +74,75 @@ main{width:min(1060px,100%);margin:0 auto;padding:14px 16px 34px}
 .cabecalho .icone3d{width:54px;height:54px;flex:0 0 54px}
 .cabecalho button{padding:9px 15px;border-radius:999px;border:1px solid rgba(229,189,98,.65);background:#492477;color:#fff;font-weight:700;cursor:pointer}
 .avisos{margin-top:10px;padding:13px;border-radius:13px;background:rgba(117,69,181,.25);color:#e8def2;font-size:12.5px;line-height:1.55}.avisos[hidden]{display:none}
-.plano{display:flex;align-items:center;gap:16px;margin-top:15px;padding:21px;border:2px solid #e5bd62;border-radius:23px;background:radial-gradient(circle at 90% 40%,rgba(166,75,213,.55),transparent 32%),linear-gradient(125deg,#321064,#5920a0,#7736bd);box-shadow:0 14px 30px rgba(0,0,0,.3)}
-.plano-texto{flex:1;min-width:0}.etiqueta{display:inline-block;padding:6px 14px;border-radius:999px;background:linear-gradient(#fff0b1,#d4af37);color:#4b2600;font-size:10.5px;font-weight:900;letter-spacing:1.4px}
-.plano h3{margin:11px 0 6px;font-size:26px}.plano p{margin:0 0 14px;color:#ede9fe;font-size:13px;line-height:1.5}
-.botao-plano{display:inline-block;padding:10px 18px;border:2px solid #e5bd62;border-radius:999px;background:rgba(48,0,68,.45);color:#ffe4a3;text-decoration:none;font-weight:800}
-.plano .icone3d{width:96px;height:96px;flex:0 0 96px;border-radius:20px}
-.dica{display:flex;align-items:center;gap:13px;margin-top:15px;padding:14px 16px;border:1px solid rgba(219,194,244,.25);border-radius:18px;background:linear-gradient(100deg,rgba(117,69,181,.3),rgba(41,19,68,.88));font-size:13px;line-height:1.5}
+.dica{display:flex;align-items:center;gap:13px;margin-top:15px;padding:14px 16px;border:1px solid rgba(219,194,244,.25);border-radius:18px;background:rgba(41,19,68,.82);font-size:13px;line-height:1.5}
 .dica .icone3d{width:56px;height:56px;flex:0 0 56px}
-footer{text-align:center;color:#c8b8d9;font-size:12px;padding:4px 16px 28px}
-@media(max-width:760px){.grade{grid-template-columns:repeat(2,1fr)}.duas{grid-template-columns:1fr}.destaque b{font-size:13.5px}.destaque .icone3d{width:60px;height:60px}.topo-acoes{margin-top:8px}.perfil{margin-top:14px}.plano .icone3d{width:76px;height:76px;flex-basis:76px}.metricas{gap:7px}.metrica strong{font-size:16px}}
+footer{text-align:center;color:#c8b8d9;font-size:12px;padding:18px 16px 28px;background:#23083f}
+@media(max-width:760px){.grade{grid-template-columns:repeat(2,1fr)}.duas{grid-template-columns:1fr}.destaque b{font-size:13.5px}.destaque .icone3d{width:60px;height:60px}.marca-direita{margin-left:0}.diamante{font-size:56px;right:16px;bottom:64px}.plano p{max-width:76%}.metricas{gap:7px}.metrica strong{font-size:16px}}
 </style>
 </head>
 <body>
-<main>
-  <div class="linha-dourada"></div>
-  <div class="logo">
-    <img src="ampulheta.png" alt="Ampulheta dourada">
-    <span class="logo-nome">Poupador de Tempo <em>do Afiliado Shô</em></span>
-    <span class="estrelas">✧ ✦ ✧</span>
-  </div>
-  <div class="slogan">Encontre. Compartilhe. Ganhe.</div>
-  <div class="topo-acoes">
-    <a class="sino" href="#avisos" aria-label="Avisos">🔔</a>
-    <a href="configuracoes.html" aria-label="Configurações">⚙️</a>
-  </div>
-
-  <section class="perfil" aria-label="Meu perfil">
+<header class="topo">
+  <div class="estrelas">✧ ✦ ✧</div>
+  <a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil">
     <img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil">
-    <h1>Olá, <em id="nome-usuario">Morenashô</em>!</h1>
-    <p>Meu Perfil · Personalize seu avatar</p>
-    <div class="avatares" id="avatares" aria-label="Escolher avatar"></div>
-    <div id="mensagem-avatar"></div>
-    <a class="comecar" href="hoje.html">Começar meu dia</a>
+    <span class="check">✓</span>
+  </a>
+  <h1>Meu Perfil</h1>
+  <p>Personalize seu avatar</p>
+  <div class="divisor"></div>
+</header>
+
+<nav class="menu" aria-label="Menu principal">
+  <a class="ativo" href="painel.html">🏠 Painel</a>
+  <a href="hoje.html">✅ Meu dia</a>
+  <a href="canais.html">📣 Canais &amp; Templates</a>
+  <a href="radar.html">🛍️ Produtos / Ofertas</a>
+  <a href="nichos.html">🎯 Nichos</a>
+  <a href="automacoes.html">🤖 Automações</a>
+  <a href="foto.html">📸 Foto do produto</a>
+  <a href="agendamentos.html">🗓️ Agendamentos</a>
+  <a href="relatorios.html">📊 Relatórios</a>
+  <a href="cupons.html">🎟️ Cupons</a>
+  <a href="plano.html">💎 Seu plano</a>
+  <a href="conta.html">👤 Conta</a>
+  <a href="configuracoes.html">⚙️ Configurações</a>
+</nav>
+<a class="sair" href="entrar.html">Sair</a>
+<div class="linha-dourada"></div>
+
+<main class="conteudo">
+<div class="dentro">
+  <section class="marca" aria-label="Poupador de Tempo do Afiliado">
+    <img class="ampulheta" src="ampulheta.png" alt="Ampulheta dourada">
+    <div>
+      <div class="marca-nome serif">Poupador<br>de Tempo<br><em>do<br>Afiliado</em></div>
+      <div class="marca-slogan">Encontre.<br>Compartilhe.<br>Ganhe.</div>
+    </div>
+    <div class="marca-direita">
+      <a class="sino" href="#avisos" aria-label="Avisos">🔔</a>
+      <a class="saudacao-pill" href="perfil.html">Olá, <span id="nome-pill">Morenashô</span>! 💜⌄</a>
+    </div>
   </section>
 
-  <nav class="menu" aria-label="Menu principal">
-    <a class="ativo" href="painel.html">🏠 Painel</a>
-    <a href="hoje.html">✅ Meu dia</a>
-    <a href="canais.html">📣 Canais &amp; Templates</a>
-    <a href="radar.html">🛍️ Produtos / Ofertas</a>
-    <a href="nichos.html">🎯 Nichos</a>
-    <a href="automacoes.html">🤖 Automações</a>
-    <a href="foto.html">📸 Foto do produto</a>
-    <a href="agendamentos.html">🗓️ Agendamentos</a>
-    <a href="relatorios.html">📊 Relatórios</a>
-    <a href="cupons.html">🎟️ Cupons</a>
-    <a href="plano.html">💎 Seu plano</a>
-    <a href="conta.html">👤 Conta</a>
-    <a href="configuracoes.html">⚙️ Configurações</a>
-    <a href="entrar.html">Sair</a>
-  </nav>
+  <div class="bem-vinda">SEJA BEM-VINDA(A) 💜</div>
+  <div class="ola-linha">
+    <h2>Olá, <span id="nome-usuario">Morenashô</span>!</h2>
+    <div class="ola-icones">
+      <img id="foto-pequena" src="assets/avatares/unicornio.jpg" alt="Meu avatar">
+      <a href="#avisos" aria-label="Avisos">🔔</a>
+      <a href="configuracoes.html" aria-label="Configurações">⚙️</a>
+    </div>
+  </div>
+  <p class="organizar">Vamos organizar suas divulgações?</p>
+
+  <section class="plano" aria-label="Seu plano">
+    <span class="estrela">✧</span>
+    <div class="plano-selo">SEU PLANO</div>
+    <h3 id="nome-plano">Plano de teste</h3>
+    <p>Confira os recursos disponíveis na sua conta.</p>
+    <span class="diamante">💎</span>
+    <a class="botao-plano" href="plano.html">Ver meu plano</a>
+  </section>
 
   <section class="destaques" aria-label="O que você quer fazer hoje">
     <a class="destaque" href="radar.html"><span class="icone3d i-sacola"></span><b>Melhores ofertas</b><span>Achar produtos para divulgar</span></a>
@@ -145,16 +180,6 @@ footer{text-align:center;color:#c8b8d9;font-size:12px;padding:4px 16px 28px}
     </div>
   </section>
 
-  <section class="plano" aria-label="Meu plano">
-    <div class="plano-texto">
-      <span class="etiqueta">MEU PLANO</span>
-      <h3 id="nome-plano">Plano de teste</h3>
-      <p>Veja os detalhes do seu plano e tudo o que ele libera para você divulgar com mais tranquilidade.</p>
-      <a class="botao-plano" href="plano.html">Ver meu plano</a>
-    </div>
-    <span class="icone3d i-diamante"></span>
-  </section>
-
   <section class="bloco" id="avisos" style="margin-top:15px">
     <div class="cabecalho"><div><h3>Central de avisos 🔔</h3><p class="sub" style="margin:4px 0 0">Atualizações da ferramenta e da sua rotina</p></div><button id="notificacoes" type="button">Ver avisos</button></div>
     <div class="avisos" id="painel-notificacoes" hidden>💜 Mantenha sua rotina leve: escolha uma tarefa, conclua e depois siga para a próxima. Um passo de cada vez.</div>
@@ -168,37 +193,18 @@ footer{text-align:center;color:#c8b8d9;font-size:12px;padding:4px 16px 28px}
     <a class="atalho" href="conta.html"><span class="icone3d i-presente"></span><b>Conta</b><span>Sua conexão e assinatura.</span></a>
     <a class="atalho" href="configuracoes.html"><span class="icone3d i-prancheta"></span><b>Configurações</b><span>Gerencie suas preferências.</span></a>
   </section>
+</div>
 </main>
-<footer>Poupador de Tempo do Afiliado Shô · Encontre. Compartilhe. Ganhe. 💜<br>Um passo de cada vez 💜</footer>
+<footer>Poupador de Tempo do Afiliado · Encontre. Compartilhe. Ganhe. 💜<br>Um passo de cada vez 💜</footer>
 <script>
 (function(){
-  var avatares=[["unicornio","Unicórnio"],["rosa-roxa","Rosa roxa"],["lirio","Lírio"],["borboleta-roxa","Borboleta roxa"],["coroa-real","Coroa real"],["diamante","Diamante"],["coracao-dourado","Coração dourado"],["buque-flores","Buquê de flores"],["flor-de-lotus","Flor de lótus"],["borboleta-dourada","Borboleta dourada"],["rosa-dourada","Rosa dourada"],["orquideas","Orquídeas"],["coroa-joias","Coroa com joias"],["coracao-cristal","Coração de cristal"],["laco-roxo","Laço roxo"]];
-  var foto=document.getElementById("foto-perfil");
-  var grade=document.getElementById("avatares");
-  var mensagem=document.getElementById("mensagem-avatar");
-  var salvo=localStorage.getItem("avatarUsuarioId")||"unicornio";
-  function caminho(id){return "assets/avatares/"+id+".jpg";}
-  function mostrar(id){
-    foto.src=caminho(id);
-    grade.querySelectorAll(".avatar-opcao").forEach(function(botao){
-      botao.classList.toggle("selecionado",botao.dataset.id===id);
-    });
+  var avatar=localStorage.getItem("avatarUsuarioImagem");
+  if(avatar){
+    document.getElementById("foto-perfil").src=avatar;
+    document.getElementById("foto-pequena").src=avatar;
   }
-  avatares.forEach(function(item){
-    var botao=document.createElement("button");
-    botao.type="button";botao.className="avatar-opcao";botao.dataset.id=item[0];
-    botao.setAttribute("aria-label",item[1]);
-    var img=document.createElement("img");img.src=caminho(item[0]);img.alt=item[1];img.loading="lazy";
-    botao.appendChild(img);
-    botao.addEventListener("click",function(){
-      localStorage.setItem("avatarUsuarioId",item[0]);
-      localStorage.setItem("avatarUsuarioImagem",caminho(item[0]));
-      mostrar(item[0]);
-      mensagem.textContent="✓ Avatar "+item[1]+" salvo!";
-    });
-    grade.appendChild(botao);
-  });
-  mostrar(avatares.some(function(i){return i[0]===salvo;})?salvo:"unicornio");
+  var nome=localStorage.getItem("nomeExibicao");
+  if(nome){document.getElementById("nome-pill").textContent=nome;}
 })();
 </script>
 <script src="js/painel.js"></script>
