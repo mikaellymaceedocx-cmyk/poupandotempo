@@ -1,57 +1,27 @@
-.topo-ferramenta {
-  min-height: 132px;
+
+body.tema-ferramenta .topo-ferramenta {
+  min-height: 132px !important;
+  padding: 12px clamp(18px, 4vw, 48px) 10px !important;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 12px;
-  color: #fff;
-  padding: 12px clamp(18px, 4vw, 48px) 10px;
-  box-sizing: border-box;
+  background: rgba(24, 11, 43, 0.34);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.topo-linha-dourada {
-  width: 100%;
-  height: 2px;
-  flex: 0 0 2px;
-  border-radius: 99px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    #9b7027 12%,
-    #f5d98c 50%,
-    #9b7027 88%,
-    transparent 100%
-  );
-  box-shadow: 0 0 10px rgba(243, 213, 142, 0.42);
+body.tema-ferramenta .topo-linha-dourada {
+  order: 0;
 }
 
-.topo-cabecalho-conteudo {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+body.tema-ferramenta .topo-cabecalho-conteudo {
+  order: 1;
 }
 
-.topo-marca {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-@media (max-width: 600px) {
-  .topo-ferramenta {
-    min-height: 108px;
-    padding: 10px 12px;
+@media (max-width: 680px) {
+  body.tema-ferramenta .topo-ferramenta {
+    min-height: 108px !important;
+    padding: 10px 12px !important;
     gap: 9px;
-  }
-
-  .topo-cabecalho-conteudo {
-    align-items: center;
-    gap: 8px;
-  }
-
-  .topo-ampulheta {
-    font-size: 36px;
   }
 }
