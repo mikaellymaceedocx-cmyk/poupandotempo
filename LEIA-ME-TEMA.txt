@@ -1,0 +1,42 @@
+IMPLEMENTAÇÃO DO TEMA ROXO + DOURADO
+
+O que foi adicionado:
+- css/tema-magnetico.css: tema global com fundo roxo escuro estático, ondas douradas e estilos de cartões.
+- assets/fundos/fundo-roxo-dourado.svg: arte vetorial estática usada como textura de fundo.
+- Link do tema incluído nas páginas HTML da área de membros.
+
+Páginas atualizadas:
+- foto.html
+- radar.html
+- nichos.html
+- painel.html
+- lago-conteudos.html
+- video.html
+- relatorios.html
+- automacoes.html
+- plano.html
+- canais.html
+- comunidade.html
+- agendamentos.html
+- perfil.html
+- hoje.html
+- cupons.html
+- conta.html
+- configuracoes.html
+
+Não foram alterados:
+- index.html (redirecionamento)
+- entrar.html (tela de login)
+- arquivos JavaScript e endpoints da API
+
+COMO PUBLICAR:
+1. Baixe e extraia este ZIP.
+2. No GitHub, abra o repositório do projeto.
+3. Envie os arquivos e pastas desta versão, mantendo a estrutura de diretórios.
+4. Faça commit das alterações.
+5. A Vercel deverá iniciar uma nova implantação automaticamente.
+6. Abra a área de membros e atualize a página. Se necessário, faça uma atualização forçada (Ctrl+F5).
+
+OBSERVAÇÃO:
+O tema é estático (sem partículas animadas). O fundo foi implementado como camadas de CSS + SVG, para manter textos, botões e conteúdos editáveis e clicáveis.
+A tela de login foi preservada sem alteração visual, pois o pedido foi aplicar o tema à área de membros.
