@@ -17,9 +17,8 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 .check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;font-size:12px;font-weight:900}
 .topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px}.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
 .estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;text-shadow:0 0 12px #ffd98a}
-.menu{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;background:rgba(19,5,34,.62)}.menu::-webkit-scrollbar{display:none}
-.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border-radius:12px}
-.menu a.ativo{border:1px solid #d8a63f;background:rgba(225,184,91,.16);color:#ffe6a8}.sair{display:inline-block;margin:6px 16px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:rgba(19,5,34,.72);border-bottom:1px solid rgba(231,189,104,.35)}.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:rgba(54,22,78,.72)}
 .linha-dourada{height:2px;background:linear-gradient(90deg,#9b7027,#f5d98c,#9b7027)}
 .conteudo{padding:20px 15px 105px;background:transparent!important}.dentro{width:min(1060px,100%);margin:0 auto}
 .marca{position:relative;text-align:center;margin:12px auto 24px}
@@ -58,7 +57,7 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 .avisos{margin-top:10px;padding:13px;border-radius:13px;background:rgba(117,69,181,.28);color:#fff;font-size:13px;line-height:1.55}.avisos[hidden]{display:none}
 .dica{display:flex;align-items:center;gap:13px;margin-top:14px;padding:15px;font-size:13px;line-height:1.5}.dica .icone3d{width:60px;height:60px;flex:0 0 60px}
 .menu-inferior{display:none}footer{text-align:center;color:#e2d4ef;font-size:12px;padding:18px 16px 95px;background:rgba(16,5,29,.78)}
-@media(max-width:700px){.menu{display:none}.sair{display:none}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:1fr}
+@media(max-width:700px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:1fr}
 .membro-avatar{width:74px;height:74px;flex-basis:74px}.membro-selo{width:46px;height:46px;flex-basis:46px}
 .destaque b{font-size:13px}.destaque .icone3d{width:64px;height:64px}.plano p{max-width:68%}.diamante{width:66px;height:66px;right:13px;bottom:54px}
 .menu-inferior{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(17,5,29,.97);border-top:1px solid rgba(231,189,104,.65);backdrop-filter:blur(14px)}
@@ -71,9 +70,9 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 <div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
 </header>
 <nav class="menu" aria-label="Menu principal">
-<a class="ativo" href="painel.html">🏠 Painel</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="hoje.html">✅ Meu dia</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a>
+<a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
 </nav>
-<a class="sair" href="entrar.html">Sair</a><div class="linha-dourada"></div>
+<div class="linha-dourada"></div>
 <main class="conteudo"><div class="dentro">
 <section class="marca"><div class="logo-selo">S</div><div class="marca-nome serif">Clube Shô <em>Magnético</em></div><div class="logo-linha"></div><a class="sino" href="#avisos" aria-label="Avisos"><img src="assets/Sino.png" alt="Sino"></a></section>
 <div class="bem-vinda">SEJA BEM-VINDA(A) 💜</div>
