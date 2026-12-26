@@ -16,13 +16,17 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a;text-shadow:
 .cartao,.bloco,.dica{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:19px;margin-bottom:16px}
 .topo-dia{display:flex;align-items:center;gap:15px}.topo-dia img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .topo-dia h1{margin:0;font-size:clamp(34px,8vw,48px)}.topo-dia p{margin:5px 0 0;color:#f4e9ff;font-size:16px}
-.data{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(117,69,181,.32);border:1px solid rgba(231,189,104,.65);border-radius:999px;padding:11px 16px;margin:18px 0;text-align:center}
+.data{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(117,69,181,.32);border:1px solid rgba(231,189,104,.65);border-radius:999px;padding:11px 16px;margin:18px 0 12px;text-align:center}
 .data button{background:transparent;border:0;color:#ffe6a8;font-size:32px;line-height:1;cursor:pointer;padding:2px 8px}
-.data strong{font-size:19px;color:#fff}.data small{display:block;color:#ead7ff;margin-top:2px;text-transform:capitalize}
+.data strong{font-size:19px;color:#fff;text-transform:capitalize}.data small{display:block;color:#ead7ff;margin-top:2px;text-transform:capitalize}
+.mes-ano{display:grid;grid-template-columns:1fr 110px;gap:10px;margin:0 0 14px}
+.mes-ano select,.mes-ano input{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:999px;padding:12px 15px;font-size:16px;font-weight:800;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;text-align:center}
 .semana,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
 .semana{font-weight:800;color:#f4d78f;margin-bottom:8px;font-size:13px}
 .dia{background:rgba(54,22,78,.82);border:1px solid rgba(231,189,104,.38);border-radius:14px;padding:13px 2px;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.dia.vazio{background:transparent;border-color:transparent;cursor:default}
 .dia.hoje{background:linear-gradient(145deg,#7620c8,#4b087d);border:2px solid #e8c46f;color:#ffe6a8;font-weight:900;box-shadow:0 0 18px rgba(216,166,63,.35)}
+.dia.selecionado{outline:3px solid #fff;outline-offset:1px}
 .mes{display:block;width:100%;margin-top:15px;background:rgba(48,0,68,.55);border:2px solid #e5bd62;color:#ffe4a3;border-radius:999px;padding:14px;font-size:17px;font-weight:800;cursor:pointer}
 .secao{margin:24px 2px 12px}.secao h2{margin:0;font-size:26px}.secao p{margin:4px 0 0;color:#eadcf0;font-size:13px;text-shadow:0 2px 8px #000}
 .acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -54,6 +58,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
  .adicionar{float:none;display:block;margin:0 0 10px auto;padding:7px 10px;font-size:12px}
  .apagar-concluidas{font-size:12px;padding:10px 8px}
  textarea{min-height:92px;font-size:14px;padding:10px}.dia{padding:10px 1px;font-size:15px;border-radius:11px}.semana{font-size:11px;gap:5px}.dias{gap:5px}
+ .mes-ano{grid-template-columns:1fr 92px;gap:8px}.mes-ano select,.mes-ano input{font-size:14px;padding:11px 8px}
  .dica{align-items:flex-start}.dica button{padding:10px 12px;font-size:12px}
 }
 </style>
@@ -62,10 +67,16 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <main>
 <section class="cartao">
 <div class="topo-dia"><img src="assets/ampulheta3d.png" alt="Ampulheta"><div><h1>Meu Dia</h1><p>Planeje, organize e execute suas tarefas diárias.</p></div></div>
-<div class="data"><button id="anterior" aria-label="Dias anteriores">‹</button><div><strong id="data-hoje"></strong><small id="dia-semana"></small></div><button id="seguinte" aria-label="Próximos dias">›</button></div>
+<div class="data"><button id="anterior" aria-label="Mês anterior">‹</button><div><strong id="data-selecionada"></strong><small id="dia-semana"></small></div><button id="seguinte" aria-label="Próximo mês">›</button></div>
+<div class="mes-ano">
+<select id="mes" aria-label="Mês">
+<option value="0">Janeiro</option><option value="1">Fevereiro</option><option value="2">Março</option><option value="3">Abril</option><option value="4">Maio</option><option value="5">Junho</option><option value="6">Julho</option><option value="7">Agosto</option><option value="8">Setembro</option><option value="9">Outubro</option><option value="10">Novembro</option><option value="11">Dezembro</option>
+</select>
+<input id="ano" type="number" aria-label="Ano" min="2020" max="2100">
+</div>
 <div class="semana"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
 <div class="dias" id="dias"></div>
-<button class="mes" id="ver-mes">Ver mês completo &nbsp; ›</button>
+<button class="mes" id="voltar-hoje">Voltar para hoje &nbsp; ›</button>
 </section>
 
 <div class="secao"><h2>Ações Rápidas</h2><p>Toque e vá direto para o que você precisa agora.</p></div>
@@ -89,22 +100,44 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <footer>Clube Shô Magnético · Um passo de cada vez 💜</footer>
 </main>
 <script>
-var base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-base.getDay());
-var mostrarMes=false;
+var hoje=new Date();hoje.setHours(0,0,0,0);
+var selecionada=new Date(hoje);
+var mesAtual=hoje.getMonth(),anoAtual=hoje.getFullYear();
 var tarefas;
 try{tarefas=JSON.parse(localStorage.getItem('meuDiaTarefas')||'null')}catch(e){tarefas=null}
 if(!Array.isArray(tarefas)){tarefas=[{nome:'Postar nos Stories',feita:true},{nome:'Divulgar 3 produtos da Shopee',feita:false},{nome:'Responder seguidores',feita:false},{nome:'Planejar conteúdo da semana',feita:false}]}
 function salvar(){localStorage.setItem('meuDiaTarefas',JSON.stringify(tarefas))}
-function desenharDias(){
- var hoje=new Date();hoje.setHours(0,0,0,0);
- document.getElementById('data-hoje').textContent='Hoje, '+hoje.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
- document.getElementById('dia-semana').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'long'});
- var total=mostrarMes?28:14,html='';
- for(var i=0;i<total;i++){var d=new Date(base);d.setDate(base.getDate()+i);
- html+='<button type="button" class="dia'+(d.getTime()===hoje.getTime()?' hoje':'')+'" aria-label="'+d.toLocaleDateString('pt-BR')+'">'+d.getDate()+'</button>';}
+function desenharCalendario(){
+ document.getElementById('mes').value=mesAtual;
+ document.getElementById('ano').value=anoAtual;
+ var ehHoje=selecionada.getTime()===hoje.getTime();
+ document.getElementById('data-selecionada').textContent=(ehHoje?'Hoje, ':'')+selecionada.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('dia-semana').textContent=selecionada.toLocaleDateString('pt-BR',{weekday:'long'});
+ var primeiro=new Date(anoAtual,mesAtual,1);
+ var ultimoDia=new Date(anoAtual,mesAtual+1,0).getDate();
+ var html='';
+ for(var v=0;v<primeiro.getDay();v++){html+='<span class="dia vazio"></span>';}
+ for(var dia=1;dia<=ultimoDia;dia++){
+  var d=new Date(anoAtual,mesAtual,dia);
+  var classes='dia'+(d.getTime()===hoje.getTime()?' hoje':'')+(d.getTime()===selecionada.getTime()?' selecionado':'');
+  html+='<button type="button" class="'+classes+'" data-dia="'+dia+'" aria-label="'+d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'">'+dia+'</button>';
+ }
  document.getElementById('dias').innerHTML=html;
- document.getElementById('ver-mes').innerHTML=mostrarMes?'Ver 14 dias &nbsp; ›':'Ver mês completo &nbsp; ›';
+ document.querySelectorAll('#dias .dia[data-dia]').forEach(function(botao){
+  botao.onclick=function(){selecionada=new Date(anoAtual,mesAtual,Number(botao.dataset.dia));desenharCalendario();};
+ });
 }
+function mudarMes(delta){
+ mesAtual+=delta;
+ if(mesAtual<0){mesAtual=11;anoAtual--;}
+ if(mesAtual>11){mesAtual=0;anoAtual++;}
+ desenharCalendario();
+}
+document.getElementById('anterior').onclick=function(){mudarMes(-1);};
+document.getElementById('seguinte').onclick=function(){mudarMes(1);};
+document.getElementById('mes').onchange=function(){mesAtual=Number(this.value);desenharCalendario();};
+document.getElementById('ano').onchange=function(){anoAtual=Number(this.value)||hoje.getFullYear();desenharCalendario();};
+document.getElementById('voltar-hoje').onclick=function(){hoje=new Date();hoje.setHours(0,0,0,0);selecionada=new Date(hoje);mesAtual=hoje.getMonth();anoAtual=hoje.getFullYear();desenharCalendario();};
 function desenharTarefas(){
  var lista=document.getElementById('lista');
  if(!tarefas.length){lista.innerHTML='<p class="sem-tarefas">Nenhuma tarefa por aqui. Toque em + Adicionar para colocar a próxima. 💜</p>';}
@@ -120,9 +153,6 @@ function desenharTarefas(){
  botao.disabled=!feitas;
  botao.textContent=feitas?('Apagar concluídas ('+feitas+')'):'Apagar concluídas';
 }
-document.getElementById('anterior').onclick=function(){base.setDate(base.getDate()-(mostrarMes?28:14));desenharDias();};
-document.getElementById('seguinte').onclick=function(){base.setDate(base.getDate()+(mostrarMes?28:14));desenharDias();};
-document.getElementById('ver-mes').onclick=function(){mostrarMes=!mostrarMes;desenharDias();};
 document.getElementById('adicionar').onclick=function(){var n=prompt('Qual tarefa você quer adicionar?');if(n&&n.trim()){tarefas.push({nome:n.trim(),feita:false});salvar();desenharTarefas();}};
 document.getElementById('apagar-concluidas').onclick=function(){
  var feitas=tarefas.filter(function(t){return t.feita}).length;
@@ -143,7 +173,7 @@ metaRange.value=localStorage.getItem('meuDiaMetaPct')||70;
 function desenharMeta(){document.getElementById('meta-barra').style.width=metaRange.value+'%';document.getElementById('meta-pct').textContent=metaRange.value+'%';document.getElementById('meta-valor').textContent=metaRange.value;}
 metaTexto.oninput=function(){localStorage.setItem('meuDiaMeta',metaTexto.value);};
 metaRange.oninput=function(){localStorage.setItem('meuDiaMetaPct',metaRange.value);desenharMeta();};
-desenharMeta();desenharDias();desenharTarefas();
+desenharMeta();desenharCalendario();desenharTarefas();
 </script>
 <script src="js/menu.js"></script>
 </body>
