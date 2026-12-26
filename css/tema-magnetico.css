@@ -1,3 +1,4 @@
+
 /* Tema global roxo + dourado — fundo estático.
    Arquivo compartilhado: carregado nas páginas da área de membros. */
 :root {
@@ -24,7 +25,7 @@ body {
   background-image:
     radial-gradient(ellipse at 12% 12%, rgba(101, 43, 139, .28), transparent 42%),
     radial-gradient(ellipse at 88% 82%, rgba(91, 34, 124, .22), transparent 40%),
-    url("../assets/fundos/fundo-roxo-dourado.svg"),
+    url("../assets/Fundo comunidade ondas roxo dourado.jpg"),
     linear-gradient(145deg, #10051d 0%, #1b082d 48%, #0d0418 100%) !important;
   background-position: center, center, center top, center;
   background-size: cover, cover, 100% auto, cover;
