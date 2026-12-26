@@ -7,12 +7,12 @@
 
   var itens = [
     { icone: "🏠", nome: "Painel", link: "painel.html" },
+    { icone: "💜", nome: "Comunidade", link: "comunidade.html" },
+    { icone: "🌊", nome: "Lago de conteúdos", link: "lago-conteudos.html" },
     { icone: "✅", nome: "Meu dia", link: "hoje.html" },
     { icone: "📣", nome: "Canais & Templates", link: "canais.html" },
     { icone: "🛍️", nome: "Produtos / Ofertas", link: "radar.html" },
     { icone: "🎯", nome: "Nichos", link: "nichos.html" },
-    { icone: "💜", nome: "Comunidade", link: "comunidade.html" },
-    { icone: "🌊", nome: "Lago de conteúdos", link: "lago-conteudos.html" },
     { icone: "🤖", nome: "Automações", link: "automacoes.html" },
     { icone: "📸", nome: "Foto do produto", link: "foto.html" },
     { icone: "🗓️", nome: "Agendamentos", link: "agendamentos.html" },
@@ -345,7 +345,7 @@
 
   var ativo = document.querySelector(".menu-itens a.ativo");
   if (ativo) {
-    ativo.scrollIntoView({ block: "nearest", inline: "center" });
+    document.querySelector(".menu-itens").scrollLeft=0;
   }
 
 })();
