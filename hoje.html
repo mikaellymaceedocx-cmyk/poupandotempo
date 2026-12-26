@@ -31,6 +31,9 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a;text-shadow:
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}
 .bloco h3{margin:0 0 13px;font-size:21px}
 .adicionar{float:right;background:#7620c8;color:#fff;border:1px solid #e8c46f;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer}
+.apagar-concluidas{display:block;width:100%;margin-top:14px;background:rgba(48,0,68,.55);color:#ffe4a3;border:1px solid #e8c46f;border-radius:999px;padding:11px 14px;font-weight:800;cursor:pointer}
+.apagar-concluidas:disabled{opacity:.45;cursor:default}
+.sem-tarefas{color:#eadcf0;font-size:14px;line-height:1.5;margin:8px 0}
 .tarefa{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(231,189,104,.25);font-size:16px;color:#fff}
 .tarefa:last-child{border-bottom:0}.tarefa input{width:24px;height:24px;flex:0 0 24px;accent-color:#a855f7}
 .tarefa.feita label{text-decoration:line-through;opacity:.65}
@@ -49,6 +52,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
  .topo-dia img{width:58px;height:58px}.acoes{gap:7px}.acao{font-size:11px;padding:11px 3px;border-radius:16px}.acao img{width:46px;height:46px}
  .grade{grid-template-columns:1fr 1fr;gap:9px}.bloco h3{font-size:17px}.tarefa{font-size:14px;gap:8px}.tarefa input{width:21px;height:21px;flex-basis:21px}
  .adicionar{float:none;display:block;margin:0 0 10px auto;padding:7px 10px;font-size:12px}
+ .apagar-concluidas{font-size:12px;padding:10px 8px}
  textarea{min-height:92px;font-size:14px;padding:10px}.dia{padding:10px 1px;font-size:15px;border-radius:11px}.semana{font-size:11px;gap:5px}.dias{gap:5px}
  .dica{align-items:flex-start}.dica button{padding:10px 12px;font-size:12px}
 }
@@ -73,7 +77,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 </div>
 
 <div class="grade" style="margin-top:18px">
-<section class="bloco" id="tarefas"><button class="adicionar" id="adicionar">+ Adicionar</button><h3>Minhas Tarefas do Dia</h3><div id="lista"></div></section>
+<section class="bloco" id="tarefas"><button class="adicionar" id="adicionar">+ Adicionar</button><h3>Minhas Tarefas do Dia</h3><div id="lista"></div><button class="apagar-concluidas" id="apagar-concluidas">Apagar concluídas</button></section>
 <section class="bloco"><h3>Bloco de Anotações</h3><textarea id="notas" placeholder="Anote aqui suas ideias, lembretes e planos... 💜"></textarea></section>
 <section class="bloco"><h3>Meu Planejamento</h3><p class="progresso-texto">Próximos compromissos:</p><textarea id="planejamento" placeholder="Escreva aqui o planejamento de amanhã..."></textarea></section>
 <section class="bloco"><h3>Meu Progresso de Hoje</h3><div class="barra"><div id="barra"></div></div><p class="progresso-texto"><strong id="porcentagem">0%</strong> · <span id="resumo"></span></p></section>
@@ -102,19 +106,32 @@ function desenharDias(){
  document.getElementById('ver-mes').innerHTML=mostrarMes?'Ver 14 dias &nbsp; ›':'Ver mês completo &nbsp; ›';
 }
 function desenharTarefas(){
- document.getElementById('lista').innerHTML=tarefas.map(function(t,i){
- return '<div class="tarefa'+(t.feita?' feita':'')+'"><input type="checkbox" data-i="'+i+'"'+(t.feita?' checked':'')+'><label>'+String(t.nome).replace(/</g,'&lt;')+'</label></div>';}).join('');
+ var lista=document.getElementById('lista');
+ if(!tarefas.length){lista.innerHTML='<p class="sem-tarefas">Nenhuma tarefa por aqui. Toque em + Adicionar para colocar a próxima. 💜</p>';}
+ else{lista.innerHTML=tarefas.map(function(t,i){
+ return '<div class="tarefa'+(t.feita?' feita':'')+'"><input type="checkbox" data-i="'+i+'"'+(t.feita?' checked':'')+'><label>'+String(t.nome).replace(/</g,'&lt;')+'</label></div>';}).join('');}
  document.querySelectorAll('#lista input').forEach(function(c){c.onchange=function(){tarefas[c.dataset.i].feita=c.checked;salvar();desenharTarefas();};});
  var feitas=tarefas.filter(function(t){return t.feita}).length;
  var pct=tarefas.length?Math.round(feitas/tarefas.length*100):0;
  document.getElementById('barra').style.width=pct+'%';
  document.getElementById('porcentagem').textContent=pct+'%';
  document.getElementById('resumo').textContent=feitas+' de '+tarefas.length+' tarefas concluídas';
+ var botao=document.getElementById('apagar-concluidas');
+ botao.disabled=!feitas;
+ botao.textContent=feitas?('Apagar concluídas ('+feitas+')'):'Apagar concluídas';
 }
 document.getElementById('anterior').onclick=function(){base.setDate(base.getDate()-(mostrarMes?28:14));desenharDias();};
 document.getElementById('seguinte').onclick=function(){base.setDate(base.getDate()+(mostrarMes?28:14));desenharDias();};
 document.getElementById('ver-mes').onclick=function(){mostrarMes=!mostrarMes;desenharDias();};
 document.getElementById('adicionar').onclick=function(){var n=prompt('Qual tarefa você quer adicionar?');if(n&&n.trim()){tarefas.push({nome:n.trim(),feita:false});salvar();desenharTarefas();}};
+document.getElementById('apagar-concluidas').onclick=function(){
+ var feitas=tarefas.filter(function(t){return t.feita}).length;
+ if(!feitas)return;
+ if(confirm('Apagar '+feitas+' tarefa(s) concluída(s)? As que ainda faltam vão ficar.')){
+  tarefas=tarefas.filter(function(t){return !t.feita});
+  salvar();desenharTarefas();
+ }
+};
 var notas=document.getElementById('notas');notas.value=localStorage.getItem('meuDiaNotas')||'';
 notas.oninput=function(){localStorage.setItem('meuDiaNotas',notas.value);};
 var planejamento=document.getElementById('planejamento');
