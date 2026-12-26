@@ -4,6 +4,7 @@
     if (document.querySelector(".clube-menu-topo")) return;
 
     var itens = [
+      { icone: "⌂", nome: "Início", link: "painel.html" },
       { icone: "✅", nome: "Meu dia", link: "hoje.html" },
       { icone: "💜", nome: "Comunidade", link: "comunidade.html" },
       { icone: "🌊", nome: "Lago de conteúdos", link: "lago-conteudos.html" },
