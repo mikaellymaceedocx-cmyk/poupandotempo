@@ -352,3 +352,5 @@
 
 /* letras-visiveis */
 (function(){var st=document.createElement('style');st.textContent='h1,h2,h3{color:#ffd98a!important}body{font-size:17px}p,small,label{color:inherit}input::placeholder,textarea::placeholder{color:#5b5470!important;opacity:1}.menu-itens a{color:#fff!important;font-size:16px!important}';document.head.appendChild(st)})();
+
+(function(){var st=document.createElement('style');st.textContent='#resumo,#mensagem,.resumo,.mensagem,details label,details summary{color:#fff!important;font-weight:bold!important;font-size:17px!important}';document.head.appendChild(st)})();
