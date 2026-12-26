@@ -13,12 +13,10 @@
   --tm-border: rgba(231, 189, 104, .72);
   --tm-card: rgba(28, 8, 46, .84);
 }
-
 html {
   min-height: 100%;
   background: var(--tm-bg) !important;
 }
-
 body {
   min-height: 100vh;
   color: var(--tm-text) !important;
@@ -26,23 +24,20 @@ body {
   background-image:
     radial-gradient(ellipse at 12% 12%, rgba(101, 43, 139, .28), transparent 42%),
     radial-gradient(ellipse at 88% 82%, rgba(91, 34, 124, .22), transparent 40%),
-    url("../ativos/Fundo%20comunidade%20ondas%20roxo%20dourado.jpg"),
+    url("../assets/Fundo comunidade ondas roxo dourado.jpg"),
     linear-gradient(145deg, #10051d 0%, #1b082d 48%, #0d0418 100%) !important;
   background-position: center, center, center top, center;
-  background-size: cover, cover, cover, cover;
+  background-size: cover, cover, 100% auto, cover;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
   background-attachment: fixed, fixed, fixed, fixed;
 }
-
 /* Texto padrão claro sem alterar imagens, ícones ou campos de formulário. */
 body, body p, body li, body label, body small, body summary {
   color: var(--tm-text);
 }
-
 h1, h2, h3, h4, h5, h6 {
   color: var(--tm-gold-light);
 }
-
 a { color: var(--tm-gold-light); }
 a:hover { color: #fff0c7; }
 
@@ -55,53 +50,44 @@ section.card, main .card, main .cartao, main .painel {
   border-color: var(--tm-border) !important;
   box-shadow: 0 14px 38px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 229, 164, .08);
 }
-
 header, .topo, .cabecalho {
   background-color: rgba(28, 7, 46, .92) !important;
   background-image: linear-gradient(110deg, rgba(65, 19, 91, .96), rgba(24, 6, 39, .94)) !important;
   color: var(--tm-text) !important;
   border-color: var(--tm-border);
 }
-
 nav, .menu, .navegacao, footer {
   background-color: rgba(17, 5, 29, .94);
   color: var(--tm-text);
 }
-
 button, .btn, input[type="submit"], input[type="button"] {
   border-color: var(--tm-gold) !important;
 }
-
 button:not(.secundario):not(.btn-secundario),
 .btn:not(.secundario):not(.btn-secundario),
 input[type="submit"], input[type="button"] {
   background-image: linear-gradient(135deg, #f4d58a, #c58b35) !important;
   color: #32113f !important;
 }
-
 input, select, textarea {
   color: #fffaf2;
   background-color: rgba(20, 5, 34, .82);
   border-color: rgba(231, 189, 104, .58);
 }
-
 input::placeholder, textarea::placeholder { color: rgba(255, 244, 222, .62); }
 hr { border-color: rgba(231, 189, 104, .3); }
 table th { color: var(--tm-gold-light); }
 table td { color: var(--tm-text); }
-
 :focus-visible {
   outline: 2px solid var(--tm-gold-light);
   outline-offset: 3px;
 }
-
 @media (max-width: 700px) {
   body {
     background-size: cover, cover, auto 100%, cover;
     background-position: center, center, center top, center;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
