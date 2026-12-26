@@ -358,3 +358,4 @@
 /* background-todos-menus */
 (function(){var st=document.createElement('style');st.textContent="body{color:#fff!important}h1,h2,h3{color:#ffd98a!important;text-shadow:0 2px 8px #000}p,li,span,label{color:#fff!important;text-shadow:0 1px 6px #000}.card,section,article{background:linear-gradient(160deg,rgba(42,7,82,.88),rgba(10,0,25,.92))!important;border:2px solid #d8a63f!important;color:#fff!important}input,textarea,select{background:#fff!important;color:#2a0752!important}body{background:url('assets/Background%20aprovado%20salvar.jpg') center top/cover fixed #160526!important}";document.head.appendChild(st)})();
 
+
