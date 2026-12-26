@@ -1,87 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Meu dia — Poupador de Tempo do Afiliado</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#2a0752;color:#fff}
-main{max-width:980px;margin:auto;padding:16px}
-.cartao{background:linear-gradient(160deg,#3b0a6e,#24054a);border:2px solid #d8a63f;border-radius:24px;padding:20px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.cartao h1{font-family:Georgia,serif;font-size:38px;margin:0}.cartao h1 span{background:#22c55e;border-radius:10px;padding:2px 8px}
-.cartao p{color:#f1e6ff;font-size:17px}
-.data{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#5b21b6,#7c3aed);border:2px solid #d8a63f;border-radius:999px;padding:12px 18px;margin:16px 0;text-align:center}
-.data button{background:transparent;border:0;color:#fff;font-size:30px;cursor:pointer}.data strong{font-size:20px}.data small{display:block;color:#ead7ff}
-.semana,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center}
-.semana{font-weight:700;margin-bottom:8px}.dia{background:#3b0a6e;border:1px solid #7c3aed;border-radius:14px;padding:14px 2px;color:#fff;font-size:18px;cursor:pointer}
-.dia.hoje{background:#7c3aed;border:2px solid #d8a63f;font-weight:900}
-.mes{display:block;width:100%;margin-top:16px;background:linear-gradient(90deg,#5b21b6,#7c3aed);border:2px solid #d8a63f;color:#fff;border-radius:999px;padding:15px;font-size:18px;font-weight:800;cursor:pointer}
-h2{font-size:25px;margin:22px 0 12px}.acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.acao{background:linear-gradient(160deg,#f5efff,#e9d5ff);color:#35105f;border:2px solid #d8a63f;border-radius:20px;padding:18px 8px;text-align:center;text-decoration:none;font-weight:800}
-.acao span{display:block;font-size:34px;margin-bottom:8px}
-.grade{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.claro{background:linear-gradient(160deg,#fff7ff,#f3e8ff);color:#35105f;border:2px solid #d8a63f;border-radius:22px;padding:18px;margin-bottom:14px}
-.claro h3{margin:0 0 12px;font-size:20px}.tarefa{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e9d5ff;font-size:17px}
-.tarefa input{width:24px;height:24px;accent-color:#7c3aed}.tarefa.feita label{text-decoration:line-through;opacity:.65}
-.adicionar{float:right;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
-textarea{width:100%;min-height:82px;border:2px solid #d8b4fe;border-radius:16px;padding:12px;font-size:16px;background:#f5efff;color:#35105f}
-.barra{height:18px;background:#e9d5ff;border-radius:999px;overflow:hidden}.barra div{height:100%;background:#7c3aed;width:0;transition:.3s}
-.meta{background:linear-gradient(160deg,#fff7d6,#fde68a)}
-.dica{background:linear-gradient(160deg,#fff7d6,#fde68a);color:#35105f;border:2px solid #d8a63f;border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
-.dica span{font-size:42px}.dica button{margin-left:auto;background:#7c3aed;color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;white-space:nowrap}
-@media(max-width:700px){.acoes{grid-template-columns:repeat(2,1fr)}.grade{grid-template-columns:1fr}.cartao h1{font-size:32px}}
-</style>
+<meta name="theme-color" content="#1d0536">
+<title>Meu dia — Clube Shô Magnético</title>
+<link rel="icon" href="ampulheta.png">
+<link rel="apple-touch-icon" href="ampulheta.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tema-magnetico.css">
+<style>
+*{box-sizing:border-box}html{background:#160526}body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:url('assets/Background%20aprovado%20salvar.jpg') center top/cover fixed #160526!important;min-height:100vh}
+main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 90px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.cartao,.bloco,.dica{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:19px;margin-bottom:16px}
+.topo-dia{display:flex;align-items:center;gap:15px}.topo-dia img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.topo-dia h1{margin:0;font-size:clamp(34px,8vw,48px)}.topo-dia p{margin:5px 0 0;color:#f4e9ff;font-size:16px}
+.data{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(117,69,181,.32);border:1px solid rgba(231,189,104,.65);border-radius:999px;padding:11px 16px;margin:18px 0;text-align:center}
+.data button{background:transparent;border:0;color:#ffe6a8;font-size:32px;line-height:1;cursor:pointer;padding:2px 8px}
+.data strong{font-size:19px;color:#fff}.data small{display:block;color:#ead7ff;margin-top:2px;text-transform:capitalize}
+.semana,.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}
+.semana{font-weight:800;color:#f4d78f;margin-bottom:8px;font-size:13px}
+.dia{background:rgba(54,22,78,.82);border:1px solid rgba(231,189,104,.38);border-radius:14px;padding:13px 2px;color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.dia.hoje{background:linear-gradient(145deg,#7620c8,#4b087d);border:2px solid #e8c46f;color:#ffe6a8;font-weight:900;box-shadow:0 0 18px rgba(216,166,63,.35)}
+.mes{display:block;width:100%;margin-top:15px;background:rgba(48,0,68,.55);border:2px solid #e5bd62;color:#ffe4a3;border-radius:999px;padding:14px;font-size:17px;font-weight:800;cursor:pointer}
+.secao{margin:24px 2px 12px}.secao h2{margin:0;font-size:26px}.secao p{margin:4px 0 0;color:#eadcf0;font-size:13px;text-shadow:0 2px 8px #000}
+.acoes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.acao{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));color:#fff4d8;border:1px solid rgba(231,189,104,.62);border-radius:19px;padding:14px 6px;text-align:center;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 10px 25px rgba(0,0,0,.26)}
+.acao img{display:block;width:58px;height:58px;object-fit:contain;margin:0 auto 8px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}
+.bloco h3{margin:0 0 13px;font-size:21px}
+.adicionar{float:right;background:#7620c8;color:#fff;border:1px solid #e8c46f;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer}
+.tarefa{display:flex;gap:11px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(231,189,104,.25);font-size:16px;color:#fff}
+.tarefa:last-child{border-bottom:0}.tarefa input{width:24px;height:24px;flex:0 0 24px;accent-color:#a855f7}
+.tarefa.feita label{text-decoration:line-through;opacity:.65}
+textarea,input[type="text"]{width:100%;border:2px solid rgba(231,189,104,.55);border-radius:16px;padding:13px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif}
+textarea{min-height:104px;resize:vertical}textarea::placeholder{color:#5b5470;opacity:1}
+.barra{height:18px;background:rgba(255,255,255,.18);border:1px solid rgba(231,189,104,.45);border-radius:999px;overflow:hidden}
+.barra div{height:100%;background:linear-gradient(90deg,#7620c8,#e8c46f);width:0;transition:.3s}
+.progresso-texto{color:#f4e9ff}.progresso-texto strong{color:#ffe6a8}
+.meta label{display:block;color:#f4e9ff;font-weight:700;margin:10px 0 7px}
+input[type="range"]{width:100%;accent-color:#e8c46f}
+.dica{display:flex;gap:14px;align-items:center}.dica strong{color:#ffe6a8}.dica p{margin:4px 0 0;color:#f4e9ff;line-height:1.5}
+.dica button{margin-left:auto;flex:0 0 auto;background:#7620c8;color:#fff;border:1px solid #e8c46f;border-radius:999px;padding:12px 16px;font-weight:800;cursor:pointer}
+footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
+@media(max-width:700px){
+ main{padding:16px 12px 80px}.cartao,.bloco,.dica{padding:16px;border-radius:20px}
+ .topo-dia img{width:58px;height:58px}.acoes{gap:7px}.acao{font-size:11px;padding:11px 3px;border-radius:16px}.acao img{width:46px;height:46px}
+ .grade{grid-template-columns:1fr 1fr;gap:9px}.bloco h3{font-size:17px}.tarefa{font-size:14px;gap:8px}.tarefa input{width:21px;height:21px;flex-basis:21px}
+ .adicionar{float:none;display:block;margin:0 0 10px auto;padding:7px 10px;font-size:12px}
+ textarea{min-height:92px;font-size:14px;padding:10px}.dia{padding:10px 1px;font-size:15px;border-radius:11px}.semana{font-size:11px;gap:5px}.dias{gap:5px}
+ .dica{align-items:flex-start}.dica button{padding:10px 12px;font-size:12px}
+}
+</style>
 </head>
 <body>
 <main>
 <section class="cartao">
-<h1><span>✓</span> Meu Dia</h1>
-<p>Planeje, organize e execute suas tarefas diárias.</p>
-<div class="data"><button id="anterior" aria-label="Semana anterior">‹</button><div>🗓️ <strong id="data-hoje"></strong><small id="dia-semana"></small></div><button id="seguinte" aria-label="Próxima semana">›</button></div>
+<div class="topo-dia"><img src="assets/ampulheta3d.png" alt="Ampulheta"><div><h1>Meu Dia</h1><p>Planeje, organize e execute suas tarefas diárias.</p></div></div>
+<div class="data"><button id="anterior" aria-label="Dias anteriores">‹</button><div><strong id="data-hoje"></strong><small id="dia-semana"></small></div><button id="seguinte" aria-label="Próximos dias">›</button></div>
 <div class="semana"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
 <div class="dias" id="dias"></div>
 <button class="mes" id="ver-mes">Ver mês completo &nbsp; ›</button>
 </section>
 
-<h2>⚡ Ações Rápidas</h2>
+<div class="secao"><h2>Ações Rápidas</h2><p>Toque e vá direto para o que você precisa agora.</p></div>
 <div class="acoes">
-<a class="acao" href="foto.html"><span>🖼️</span>Criar Imagem</a>
-<a class="acao" href="#tarefas"><span>🗓️</span>Ver Meu Checklist</a>
-<a class="acao" href="relatorios.html"><span>📊</span>Meus Relatórios</a>
-<a class="acao" href="#dica"><span>💡</span>Dicas de Produtividade</a>
+<a class="acao" href="foto.html"><img src="assets/camera.png" alt="Câmera">Criar Imagem</a>
+<a class="acao" href="#tarefas"><img src="assets/Calend%C3%A1rio%203D.png" alt="Calendário">Meu Checklist</a>
+<a class="acao" href="relatorios.html"><img src="assets/Moedas%203d.png" alt="Moedas">Relatórios</a>
+<a class="acao" href="#dica"><img src="assets/Produtividade%203d.png" alt="Lírio">Produtividade</a>
 </div>
 
 <div class="grade" style="margin-top:18px">
-<div>
-<section class="claro" id="tarefas"><button class="adicionar" id="adicionar">+ Adicionar</button><h3>✓ Minhas Tarefas do Dia</h3><div id="lista"></div></section>
-<section class="claro"><h3>🎯 Meu Progresso de Hoje</h3><div class="barra"><div id="barra"></div></div><p><strong id="porcentagem">0%</strong> · <span id="resumo"></span></p></section>
-</div>
-<div>
-<section class="claro"><h3>📝 Bloco de Anotações</h3><textarea id="notas" placeholder="Anote aqui suas ideias, lembretes e planos... 💜"></textarea></section>
-<section class="claro"><h3>🗓️ Meu Planejamento</h3><p>Próximos compromissos:</p><textarea id="planejamento" placeholder="Escreva aqui o planejamento de amanhã..."></textarea></section>
-<section class="claro meta"><h3>🏆 Minhas Metas ⭐</h3><label>Minha meta</label><input id="meta-texto" style="width:100%;padding:12px;border:2px solid #d8b4fe;border-radius:14px;font-size:16px;margin:6px 0 10px"><div class="barra"><div id="meta-barra"></div></div><p><strong id="meta-pct"></strong></p><label>Quanto já avancei: <strong id="meta-valor"></strong>%</label><input id="meta-range" type="range" min="0" max="100" step="5" style="width:100%;accent-color:#7c3aed"></section>
-</div>
+<section class="bloco" id="tarefas"><button class="adicionar" id="adicionar">+ Adicionar</button><h3>Minhas Tarefas do Dia</h3><div id="lista"></div></section>
+<section class="bloco"><h3>Bloco de Anotações</h3><textarea id="notas" placeholder="Anote aqui suas ideias, lembretes e planos... 💜"></textarea></section>
+<section class="bloco"><h3>Meu Planejamento</h3><p class="progresso-texto">Próximos compromissos:</p><textarea id="planejamento" placeholder="Escreva aqui o planejamento de amanhã..."></textarea></section>
+<section class="bloco"><h3>Meu Progresso de Hoje</h3><div class="barra"><div id="barra"></div></div><p class="progresso-texto"><strong id="porcentagem">0%</strong> · <span id="resumo"></span></p></section>
 </div>
 
-<section class="dica" id="dica"><span>💡</span><div><strong>Dica do Dia:</strong><br>Divulgue produtos com maior demanda no final do mês. As vendas costumam aumentar!</div><button>Você consegue! 💜</button></section>
+<section class="bloco meta"><h3>Minhas Metas</h3><label for="meta-texto">Minha meta</label><input id="meta-texto" type="text"><div class="barra" style="margin-top:13px"><div id="meta-barra"></div></div><p class="progresso-texto"><strong id="meta-pct"></strong></p><label for="meta-range">Quanto já avancei: <strong id="meta-valor"></strong>%</label><input id="meta-range" type="range" min="0" max="100" step="5"></section>
+
+<section class="dica" id="dica"><div><strong>Dica do Dia</strong><p>Divulgue produtos com maior demanda no final do mês. As vendas costumam aumentar!</p></div><button type="button">Você consegue! 💜</button></section>
+<footer>Clube Shô Magnético · Um passo de cada vez 💜</footer>
 </main>
 <script>
-var base=new Date();base.setDate(base.getDate()-base.getDay());
-var tarefas=JSON.parse(localStorage.getItem('meuDiaTarefas')||'[{"nome":"Postar nos Stories","feita":true},{"nome":"Divulgar 3 produtos da Shopee","feita":false},{"nome":"Responder seguidores","feita":false},{"nome":"Planejar conteúdo da semana","feita":false}]');
+var base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()-base.getDay());
+var mostrarMes=false;
+var tarefas;
+try{tarefas=JSON.parse(localStorage.getItem('meuDiaTarefas')||'null')}catch(e){tarefas=null}
+if(!Array.isArray(tarefas)){tarefas=[{nome:'Postar nos Stories',feita:true},{nome:'Divulgar 3 produtos da Shopee',feita:false},{nome:'Responder seguidores',feita:false},{nome:'Planejar conteúdo da semana',feita:false}]}
 function salvar(){localStorage.setItem('meuDiaTarefas',JSON.stringify(tarefas))}
 function desenharDias(){
- var hoje=new Date();
+ var hoje=new Date();hoje.setHours(0,0,0,0);
  document.getElementById('data-hoje').textContent='Hoje, '+hoje.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
  document.getElementById('dia-semana').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'long'});
- var html='';
- for(var i=0;i<7;i++){var d=new Date(base);d.setDate(base.getDate()+i);
- html+='<button class="dia'+(d.toDateString()===hoje.toDateString()?' hoje':'')+'">'+d.getDate()+'</button>';}
+ var total=mostrarMes?28:14,html='';
+ for(var i=0;i<total;i++){var d=new Date(base);d.setDate(base.getDate()+i);
+ html+='<button type="button" class="dia'+(d.getTime()===hoje.getTime()?' hoje':'')+'" aria-label="'+d.toLocaleDateString('pt-BR')+'">'+d.getDate()+'</button>';}
  document.getElementById('dias').innerHTML=html;
+ document.getElementById('ver-mes').innerHTML=mostrarMes?'Ver 14 dias &nbsp; ›':'Ver mês completo &nbsp; ›';
 }
 function desenharTarefas(){
  document.getElementById('lista').innerHTML=tarefas.map(function(t,i){
- return '<div class="tarefa'+(t.feita?' feita':'')+'"><input type="checkbox" data-i="'+i+'"'+(t.feita?' checked':'')+'><label>'+t.nome+'</label></div>';}).join('');
+ return '<div class="tarefa'+(t.feita?' feita':'')+'"><input type="checkbox" data-i="'+i+'"'+(t.feita?' checked':'')+'><label>'+String(t.nome).replace(/</g,'&lt;')+'</label></div>';}).join('');
  document.querySelectorAll('#lista input').forEach(function(c){c.onchange=function(){tarefas[c.dataset.i].feita=c.checked;salvar();desenharTarefas();};});
  var feitas=tarefas.filter(function(t){return t.feita}).length;
  var pct=tarefas.length?Math.round(feitas/tarefas.length*100):0;
@@ -89,10 +111,10 @@ function desenharTarefas(){
  document.getElementById('porcentagem').textContent=pct+'%';
  document.getElementById('resumo').textContent=feitas+' de '+tarefas.length+' tarefas concluídas';
 }
-document.getElementById('anterior').onclick=function(){base.setDate(base.getDate()-7);desenharDias();};
-document.getElementById('seguinte').onclick=function(){base.setDate(base.getDate()+7);desenharDias();};
-document.getElementById('ver-mes').onclick=function(){base=new Date();base.setDate(1);desenharDias();alert('Mês atual: use as setas para navegar pelas semanas.');};
-document.getElementById('adicionar').onclick=function(){var n=prompt('Qual tarefa você quer adicionar?');if(n){tarefas.push({nome:n,feita:false});salvar();desenharTarefas();}};
+document.getElementById('anterior').onclick=function(){base.setDate(base.getDate()-(mostrarMes?28:14));desenharDias();};
+document.getElementById('seguinte').onclick=function(){base.setDate(base.getDate()+(mostrarMes?28:14));desenharDias();};
+document.getElementById('ver-mes').onclick=function(){mostrarMes=!mostrarMes;desenharDias();};
+document.getElementById('adicionar').onclick=function(){var n=prompt('Qual tarefa você quer adicionar?');if(n&&n.trim()){tarefas.push({nome:n.trim(),feita:false});salvar();desenharTarefas();}};
 var notas=document.getElementById('notas');notas.value=localStorage.getItem('meuDiaNotas')||'';
 notas.oninput=function(){localStorage.setItem('meuDiaNotas',notas.value);};
 var planejamento=document.getElementById('planejamento');
@@ -104,10 +126,8 @@ metaRange.value=localStorage.getItem('meuDiaMetaPct')||70;
 function desenharMeta(){document.getElementById('meta-barra').style.width=metaRange.value+'%';document.getElementById('meta-pct').textContent=metaRange.value+'%';document.getElementById('meta-valor').textContent=metaRange.value;}
 metaTexto.oninput=function(){localStorage.setItem('meuDiaMeta',metaTexto.value);};
 metaRange.oninput=function(){localStorage.setItem('meuDiaMetaPct',metaRange.value);desenharMeta();};
-desenharMeta();
-desenharDias();desenharTarefas();
+desenharMeta();desenharDias();desenharTarefas();
 </script>
 <script src="js/menu.js"></script>
 </body>
 </html>
-
