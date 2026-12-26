@@ -1,4 +1,4 @@
-/* Clube Shô Magnético — menu superior clicável, sem item Painel */
+/* Clube Shô Magnético — menu superior clicável, sem item Painel e sem sombra ao puxar para atualizar */
 (function () {
   function montarMenu() {
     if (document.querySelector(".clube-menu-topo")) return;
@@ -32,8 +32,15 @@
     estilo.textContent = `
       @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
+      html {
+        background: #160526 !important;
+        overscroll-behavior-y: none;
+      }
+
       body {
-        background: url('assets/Background%20aprovado%20salvar.jpg') center top / cover fixed #160526 !important;
+        background: #160526 url('assets/Background%20aprovado%20salvar.jpg') center top / cover no-repeat !important;
+        background-attachment: scroll !important;
+        overscroll-behavior-y: none;
         color: #fff;
         font-family: 'DM Sans', Arial, sans-serif;
       }
