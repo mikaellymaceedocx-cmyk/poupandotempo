@@ -5,16 +5,13 @@ const modal = document.getElementById("modal");
 
 let produtos = [];
 let produtoAtual = null;
+let limiteVisivel = 30;
+let modoAtual = "ordenar";
+let controladorBusca = null;
+const cacheBuscas = new Map();
 
 const nomeSalvo = localStorage.getItem("nomeExibicao");
 if (nomeSalvo) document.getElementById("nome-usuario").textContent = nomeSalvo.toUpperCase();
-
-const exemplos = [
-  { nome: "Carrinho Passeio Infantil Quadriciclo Criança Pedal", preco: 550.90, comissao: 9, avaliacao: 4.9, vendas: 0, loja: "KOISA DE KRIANÇA", emoji: "🚗", link: "", exemplo: true },
-  { nome: "Barraca Camping Praia Iglu Luna 5 Lugares", preco: 289.90, comissao: 14, avaliacao: 4.9, vendas: 13, loja: "Lojas Aqui Tem", emoji: "⛺", link: "", exemplo: true },
-  { nome: "Cama Box Casal Conjugado", preco: 699.90, comissao: 9, avaliacao: 4.8, vendas: 120, loja: "Loja Exemplo", emoji: "🛏️", link: "", exemplo: true },
-  { nome: "Cortina Jacquard Sala", preco: 129.90, comissao: 13, avaliacao: 4.8, vendas: 340, loja: "Loja Exemplo", emoji: "🪟", link: "", exemplo: true },
-];
 
 function dinheiro(valor) {
   return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -22,6 +19,13 @@ function dinheiro(valor) {
 
 function ganho(produto) {
   return Number(produto.preco || 0) * Number(produto.comissao || 0) / 100;
+}
+
+function poucaConcorrencia(produto) {
+  return Number(produto.vendas || 0) >= 20 &&
+    Number(produto.comissao || 0) >= 8 &&
+    Number(produto.avaliacao || 0) >= 4.6 &&
+    Number(produto.preco || 0) <= 100;
 }
 
 function notaOportunidade(produto) {
@@ -35,11 +39,25 @@ function notaOportunidade(produto) {
   return Math.min(100, Math.round(nota));
 }
 
-function poucaConcorrencia(produto) {
-  return Number(produto.vendas || 0) >= 20 &&
-    Number(produto.comissao || 0) >= 8 &&
-    Number(produto.avaliacao || 0) >= 4.6 &&
-    Number(produto.preco || 0) <= 100;
+function notaViral(produto) {
+  return Math.log10(Number(produto.vendas || 0) + 1) * 35 +
+    Number(produto.avaliacao || 0) * 12 +
+    Number(produto.desconto || 0) * 0.45 +
+    Number(produto.comissao || 0) * 1.5 -
+    Math.min(20, Number(produto.preco || 0) / 10);
+}
+
+function notaInteresse(produto) {
+  return Math.log10(Number(produto.vendas || 0) + 1) * 30 +
+    Number(produto.avaliacao || 0) * 14 +
+    Number(produto.desconto || 0) * 0.55 +
+    Number(produto.comissao || 0);
+}
+
+function notaFacilVender(produto) {
+  return notaOportunidade(produto) +
+    Math.max(0, 30 - Number(produto.preco || 0) / 4) -
+    Math.min(25, Number(produto.vendas || 0) / 20);
 }
 
 function mostrarMensagem(texto, tipo = "") {
@@ -52,12 +70,40 @@ function aplicarFiltros(lista) {
   const comissaoMin = Number(document.getElementById("comissao-min").value || 0);
   const vendasMin = Number(document.getElementById("vendas-min").value || 0);
   const avaliacaoMin = Number(document.getElementById("avaliacao-min").value || 0);
+
   let resultado = lista.filter((p) =>
     (!precoMax || p.preco <= precoMax) &&
     (!comissaoMin || p.comissao >= comissaoMin) &&
     (!vendasMin || p.vendas >= vendasMin) &&
     (!avaliacaoMin || p.avaliacao >= avaliacaoMin)
   );
+
+  if (modoAtual === "virais") {
+    resultado = resultado.filter((p) => Number(p.vendas || 0) >= 50 && Number(p.avaliacao || 0) >= 4.6);
+    return resultado.sort((a, b) => notaViral(b) - notaViral(a));
+  }
+  if (modoAtual === "poucos") {
+    resultado = resultado.filter(poucaConcorrencia);
+    return resultado.sort((a, b) => notaOportunidade(b) - notaOportunidade(a));
+  }
+  if (modoAtual === "cliques") {
+    resultado = resultado.filter((p) => Number(p.vendas || 0) >= 20 && Number(p.avaliacao || 0) >= 4.6);
+    return resultado.sort((a, b) => notaInteresse(b) - notaInteresse(a));
+  }
+  if (modoAtual === "facil") {
+    resultado = resultado.filter((p) =>
+      Number(p.preco || 0) <= 100 &&
+      Number(p.avaliacao || 0) >= 4.6 &&
+      Number(p.comissao || 0) >= 8 &&
+      Number(p.vendas || 0) <= 300
+    );
+    return resultado.sort((a, b) => notaFacilVender(b) - notaFacilVender(a));
+  }
+  if (modoAtual === "ofertas") {
+    resultado = resultado.filter((p) => Number(p.desconto || 0) >= 20);
+    return resultado.sort((a, b) => Number(b.desconto || 0) - Number(a.desconto || 0));
+  }
+
   const ordem = document.getElementById("ordenar").value;
   const ordenadores = {
     comissaoValor: (a, b) => ganho(b) - ganho(a),
@@ -72,22 +118,25 @@ function aplicarFiltros(lista) {
 
 function desenhar() {
   const lista = aplicarFiltros([...produtos]);
-  resumo.textContent = lista.length + (lista.length === 1 ? " oferta" : " ofertas");
+  const visiveis = lista.slice(0, limiteVisivel);
+  resumo.textContent = lista.length + (lista.length === 1 ? " oferta" : " ofertas") +
+    (lista.length > visiveis.length ? " · mostrando " + visiveis.length : "");
   grade.innerHTML = "";
+
   if (!lista.length) {
     grade.innerHTML = "<p>Nenhuma oferta com esses filtros. Afrouxe um filtro e tente de novo.</p>";
     return;
   }
-  lista.forEach((produto) => {
+
+  visiveis.forEach((produto) => {
     const cartao = document.createElement("article");
     cartao.className = "cartao";
     const foto = produto.imagem
-      ? `<img src="${produto.imagem}" alt="" loading="lazy" onerror="this.outerHTML='<span aria-hidden=\'true\'>🛍️</span>'" />`
+      ? `<img src="${produto.imagem}" alt="" loading="lazy" onerror="this.outerHTML='<span aria-hidden=\\'true\\'>🛍️</span>'" />`
       : `<span aria-hidden="true">${produto.emoji || "🛍️"}</span>`;
     cartao.innerHTML = `
       <div class="foto">
         ${foto}
-        ${produto.exemplo ? '<span class="selo-exemplo">EXEMPLO</span>' : ""}
         <span class="selo-comissao">💰 Comissão ${produto.comissao}%</span>
       </div>
       <div class="cartao-corpo">
@@ -111,6 +160,19 @@ function desenhar() {
     cartao.querySelector(".criar").addEventListener("click", () => abrirOferta(produto));
     grade.appendChild(cartao);
   });
+
+  if (lista.length > visiveis.length) {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "botao-secundario";
+    botao.style.gridColumn = "1 / -1";
+    botao.textContent = "Ver mais ofertas";
+    botao.addEventListener("click", () => {
+      limiteVisivel += 30;
+      desenhar();
+    });
+    grade.appendChild(botao);
+  }
 }
 
 let modeloAtual = "direto";
@@ -128,15 +190,14 @@ function textoModelo(produto, modelo) {
   if (modelo === "urgencia") return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
   return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nConfira cupom e frete antes de fechar. #publi`;
 }
-  
+
 function buscasTikTok(nome) {
   const palavras = nome.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/gi, " ").split(/\s+/).filter(Boolean);
-  const termos = [...new Set([
+  return [...new Set([
     palavras.slice(0, 5).join(" "),
     palavras.slice(0, 3).join(" "),
     palavras.slice(0, 2).join(" "),
   ].filter(Boolean))];
-  return termos;
 }
 
 function abrirOferta(produto) {
@@ -159,7 +220,8 @@ function abrirOferta(produto) {
   buscasTikTok(produto.nome).forEach((termo) => {
     const a = document.createElement("a");
     a.href = "https://www.tiktok.com/search?q=" + encodeURIComponent(termo);
-    a.target = "_blank"; a.rel = "noopener";
+    a.target = "_blank";
+    a.rel = "noopener";
     a.textContent = termo + " ↗";
     caixa.appendChild(a);
   });
@@ -182,13 +244,15 @@ document.querySelectorAll("[data-modelo]").forEach((botao) => {
 
 document.getElementById("fechar-modal").addEventListener("click", () => { modal.hidden = true; });
 modal.addEventListener("click", (evento) => { if (evento.target === modal) modal.hidden = true; });
+
 document.getElementById("copiar-oferta").addEventListener("click", async () => {
   const campo = document.getElementById("texto-oferta");
   try {
     await navigator.clipboard.writeText(campo.value);
     document.getElementById("modal-mensagem").textContent = "Mensagem copiada! Agora é só colar onde você vai postar.";
   } catch {
-    campo.select(); document.execCommand("copy");
+    campo.select();
+    document.execCommand("copy");
     document.getElementById("modal-mensagem").textContent = "Texto selecionado. Toque em copiar.";
   }
 });
@@ -228,7 +292,9 @@ document.getElementById("baixar-foto").addEventListener("click", async () => {
     const blob = await resposta.blob();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = "foto-oferta.jpg"; a.click();
+    a.href = url;
+    a.download = "foto-oferta.jpg";
+    a.click();
     URL.revokeObjectURL(url);
   } catch {
     window.open(produtoAtual.imagem, "_blank");
@@ -239,49 +305,110 @@ document.getElementById("baixar-foto").addEventListener("click", async () => {
 document.getElementById("salvar-fila").addEventListener("click", () => {
   if (!produtoAtual) return;
   const fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
-  fila.push({ ...produtoAtual, texto: document.getElementById("texto-oferta").value, modelo: modeloAtual, salvoEm: new Date().toISOString(), status: "pronto" });
+  fila.push({
+    ...produtoAtual,
+    texto: document.getElementById("texto-oferta").value,
+    modelo: modeloAtual,
+    salvoEm: new Date().toISOString(),
+    status: "pronto"
+  });
   localStorage.setItem("filaDivulgacao", JSON.stringify(fila));
   document.getElementById("modal-mensagem").textContent = "Salvo na sua fila de divulgação.";
 });
+
+function lerCache(chave) {
+  const item = cacheBuscas.get(chave);
+  if (item && Date.now() - item.quando < 10 * 60 * 1000) return item.produtos;
+  try {
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV1") || "{}");
+    const guardado = salvo[chave];
+    if (guardado && Date.now() - guardado.quando < 10 * 60 * 1000) {
+      cacheBuscas.set(chave, guardado);
+      return guardado.produtos;
+    }
+  } catch {}
+  return null;
+}
+
+function guardarCache(chave, lista) {
+  const item = { quando: Date.now(), produtos: lista };
+  cacheBuscas.set(chave, item);
+  try {
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV1") || "{}");
+    salvo[chave] = item;
+    sessionStorage.setItem("radarCacheV1", JSON.stringify(salvo));
+  } catch {}
+}
 
 async function buscar() {
   const termoBusca = document.getElementById("busca").value.trim();
   const nicho = document.getElementById("nicho").value;
   const palavraChave = termoBusca || nicho;
-  mostrarMensagem("Buscando ofertas na Shopee...");
+  const chave = palavraChave.toLowerCase();
+  limiteVisivel = 30;
+
+  const guardados = lerCache(chave);
+  if (guardados) {
+    produtos = guardados;
+    mostrarMensagem("Ofertas carregadas.", "sucesso");
+    desenhar();
+    return;
+  }
+
+  if (controladorBusca) controladorBusca.abort();
+  controladorBusca = new AbortController();
+
+  mostrarMensagem("Buscando ofertas na Shopee... pode demorar um pouquinho.");
   resumo.textContent = "Carregando...";
+  grade.innerHTML = "";
+
   try {
     const parametros = new URLSearchParams();
     if (palavraChave) parametros.set("keyword", palavraChave);
-    const resposta = await fetch("/api/offers?" + parametros.toString());
+    const resposta = await fetch("/api/offers?" + parametros.toString(), {
+      signal: controladorBusca.signal
+    });
     const dados = await resposta.json().catch(() => ({}));
     if (!resposta.ok || !dados.ok) {
       throw new Error(dados.mensagem || "Não foi possível buscar agora.");
     }
     produtos = dados.produtos || [];
+    guardarCache(chave, produtos);
     mostrarMensagem(produtos.length ? "Ofertas carregadas." : "Nenhuma oferta encontrada para essa busca.", "sucesso");
     desenhar();
   } catch (erro) {
+    if (erro.name === "AbortError") return;
     produtos = [];
     grade.innerHTML = "";
     resumo.textContent = "0 ofertas";
-    mostrarMensagem(
-      erro.message + " Se você está no Termux ou GitHub Pages, publique na Vercel para a busca funcionar. Você pode tocar em ver exemplos para conhecer a tela.",
-      "erro"
-    );
+    mostrarMensagem(erro.message + " Tente novamente em alguns instantes.", "erro");
   }
 }
 
 document.getElementById("form-busca").addEventListener("submit", (evento) => {
   evento.preventDefault();
+  document.getElementById("nicho").value = "";
+  modoAtual = "ordenar";
   buscar();
 });
 
-document.getElementById("nicho").addEventListener("change", buscar);
-document.getElementById("ordenar").addEventListener("change", desenhar);
+document.getElementById("nicho").addEventListener("change", () => {
+  document.getElementById("busca").value = "";
+  modoAtual = "ordenar";
+  buscar();
+});
+
+document.getElementById("ordenar").addEventListener("change", () => {
+  modoAtual = "ordenar";
+  limiteVisivel = 30;
+  desenhar();
+});
 
 ["preco-max", "comissao-min", "vendas-min", "avaliacao-min"].forEach((id) => {
-  document.getElementById(id).addEventListener("input", desenhar);
+  document.getElementById(id).addEventListener("input", () => {
+    limiteVisivel = 30;
+    desenhar();
+  });
 });
 
 document.getElementById("atalhos").addEventListener("click", (evento) => {
@@ -289,29 +416,42 @@ document.getElementById("atalhos").addEventListener("click", (evento) => {
   if (!botao) return;
   document.querySelectorAll("#atalhos button").forEach((b) => b.classList.remove("ativo"));
   botao.classList.add("ativo");
+
+  const texto = botao.textContent.toLowerCase();
   const atalho = botao.dataset.atalho;
+  limiteVisivel = 30;
+
   document.getElementById("preco-max").value = ["20", "50", "100"].includes(atalho) ? atalho : "";
   document.getElementById("avaliacao-min").value = atalho === "avaliados" ? "4.7" : "";
-  document.getElementById("vendas-min").value = atalho === "vendidos" ? "100" : "";
+  document.getElementById("vendas-min").value = "";
   document.getElementById("comissao-min").value = atalho === "comissao" ? "10" : "";
-  document.getElementById("ordenar").value =
-    atalho === "vendidos" ? "vendas" :
-    atalho === "avaliados" ? "avaliacao" :
-    atalho === "concorrencia" ? "oportunidade" : "comissaoValor";
-  if (atalho === "concorrencia") {
-    document.getElementById("comissao-min").value = "8";
-    document.getElementById("vendas-min").value = "20";
-    document.getElementById("avaliacao-min").value = "4.6";
-    document.getElementById("preco-max").value = "100";
+
+  if (texto.includes("virais")) {
+    modoAtual = "virais";
+    mostrarMensagem("Produtos com maior chance de viralizar, pelo critério estimado de vendas, avaliação, desconto, comissão e preço.", "sucesso");
+  } else if (texto.includes("poucos afiliados") || texto.includes("pouca concorrência")) {
+    modoAtual = "poucos";
+    mostrarMensagem("Pouca concorrência estimada: boas vendas, boa avaliação, comissão boa e preço acessível.", "sucesso");
+  } else if (texto.includes("mais cliques")) {
+    modoAtual = "cliques";
+    mostrarMensagem("Maior interesse estimado, pelo critério de vendas, avaliação e desconto.", "sucesso");
+  } else if (texto.includes("fácil de vender")) {
+    modoAtual = "facil";
+    mostrarMensagem("Fácil de vender e ainda pouco vendido: preço acessível, boa avaliação e comissão boa.", "sucesso");
+  } else if (texto.includes("ofertas")) {
+    modoAtual = "ofertas";
+    mostrarMensagem("Ofertas com maior desconto.", "sucesso");
+  } else {
+    modoAtual = "ordenar";
+    document.getElementById("ordenar").value =
+      atalho === "vendidos" ? "vendas" :
+      atalho === "avaliados" ? "avaliacao" :
+      atalho === "comissao" ? "comissaoValor" :
+      "oportunidade";
   }
+
   if (produtos.length) desenhar();
   else buscar();
-});
-
-document.getElementById("carregar-exemplos").addEventListener("click", () => {
-  produtos = exemplos;
-  mostrarMensagem("Estes são exemplos visuais. A busca real funciona depois de publicar na Vercel com a API conectada.", "sucesso");
-  desenhar();
 });
 
 buscar();
@@ -323,13 +463,17 @@ buscar();
   const buscaUrl = params.get("busca");
   if (buscaUrl) {
     document.getElementById("busca").value = buscaUrl;
+    document.getElementById("nicho").value = "";
     document.getElementById("preco-max").value = "";
     buscar();
     return;
   }
   if (!nichoUrl) return;
   const seletor = document.getElementById("nicho");
-  const opcao = [...seletor.options].find((o) => o.value === nichoUrl || o.textContent.toLowerCase().includes(nichoUrl.toLowerCase()));
+  const opcao = [...seletor.options].find((o) =>
+    o.value === nichoUrl || o.textContent.toLowerCase().includes(nichoUrl.toLowerCase())
+  );
+  document.getElementById("busca").value = "";
   if (opcao) seletor.value = opcao.value;
   else document.getElementById("busca").value = nichoUrl;
   document.getElementById("preco-max").value = "";
