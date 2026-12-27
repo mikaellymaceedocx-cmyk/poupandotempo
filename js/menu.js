@@ -1,4 +1,4 @@
-/* Clube Shô Magnético — menu superior clicável, sem Painel, sem sombra nas letras e com puxar para atualizar liberado */
+/* Clube Shô Magnético — menu superior clicável, sem Painel, sem camada duplicada e com puxar para atualizar liberado */
 (function () {
   function montarMenu() {
     if (document.querySelector(".clube-menu-topo")) return;
@@ -33,13 +33,11 @@
       @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
       html {
-        background: #160526 !important;
+        background: #160526;
         overscroll-behavior-y: auto !important;
       }
 
       body {
-        background: #160526 url('assets/Background%20aprovado%20salvar.jpg') center top / cover no-repeat !important;
-        background-attachment: scroll !important;
         overscroll-behavior-y: auto !important;
         color: #fff;
         font-family: 'DM Sans', Arial, sans-serif;
@@ -50,7 +48,7 @@
         align-items: center;
         gap: 14px;
         padding: 14px 20px;
-        background: rgba(19,5,34,.72);
+        background: #130522;
         border-bottom: 1px solid rgba(231,189,104,.55);
         box-sizing: border-box;
       }
@@ -121,7 +119,7 @@
         overflow-x: auto;
         padding: 11px 14px;
         scrollbar-width: none;
-        background: rgba(19,5,34,.72);
+        background: #130522;
         border-bottom: 2px solid #d8a63f;
         box-sizing: border-box;
       }
@@ -137,7 +135,7 @@
         padding: 10px 13px;
         border: 1px solid rgba(231,189,104,.38);
         border-radius: 999px;
-        background: rgba(54,22,78,.72);
+        background: #36164e;
         white-space: nowrap;
         box-sizing: border-box;
         text-shadow: none !important;
@@ -145,7 +143,7 @@
 
       .clube-menu-topo a.ativo {
         border-color: #d8a63f;
-        background: rgba(225,184,91,.22);
+        background: #4b2a12;
         color: #ffe6a8 !important;
       }
 
