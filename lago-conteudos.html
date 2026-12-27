@@ -1,5 +1,92 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lago de conteúdos — Poupador de Tempo do Afiliado</title><style>body{margin:0;font-family:Georgia,serif;background:radial-gradient(circle at 80% 0,#5b21b6,#160526);color:#fff}main{max-width:900px;margin:auto;padding:22px}.card{background:linear-gradient(160deg,#5b21b6,#2a0752);border:2px solid #d8a63f;border-radius:24px;padding:20px;margin:16px 0}input,textarea{width:100%;padding:13px;border-radius:14px;border:2px solid #d8a63f;margin:8px 0}button,a.botao{display:inline-block;background:linear-gradient(135deg,#d8a63f,#7c3aed);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:bold;text-decoration:none;margin:6px 0}p{color:#fff!important;font-size:17px;line-height:1.5}strong{color:#ffd98a}</style><link rel="stylesheet" href="css/tema-magnetico.css">
-</head><body><main><h1>🌊 Lago de conteúdos</h1><section class="card"><h2>Criador de Ganchos Magnéticos</h2><p>Você trabalha sempre na mesma conversa, a sua conversa-mãe. Todos os botões “Abrir meu Chat” levam para ela.</p><p>✅ Conectado</p></section><section class="card"><h2>Etapa 01 · Crie seu chat</h2><p>1. Abra uma conversa nova. 2. Copie o prompt inicial e cole como primeira mensagem. 3. Espere confirmar que entendeu as regras. 4. Copie o link da conversa. 5. Volte aqui, cole o link e salve.</p><textarea id="prompt" rows="14">PROMPT — CRIADOR DE GANCHOS MAGNÉTICOS
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d0536">
+<title>Lago de conteúdos — Clube Shô Magnético</title>
+<link rel="icon" href="ampulheta.png">
+<link rel="apple-touch-icon" href="ampulheta.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#160526;overscroll-behavior-y:auto}
+body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#160526 url('assets/Background%20aprovado%20salvar.jpg') center top/cover no-repeat;background-attachment:scroll;min-height:100vh;overscroll-behavior-y:auto}
+.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:#130522;border-bottom:1px solid rgba(231,189,104,.55)}
+.avatar-wrap{position:relative;flex:0 0 auto;display:block;text-decoration:none}
+.foto-perfil{width:58px;height:58px;display:block;object-fit:cover;border-radius:50%;border:2px solid #d8a63f;box-shadow:0 0 0 3px rgba(123,44,191,.55)}
+.check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;color:#fff;font-size:12px;font-weight:900}
+.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px;color:#fff}
+.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
+.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;white-space:nowrap}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:#130522;border-bottom:2px solid #d8a63f}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:#36164e;white-space:nowrap}
+.menu a.ativo{border-color:#d8a63f;background:#4b2a12;color:#ffe6a8}
+main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 90px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:20px;margin-bottom:16px}
+.legenda{color:#f4d78f;font-size:11px;font-weight:800;letter-spacing:2.2px}
+.cabecalho{display:flex;align-items:center;gap:15px}
+.cabecalho img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.titulo{margin:4px 0;font-size:clamp(31px,7vw,48px);line-height:1.05}
+.titulo em{color:#f0c65d}
+.texto{color:#f4e9ff;font-size:16px;line-height:1.55}
+.status{display:inline-block;background:rgba(34,197,94,.18);border:1px solid #22c55e;color:#bbf7d0;border-radius:999px;padding:8px 13px;font-weight:800}
+.etapa{margin:6px 0 12px;font-size:clamp(25px,6vw,36px)}
+.passos{color:#f4e9ff;font-size:16px;line-height:1.65;padding-left:22px}
+.passos li{margin:7px 0}
+textarea,input{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:14px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:8px 0}
+textarea{min-height:330px;resize:vertical;line-height:1.5}
+input::placeholder{color:#5b5470;opacity:1}
+.botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px}
+.dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
+.roxo{background:#7620c8;color:#fff}
+.regra{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;color:#f4e9ff;line-height:1.55}
+.regra strong{color:#ffe6a8}
+footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
+@media(max-width:700px){
+ main{padding:16px 12px 80px}.cartao{padding:16px;border-radius:20px}
+ .cabecalho img{width:60px;height:60px}
+ .botao{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+<a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil"><img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil"><span class="check">✓</span></a>
+<div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
+</header>
+<nav class="menu" aria-label="Menu principal">
+<a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a class="ativo" href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+</nav>
+
+<main>
+<section class="cartao">
+<div class="cabecalho">
+<img src="assets/Produtividade%203d.png" alt="Lírio do Lago de conteúdos">
+<div>
+<div class="legenda">LAGO DE CONTEÚDOS</div>
+<h1 class="titulo">Criador de Ganchos <em>Magnéticos</em></h1>
+</div>
+</div>
+<p class="texto">Você trabalha sempre na mesma conversa, a sua conversa-mãe. Todos os botões “Abrir meu Chat” levam para ela.</p>
+<span class="status" id="status">Conectando...</span>
+</section>
+
+<section class="cartao">
+<div class="legenda">ETAPA 01</div>
+<h2 class="etapa">Crie seu chat</h2>
+<ol class="passos">
+<li>Abra uma conversa nova.</li>
+<li>Copie o prompt inicial e cole como primeira mensagem.</li>
+<li>Espere confirmar que entendeu as regras.</li>
+<li>Copie o link da conversa.</li>
+<li>Volte aqui, cole o link e salve.</li>
+</ol>
+
+<textarea id="prompt" aria-label="Prompt inicial">PROMPT — CRIADOR DE GANCHOS MAGNÉTICOS
 
 Você é especialista em copywriting e marketing de afiliados para Shopee Vídeo e Instagram.
 
@@ -34,4 +121,78 @@ REGRAS
 - Não incluir introduções, explicações ou conclusões.
 
 FORMATO FINAL: Ganchos | Títulos | Shopee Vídeo | Instagram Reels.
-Entregue tudo organizado, compacto e pronto para copiar e publicar.</textarea><button onclick="navigator.clipboard.writeText(document.getElementById('prompt').value)">Copiar prompt inicial</button> <a class="botao" href="https://chatgpt.com" target="_blank" rel="noopener">Abrir ChatGPT ↗</a></section><section class="card"><h2>Etapa 02 · Conecte a conversa</h2><p>Cole o link do seu novo Chat aqui. A partir daí, os botões Abrir meu Chat direcionam para essa mesma conversa.</p><input id="link" placeholder="Link da conversa"><button onclick="localStorage.setItem('chatConteudoLink',document.getElementById('link').value);alert('Chat conectado.')">Salvar e conectar minha conversa</button> <button onclick="let l=localStorage.getItem('chatConteudoLink');if(l)window.open(l,'_blank')">Abrir meu Chat salvo →</button><p><strong>Regra importante:</strong> não crie uma nova conversa para cada conteúdo. Títulos, ganchos, descrição, legenda e narrativa devem continuar neste mesmo Chat para preservar o contexto.</p></section></main><script src="js/menu.js"></script><script>document.getElementById('link').value=localStorage.getItem('chatConteudoLink')||''</script></body></html>
+Entregue tudo organizado, compacto e pronto para copiar e publicar.</textarea>
+
+<div class="botoes">
+<button class="botao dourado" type="button" onclick="copiarPrompt()">Copiar prompt inicial</button>
+<a class="botao roxo" href="https://chatgpt.com" target="_blank" rel="noopener">Abrir ChatGPT ↗</a>
+</div>
+</section>
+
+<section class="cartao">
+<div class="legenda">ETAPA 02</div>
+<h2 class="etapa">Conecte a conversa</h2>
+<p class="texto">Cole o link do seu novo Chat aqui. A partir daí, os botões Abrir meu Chat direcionam para essa mesma conversa.</p>
+
+<input id="link" type="url" placeholder="Link da conversa" aria-label="Link da conversa">
+
+<div class="botoes">
+<button class="botao dourado" type="button" onclick="salvarLink()">Salvar e conectar minha conversa</button>
+<button class="botao roxo" type="button" onclick="abrirChat()">Abrir meu Chat salvo →</button>
+</div>
+
+<p class="regra"><strong>Regra importante:</strong> não crie uma nova conversa para cada conteúdo. Títulos, ganchos, descrição, legenda e narrativa devem continuar neste mesmo Chat para preservar o contexto.</p>
+</section>
+
+<footer>Clube Shô Magnético · Conteúdo pronto para copiar e publicar 💜</footer>
+</main>
+
+<script>
+var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
+if(avatarSalvo){document.getElementById('foto-perfil').src=avatarSalvo;}
+
+function atualizarStatus(){
+ var link=localStorage.getItem('chatConteudoLink');
+ document.getElementById('status').textContent=link?'✅ Conectado':'⚪ Aguardando conectar';
+}
+function copiarPrompt(){
+ var campo=document.getElementById('prompt');
+ campo.select();
+ campo.setSelectionRange(0,campo.value.length);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(campo.value).then(function(){
+   alert('Prompt inicial copiado.');
+  }).catch(function(){
+   document.execCommand('copy');
+   alert('Prompt inicial copiado.');
+  });
+ }else{
+  document.execCommand('copy');
+  alert('Prompt inicial copiado.');
+ }
+}
+function salvarLink(){
+ var link=document.getElementById('link').value.trim();
+ if(!link){
+  alert('Cole o link da conversa antes de salvar.');
+  document.getElementById('link').focus();
+  return;
+ }
+ localStorage.setItem('chatConteudoLink',link);
+ atualizarStatus();
+ alert('Chat conectado.');
+}
+function abrirChat(){
+ var link=localStorage.getItem('chatConteudoLink');
+ if(!link){
+  alert('Cole e salve o link da conversa primeiro.');
+  document.getElementById('link').focus();
+  return;
+ }
+ window.open(link,'_blank');
+}
+document.getElementById('link').value=localStorage.getItem('chatConteudoLink')||'';
+atualizarStatus();
+</script>
+</body>
+</html>
