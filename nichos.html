@@ -25,7 +25,7 @@ main{max-width:980px;margin:auto;padding:18px 14px 96px}
 @media(min-width:760px){.grade{grid-template-columns:1fr 1fr}}
 .nicho{background:rgba(28,7,52,.78);border:1px solid rgba(255,215,130,.55);border-radius:22px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
 .cabeca{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.cabeca img{width:72px;height:72px;object-fit:contain;flex:0 0 auto}
+.cabeca img{width:76px;height:76px;object-fit:contain;flex:0 0 auto}
 .nicho h2{margin:0;color:#ffd76a;font-size:23px;line-height:1.15}
 .nicho .qtd{color:#ffe9ad;font-size:13px;font-weight:800;margin-top:4px}
 .subs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -35,7 +35,6 @@ main{max-width:980px;margin:auto;padding:18px 14px 96px}
 .rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.94);border-top:1px solid rgba(255,215,130,.45);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 .rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
 .rodape a span{display:block;font-size:19px;margin-bottom:2px}
-.rodape a.ativo{color:#ffd76a}
 </style>
 </head>
 <body>
@@ -63,24 +62,24 @@ main{max-width:980px;margin:auto;padding:18px 14px 96px}
 const avatar=localStorage.getItem("avatarUsuarioImagem");
 if(avatar)document.getElementById("foto-perfil").src=avatar;
 const nichos=[
-["Cozinha prática","cozinha","assets/Bolsa%203d.png",["Panelas","Potes herméticos","Utensílios","Forma de gelo","Organizador de geladeira","Frigideira","Cortador de legumes","Air fryer","Tábua de corte","Jogo de facas","Escorredor","Porta temperos","Garrafa térmica","Copo térmico","Caneca","Tigela","Prato","Assadeira","Forma de bolo","Chaleira","Cafeteira","Liquidificador","Mixer","Processador","Ralador","Abridor","Colher de silicone","Espátula","Luva térmica","Avental","Toalha de mesa","Guardanapo","Porta guardanapo","Fruteira","Bandeja","Petisqueira","Suporte de panela","Organizador de pia","Lixeira de pia","Dispenser detergente"]],
-["Casa e organização","organizador casa","assets/Carrinho%20marketplace%203d.png",["Organizadores","Caixa organizadora","Banheiro","Quarto","Lavanderia","Guarda-roupa","Sapateira","Cabide","Organizador de gaveta","Cesto","Caixa de armazenamento","Suporte toalha","Porta shampoo","Prateleira","Nicho de parede","Gancho adesivo","Varal dobrável","Cesto de roupa","Organizador de maquiagem","Porta joias","Organizador de cabos","Suporte de vassoura"]],
-["Decoração","decoracao","assets/Produtividade%203d.png",["Jarro","Espelho","Luminária","Quadro","Mesa posta","Tapete","Cortina","Planta artificial","Vaso decorativo","Almofada","Manta","Relógio de parede","Abajur","Fita LED","Porta retrato","Escultura","Vela aromática","Difusor","Centro de mesa","Supla","Guirlanda","Adesivo de parede","Papel de parede"]],
-["Maternidade e enxoval","maternidade bebe","assets/Presente%203d.png",["Enxoval","Amamentação","Banho do bebê","Bolsa maternidade","Ninho redutor","Roupa de bebê","Fralda de pano","Mamadeira","Chupeta","Babador","Termômetro bebê","Aspirador nasal","Cortador unha bebê","Almofada amamentação","Protetor de seio","Absorvente pós parto","Cinta pós parto","Organizador fralda","Trocador","Berço portátil","Kit higiene bebê"]],
-["Produtos coreanos","skincare coreano","assets/Ofertas%20prontas%203d.png",["Skincare coreano","Máscara facial","Sérum","Protetor solar","Maquiagem coreana","Tônico coreano","Essência facial","Cleansing oil","Espuma facial","Patch acne","Máscara labial","Blush coreano","Base coreana","BB cream"]],
-["Beleza e maquiagem","beleza maquiagem","assets/camera.png",["Maquiagem","Skincare","Cabelo","Unha","Perfume","Batom","Base","Rímel","Delineador","Paleta sombra","Pincel maquiagem","Esponja maquiagem","Secador","Chapinha","Modelador","Escova secadora","Óleo capilar","Máscara capilar","Kit manicure","Esmalte"]],
-["Moda feminina","moda feminina","assets/Coroa%203d.png",["Vestido","Blusa","Conjunto","Calça","Acessórios","Saia","Short feminino","Body","Cropped","Macacão","Pijama feminino","Lingerie","Meia calça","Bolsa feminina","Óculos de sol","Brinco","Colar","Pulseira","Relógio feminino"]],
-["Moda masculina","moda masculina","assets/conta%203d.png",["Camiseta","Bermuda","Tênis","Relógio","Calça masculina","Cueca","Meia masculina","Boné","Mochila masculina","Carteira masculina","Óculos masculino","Barbeador","Perfume masculino"]],
-["Pet","pet","assets/Etiqueta%20oferta%203d.png",["Comedouro","Brinquedo pet","Higiene pet","Caminha","Coleira","Guia pet","Arranhador","Caixa de areia","Shampoo pet","Escova pet","Roupa pet","Bebedouro pet","Transportadora pet","Tapete higiênico"]],
-["Limpeza","limpeza casa","assets/autom%C3%A1tico%203d.png",["Mop","Esponja","Pano de limpeza","Organizador","Aspirador portátil","Vassoura","Rodo","Balde","Luva de limpeza","Dispenser sabão","Escova de limpeza","Limpador vidro","Spray limpeza"]],
-["Eletrônicos e gadgets","eletronicos gadget","assets/Link%203d.png",["Fone","Carregador","Suporte celular","Luminária LED","Caixa de som","Smartwatch","Teclado","Mouse","Webcam","Hub USB","Power bank","Cabo carregador","Adaptador tomada","Controle remoto"]],
-["Fitness e saúde","fitness academia","assets/Moedas%203d.png",["Faixa elástica","Garrafa","Tapete yoga","Massageador","Balança","Halter","Corda de pular","Luva academia","Joelheira","Cinto lombar","Coqueteleira","Relógio fitness"]],
-["Brinquedos e infantil","brinquedo infantil","assets/Cupons%203d.png",["Brinquedo educativo","Pelúcia","Jogo infantil","Mochila escolar","Quebra cabeça","Carrinho","Boneca","Blocos montar","Patinete","Bola infantil","Livro infantil","Kit desenho"]],
-["Bolsas e mochilas","bolsa mochila","assets/Shopee%203d.png",["Mochila escolar","Bolsa feminina","Carteira","Necessaire","Mochila notebook","Bolsa transversal","Pochete","Mala de mão"]],
-["Papelaria e escritório","papelaria escritorio","assets/Templates%20mensagem%203d.png",["Caderno","Caneta","Organizador de mesa","Planner","Marcador texto","Post it","Grampeador","Tesoura","Calculadora","Suporte notebook","Cadeira escritório"]],
-["Automotivo","automotivo carro","assets/Seus%20canais%203d.png",["Suporte celular carro","Aspirador de carro","Organizador de carro","Capa banco","Perfume carro","Carregador veicular","Suporte copo carro"]],
-["Jardim","jardim planta","assets/diamante.png",["Vaso","Planta artificial","Regador","Iluminação jardim","Tesoura poda","Suporte planta","Pedra decorativa","Mangueira"]],
-["Viagem","viagem mala","assets/Calend%C3%A1rio%203D.png",["Mala","Organizador de mala","Necessaire viagem","Almofada pescoço","Cadeado mala","Etiqueta mala","Balança mala","Adaptador viagem"]]
+["Cozinha prática","utilidades cozinha","assets/Cozinha.png",["Panelas","Potes herméticos","Utensílios","Forma de gelo","Organizador de geladeira","Frigideira","Cortador de legumes","Air fryer","Tábua de corte","Jogo de facas","Escorredor","Porta temperos","Garrafa térmica","Copo térmico","Caneca","Tigela","Prato","Assadeira","Forma de bolo","Chaleira","Cafeteira","Liquidificador","Mixer","Processador","Ralador","Abridor","Colher de silicone","Espátula","Luva térmica","Avental","Toalha de mesa","Guardanapo","Porta guardanapo","Fruteira","Bandeja","Petisqueira","Suporte de panela","Organizador de pia","Lixeira de pia","Dispenser detergente"]],
+["Casa e organização","organizador casa","assets/Casa%20e%20organiza%C3%A7%C3%A3o%20.png",["Organizadores","Caixa organizadora","Banheiro","Quarto","Lavanderia","Guarda-roupa","Sapateira","Cabide","Organizador de gaveta","Cesto","Caixa de armazenamento","Suporte toalha","Porta shampoo","Prateleira","Nicho de parede","Gancho adesivo","Varal dobrável","Cesto de roupa","Organizador de maquiagem","Porta joias","Organizador de cabos","Suporte de vassoura"]],
+["Decoração","decoracao casa","assets/Decora%C3%A7%C3%A3o%20.png",["Jarro","Espelho","Luminária","Quadro","Mesa posta","Tapete","Cortina","Planta artificial","Vaso decorativo","Almofada","Manta","Relógio de parede","Abajur","Fita LED","Porta retrato","Escultura","Vela aromática","Difusor","Centro de mesa","Supla","Guirlanda","Adesivo de parede","Papel de parede"]],
+["Maternidade e enxoval","enxoval bebe maternidade","assets/Maternidade%20e%20beb%C3%AA%20.png",["Enxoval","Amamentação","Banho do bebê","Bolsa maternidade","Ninho redutor","Roupa de bebê","Fralda de pano","Mamadeira","Chupeta","Babador","Termômetro bebê","Aspirador nasal","Cortador unha bebê","Almofada amamentação","Protetor de seio","Absorvente pós parto","Cinta pós parto","Organizador fralda","Trocador","Berço portátil","Kit higiene bebê"]],
+["Produtos coreanos","skincare coreano","assets/Maquiagem%20coreana%20.png",["Skincare coreano","Máscara facial","Sérum","Protetor solar","Maquiagem coreana","Tônico coreano","Essência facial","Cleansing oil","Espuma facial","Patch acne","Máscara labial","Blush coreano","Base coreana","BB cream"]],
+["Beleza e maquiagem","beleza maquiagem","assets/Maquiagem%20.png",["Maquiagem","Skincare","Cabelo","Unha","Perfume","Batom","Base","Rímel","Delineador","Paleta sombra","Pincel maquiagem","Esponja maquiagem","Secador","Chapinha","Modelador","Escova secadora","Óleo capilar","Máscara capilar","Kit manicure","Esmalte"]],
+["Moda feminina","moda feminina","assets/Moda%20feminina%20.png",["Vestido","Blusa","Conjunto","Calça","Acessórios","Saia","Short feminino","Body","Cropped","Macacão","Pijama feminino","Lingerie","Meia calça","Bolsa feminina","Óculos de sol","Brinco","Colar","Pulseira","Relógio feminino"]],
+["Moda masculina","moda masculina","assets/Moda%20masculina%20.png",["Camiseta","Bermuda","Tênis","Relógio","Calça masculina","Cueca","Meia masculina","Boné","Mochila masculina","Carteira masculina","Óculos masculino","Barbeador","Perfume masculino"]],
+["Pet","pet cachorro gato","assets/Pet.png",["Comedouro","Brinquedo pet","Higiene pet","Caminha","Coleira","Guia pet","Arranhador","Caixa de areia","Shampoo pet","Escova pet","Roupa pet","Bebedouro pet","Transportadora pet","Tapete higiênico"]],
+["Limpeza","limpeza casa","assets/Limpeza%20.png",["Mop","Esponja","Pano de limpeza","Organizador","Aspirador portátil","Vassoura","Rodo","Balde","Luva de limpeza","Dispenser sabão","Escova de limpeza","Limpador vidro","Spray limpeza"]],
+["Eletrônicos e gadgets","eletronico gadget","assets/Eletr%C3%B4nicos%20e%20gadgets.png",["Fone","Carregador","Suporte celular","Luminária LED","Caixa de som","Smartwatch","Teclado","Mouse","Webcam","Hub USB","Power bank","Cabo carregador","Adaptador tomada","Controle remoto"]],
+["Fitness e saúde","fitness academia","assets/Fitness%20.png",["Faixa elástica","Garrafa","Tapete yoga","Massageador","Balança","Halter","Corda de pular","Luva academia","Joelheira","Cinto lombar","Coqueteleira","Relógio fitness"]],
+["Brinquedos e infantil","brinquedo infantil","assets/Brinquedo%20e%20infantil.png",["Brinquedo educativo","Pelúcia","Jogo infantil","Mochila escolar","Quebra cabeça","Carrinho","Boneca","Blocos montar","Patinete","Bola infantil","Livro infantil","Kit desenho"]],
+["Bolsas e mochilas","bolsa mochila","assets/Bolsas%20e%20mochilas.png",["Mochila escolar","Bolsa feminina","Carteira","Necessaire","Mochila notebook","Bolsa transversal","Pochete","Mala de mão"]],
+["Papelaria e escritório","papelaria escritorio","assets/Papelaria%20e%20escrit%C3%B3rio.png",["Caderno","Caneta","Organizador de mesa","Planner","Marcador texto","Post it","Grampeador","Tesoura","Calculadora","Suporte notebook","Cadeira escritório"]],
+["Automotivo","automotivo carro","assets/Automotivo%20%E2%80%94%20nicho-automotivo.png",["Suporte celular carro","Aspirador de carro","Organizador de carro","Capa banco","Perfume carro","Carregador veicular","Suporte copo carro"]],
+["Jardim","jardim planta","assets/Jardim.png",["Vaso","Planta artificial","Regador","Iluminação jardim","Tesoura poda","Suporte planta","Pedra decorativa","Mangueira"]],
+["Viagem","viagem mala","assets/Viagem%20.png",["Mala","Organizador de mala","Necessaire viagem","Almofada pescoço","Cadeado mala","Etiqueta mala","Balança mala","Adaptador viagem"]]
 ];
 const grade=document.getElementById("grade");
 nichos.forEach(([nome,busca,icone,subs])=>{
@@ -99,7 +98,7 @@ nichos.forEach(([nome,busca,icone,subs])=>{
  sec.appendChild(caixa);
  const ver=document.createElement("a");ver.className="ver";
  ver.textContent="Ver produtos de "+nome;
- ver.href="radar.html?nicho="+encodeURIComponent(busca);
+ ver.href="radar.html?busca="+encodeURIComponent(busca);
  sec.appendChild(ver);grade.appendChild(sec);
 });
 </script>
