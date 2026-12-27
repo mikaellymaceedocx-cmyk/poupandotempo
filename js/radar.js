@@ -1,284 +1,134 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1d0536">
-<title>Produtos / Ofertas — Clube Shô Magnético</title>
-<link rel="icon" href="ampulheta.png">
-<link rel="apple-touch-icon" href="ampulheta.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-html{background:#160526;overscroll-behavior-y:auto}
-body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#160526;min-height:100vh;overscroll-behavior-y:auto;position:relative}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url('assets/Background%20aprovado%20salvar.jpg') center/cover no-repeat}
-.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(19,5,34,.88);border-bottom:1px solid rgba(231,189,104,.55)}
-.avatar-wrap{position:relative;flex:0 0 auto;display:block;text-decoration:none}
-.foto-perfil{width:58px;height:58px;display:block;object-fit:cover;border-radius:50%;border:2px solid #d8a63f;box-shadow:0 0 0 3px rgba(123,44,191,.55)}
-.check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;color:#fff;font-size:12px;font-weight:900}
-.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px;color:#fff}
-.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
-.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;white-space:nowrap}
-.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:rgba(19,5,34,.86);border-bottom:2px solid #d8a63f}
-.menu::-webkit-scrollbar{display:none}
-.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:rgba(54,22,78,.88);white-space:nowrap}
-.menu a.ativo{border-color:#d8a63f;background:#4b2a12;color:#ffe6a8}
-main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 100px}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
-.cartao{background:linear-gradient(145deg,rgba(54,22,78,.78),rgba(20,6,35,.82));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:18px;margin-bottom:16px;backdrop-filter:blur(7px)}
-.cabecalho{display:flex;align-items:center;gap:14px}
-.cabecalho img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.titulo{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.05}
-.titulo em{color:#f0c65d}
-.subtitulo{color:#f4e9ff;margin:5px 0 0;line-height:1.45}
-label{display:block;color:#ffe6a8;font-weight:800;margin:12px 0 4px}
-input,select,textarea{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:13px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:6px 0}
-textarea{resize:vertical;line-height:1.5}
-input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
-.busca{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center}
-.botao,button{border:1px solid #e8c46f;border-radius:999px;padding:11px 17px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px;text-align:center}
-.dourado,.botao-principal{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
-.roxo{background:#7620c8;color:#fff}
-.claro,.botao-secundario,.copiar{background:#36164e;color:#fff}
-.largo{width:100%}
-details{margin-top:12px}
-summary{cursor:pointer;color:#ffe6a8;font-weight:800}
-.filtros-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.ofertas-titulo{margin:4px 0 14px;font-size:clamp(28px,7vw,42px);letter-spacing:1px}
-.atalhos{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;align-items:center}
-.atalhos button{background:rgba(54,22,78,.92);color:#fff;border:1px solid rgba(231,189,104,.55);padding:8px 11px;font-size:12px;white-space:nowrap}
-.atalhos button.ativo{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;border-color:#ffe6a8}
-.ordenar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}
-.resumo,.mensagem{color:#f4e9ff;line-height:1.5}
-.mensagem{color:#bbf7d0;font-weight:700}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.grade .cartao{padding:0;margin:0;overflow:hidden;background:linear-gradient(160deg,#fff,#f3efff);color:#2a0752;border:2px solid #d8a63f;border-radius:20px;display:flex;flex-direction:column;backdrop-filter:none}
-.foto{position:relative;min-height:130px;display:grid;place-items:center;background:#fff;font-size:52px}
-.foto img{width:100%;height:150px;object-fit:cover;display:block}
-.selo-comissao,.selo-exemplo{position:absolute;left:8px;bottom:8px;background:#4b2a12;color:#ffe6a8;border:1px solid #e8c46f;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
-.selo-exemplo{top:8px;bottom:auto;background:#7f1d3d;color:#fff}
-.cartao-corpo{padding:11px;display:flex;flex-direction:column;flex:1}
-.nome{font-weight:800;line-height:1.25;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
-.preco{color:#15803d;font-size:22px;font-weight:900;margin:5px 0 3px;line-height:1.1}
-.meta{display:flex;gap:8px;flex-wrap:wrap;color:#5b5470;font-size:12px;font-weight:700;line-height:1.3}
-.loja{color:#5b5470;font-size:12px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ganho{color:#7c2d12;font-weight:900;font-size:14px;line-height:1.25}
-.concorrencia{color:#166534;font-weight:800;margin-top:3px;font-size:12px;line-height:1.25}
-.acoes-cartao{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:9px}
-.ver-shopee{color:#7c2d12;font-weight:900;text-decoration:none;font-size:13px;text-align:center}
-.criar{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;width:100%;padding:10px 8px;font-size:13px;white-space:nowrap}
-.modal{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:12px;background:rgba(22,5,38,.78)}
-.modal[hidden]{display:none!important}
-.modal-caixa{position:relative;width:min(94vw,620px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#36164e,#140623);color:#fff;border:2px solid #d8a63f;border-radius:26px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.fechar{position:absolute;right:14px;top:14px;width:40px;height:40px;padding:0;border-radius:50%;background:#7f1d3d;color:#fff}
-.modal-produto{display:flex;gap:14px;align-items:center}
-.modal-produto img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#fff}
-.modal-preco{color:#4ade80;font-size:26px;font-weight:900}
-.modal-comissao{color:#ffe6a8;font-weight:900}
-.modal-ajuda{color:#ead7ff;line-height:1.5}
-.tiktok-buscas{display:flex;gap:8px;flex-wrap:wrap}
-.tiktok-buscas a{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:999px;padding:8px 11px;text-decoration:none;font-weight:800;font-size:13px}
-.modelos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.modelos button{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:16px;padding:10px 7px}
-.modelos button.ativo{background:#4b2a12;color:#ffe6a8;border-color:#e8c46f}
-.modelos span{display:block;font-size:11px;line-height:1.35;margin-top:4px}
-.modal-acoes{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
-.ver-na-shopee{display:block;color:#ffe6a8;font-weight:900;margin:14px 0}
-footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
-.barra-inferior{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(19,5,34,.94);border-top:2px solid #d8a63f;padding:8px 4px}
-.barra-inferior a{color:#fff;text-decoration:none;text-align:center;font-size:12px;font-weight:700;padding:5px 2px;border-radius:12px}
-.barra-inferior a.ativo{background:#4b2a12;color:#ffe6a8}
-@media(max-width:760px){
- main{padding:16px 10px 100px}.cartao{padding:14px;border-radius:20px}
- .cabecalho img{width:58px;height:58px}
- .grade{grid-template-columns:repeat(2,1fr);gap:9px}
- .filtros-grade{grid-template-columns:1fr}
- .foto{min-height:105px}.foto img{height:118px}
- .nome{font-size:14px;min-height:35px}
- .preco{font-size:20px}
- .modelos{grid-template-columns:repeat(3,1fr)}
+const grade=document.getElementById("grade"),resumo=document.getElementById("resumo"),mensagem=document.getElementById("mensagem"),modal=document.getElementById("modal");
+let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="ordenar",controladorBusca=null,modeloAtual="direto";
+const cacheBuscas=new Map();
+try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")sessionStorage.removeItem("radarCacheV6")}catch{}
+const nomeSalvo=localStorage.getItem("nomeExibicao");if(nomeSalvo)document.getElementById("nome-usuario").textContent=nomeSalvo.toUpperCase();
+const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const ganho=p=>Number(p.preco||0)*Number(p.comissao||0)/100;
+const poucaConcorrencia=p=>p.vendedorSelecionado&&Number(p.comissao||0)>=15&&Number(p.avaliacao||0)>=4.8&&Number(p.vendas||0)>=5&&Number(p.preco||0)<=100;
+function notaOportunidade(p){let n=Math.min(35,Number(p.comissao||0)*2)+Math.min(30,Math.log10(Number(p.vendas||0)+1)*10)+Math.max(0,(Number(p.avaliacao||0)-4)*25);if(Number(p.preco||0)<=50)n+=20;else if(Number(p.preco||0)<=100)n+=12;if(poucaConcorrencia(p))n+=15;if(p.vendedorSelecionado)n+=20;return n}
+function notaPoucos(p){const v=Number(p.vendas||0);let n=Number(p.comissao||0)*3+Number(p.avaliacao||0)*15+Math.log10(v+1)*12-Math.min(15,Number(p.preco||0)/8);if(v>1000)n-=25;if(v>5000)n-=35;return n}
+const notaViral=p=>Math.log10(Number(p.vendas||0)+1)*35+Number(p.avaliacao||0)*12+Number(p.desconto||0)*.45+Number(p.comissao||0)*1.5-Math.min(20,Number(p.preco||0)/10)+(p.vendedorSelecionado?20:0);
+const notaInteresse=p=>Math.log10(Number(p.vendas||0)+1)*30+Number(p.avaliacao||0)*14+Number(p.desconto||0)*.55+Number(p.comissao||0)+(p.vendedorSelecionado?20:0);
+const notaFacil=p=>notaOportunidade(p)+Math.max(0,30-Number(p.preco||0)/4)-Math.min(25,Number(p.vendas||0)/20);
+function misturarLojas(lista){const m=new Map();lista.forEach(p=>{const l=String(p.loja||p.shopId||"loja").toLowerCase();if(!m.has(l))m.set(l,[]);m.get(l).push(p)});const g=[...m.values()],r=[];for(let i=0;i<Math.max(0,...g.map(x=>x.length));i++)g.forEach(x=>{if(x[i])r.push(x[i])});return r}
+function ordenar(lista,cmp){return misturarLojas(lista.sort((a,b)=>((b.vendedorSelecionado?1:0)-(a.vendedorSelecionado?1:0))||cmp(a,b)))}
+function mostrarMensagem(t,tipo=""){mensagem.textContent=t;mensagem.className="mensagem "+tipo}
+function aplicarFiltros(lista){
+ const precoMax=Number(document.getElementById("preco-max").value||0),comissaoMin=Number(document.getElementById("comissao-min").value||0),vendasMin=Number(document.getElementById("vendas-min").value||0),avaliacaoMin=Number(document.getElementById("avaliacao-min").value||0);
+ let r=lista.filter(p=>(!precoMax||p.preco<=precoMax)&&(!comissaoMin||p.comissao>=comissaoMin)&&(!vendasMin||p.vendas>=vendasMin)&&(!avaliacaoMin||p.avaliacao>=avaliacaoMin));
+ if(modoAtual==="virais")return ordenar(r.filter(p=>Number(p.avaliacao||0)>=4.5&&Number(p.preco||0)<=200),(a,b)=>notaViral(b)-notaViral(a));
+ if(modoAtual==="poucos")return ordenar(r.filter(poucaConcorrencia),(a,b)=>notaPoucos(b)-notaPoucos(a));
+ if(modoAtual==="cliques")return ordenar(r.filter(p=>Number(p.vendas||0)>=5&&Number(p.avaliacao||0)>=4.6),(a,b)=>notaInteresse(b)-notaInteresse(a));
+ if(modoAtual==="facil")return ordenar(r.filter(p=>Number(p.preco||0)<=100&&Number(p.avaliacao||0)>=4.6&&Number(p.comissao||0)>=8),(a,b)=>notaFacil(b)-notaFacil(a));
+ if(modoAtual==="ofertas")return ordenar(r.filter(p=>Number(p.desconto||0)>=20),(a,b)=>Number(b.desconto||0)-Number(a.desconto||0));
+ const ordem=document.getElementById("ordenar").value;
+ const o={comissaoValor:(a,b)=>ganho(b)-ganho(a),comissao:(a,b)=>b.comissao-a.comissao,vendas:(a,b)=>b.vendas-a.vendas,avaliacao:(a,b)=>b.avaliacao-a.avaliacao,preco:(a,b)=>a.preco-b.preco,oportunidade:(a,b)=>notaOportunidade(b)-notaOportunidade(a)};
+ return ordenar(r,o[ordem]||o.comissaoValor);
 }
-</style>
-</head>
-<body>
-<header class="topo">
-<a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil"><img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil"><span class="check">✓</span></a>
-<div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
-</header>
-<nav class="menu" aria-label="Menu principal">
-<a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a class="ativo" href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
-</nav>
-
-<main>
-<span id="nome-usuario" hidden>DAILYOFERTAS</span>
-
-<section class="cartao">
-<div class="cabecalho">
-<img src="assets/Bolsa%203d.png" alt="Bolsa de compras">
-<div>
-<h1 class="titulo">Produtos e <em>Ofertas</em></h1>
-<p class="subtitulo">Encontre ofertas da Shopee para divulgar.</p>
-</div>
-</div>
-
-<form id="form-busca" class="busca">
-<input id="busca" type="search" placeholder="Buscar ofertas na Shopee" aria-label="Buscar ofertas na Shopee">
-<button class="dourado" type="submit" aria-label="Buscar">🔎 Buscar</button>
-</form>
-
-<label for="nicho">▦ Nicho</label>
-<select id="nicho">
-<option value="">🌐 Todos os nichos</option>
-<optgroup label="Casa e família">
-<option value="utilidades cozinha">🍳 Cozinha prática</option>
-<option value="organizador casa">🏠 Casa e organização</option>
-<option value="decoracao casa">🛋️ Decoração</option>
-<option value="enxoval bebe maternidade">🤱 Maternidade e enxoval</option>
-<option value="brinquedo infantil">🧸 Brinquedos e infantil</option>
-<option value="pet cachorro gato">🐶 Pet</option>
-<option value="limpeza casa">🧹 Limpeza</option>
-<option value="ferramentas casa">🔧 Ferramentas</option>
-</optgroup>
-<optgroup label="Beleza e moda">
-<option value="beleza maquiagem">💄 Beleza e maquiagem</option>
-<option value="skincare cuidado pele">✨ Skincare</option>
-<option value="cabelo">💇 Cabelo</option>
-<option value="moda feminina">👗 Moda feminina</option>
-<option value="moda masculina">👕 Moda masculina</option>
-<option value="calcado tenis">👟 Calçados</option>
-<option value="bolsa mochila">🎒 Bolsas e mochilas</option>
-<option value="relogio acessorio">⌚ Relógios e acessórios</option>
-</optgroup>
-<optgroup label="Tecnologia e outros">
-<option value="celular acessorio">📱 Celular e acessórios</option>
-<option value="eletronico gadget">🎧 Eletrônicos e gadgets</option>
-<option value="informatica computador">💻 Informática</option>
-<option value="game gamer">🎮 Games</option>
-<option value="esporte fitness academia">🏋️ Esporte e fitness</option>
-<option value="saude bem estar">❤️ Saúde e bem-estar</option>
-<option value="papelaria escritorio">✏️ Papelaria e escritório</option>
-<option value="automotivo carro moto">🚗 Automotivo</option>
-<option value="jardim planta">🌱 Jardim</option>
-<option value="viagem mala">✈️ Viagem</option>
-</optgroup>
-</select>
-
-<details class="filtros">
-<summary>⚙️ Filtros avançados</summary>
-<div class="filtros-grade">
-<label>Preço máximo (R$)
-<input id="preco-max" type="number" min="0" step="1" value="100" placeholder="Ex.: 100">
-</label>
-<label>Comissão mínima (%)
-<input id="comissao-min" type="number" min="0" step="1" placeholder="Ex.: 10">
-</label>
-<label>Vendas mínimas
-<input id="vendas-min" type="number" min="0" step="1" placeholder="Ex.: 100">
-</label>
-<label>Avaliação mínima
-<input id="avaliacao-min" type="number" min="0" max="5" step="0.1" placeholder="Ex.: 4.7">
-</label>
-</div>
-</details>
-</section>
-
-<section class="cartao">
-<h2 class="ofertas-titulo">OFERTAS DO DIA</h2>
-
-<div class="atalhos" id="atalhos">
-<button type="button" data-atalho="vendidos">🚀 Produtos virais</button>
-<button type="button" data-atalho="concorrencia">👥 Poucos afiliados</button>
-<button type="button" data-atalho="vendidos">👆 Mais cliques</button>
-<button type="button" data-atalho="oportunidade">💎 Fácil de vender, pouco vendido</button>
-<button type="button" data-atalho="ofertas">🔥 Ofertas</button>
-<button type="button" data-atalho="avaliados">⭐ Bem avaliados</button>
-<button type="button" data-atalho="vendidos">🛒 Mais vendidos</button>
-<button type="button" data-atalho="comissao">💰 Maior comissão</button>
-<button type="button" data-atalho="20">🏷️ Até R$ 20</button>
-<button type="button" data-atalho="50">🏷️ Até R$ 50</button>
-<button type="button" data-atalho="100">🏷️ Até R$ 100</button>
-<button type="button" data-atalho="concorrencia">🎯 Pouca concorrência</button>
-</div>
-
-<div class="ordenar">
-<label for="ordenar">Ordenar por</label>
-<select id="ordenar">
-<option value="comissaoValor">Maior comissão (R$)</option>
-<option value="comissao">Maior comissão (%)</option>
-<option value="vendas">Mais vendidos</option>
-<option value="avaliacao">Melhor avaliação</option>
-<option value="preco">Menor preço</option>
-<option value="oportunidade" selected>🎯 Pouca concorrência e preço bom</option>
-</select>
-</div>
-
-<p id="resumo" class="resumo">Toque em buscar para carregar as ofertas.</p>
-<p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
-
-<div id="grade" class="grade"></div>
-<button id="carregar-exemplos" type="button" hidden aria-hidden="true" tabindex="-1"></button>
-</section>
-
-<footer>Clube Shô Magnético · Ofertas da Shopee organizadas 💜</footer>
-</main>
-
-<div id="modal" class="modal" hidden>
-<div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-<button id="fechar-modal" class="fechar" type="button" aria-label="Fechar">✕</button>
-<h2 id="modal-titulo">Criar oferta</h2>
-
-<div class="modal-produto">
-<img id="modal-foto" alt="">
-<div>
-<strong id="modal-nome"></strong>
-<p id="modal-loja"></p>
-<p id="modal-preco" class="modal-preco"></p>
-<p id="modal-meta"></p>
-<p id="modal-comissao" class="modal-comissao"></p>
-</div>
-</div>
-
-<h3>Vídeos no TikTok</h3>
-<p class="modal-ajuda">Veja vídeos de produtos parecidos na busca do TikTok.</p>
-<div id="tiktok-buscas" class="tiktok-buscas"></div>
-
-<h3>Escolha o modelo da mensagem</h3>
-<div class="modelos">
-<button type="button" data-modelo="direto" class="ativo"><strong>Direto</strong><span>Oferta completa, com aviso de preço</span></button>
-<button type="button" data-modelo="urgencia"><strong>Urgência</strong><span>Chamada mais forte, para grupos</span></button>
-<button type="button" data-modelo="simples"><strong>Simples</strong><span>Curto, só o essencial</span></button>
-</div>
-
-<label for="texto-oferta">Prévia da mensagem (você pode editar)</label>
-<textarea id="texto-oferta" rows="8"></textarea>
-
-<button class="copiar largo" type="button" id="copiar-oferta">Copiar mensagem</button>
-<button class="botao-principal largo" type="button" id="compartilhar-whatsapp" style="margin-top:9px">Compartilhar no WhatsApp com foto</button>
-<div class="modal-acoes">
-<button class="copiar" type="button" id="enviar-texto">Enviar só o texto</button>
-<button class="copiar" type="button" id="baixar-foto">Baixar foto</button>
-</div>
-<a id="ver-na-shopee" class="ver-na-shopee" href="#" target="_blank" rel="noopener">↗ Ver na Shopee</a>
-
-<p class="modal-ajuda">Confira preço, cupom e frete antes de postar. Você escolhe a conversa e aperta enviar. Nada é enviado automaticamente.</p>
-<button id="salvar-fila" class="botao-secundario largo" type="button">Salvar na fila de divulgação</button>
-<p id="modal-mensagem" class="mensagem" role="status" aria-live="polite"></p>
-</div>
-</div>
-
-<nav class="barra-inferior" aria-label="Navegação inferior">
-<a href="painel.html">⌂<br>Início</a>
-<a href="hoje.html">☀️<br>Meu dia</a>
-<a href="comunidade.html">👥<br>Comunidade</a>
-<a href="lago-conteudos.html">🌊<br>Lago</a>
-<a href="canais.html">📣<br>Canais</a>
-</nav>
-
-<script>
-var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
-if(avatarSalvo){document.getElementById('foto-perfil').src=avatarSalvo;}
-</script>
-<script src="js/radar.js"></script>
-</body>
-</html>
+function desenhar(){
+ const lista=aplicarFiltros([...produtos]),visiveis=lista.slice(0,limiteVisivel);
+ resumo.textContent=lista.length+(lista.length===1?" oferta":" ofertas")+(lista.length>visiveis.length?" · mostrando "+visiveis.length:"");
+ grade.innerHTML="";
+ if(!lista.length){grade.innerHTML="<p>Nenhuma oferta com esses filtros. Afrouxe um filtro e tente de novo.</p>";return}
+ visiveis.forEach(p=>{
+  const c=document.createElement("article");c.className="cartao";
+  c.innerHTML=`<div class="foto">${p.imagem?`<img src="${p.imagem}" alt="" loading="lazy">`:"🛍️"}<span class="selo-comissao">💰 Comissão ${p.comissao}%</span></div><div class="cartao-corpo"><div class="nome"></div><div class="preco">${dinheiro(p.preco)}</div><div class="meta"><span>⭐ ${Number(p.avaliacao||0).toFixed(1).replace(".",",")}</span>${Number(p.desconto||0)?`<span>🏷️ ${p.desconto}% OFF</span>`:""}${p.vendedorSelecionado?`<span>✅ Vendedor selecionado</span>`:""}</div><div class="loja"></div><div class="ganho">Você ganha ~${dinheiro(ganho(p))}</div><div class="acoes-cartao">${p.link?`<a class="ver-shopee" href="${p.link}" target="_blank" rel="noopener">Ver na Shopee</a>`:""}<button class="criar" type="button">CRIAR OFERTA</button></div></div>`;
+  c.querySelector(".nome").textContent=p.nome;c.querySelector(".loja").textContent=p.loja||"";
+  c.querySelector(".criar").addEventListener("click",()=>abrirOferta(p));grade.appendChild(c);
+ });
+ if(lista.length>visiveis.length){const b=document.createElement("button");b.type="button";b.className="botao-secundario";b.style.gridColumn="1 / -1";b.textContent="Ver mais ofertas";b.onclick=()=>{limiteVisivel+=30;desenhar()};grade.appendChild(b)}
+}
+function textoModelo(p,modelo){
+ const link=p.link||"[cole seu link de afiliado aqui]",av=Number(p.avaliacao||0).toFixed(1).replace(".",",");
+ const prefs=JSON.parse(localStorage.getItem("configuracoesApp")||"{}"),chamada=prefs.chamada||"ACHADINHO DO DIA 💜";
+ const insta=prefs.instagram?`\n\nNos siga no Instagram: ${prefs.instagram}`:"",grupo=prefs.grupo?`\n💜 ${prefs.grupo}`:"";
+ const de=Number(p.precoOriginal||0),precoDe=de>Number(p.preco||0)?`❌ De ~${dinheiro(de)}~\n`:"";
+ if(modelo==="simples")return `🔥 ${p.nome}\n💰 ${dinheiro(p.preco)}\n👉 ${link}${insta}\n#publi`;
+ if(modelo==="urgencia")return `${chamada}\n\n🛍️ ${p.nome}\n\n${precoDe}✅ Por ${dinheiro(p.preco)}\n⭐ ${av}\n\n✨ COMPRE AQUI: ${link}${insta}${grupo}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
+ return `${chamada}\n\n🛍️ ${p.nome}\n\n${precoDe}✅ Por ${dinheiro(p.preco)}\n⭐ ${av}\n\n✨ COMPRE AQUI: ${link}${insta}${grupo}\n\nConfira cupom e frete antes de fechar. #publi`;
+}
+function buscasTikTok(nome){const p=nome.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/gi," ").split(/\s+/).filter(Boolean);return [...new Set([p.slice(0,5).join(" "),p.slice(0,3).join(" "),p.slice(0,2).join(" ")].filter(Boolean))]}
+function abrirOferta(p){
+ produtoAtual=p;modeloAtual="direto";
+ document.querySelectorAll("[data-modelo]").forEach(b=>b.classList.toggle("ativo",b.dataset.modelo==="direto"));
+ const foto=document.getElementById("modal-foto");foto.src=p.imagem||"";foto.style.display=p.imagem?"block":"none";
+ document.getElementById("modal-nome").textContent=p.nome;
+ document.getElementById("modal-loja").textContent=p.loja||"";
+ document.getElementById("modal-preco").textContent=dinheiro(p.preco);
+ document.getElementById("modal-meta").textContent="⭐ "+Number(p.avaliacao||0).toFixed(1).replace(".",",")+(p.vendedorSelecionado?" · ✅ Vendedor selecionado":"");
+ document.getElementById("modal-comissao").textContent="Comissão "+p.comissao+"% · ~"+dinheiro(ganho(p));
+ const caixa=document.getElementById("tiktok-buscas");caixa.innerHTML="";
+ buscasTikTok(p.nome).forEach(t=>{const a=document.createElement("a");a.href="https://www.tiktok.com/search?q="+encodeURIComponent(t);a.target="_blank";a.rel="noopener";a.textContent=t+" ↗";caixa.appendChild(a)});
+ document.getElementById("texto-oferta").value=textoModelo(p,modeloAtual);
+ const ver=document.getElementById("ver-na-shopee");ver.href=p.link||"#";ver.style.display=p.link?"block":"none";
+ document.getElementById("modal-mensagem").textContent="";modal.hidden=false;
+}
+document.querySelectorAll("[data-modelo]").forEach(b=>b.addEventListener("click",()=>{if(!produtoAtual)return;modeloAtual=b.dataset.modelo;document.querySelectorAll("[data-modelo]").forEach(x=>x.classList.toggle("ativo",x===b));document.getElementById("texto-oferta").value=textoModelo(produtoAtual,modeloAtual)}));
+document.getElementById("fechar-modal").onclick=()=>modal.hidden=true;
+modal.addEventListener("click",e=>{if(e.target===modal)modal.hidden=true});
+document.getElementById("copiar-oferta").onclick=async()=>{const c=document.getElementById("texto-oferta");try{await navigator.clipboard.writeText(c.value);document.getElementById("modal-mensagem").textContent="Mensagem copiada! Agora é só colar onde você vai postar."}catch{c.select();document.execCommand("copy");document.getElementById("modal-mensagem").textContent="Texto selecionado. Toque em copiar."}};
+document.getElementById("enviar-texto").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(document.getElementById("texto-oferta").value),"_blank");
+document.getElementById("compartilhar-whatsapp").onclick=async()=>{const texto=document.getElementById("texto-oferta").value;try{if(produtoAtual&&produtoAtual.imagem&&navigator.canShare){const r=await fetch(produtoAtual.imagem),blob=await r.blob(),arq=new File([blob],"oferta.jpg",{type:blob.type||"image/jpeg"});if(navigator.canShare({files:[arq]})){await navigator.share({files:[arq],text:texto});return}}throw new Error("sem foto")}catch(e){if(e.name==="AbortError")return;window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");document.getElementById("modal-mensagem").textContent="Abri o WhatsApp com o texto. Para mandar a foto junto, toque em Baixar foto e anexe na conversa."}};
+document.getElementById("baixar-foto").onclick=async()=>{if(!produtoAtual||!produtoAtual.imagem){document.getElementById("modal-mensagem").textContent="Este produto não tem foto para baixar.";return}try{const r=await fetch(produtoAtual.imagem),blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="foto-oferta.jpg";a.click();URL.revokeObjectURL(url)}catch{window.open(produtoAtual.imagem,"_blank");document.getElementById("modal-mensagem").textContent="Abri a foto. Segure nela para salvar no celular."}};
+document.getElementById("salvar-fila").onclick=()=>{if(!produtoAtual)return;const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");fila.push({...produtoAtual,texto:document.getElementById("texto-oferta").value,modelo:modeloAtual,salvoEm:new Date().toISOString(),status:"pronto"});localStorage.setItem("filaDivulgacao",JSON.stringify(fila));document.getElementById("modal-mensagem").textContent="Salvo na sua fila de divulgação."};
+function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quando<3*60*1000)return i.produtos;try{const s=JSON.parse(sessionStorage.getItem("radarCacheV6")||"{}"),g=s[chave];if(g&&Date.now()-g.quando<3*60*1000){cacheBuscas.set(chave,g);return g.produtos}}catch{}return null}
+function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV6")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV6",JSON.stringify(s))}catch{}}
+async function buscarTermo(termo,sinal){const p=new URLSearchParams();if(termo)p.set("keyword",termo);p.set("_",String(Date.now()));const r=await fetch("/api/offers?"+p.toString(),{signal:sinal,cache:"no-store"}),d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.mensagem||"Não foi possível buscar agora.");return d.produtos||[]}
+function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return r.slice(0,180)}
+async function buscar(){
+ const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value,palavra=termo||nicho;
+ if(!palavra){buscarExpandido("ordenar");return}
+ const chave=palavra.toLowerCase();limiteVisivel=30;mostrarMensagem("");
+ const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
+ if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Carregando...";grade.innerHTML="";
+ try{produtos=await buscarTermo(palavra,controladorBusca.signal);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError")return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+}
+function termosVirais(){const m=new Date().getMonth();return {0:["fantasia carnaval","acessorio carnaval","moda praia","volta as aulas","garrafa termica","protetor solar"],1:["fantasia carnaval","glitter maquiagem","acessorio carnaval","moda praia","bolsa praia","protetor solar"],2:["decoracao pascoa","forma ovo pascoa","presente dia da mulher","organizador casa","perfume feminino","bolsa feminina"],3:["decoracao pascoa","presente dia das maes","bolsa feminina presente","perfume feminino","kit skincare","flor artificial"],4:["presente dia das maes","decoracao festa junina","vestido festa junina","bolsa feminina","perfume feminino","kit maquiagem"],5:["decoracao festa junina","vestido festa junina","presente dia dos namorados","manta sofa","pijama inverno","luminaria"],6:["manta sofa","pijama inverno","aquecedor portatil","garrafa termica","organizador casa","luminaria mesa"],7:["presente dia dos pais","relogio masculino","carteira masculina","organizador casa","fone bluetooth","garrafa termica"],8:["planta artificial","vaso decorativo","kit jardinagem","decoracao casa","organizador casa","luminaria"],9:["brinquedo infantil presente","fantasia halloween","decoracao halloween","presente dia das criancas","mochila infantil","pelucia"],10:["oferta black friday","decoracao natal","enfeite natalino","presente natal","eletronico promocao","arvore natal"],11:["roupa ano novo","moda praia","fantasia carnaval","garrafa termica","bolsa praia","protetor solar"]}[m]||["produto viral"]}
+function termosParaGarimpar(modo){
+ if(modo==="virais")return termosVirais();
+ const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value;
+ if(termo)return [termo];if(nicho)return [nicho];
+ return ["utilidades cozinha","organizador casa","beleza maquiagem","moda feminina","eletronico gadget","decoracao casa","bolsa mochila","pet cachorro gato"];
+}
+async function buscarExpandido(modo){
+ const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|");
+ limiteVisivel=30;modoAtual=modo;mostrarMensagem("");
+ const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
+ if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Carregando...";grade.innerHTML="";
+ try{
+  const respostas=await Promise.allSettled(termos.map(t=>buscarTermo(t,controladorBusca.signal)));
+  produtos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
+  if(!produtos.length)throw new Error("Não foi possível buscar agora.");
+  guardarCache(chave,produtos);desenhar();
+ }catch(e){if(e.name==="AbortError")return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+}
+document.getElementById("form-busca").addEventListener("submit",e=>{e.preventDefault();document.getElementById("nicho").value="";modoAtual="ordenar";buscar()});
+document.getElementById("nicho").addEventListener("change",()=>{document.getElementById("busca").value="";modoAtual="ordenar";buscar()});
+document.getElementById("ordenar").addEventListener("change",()=>{modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");desenhar()});
+["preco-max","comissao-min","vendas-min","avaliacao-min"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{limiteVisivel=30;mostrarMensagem("");desenhar()}));
+document.getElementById("atalhos").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-atalho]");if(!b)return;
+ document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));b.classList.add("ativo");
+ const texto=b.textContent.toLowerCase(),atalho=b.dataset.atalho;limiteVisivel=30;mostrarMensagem("");
+ document.getElementById("preco-max").value=["20","50","100"].includes(atalho)?atalho:"";
+ document.getElementById("avaliacao-min").value=atalho==="avaliados"?"4.7":"";
+ document.getElementById("vendas-min").value="";
+ document.getElementById("comissao-min").value=atalho==="comissao"?"10":"";
+ if(texto.includes("virais"))buscarExpandido("virais");
+ else if(texto.includes("poucos afiliados")||texto.includes("pouca concorrência"))buscarExpandido("poucos");
+ else if(texto.includes("mais cliques"))buscarExpandido("cliques");
+ else if(texto.includes("fácil de vender"))buscarExpandido("facil");
+ else if(texto.includes("ofertas"))buscarExpandido("ofertas");
+ else{modoAtual="ordenar";document.getElementById("ordenar").value=atalho==="vendidos"?"vendas":atalho==="avaliados"?"avaliacao":atalho==="comissao"?"comissaoValor":"oportunidade";buscarExpandido("ordenar")}
+});
+buscar();
+(function(){
+ const params=new URLSearchParams(location.search),nichoUrl=params.get("nicho"),buscaUrl=params.get("busca");
+ if(buscaUrl){document.getElementById("busca").value=buscaUrl;document.getElementById("nicho").value="";document.getElementById("preco-max").value="";buscar();return}
+ if(!nichoUrl)return;
+ const seletor=document.getElementById("nicho"),opcao=[...seletor.options].find(o=>o.value===nichoUrl||o.textContent.toLowerCase().includes(nichoUrl.toLowerCase()));
+ document.getElementById("busca").value="";
+ if(opcao)seletor.value=opcao.value;else document.getElementById("busca").value=nichoUrl;
+ document.getElementById("preco-max").value="";buscar();
+})();
