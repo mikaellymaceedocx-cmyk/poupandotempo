@@ -166,7 +166,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <section class="cartao">
 <div class="secao-cabecalho">
 <img src="assets/Etiqueta%20oferta%203d.png" alt="Etiqueta de oferta">
-<div><h2>Montar oferta pro grupo</h2><p>Cole o link e a ferramenta ajuda a preencher</p></div>
+<div><h2>Montar oferta pro grupo</h2><p>Crie uma oferta pronta para compartilhar</p></div>
 </div>
 
 <label for="oferta-link">Link da Shopee</label>
@@ -174,7 +174,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <img src="assets/Link%203d.png" alt="">
 <input id="oferta-link" type="url" placeholder="Cole o link do produto aqui...">
 </div>
-<p class="aviso" id="aviso-link">Ao colar o link completo do produto, o nome aparece automaticamente. Preço e foto você confirma aqui.</p>
+<p class="aviso">Cole o link e confirme nome, preço e foto do produto aqui embaixo.</p>
 
 <div class="grade">
 <div>
@@ -370,38 +370,6 @@ $('copiar-ideia').onclick=function(){
  copiarTexto($('ideia-tiktok').textContent,'Ideia copiada 💜');
 };
 
-function nomeDoLink(link){
- try{
-  var url=new URL(link);
-  var caminho=decodeURIComponent(url.pathname).replace(/^\/+/,'');
-  var partes=caminho.split('/').filter(Boolean);
-  var trecho=partes[0]||'';
-  trecho=trecho.replace(/-i\.\d+\.\d+.*$/,'');
-  trecho=trecho.replace(/[-_]+/g,' ').trim();
-  if(trecho.length<4||/^\d+$/.test(trecho)) return '';
-  return trecho.charAt(0).toUpperCase()+trecho.slice(1);
- }catch(e){
-  return '';
- }
-}
-function puxarInformacoesDoLink(){
- var link=$('oferta-link').value.trim();
- if(!link) return;
- var nome=nomeDoLink(link);
- if(nome){
-  $('oferta-nome').value=nome;
-  $('aviso-link').textContent='Nome puxado do link automaticamente 💜 Confira o preço e escolha a foto.';
- }else{
-  $('aviso-link').textContent='Este link é encurtado, então o nome não vem nele. Cole o nome do produto aqui embaixo.';
- }
- atualizarPrevia();
- montarOferta();
-}
-$('oferta-link').addEventListener('input',puxarInformacoesDoLink);
-$('oferta-link').addEventListener('paste',function(){
- setTimeout(puxarInformacoesDoLink,50);
-});
-
 $('oferta-foto').addEventListener('change',function(){
  var foto=this.files&&this.files[0];
  if(foto){$('previa-oferta').src=URL.createObjectURL(foto);}
@@ -410,7 +378,7 @@ function atualizarPrevia(){
  $('previa-nome').textContent=$('oferta-nome').value||'Seu produto aqui';
  $('previa-preco').textContent=$('oferta-preco').value||'R$ 0,00';
 }
-['oferta-nome','oferta-preco'].forEach(function(id){
+['oferta-nome','oferta-preco','oferta-link'].forEach(function(id){
  $(id).addEventListener('input',function(){
   atualizarPrevia();
   montarOferta();
@@ -438,6 +406,11 @@ $('montar-oferta').onclick=function(){
   $('oferta-link').focus();
   return;
  }
+ if(!$('oferta-nome').value.trim()){
+  alert('Coloque o nome certinho do produto.');
+  $('oferta-nome').focus();
+  return;
+ }
  montarOferta();
  alert('Oferta pronta montada 💜');
 };
@@ -448,6 +421,11 @@ $('enviar-oferta').onclick=async function(){
  if(!$('oferta-link').value.trim()){
   alert('Cole o link da Shopee primeiro.');
   $('oferta-link').focus();
+  return;
+ }
+ if(!$('oferta-nome').value.trim()){
+  alert('Coloque o nome certinho do produto.');
+  $('oferta-nome').focus();
   return;
  }
  var texto=montarOferta();
