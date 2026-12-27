@@ -81,7 +81,7 @@ async function buscar(){
  if(!palavra){buscarExpandido("ordenar");return}
  const chave=palavra.toLowerCase();limiteVisivel=30;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
- if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Carregando...";grade.innerHTML="";
+ if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
  try{produtos=await buscarTermo(palavra,controladorBusca.signal);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError")return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
 }
 function termosVirais(){const m=new Date().getMonth();return {0:["fantasia carnaval","acessorio carnaval","moda praia","volta as aulas","garrafa termica","protetor solar"],1:["fantasia carnaval","glitter maquiagem","acessorio carnaval","moda praia","bolsa praia","protetor solar"],2:["decoracao pascoa","forma ovo pascoa","presente dia da mulher","organizador casa","perfume feminino","bolsa feminina"],3:["decoracao pascoa","presente dia das maes","bolsa feminina presente","perfume feminino","kit skincare","flor artificial"],4:["presente dia das maes","decoracao festa junina","vestido festa junina","bolsa feminina","perfume feminino","kit maquiagem"],5:["decoracao festa junina","vestido festa junina","presente dia dos namorados","manta sofa","pijama inverno","luminaria"],6:["manta sofa","pijama inverno","aquecedor portatil","garrafa termica","organizador casa","luminaria mesa"],7:["presente dia dos pais","relogio masculino","carteira masculina","organizador casa","fone bluetooth","garrafa termica"],8:["planta artificial","vaso decorativo","kit jardinagem","decoracao casa","organizador casa","luminaria"],9:["brinquedo infantil presente","fantasia halloween","decoracao halloween","presente dia das criancas","mochila infantil","pelucia"],10:["oferta black friday","decoracao natal","enfeite natalino","presente natal","eletronico promocao","arvore natal"],11:["roupa ano novo","moda praia","fantasia carnaval","garrafa termica","bolsa praia","protetor solar"]}[m]||["produto viral"]}
@@ -95,7 +95,7 @@ async function buscarExpandido(modo){
  const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|");
  limiteVisivel=30;modoAtual=modo;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
- if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Carregando...";grade.innerHTML="";
+ if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
  try{
   const respostas=await Promise.allSettled(termos.map(t=>buscarTermo(t,controladorBusca.signal)));
   produtos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
