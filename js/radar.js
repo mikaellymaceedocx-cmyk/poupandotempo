@@ -36,7 +36,8 @@ function notaOportunidade(produto) {
   if (Number(produto.preco || 0) <= 50) nota += 20;
   else if (Number(produto.preco || 0) <= 100) nota += 12;
   if (poucaConcorrencia(produto)) nota += 15;
-  return Math.min(100, Math.round(nota));
+  if (produto.vendedorSelecionado) nota += 20;
+  return Math.min(120, Math.round(nota));
 }
 
 function notaViral(produto) {
@@ -44,20 +45,31 @@ function notaViral(produto) {
     Number(produto.avaliacao || 0) * 12 +
     Number(produto.desconto || 0) * 0.45 +
     Number(produto.comissao || 0) * 1.5 -
-    Math.min(20, Number(produto.preco || 0) / 10);
+    Math.min(20, Number(produto.preco || 0) / 10) +
+    (produto.vendedorSelecionado ? 20 : 0);
 }
 
 function notaInteresse(produto) {
   return Math.log10(Number(produto.vendas || 0) + 1) * 30 +
     Number(produto.avaliacao || 0) * 14 +
     Number(produto.desconto || 0) * 0.55 +
-    Number(produto.comissao || 0);
+    Number(produto.comissao || 0) +
+    (produto.vendedorSelecionado ? 20 : 0);
 }
 
 function notaFacilVender(produto) {
   return notaOportunidade(produto) +
     Math.max(0, 30 - Number(produto.preco || 0) / 4) -
     Math.min(25, Number(produto.vendas || 0) / 20);
+}
+
+function ordenarComQualidade(lista, comparador) {
+  return lista.sort((a, b) => {
+    const qualidadeA = a.vendedorSelecionado ? 1 : 0;
+    const qualidadeB = b.vendedorSelecionado ? 1 : 0;
+    if (qualidadeB !== qualidadeA) return qualidadeB - qualidadeA;
+    return comparador(a, b);
+  });
 }
 
 function mostrarMensagem(texto, tipo = "") {
@@ -83,18 +95,18 @@ function aplicarFiltros(lista) {
       Number(p.avaliacao || 0) >= 4.5 &&
       Number(p.preco || 0) <= 200
     );
-    return resultado.sort((a, b) => notaViral(b) - notaViral(a));
+    return ordenarComQualidade(resultado, (a, b) => notaViral(b) - notaViral(a));
   }
   if (modoAtual === "poucos") {
     resultado = resultado.filter(poucaConcorrencia);
-    return resultado.sort((a, b) => notaOportunidade(b) - notaOportunidade(a));
+    return ordenarComQualidade(resultado, (a, b) => notaOportunidade(b) - notaOportunidade(a));
   }
   if (modoAtual === "cliques") {
     resultado = resultado.filter((p) =>
       Number(p.vendas || 0) >= 5 &&
       Number(p.avaliacao || 0) >= 4.6
     );
-    return resultado.sort((a, b) => notaInteresse(b) - notaInteresse(a));
+    return ordenarComQualidade(resultado, (a, b) => notaInteresse(b) - notaInteresse(a));
   }
   if (modoAtual === "facil") {
     resultado = resultado.filter((p) =>
@@ -102,11 +114,11 @@ function aplicarFiltros(lista) {
       Number(p.avaliacao || 0) >= 4.6 &&
       Number(p.comissao || 0) >= 8
     );
-    return resultado.sort((a, b) => notaFacilVender(b) - notaFacilVender(a));
+    return ordenarComQualidade(resultado, (a, b) => notaFacilVender(b) - notaFacilVender(a));
   }
   if (modoAtual === "ofertas") {
     resultado = resultado.filter((p) => Number(p.desconto || 0) >= 20);
-    return resultado.sort((a, b) => Number(b.desconto || 0) - Number(a.desconto || 0));
+    return ordenarComQualidade(resultado, (a, b) => Number(b.desconto || 0) - Number(a.desconto || 0));
   }
 
   const ordem = document.getElementById("ordenar").value;
@@ -118,7 +130,7 @@ function aplicarFiltros(lista) {
     preco: (a, b) => a.preco - b.preco,
     oportunidade: (a, b) => notaOportunidade(b) - notaOportunidade(a),
   };
-  return resultado.sort(ordenadores[ordem] || ordenadores.comissaoValor);
+  return ordenarComQualidade(resultado, ordenadores[ordem] || ordenadores.comissaoValor);
 }
 
 function desenhar() {
@@ -150,6 +162,7 @@ function desenhar() {
         <div class="meta">
           <span>⭐ ${Number(produto.avaliacao || 0).toFixed(1).replace(".", ",")}</span>
           ${Number(produto.desconto || 0) ? `<span>🏷️ ${produto.desconto}% OFF</span>` : ""}
+          ${produto.vendedorSelecionado ? `<span>✅ Vendedor selecionado</span>` : ""}
         </div>
         <div class="loja"></div>
         <div class="ganho">Você ganha ~${dinheiro(ganho(produto))}</div>
@@ -215,7 +228,8 @@ function abrirOferta(produto) {
   document.getElementById("modal-loja").textContent = produto.loja || "";
   document.getElementById("modal-preco").textContent = dinheiro(produto.preco);
   document.getElementById("modal-meta").textContent =
-    "⭐ " + Number(produto.avaliacao || 0).toFixed(1).replace(".", ",");
+    "⭐ " + Number(produto.avaliacao || 0).toFixed(1).replace(".", ",") +
+    (produto.vendedorSelecionado ? " · ✅ Vendedor selecionado" : "");
   document.getElementById("modal-comissao").textContent =
     "Comissão " + produto.comissao + "% · ~" + dinheiro(ganho(produto));
   const caixa = document.getElementById("tiktok-buscas");
@@ -323,7 +337,7 @@ function lerCache(chave) {
   const item = cacheBuscas.get(chave);
   if (item && Date.now() - item.quando < 10 * 60 * 1000) return item.produtos;
   try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV2") || "{}");
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV3") || "{}");
     const guardado = salvo[chave];
     if (guardado && Date.now() - guardado.quando < 10 * 60 * 1000) {
       cacheBuscas.set(chave, guardado);
@@ -337,9 +351,9 @@ function guardarCache(chave, lista) {
   const item = { quando: Date.now(), produtos: lista };
   cacheBuscas.set(chave, item);
   try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV2") || "{}");
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV3") || "{}");
     salvo[chave] = item;
-    sessionStorage.setItem("radarCacheV2", JSON.stringify(salvo));
+    sessionStorage.setItem("radarCacheV3", JSON.stringify(salvo));
   } catch {}
 }
 
@@ -541,7 +555,6 @@ document.getElementById("atalhos").addEventListener("click", (evento) => {
 
 buscar();
 
-// Se veio de Nichos/Meu dia, já abre no nicho ou subnicho escolhido.
 (function () {
   const params = new URLSearchParams(location.search);
   const nichoUrl = params.get("nicho");
