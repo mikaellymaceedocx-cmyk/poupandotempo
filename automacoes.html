@@ -38,10 +38,15 @@ input,select,textarea{width:100%;margin-top:6px;padding:14px;border-radius:15px;
 textarea{min-height:128px}
 .botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:16px;margin-top:12px;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
 .botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
-.nichos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.nicho{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:11px;border-radius:16px;background:rgba(124,58,237,.58);border:1px solid rgba(255,255,255,.28);font-weight:900;cursor:pointer;line-height:1.15}
-.nicho input{width:18px;height:18px;margin:0 8px 0 0;flex:0 0 auto}
-.nicho:has(input:checked){background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+.nichos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.nichos{grid-template-columns:1fr 1fr 1fr}}
+.nicho{position:relative;display:block;overflow:hidden;min-height:150px;border-radius:20px;border:1px solid rgba(255,215,130,.55);font-weight:900;cursor:pointer;background:#2b0a4a}
+.nicho img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nicho::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,5,38,.05),rgba(22,5,38,.82))}
+.nicho span{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;text-align:center;font-size:16px;line-height:1.15;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.nicho input{position:absolute;top:10px;left:10px;z-index:3;width:22px;height:22px;margin:0}
+.nicho:has(input:checked){outline:3px solid #ffd76a;outline-offset:2px}
+.nicho:has(input:checked) span{color:#ffe9ad}
 .oferta{display:grid;grid-template-columns:124px 1fr;gap:15px;align-items:center}
 .oferta-foto{width:124px;height:124px;border-radius:20px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.92));border:1px solid rgba(255,215,130,.75);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .oferta-foto img{width:112px;height:112px;object-fit:contain}
@@ -149,14 +154,46 @@ if(avatar)document.getElementById("foto-perfil").src=avatar;
 const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const hoje=()=>new Date().toISOString().slice(0,10);
 const nichosLista=[
-["Cozinha prática","utilidades cozinha"],["Casa e organização","organizador casa"],["Decoração","decoracao casa"],["Maternidade e enxoval","enxoval bebe maternidade"],["Produtos coreanos","skincare cuidado pele"],["Beleza e maquiagem","beleza maquiagem"],["Moda feminina","moda feminina"],["Moda masculina","moda masculina"],["Pet","pet cachorro gato"],["Limpeza","limpeza casa"],["Eletrônicos e gadgets","eletronico gadget"],["Fitness e saúde","esporte fitness academia"],["Brinquedos e infantil","brinquedo infantil"],["Bolsas e mochilas","bolsa mochila"],["Papelaria e escritório","papelaria escritorio"],["Automotivo","automotivo carro moto"],["Jardim","jardim planta"],["Viagem","viagem mala"]
+["Cozinha prática","utilidades cozinha","assets/Cozinha.png"],
+["Casa e organização","organizador casa","assets/Casa%20e%20organiza%C3%A7%C3%A3o%20.png"],
+["Decoração","decoracao casa","assets/Decora%C3%A7%C3%A3o%20.png"],
+["Maternidade e enxoval","enxoval bebe maternidade","assets/Maternidade%20e%20beb%C3%AA%20.png"],
+["Produtos coreanos","skincare cuidado pele","assets/Maquiagem%20coreana%20.png"],
+["Beleza e maquiagem","beleza maquiagem","assets/Maquiagem%20.png"],
+["Moda feminina","moda feminina","assets/Moda%20feminina%20.png"],
+["Moda masculina","moda masculina","assets/Moda%20masculina%20.png"],
+["Pet","pet cachorro gato","assets/Pet.png"],
+["Limpeza","limpeza casa","assets/Limpeza%20.png"],
+["Eletrônicos e gadgets","eletronico gadget","assets/Eletr%C3%B4nicos%20e%20gadgets.png"],
+["Fitness e saúde","esporte fitness academia","assets/Fitness%20.png"],
+["Brinquedos e infantil","brinquedo infantil","assets/Brinquedo%20e%20infantil.png"],
+["Bolsas e mochilas","bolsa mochila","assets/Bolsas%20e%20mochilas.png"],
+["Papelaria e escritório","papelaria escritorio","assets/Papelaria%20e%20escrit%C3%B3rio.png"],
+["Automotivo","automotivo carro moto","assets/Automotivo%20%E2%80%94%20nicho-automotivo.png"],
+["Jardim","jardim planta","assets/Jardim.png"],
+["Viagem","viagem mala","assets/Viagem%20.png"]
 ];
 const caixaNichos=document.getElementById("nichos");
-nichosLista.forEach(([nome,valor])=>{
+const fotosNichos=JSON.parse(localStorage.getItem("fotosNichosAutomacoes")||"{}");
+nichosLista.forEach(([nome,valor,reserva])=>{
  const l=document.createElement("label");l.className="nicho";
  const i=document.createElement("input");i.type="checkbox";i.value=valor;
- l.appendChild(i);l.appendChild(document.createTextNode(nome));caixaNichos.appendChild(l);
+ const img=document.createElement("img");img.src=fotosNichos[valor]||reserva;img.alt="";img.loading="lazy";img.dataset.nicho=valor;
+ const span=document.createElement("span");span.textContent=nome;
+ l.appendChild(i);l.appendChild(img);l.appendChild(span);caixaNichos.appendChild(l);
 });
+async function carregarFotosNichos(){
+ for(const [nome,valor] of nichosLista){
+  if(fotosNichos[valor])continue;
+  try{
+   const r=await fetch("/api/offers?keyword="+encodeURIComponent(valor),{cache:"no-store"});
+   const d=await r.json(),p=(d.produtos||[]).find(x=>x.imagem);
+   if(p){fotosNichos[valor]=p.imagem;const img=document.querySelector('img[data-nicho="'+valor+'"]');if(img)img.src=p.imagem}
+  }catch{}
+ }
+ try{localStorage.setItem("fotosNichosAutomacoes",JSON.stringify(fotosNichos))}catch{}
+}
+carregarFotosNichos();
 function rotinaSegura(r){
  r=r||{};
  const canais=["whatsapp","instagram","facebook","tiktok"];
