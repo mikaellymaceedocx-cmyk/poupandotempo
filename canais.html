@@ -42,10 +42,9 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
 .estado{margin-left:auto;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
 .conectado{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
 .breve{background:#3b2458;color:#fde68a;border:1px solid rgba(231,189,104,.65)}
-.lojas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
-.loja{background:rgba(117,69,181,.22);border:1px solid rgba(231,189,104,.42);border-radius:16px;padding:12px;text-align:center}
-.loja strong{display:block;font-size:17px;color:#fff}
-.loja span{display:inline-block;margin-top:6px;background:#3b2458;color:#fde68a;border:1px solid rgba(231,189,104,.65);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800}
+.lojas-pequenas{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 2px 12px}
+.loja-pequena{display:inline-flex;align-items:center;gap:6px;background:rgba(59,36,88,.72);border:1px solid rgba(231,189,104,.45);border-radius:999px;padding:5px 9px;color:#fff;font-size:12px;font-weight:800;line-height:1}
+.loja-pequena span{color:#fde68a;font-size:10px;font-weight:800}
 .botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:11px 17px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px;text-align:center}
 .dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
 .roxo{background:#7620c8;color:#fff}
@@ -85,7 +84,8 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
  main{padding:16px 12px 100px}.cartao{padding:15px;border-radius:20px}
  .cabecalho img{width:58px;height:58px}
  .grade,.carrossel,.templates{grid-template-columns:1fr}
- .lojas{grid-template-columns:1fr}
+ .lojas-pequenas{gap:6px}
+ .loja-pequena{font-size:11px;padding:5px 8px}
  .botao.largo{width:100%}
 }
 </style>
@@ -128,10 +128,10 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <span class="estado breve">◷ Em breve</span>
 </div>
 
-<div class="lojas">
-<div class="loja"><strong>amazon</strong><span>Em breve</span></div>
-<div class="loja"><strong>Magalu</strong><span>Em breve</span></div>
-<div class="loja"><strong>Shein</strong><span>Em breve</span></div>
+<div class="lojas-pequenas" aria-label="Outras lojas em breve">
+<span class="loja-pequena">amazon <span>Em breve</span></span>
+<span class="loja-pequena">Magalu <span>Em breve</span></span>
+<span class="loja-pequena">Shein <span>Em breve</span></span>
 </div>
 
 <button class="botao dourado largo" type="button" onclick="location.href='radar.html'">Ver ofertas da Shopee →</button>
