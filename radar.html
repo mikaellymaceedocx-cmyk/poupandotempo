@@ -51,22 +51,22 @@ summary{cursor:pointer;color:#ffe6a8;font-weight:800}
 .ordenar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}
 .resumo,.mensagem{color:#f4e9ff;line-height:1.5}
 .mensagem{color:#bbf7d0;font-weight:700}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
-.grade .cartao{padding:0;margin:0;overflow:hidden;background:linear-gradient(160deg,#fff,#f3efff);color:#2a0752;border:2px solid #d8a63f;border-radius:22px;display:flex;flex-direction:column}
-.foto{position:relative;min-height:170px;display:grid;place-items:center;background:#fff;font-size:64px}
-.foto img{width:100%;height:210px;object-fit:cover;display:block}
-.selo-comissao,.selo-exemplo{position:absolute;left:9px;bottom:9px;background:#4b2a12;color:#ffe6a8;border:1px solid #e8c46f;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900}
-.selo-exemplo{top:9px;bottom:auto;background:#7f1d3d;color:#fff}
-.cartao-corpo{padding:14px;display:flex;flex-direction:column;flex:1}
-.nome{font-weight:800;line-height:1.35;min-height:44px}
-.preco{color:#15803d;font-size:24px;font-weight:900;margin:7px 0}
-.meta{display:flex;gap:10px;flex-wrap:wrap;color:#5b5470;font-size:13px;font-weight:700}
-.loja{color:#5b5470;font-size:13px;margin:6px 0;min-height:18px}
-.ganho{color:#7c2d12;font-weight:900}
-.concorrencia{color:#166534;font-weight:800;margin-top:6px}
-.acoes-cartao{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;align-items:center}
-.ver-shopee{color:#7c2d12;font-weight:900;text-decoration:none;padding:10px 4px}
-.criar{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;flex:1}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.grade .cartao{padding:0;margin:0;overflow:hidden;background:linear-gradient(160deg,#fff,#f3efff);color:#2a0752;border:2px solid #d8a63f;border-radius:20px;display:flex;flex-direction:column}
+.foto{position:relative;min-height:130px;display:grid;place-items:center;background:#fff;font-size:52px}
+.foto img{width:100%;height:150px;object-fit:cover;display:block}
+.selo-comissao,.selo-exemplo{position:absolute;left:8px;bottom:8px;background:#4b2a12;color:#ffe6a8;border:1px solid #e8c46f;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
+.selo-exemplo{top:8px;bottom:auto;background:#7f1d3d;color:#fff}
+.cartao-corpo{padding:11px;display:flex;flex-direction:column;flex:1}
+.nome{font-weight:800;line-height:1.25;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.preco{color:#15803d;font-size:22px;font-weight:900;margin:5px 0 3px;line-height:1.1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;color:#5b5470;font-size:12px;font-weight:700;line-height:1.3}
+.loja{color:#5b5470;font-size:12px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ganho{color:#7c2d12;font-weight:900;font-size:14px;line-height:1.25}
+.concorrencia{color:#166534;font-weight:800;margin-top:3px;font-size:12px;line-height:1.25}
+.acoes-cartao{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:9px}
+.ver-shopee{color:#7c2d12;font-weight:900;text-decoration:none;font-size:13px;text-align:center}
+.criar{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;width:100%;padding:10px 8px;font-size:13px;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:12px;background:rgba(22,5,38,.78)}
 .modal[hidden]{display:none!important}
 .modal-caixa{position:relative;width:min(94vw,620px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#36164e,#140623);color:#fff;border:2px solid #d8a63f;border-radius:26px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
@@ -89,11 +89,13 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 .barra-inferior a{color:#fff;text-decoration:none;text-align:center;font-size:12px;font-weight:700;padding:5px 2px;border-radius:12px}
 .barra-inferior a.ativo{background:#4b2a12;color:#ffe6a8}
 @media(max-width:760px){
- main{padding:16px 12px 100px}.cartao{padding:15px;border-radius:20px}
+ main{padding:16px 10px 100px}.cartao{padding:14px;border-radius:20px}
  .cabecalho img{width:58px;height:58px}
- .grade{grid-template-columns:repeat(2,1fr);gap:10px}
+ .grade{grid-template-columns:repeat(2,1fr);gap:9px}
  .filtros-grade{grid-template-columns:1fr}
- .foto{min-height:130px}.foto img{height:150px}
+ .foto{min-height:105px}.foto img{height:118px}
+ .nome{font-size:14px;min-height:35px}
+ .preco{font-size:20px}
  .modelos{grid-template-columns:repeat(3,1fr)}
 }
 </style>
@@ -214,10 +216,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
 <div id="grade" class="grade"></div>
-
-<button id="carregar-exemplos" class="botao-secundario largo" type="button">
-Ver exemplos de como os cartões ficam
-</button>
+<button id="carregar-exemplos" type="button" hidden aria-hidden="true" tabindex="-1"></button>
 </section>
 
 <footer>Clube Shô Magnético · Ofertas da Shopee organizadas 💜</footer>
