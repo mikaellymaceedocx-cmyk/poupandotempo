@@ -73,7 +73,7 @@ textarea{min-height:128px}
 <main>
   <div class="titulo">
     <div class="robo"><img src="assets/autom%C3%A1tico%203d.png" alt=""></div>
-    <div><h1>Automações</h1><p>Sua fila pronta, no horário certo, com um toque para enviar.</p></div>
+    <div><h1>Automações</h1><p>Programe seu dia: 3, 8, 20, 50 ou até 100 atividades.</p></div>
   </div>
 
   <section class="cartao">
@@ -101,6 +101,7 @@ textarea{min-height:128px}
     </label>
     <button class="botao" id="enviar-fixo" type="button">Enviar para meu grupo fixo</button>
     <button class="botao secundario" id="compartilhar-outros" type="button">Compartilhar para outros grupos</button>
+    <button class="botao secundario" id="publicar-manual" type="button">Publicar manualmente</button>
     <button class="botao secundario" id="proxima-oferta" type="button">Pular para próxima oferta</button>
     <div class="msg" id="oferta-msg"></div>
   </section>
@@ -126,11 +127,14 @@ textarea{min-height:128px}
           <option value="tiktok">TikTok</option>
         </select>
       </label>
-      <label>Quantidade por dia<input id="quantidade" type="number" min="1" max="30" value="8"></label>
+      <label>Quantidade por dia<input id="quantidade" type="number" min="1" max="100" value="8"></label>
       <label>Início<input id="inicio" type="time" value="08:00"></label>
       <label>Fim<input id="fim" type="time" value="20:00"></label>
       <label>Intervalo
         <select id="intervalo">
+          <option value="5">5 minutos</option>
+          <option value="10">10 minutos</option>
+          <option value="15">15 minutos</option>
           <option value="30">30 minutos</option>
           <option value="60">1 hora</option>
           <option value="90">1 hora e meia</option>
@@ -197,14 +201,14 @@ carregarFotosNichos();
 function rotinaSegura(r){
  r=r||{};
  const canais=["whatsapp","instagram","facebook","tiktok"];
- const intervalos=["30","60","90","120","180"];
+ const intervalos=["5","10","15","30","60","90","120","180"];
  const qtd=Number(r.quantidade);
  return{
   canal:canais.includes(r.canal)?r.canal:"whatsapp",
   inicio:/^\d{2}:\d{2}$/.test(r.inicio||"")?r.inicio:"08:00",
   fim:/^\d{2}:\d{2}$/.test(r.fim||"")?r.fim:"20:00",
   intervalo:intervalos.includes(String(r.intervalo))?String(r.intervalo):"60",
-  quantidade:Number.isFinite(qtd)&&qtd>0?String(Math.min(30,qtd)):"8",
+  quantidade:Number.isFinite(qtd)&&qtd>0?String(Math.min(100,qtd)):"8",
   nichos:Array.isArray(r.nichos)&&r.nichos.length?r.nichos:["utilidades cozinha","organizador casa","beleza maquiagem"]
  };
 }
@@ -294,7 +298,7 @@ async function montarFila(){
  const porNicho=listas.map(r=>r.status==="fulfilled"?r.value:[]);
  const vistos=new Set(fila().map(p=>String(p.itemId||p.nome)));
  const novas=[];
- for(let i=0;novas.length<qtd&&i<200;i++){
+ for(let i=0;novas.length<qtd&&i<500;i++){
   for(const lista of porNicho){
    const p=lista[i];if(!p)continue;
    const id=String(p.itemId||p.nome);if(vistos.has(id))continue;
@@ -329,6 +333,12 @@ async function compartilhar(texto,atual){
  window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
  return true;
 }
+function concluirAtual(){
+ const atual=ofertaAtual();if(!atual)return;
+ const f=fila(),i=f.findIndex(p=>String(p.itemId||p.nome)===String(atual.itemId||atual.nome));
+ if(i>=0){f[i].status="enviado";f[i].enviadoEm=new Date().toISOString();salvarFila(f)}
+ marcarEnviada();
+}
 document.getElementById("enviar-fixo").onclick=async()=>{
  const atual=ofertaAtual();
  if(!atual){document.getElementById("oferta-msg").textContent="Monte a fila primeiro, salvando a rotina.";return}
@@ -336,18 +346,21 @@ document.getElementById("enviar-fixo").onclick=async()=>{
  try{await navigator.clipboard.writeText(texto)}catch{}
  if(grupo.link)window.open(grupo.link,"_blank");
  const ok=await compartilhar(texto,atual);
- if(ok){
-  const f=fila(),i=f.findIndex(p=>String(p.itemId||p.nome)===String(atual.itemId||atual.nome));
-  if(i>=0){f[i].status="enviado";f[i].enviadoEm=new Date().toISOString();salvarFila(f)}
-  marcarEnviada();
-  document.getElementById("oferta-msg").textContent="Oferta preparada para seu grupo fixo 💜 Confirme o envio no WhatsApp.";
- }
+ if(ok){concluirAtual();document.getElementById("oferta-msg").textContent="Oferta preparada para seu grupo fixo 💜 Confirme o envio no WhatsApp."}
 };
 document.getElementById("compartilhar-outros").onclick=async()=>{
  const atual=ofertaAtual();
  if(!atual){document.getElementById("oferta-msg").textContent="Monte a fila primeiro, salvando a rotina.";return}
  const ok=await compartilhar(document.getElementById("oferta-texto").value,atual);
  if(ok)document.getElementById("oferta-msg").textContent="Escolha o grupo no compartilhamento e confirme o envio 💜";
+};
+document.getElementById("publicar-manual").onclick=async()=>{
+ const atual=ofertaAtual();
+ if(!atual){document.getElementById("oferta-msg").textContent="Monte a fila primeiro, salvando a rotina.";return}
+ const texto=document.getElementById("oferta-texto").value;
+ try{await navigator.clipboard.writeText(texto)}catch{}
+ const ok=await compartilhar(texto,atual);
+ if(ok){concluirAtual();document.getElementById("oferta-msg").textContent="Pronto 💜 Foto e texto preparados para você publicar manualmente onde quiser."}
 };
 document.getElementById("proxima-oferta").onclick=()=>{
  const atual=ofertaAtual();if(!atual)return;
