@@ -41,10 +41,6 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
 .linha small{color:#ead7ff}
 .estado{margin-left:auto;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
 .conectado{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
-.lojas-pequenas{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 2px 12px}
-.loja-pequena{display:inline-flex;align-items:center;gap:6px;background:rgba(59,36,88,.72);border:1px solid rgba(231,189,104,.45);border-radius:999px;padding:5px 9px;color:#fff;font-size:12px;font-weight:800;line-height:1}
-.loja-pequena img{width:18px;height:18px;object-fit:contain}
-.loja-pequena span{color:#fde68a;font-size:10px;font-weight:800}
 .botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:11px 17px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px;text-align:center}
 .dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
 .roxo{background:#7620c8;color:#fff}
@@ -103,8 +99,6 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
  .template img{width:30px;height:30px}
  .template h3{font-size:13px}
  .template p{font-size:10.5px;min-height:62px}
- .lojas-pequenas{gap:6px}
- .loja-pequena{font-size:11px;padding:5px 8px}
  .botao.largo{width:100%}
 }
 </style>
@@ -132,18 +126,12 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <section class="cartao">
 <div class="secao-cabecalho">
 <img src="assets/Carrinho%20marketplace%203d.png" alt="Carrinho de marketplace">
-<div><h2>Marketplaces</h2><p>Suas lojas conectadas</p></div>
+<div><h2>Marketplace</h2><p>Sua loja conectada</p></div>
 </div>
 <div class="linha">
 <img src="assets/Shopee%203d.png" alt="Shopee">
 <div><strong>Shopee</strong><small>Sua loja principal</small></div>
 <span class="estado conectado">● Conectado</span>
-</div>
-<div class="lojas-pequenas" aria-label="Lojas em breve">
-<span class="loja-pequena"><img src="assets/Mercado%20Livre%203d.png" alt="">Mercado Livre <span>Em breve</span></span>
-<span class="loja-pequena">amazon <span>Em breve</span></span>
-<span class="loja-pequena">Magalu <span>Em breve</span></span>
-<span class="loja-pequena">Shein <span>Em breve</span></span>
 </div>
 <button class="botao dourado largo" type="button" onclick="location.href='radar.html'">Ver ofertas da Shopee →</button>
 </section>
