@@ -1,134 +1,320 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Automações — Poupador de Tempo do Afiliado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Automações — Clube Shô Magnético</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  .desc { font-size: 14px; color: #6b6280; line-height: 1.5; }
-  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 14px 0 6px; }
-  select, input[type="time"] { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; background: #fff; }
-  .dois { display: flex; gap: 10px; }
-  .dois > div { flex: 1; }
-  .opcao { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #f0eaff; font-size: 15px; }
-  .opcao:last-child { border-bottom: none; }
-  .opcao input { width: 22px; height: 22px; accent-color: #7c3aed; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.45);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.45);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#3b1166}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:26px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.72)}
+.menu a.ativo{background:linear-gradient(135deg,#f6d98a,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 96px}
+.titulo{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+.titulo img{width:70px;height:70px;object-fit:contain}
+.titulo h1{margin:0;font-size:34px}.titulo p{margin:4px 0 0;color:#ffe9ad;font-weight:700}
+.cartao{background:rgba(28,7,52,.82);border:1px solid rgba(255,215,130,.55);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cartao h2{margin:0 0 8px;color:#ffd76a;font-size:23px}
+.alarme{font-size:20px;font-weight:900;line-height:1.35}
+.alarme span{color:#ffd76a}
+.barra{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:10px 0}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#f6d98a,#d9a441);border-radius:999px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-weight:800;font-size:14px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid rgba(255,215,130,.55);background:rgba(22,5,38,.82);color:#fff;font-size:16px}
+textarea{min-height:130px}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:15px;padding:15px;margin-top:12px;font-size:16px;cursor:pointer}
+.botao.secundario{background:rgba(124,58,237,.72);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.nichos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:760px){.nichos{grid-template-columns:1fr 1fr 1fr}}
+.nicho{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px;border-radius:14px;background:rgba(124,58,237,.45);border:1px solid rgba(255,255,255,.22);font-weight:800;cursor:pointer}
+.nicho input{width:auto;margin:0 8px 0 0}
+.nicho:has(input:checked){background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+.oferta{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
+.oferta img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#3b1166}
+.preco{font-size:24px;font-weight:900;color:#ffd76a}
+.meta{color:#ffe9ad;font-weight:800;margin-top:4px}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.94);border-top:1px solid rgba(255,215,130,.45);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
 </style>
-<link rel="stylesheet" href="css/tema-magnetico.css">
 </head>
 <body>
-<header>
-  <h1>🤖 Automações</h1>
-  <p>Sua rotina organizada, sem risco pro seu número</p>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="#oferta-pronta" aria-label="Ofertas prontas">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a class="ativo" href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
 </header>
-
 <main>
-  <div class="aviso">💜 Aqui você monta sua rotina de postagem: horários, intervalo e nichos no rodízio. O aplicativo deixa tudo prontinho na fila e você só toca em publicar. Nada é enviado sozinho, assim seu WhatsApp fica seguro.</div>
+  <div class="titulo">
+    <img src="assets/autom%C3%A1tico%203d.png" alt="">
+    <div><h1>Automações</h1><p>Sua fila pronta, no horário certo, com um toque para enviar.</p></div>
+  </div>
 
-  <h2>Minha rotina</h2>
-  <div class="cartao">
-    <label for="canal">Canal principal</label>
-    <select id="canal">
-      <option>WhatsApp — grupo de achadinhos</option>
-      <option>TikTok — carrossel e vídeo</option>
-      <option>Shopee Vídeo — sacolinha</option>
-      <option>Facebook — página e grupos</option>
-    </select>
+  <section class="cartao">
+    <h2>⏰ Alarme da próxima oferta</h2>
+    <div class="alarme" id="alarme">Configure sua rotina para começar.</div>
+    <div class="barra"><i id="progresso-barra" style="width:0%"></i></div>
+    <div class="meta" id="progresso-texto">0 de 0 ofertas enviadas hoje</div>
+    <div class="meta" id="sequencia-texto">🔥 Comece hoje sua sequência</div>
+    <button class="botao secundario" id="ativar-alarme" type="button">🔔 Ativar alarme no celular</button>
+    <div class="msg" id="alarme-msg"></div>
+  </section>
 
-    <div class="dois">
+  <section class="cartao" id="oferta-pronta">
+    <h2>💜 Oferta pronta</h2>
+    <div class="oferta">
+      <img id="oferta-foto" src="assets/autom%C3%A1tico%203d.png" alt="">
       <div>
-        <label for="inicio">Começa às</label>
-        <input id="inicio" type="time" value="09:00">
-      </div>
-      <div>
-        <label for="fim">Termina às</label>
-        <input id="fim" type="time" value="21:00">
+        <strong id="oferta-nome">Nenhuma oferta na fila ainda</strong>
+        <div class="preco" id="oferta-preco"></div>
+        <div class="meta" id="oferta-meta"></div>
       </div>
     </div>
+    <label>Mensagem pronta
+      <textarea id="oferta-texto"></textarea>
+    </label>
+    <button class="botao" id="enviar-fixo" type="button">Enviar para meu grupo fixo</button>
+    <button class="botao secundario" id="compartilhar-outros" type="button">Compartilhar para outros grupos</button>
+    <button class="botao secundario" id="proxima-oferta" type="button">Pular para próxima oferta</button>
+    <div class="msg" id="oferta-msg"></div>
+  </section>
 
-    <label for="intervalo">Intervalo entre ofertas</label>
-    <select id="intervalo">
-      <option>A cada 1 hora</option>
-      <option selected>A cada 2 horas</option>
-      <option>A cada 3 horas</option>
-      <option>3 vezes por dia</option>
-      <option>5 vezes por dia</option>
-    </select>
+  <section class="cartao">
+    <h2>👥 Meu grupo fixo</h2>
+    <div class="grade">
+      <label>Nome do grupo<input id="grupo-nome" placeholder="Ex.: Achadinhos da Roselly"></label>
+      <label>Link do grupo<input id="grupo-link" placeholder="Cole o link do grupo do WhatsApp"></label>
+    </div>
+    <button class="botao" id="salvar-grupo" type="button">Salvar grupo fixo</button>
+    <div class="msg" id="grupo-msg"></div>
+  </section>
 
-    <label for="quantidade">Ofertas por dia</label>
-    <select id="quantidade">
-      <option>3 ofertas</option>
-      <option selected>5 ofertas</option>
-      <option>8 ofertas</option>
-      <option>10 ofertas</option>
-    </select>
-  </div>
-
-  <h2>Nichos no rodízio</h2>
-  <div class="cartao" id="nichos">
-    <label class="opcao"><input type="checkbox" value="Cozinha prática" checked> 🍳 Cozinha prática</label>
-    <label class="opcao"><input type="checkbox" value="Casa e organização" checked> 🏠 Casa e organização</label>
-    <label class="opcao"><input type="checkbox" value="Maternidade e enxoval" checked> 🤱 Maternidade e enxoval</label>
-    <label class="opcao"><input type="checkbox" value="Beleza e maquiagem"> 💄 Beleza e maquiagem</label>
-    <label class="opcao"><input type="checkbox" value="Moda feminina"> 👗 Moda feminina</label>
-    <label class="opcao"><input type="checkbox" value="Limpeza"> 🧹 Limpeza</label>
-    <label class="opcao"><input type="checkbox" value="Pet"> 🐾 Pet</label>
-    <label class="opcao"><input type="checkbox" value="Eletrônicos e gadgets"> 📱 Eletrônicos e gadgets</label>
-  </div>
-
-  <button class="botao" type="button" id="salvar">💾 Salvar minha rotina</button>
-  <p class="msg" id="msg"></p>
-
-  <a class="botao botao-claro" href="agendamentos.html">🗓️ Ver minha fila de agendamentos</a>
-  <a class="botao botao-claro" href="radar.html">🛍️ Buscar ofertas pra fila</a>
+  <section class="cartao">
+    <h2>🗓️ Minha rotina</h2>
+    <div class="grade">
+      <label>Canal
+        <select id="canal">
+          <option value="whatsapp">WhatsApp</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="tiktok">TikTok</option>
+        </select>
+      </label>
+      <label>Quantidade por dia<input id="quantidade" type="number" min="1" max="30" value="8"></label>
+      <label>Início<input id="inicio" type="time" value="08:00"></label>
+      <label>Fim<input id="fim" type="time" value="20:00"></label>
+      <label>Intervalo
+        <select id="intervalo">
+          <option value="30">30 minutos</option>
+          <option value="60" selected>1 hora</option>
+          <option value="90">1 hora e meia</option>
+          <option value="120">2 horas</option>
+          <option value="180">3 horas</option>
+        </select>
+      </label>
+    </div>
+    <h2 style="margin-top:18px">🎯 Nichos no rodízio</h2>
+    <div class="nichos" id="nichos"></div>
+    <button class="botao" id="salvar" type="button">Salvar rotina e montar fila</button>
+    <div class="msg" id="msg"></div>
+  </section>
 </main>
-
-<footer>Um passo de cada vez 💜</footer>
-
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
 <script>
-  var salva = JSON.parse(localStorage.getItem("rotinaAutomacoes") || "null");
-  if (salva) {
-    document.getElementById("canal").value = salva.canal;
-    document.getElementById("inicio").value = salva.inicio;
-    document.getElementById("fim").value = salva.fim;
-    document.getElementById("intervalo").value = salva.intervalo;
-    document.getElementById("quantidade").value = salva.quantidade;
-    document.querySelectorAll("#nichos input").forEach(function (caixa) {
-      caixa.checked = salva.nichos.indexOf(caixa.value) !== -1;
-    });
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar)document.getElementById("foto-perfil").src=avatar;
+const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const hoje=()=>new Date().toISOString().slice(0,10);
+const nichosLista=[
+["Cozinha prática","utilidades cozinha"],["Casa e organização","organizador casa"],["Decoração","decoracao casa"],["Maternidade e enxoval","enxoval bebe maternidade"],["Produtos coreanos","skincare cuidado pele"],["Beleza e maquiagem","beleza maquiagem"],["Moda feminina","moda feminina"],["Moda masculina","moda masculina"],["Pet","pet cachorro gato"],["Limpeza","limpeza casa"],["Eletrônicos e gadgets","eletronico gadget"],["Fitness e saúde","esporte fitness academia"],["Brinquedos e infantil","brinquedo infantil"],["Bolsas e mochilas","bolsa mochila"],["Papelaria e escritório","papelaria escritorio"],["Automotivo","automotivo carro moto"],["Jardim","jardim planta"],["Viagem","viagem mala"]
+];
+const caixaNichos=document.getElementById("nichos");
+nichosLista.forEach(([nome,valor])=>{
+ const l=document.createElement("label");l.className="nicho";
+ const i=document.createElement("input");i.type="checkbox";i.value=valor;i.dataset.nome=nome;
+ l.appendChild(i);l.appendChild(document.createTextNode(nome));caixaNichos.appendChild(l);
+});
+let rotina=JSON.parse(localStorage.getItem("rotinaAutomacoes")||"null")||{canal:"whatsapp",inicio:"08:00",fim:"20:00",intervalo:"60",quantidade:"8",nichos:["utilidades cozinha","organizador casa","beleza maquiagem"]};
+document.getElementById("canal").value=rotina.canal||"whatsapp";
+document.getElementById("inicio").value=rotina.inicio||"08:00";
+document.getElementById("fim").value=rotina.fim||"20:00";
+document.getElementById("intervalo").value=rotina.intervalo||"60";
+document.getElementById("quantidade").value=rotina.quantidade||"8";
+document.querySelectorAll("#nichos input").forEach(i=>i.checked=(rotina.nichos||[]).includes(i.value));
+let grupo=JSON.parse(localStorage.getItem("grupoFixoWhatsapp")||"null")||{};
+document.getElementById("grupo-nome").value=grupo.nome||"";
+document.getElementById("grupo-link").value=grupo.link||"";
+function fila(){try{return JSON.parse(localStorage.getItem("filaDivulgacao")||"[]")}catch{return[]}}
+function salvarFila(f){localStorage.setItem("filaDivulgacao",JSON.stringify(f))}
+function horarios(){
+ const [hi,mi]=(rotina.inicio||"08:00").split(":").map(Number);
+ const [hf,mf]=(rotina.fim||"20:00").split(":").map(Number);
+ const intervalo=Number(rotina.intervalo||60),qtd=Number(rotina.quantidade||8),lista=[];
+ let t=hi*60+mi;const fim=hf*60+mf;
+ while(t<=fim&&lista.length<qtd){lista.push(t);t+=intervalo}
+ return lista;
+}
+function horaTexto(min){return String(Math.floor(min/60)).padStart(2,"0")+":"+String(min%60).padStart(2,"0")}
+function enviadosHoje(){try{const g=JSON.parse(localStorage.getItem("automacoesEnviadas")||"{}");return g.data===hoje()?g.quantidade||0:0}catch{return 0}}
+function marcarEnviada(){
+ const q=enviadosHoje()+1;
+ localStorage.setItem("automacoesEnviadas",JSON.stringify({data:hoje(),quantidade:q}));
+ let seq=JSON.parse(localStorage.getItem("automacoesSequencia")||"null")||{ultimoDia:"",dias:0};
+ if(seq.ultimoDia!==hoje()){
+  const ontem=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  seq.dias=seq.ultimoDia===ontem?seq.dias+1:1;seq.ultimoDia=hoje();
+  localStorage.setItem("automacoesSequencia",JSON.stringify(seq));
+ }
+ atualizarTela();
+}
+function ofertaAtual(){return fila().find(p=>p.status!=="enviado")||null}
+function textoOferta(p){
+ if(p.texto)return p.texto;
+ const prefs=JSON.parse(localStorage.getItem("configuracoesApp")||"{}");
+ const chamada=prefs.chamada||"ACHADINHO DO DIA 💜";
+ const insta=prefs.instagram?"\n\nNos siga no Instagram: "+prefs.instagram:"";
+ return chamada+"\n\n🛍️ "+p.nome+"\n\n✅ Por "+dinheiro(p.preco)+"\n⭐ "+Number(p.avaliacao||0).toFixed(1).replace(".",",")+"\n\n✨ COMPRE AQUI: "+(p.link||"[cole seu link de afiliado aqui]")+insta+"\n\nConfira cupom e frete antes de fechar. #publi";
+}
+function atualizarTela(){
+ const f=fila(),prontas=f.filter(p=>p.status!=="enviado"),atual=prontas[0]||null;
+ document.getElementById("sino-numero").textContent=prontas.length;
+ const qtd=Number(rotina.quantidade||8),env=enviadosHoje();
+ document.getElementById("progresso-texto").textContent=env+" de "+qtd+" ofertas enviadas hoje";
+ document.getElementById("progresso-barra").style.width=Math.min(100,qtd?env/qtd*100:0)+"%";
+ const seq=JSON.parse(localStorage.getItem("automacoesSequencia")||"null");
+ document.getElementById("sequencia-texto").textContent=seq&&seq.dias?"🔥 Você postou "+seq.dias+(seq.dias===1?" dia":" dias seguidos")+" — não quebra hoje":"🔥 Comece hoje sua sequência";
+ const agora=new Date(),minAgora=agora.getHours()*60+agora.getMinutes();
+ const proximo=horarios().find(h=>h>minAgora);
+ const nomes=(rotina.nichos||[]).map(v=>(nichosLista.find(n=>n[1]===v)||[v])[0]);
+ if(prontas.length&&(!proximo||horarios().some(h=>h<=minAgora))){
+  document.getElementById("alarme").innerHTML="💜 Você tem <span>"+prontas.length+(prontas.length===1?" oferta pronta":" ofertas prontas")+"</span> esperando envio.";
+ }else if(proximo){
+  const falta=proximo-minAgora;
+  document.getElementById("alarme").innerHTML="Próxima oferta em <span>"+falta+" minutos</span>, às "+horaTexto(proximo)+(nomes.length?" — "+nomes[env%nomes.length]:"")+".";
+ }else{
+  document.getElementById("alarme").innerHTML="Rotina de hoje encerrada. Amanhã começa às <span>"+(rotina.inicio||"08:00")+"</span>.";
+ }
+ if(atual){
+  document.getElementById("oferta-foto").src=atual.imagem||"assets/autom%C3%A1tico%203d.png";
+  document.getElementById("oferta-nome").textContent=atual.nome;
+  document.getElementById("oferta-preco").textContent=dinheiro(atual.preco);
+  document.getElementById("oferta-meta").textContent="💰 Comissão "+atual.comissao+"% · ⭐ "+Number(atual.avaliacao||0).toFixed(1).replace(".",",");
+  document.getElementById("oferta-texto").value=textoOferta(atual);
+ }else{
+  document.getElementById("oferta-nome").textContent="Nenhuma oferta na fila ainda";
+  document.getElementById("oferta-preco").textContent="";
+  document.getElementById("oferta-meta").textContent="Salve a rotina para montar a fila do dia.";
+  document.getElementById("oferta-texto").value="";
+ }
+}
+async function montarFila(){
+ const nichos=rotina.nichos&&rotina.nichos.length?rotina.nichos:["utilidades cozinha"];
+ const qtd=Number(rotina.quantidade||8);
+ document.getElementById("msg").textContent="Montando sua fila na Shopee...";
+ const listas=await Promise.allSettled(nichos.map(async n=>{
+  const r=await fetch("/api/offers?keyword="+encodeURIComponent(n)+"&_="+Date.now(),{cache:"no-store"});
+  const d=await r.json();return d.produtos||[];
+ }));
+ const porNicho=listas.map(r=>r.status==="fulfilled"?r.value:[]);
+ const vistos=new Set(fila().map(p=>String(p.itemId||p.nome)));
+ const novas=[];
+ for(let i=0;novas.length<qtd&&i<200;i++){
+  for(const lista of porNicho){
+   const p=lista[i];if(!p)continue;
+   const id=String(p.itemId||p.nome);if(vistos.has(id))continue;
+   vistos.add(id);novas.push({...p,status:"pronto",salvoEm:new Date().toISOString()});
+   if(novas.length>=qtd)break;
   }
-  document.getElementById("salvar").addEventListener("click", function () {
-    var nichos = [];
-    document.querySelectorAll("#nichos input:checked").forEach(function (caixa) {
-      nichos.push(caixa.value);
-    });
-    var rotina = {
-      canal: document.getElementById("canal").value,
-      inicio: document.getElementById("inicio").value,
-      fim: document.getElementById("fim").value,
-      intervalo: document.getElementById("intervalo").value,
-      quantidade: document.getElementById("quantidade").value,
-      nichos: nichos
-    };
-    localStorage.setItem("rotinaAutomacoes", JSON.stringify(rotina));
-    document.getElementById("msg").textContent = "Rotina salva 💜 Agora monta sua fila nos Agendamentos.";
-  });
+ }
+ if(novas.length){salvarFila(fila().concat(novas));document.getElementById("msg").textContent="Fila montada 💜 "+novas.length+" ofertas prontas, sem repetir produto."}
+ else document.getElementById("msg").textContent="Não consegui montar agora. Tente novamente em alguns instantes.";
+ atualizarTela();
+}
+document.getElementById("salvar").onclick=async()=>{
+ const nichos=[...document.querySelectorAll("#nichos input:checked")].map(i=>i.value);
+ if(!nichos.length){document.getElementById("msg").textContent="Escolha pelo menos um nicho no rodízio.";return}
+ rotina={canal:document.getElementById("canal").value,inicio:document.getElementById("inicio").value,fim:document.getElementById("fim").value,intervalo:document.getElementById("intervalo").value,quantidade:document.getElementById("quantidade").value,nichos};
+ localStorage.setItem("rotinaAutomacoes",JSON.stringify(rotina));
+ atualizarTela();await montarFila();
+};
+document.getElementById("salvar-grupo").onclick=()=>{
+ grupo={nome:document.getElementById("grupo-nome").value.trim(),link:document.getElementById("grupo-link").value.trim()};
+ localStorage.setItem("grupoFixoWhatsapp",JSON.stringify(grupo));
+ document.getElementById("grupo-msg").textContent=grupo.link?"Grupo fixo salvo 💜":"Cole o link do grupo para salvar certinho.";
+};
+async function compartilhar(texto,atual){
+ try{
+  if(atual&&atual.imagem&&navigator.canShare){
+   const r=await fetch(atual.imagem),blob=await r.blob();
+   const arq=new File([blob],"oferta.jpg",{type:blob.type||"image/jpeg"});
+   if(navigator.canShare({files:[arq]})){await navigator.share({files:[arq],text:texto});return true}
+  }
+ }catch(e){if(e.name==="AbortError")return false}
+ window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+ return true;
+}
+document.getElementById("enviar-fixo").onclick=async()=>{
+ const atual=ofertaAtual();
+ if(!atual){document.getElementById("oferta-msg").textContent="Monte a fila primeiro, salvando a rotina.";return}
+ const texto=document.getElementById("oferta-texto").value;
+ try{await navigator.clipboard.writeText(texto)}catch{}
+ if(grupo.link)window.open(grupo.link,"_blank");
+ const ok=await compartilhar(texto,atual);
+ if(ok){
+  const f=fila(),i=f.findIndex(p=>String(p.itemId||p.nome)===String(atual.itemId||atual.nome));
+  if(i>=0){f[i].status="enviado";f[i].enviadoEm=new Date().toISOString();salvarFila(f)}
+  marcarEnviada();
+  document.getElementById("oferta-msg").textContent="Oferta preparada para seu grupo fixo 💜 Confirme o envio no WhatsApp.";
+ }
+};
+document.getElementById("compartilhar-outros").onclick=async()=>{
+ const atual=ofertaAtual();
+ if(!atual){document.getElementById("oferta-msg").textContent="Monte a fila primeiro, salvando a rotina.";return}
+ const texto=document.getElementById("oferta-texto").value;
+ const ok=await compartilhar(texto,atual);
+ if(ok)document.getElementById("oferta-msg").textContent="Escolha o grupo no compartilhamento e confirme o envio 💜";
+};
+document.getElementById("proxima-oferta").onclick=()=>{
+ const atual=ofertaAtual();if(!atual)return;
+ const f=fila(),i=f.findIndex(p=>String(p.itemId||p.nome)===String(atual.itemId||atual.nome));
+ if(i>=0){const [p]=f.splice(i,1);f.push(p);salvarFila(f)}
+ atualizarTela();
+};
+document.getElementById("ativar-alarme").onclick=async()=>{
+ if(!("Notification" in window)){document.getElementById("alarme-msg").textContent="Este navegador não mostra notificação. O sino e o alarme dentro da ferramenta continuam funcionando.";return}
+ const permissao=await Notification.requestPermission();
+ document.getElementById("alarme-msg").textContent=permissao==="granted"?"Alarme ativado 🔔 Vou te chamar quando a oferta estiver pronta.":"Permissão não ativada. O sino e o alarme dentro da ferramenta continuam funcionando.";
+ if(permissao==="granted")new Notification("Clube Shô Magnético 💜",{body:"Alarme ativado. Sua próxima oferta vai te chamar aqui."});
+};
+setInterval(()=>{
+ atualizarTela();
+ const agora=new Date(),minAgora=agora.getHours()*60+agora.getMinutes();
+ if(horarios().includes(minAgora)&&ofertaAtual()&&"Notification" in window&&Notification.permission==="granted"){
+  const chave="alarmeAutomacao"+hoje()+minAgora;
+  if(!sessionStorage.getItem(chave)){sessionStorage.setItem(chave,"1");new Notification("Sua oferta está pronta 💜",{body:"Toque para enviar ao seu grupo fixo."});if(navigator.vibrate)navigator.vibrate([200,100,200])}
+ }
+},30000);
+atualizarTela();
 </script>
-<script src="js/menu.js"></script>
 </body>
 </html>
