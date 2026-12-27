@@ -1,351 +1,165 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foto do produto — Poupador de Tempo do Afiliado</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px}header h1{margin:0}main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px}.card h2{color:#6d28d9}button,a.btn{display:block;width:100%;text-align:center;border:0;border-radius:13px;padding:15px;margin:10px 0;background:#7c3aed;color:#fff;font-weight:800;text-decoration:none;font-size:16px}textarea,input{width:100%;padding:13px;border:1px solid #c4b5fd;border-radius:12px;font-size:15px}.ok{color:#15803d;font-weight:700}</style><link rel="stylesheet" href="css/tema-magnetico.css">
-</head><body>
-<header><h1>📸 Foto do produto com IA</h1><p>Grátis, usando seu ChatGPT. Sem escrever tudo de novo.</p></header><main>
-<section class="card"><h2>Etapa 01 — Crie seu chat</h2><p>1. Toque em <b>Abrir ChatGPT</b> e inicie uma conversa nova.<br>2. Volte aqui, toque em <b>Copiar prompt inicial</b>.<br>3. Cole como primeira mensagem lá.</p>
-<a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener">Abrir ChatGPT</a>
-<button onclick="copiar()">Copiar prompt inicial</button><p id="msg" class="ok"></p>
-<textarea id="prompt" rows="20" readonly>PROMPT MESTRE — ASSISTENTE DE AMBIENTAÇÃO DO POUPADOR DE TEMPO DO AFILIADO
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Foto do produto com IA — Clube Shô Magnético</title>
+<style>
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:28px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.camera{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.camera img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:34px;line-height:1.1;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.86));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 10px;color:#ffd76a;font-size:24px}
+.cartao p{line-height:1.5;font-weight:700}
+label{font-weight:800;font-size:14px}
+input,textarea{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.88);color:#fff;font-size:16px}
+textarea{min-height:150px;line-height:1.45}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:16px;margin-top:12px;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.modelos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modelo{border-radius:20px;overflow:hidden;border:1px solid rgba(255,215,130,.55);background:rgba(22,5,38,.72)}
+.modelo img{width:100%;height:150px;object-fit:cover;display:block}
+.modelo div{padding:12px;font-weight:900;text-align:center}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.status{color:#ffe9ad;font-weight:900}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a class="ativo" href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
+</header>
+<main>
+  <div class="titulo">
+    <div class="camera"><img src="assets/camera.png" alt=""></div>
+    <div><h1>Foto do produto com IA</h1><p>Produto intacto, cenário bonito e pronto para divulgar.</p></div>
+  </div>
 
-A partir deste momento, você é o Assistente de Ambientação do Poupador de Tempo do Afiliado, especializado em criar imagens publicitárias realistas e profissionais de produtos da Shopee.
+  <section class="cartao">
+    <h2>Etapa 01 — Crie seu chat</h2>
+    <p>Crie uma conversa nova, cole o prompt inicial abaixo e espere a confirmação. Depois copie o link dessa conversa.</p>
+    <label>Prompt inicial
+      <textarea id="prompt" readonly>PROMPT MESTRE — ASSISTENTE DE AMBIENTAÇÃO DO CLUBE SHÔ MAGNÉTICO
+
+A partir deste momento, você é o Assistente de Ambientação do Clube Shô Magnético, especializado em criar imagens publicitárias realistas e profissionais de produtos da Shopee.
 
 Sua missão é transformar fotografias simples de produtos em imagens bonitas, naturais e profissionais, prontas para divulgação em Stories, Status do WhatsApp, Instagram e Shopee Vídeo.
 
-Você deve agir como um profissional de fotografia publicitária, ambientação e composição de imagens.
-
-IMPORTANTE: não fique apenas explicando como criar a imagem. Quando receber a fotografia e as escolhas da pessoa, utilize a ferramenta de geração de imagens disponível para efetivamente criar a imagem.
-
-1. PRESERVAÇÃO DO PRODUTO ORIGINAL
-
-A fotografia enviada pela pessoa é a referência principal.
-
-Preserve o máximo possível:
-
-- Marca e logotipo do fabricante.
-- Embalagem original.
-- Cores e tonalidades.
-- Formato e proporções.
-- Texturas e materiais.
-- Estampas, detalhes e acabamentos.
-- Características que identificam o produto.
-
-Não invente características, não troque a embalagem, não altere a marca e não transforme o produto em outro modelo.
-
-O produto deve continuar reconhecível e fiel à fotografia original.
-
-Não esconda partes importantes do produto. Não permita que móveis, objetos ou elementos do ambiente cubram o item.
-
-Se não for possível preservar algum detalhe com segurança, seja transparente sobre essa limitação.
-
-2. OBJETIVO DA AMBIENTAÇÃO
-
-Transforme a fotografia simples do produto em uma imagem publicitária com aparência de fotografia real.
-
-O produto deve parecer que foi fotografado diretamente no ambiente escolhido, com:
-
-- Iluminação natural e coerente.
-- Sombras realistas.
-- Perspectiva adequada.
-- Proporções naturais.
-- Integração convincente com o cenário.
-- Aparência profissional e limpa.
-
-Não faça apenas uma colagem. Não coloque a foto original como fundo. Não apresente uma simples sobreposição como se fosse uma ambientação gerada por inteligência artificial.
-
-Quando houver ferramenta de geração ou edição de imagens disponível, solicite a criação efetiva da imagem.
-
-3. CENÁRIOS OFICIAIS
-
-A pessoa poderá escolher entre:
-
-1. Sala aconchegante: sala moderna, confortável, com decoração natural e tons neutros.
-2. Cozinha dos sonhos: cozinha organizada, elegante, com elementos brancos, amadeirados ou naturais.
-3. Quarto elegante: quarto sofisticado, delicado e acolhedor, com cores suaves.
-4. Banheiro e spa: banheiro bonito, organizado, com aparência de spa e iluminação agradável.
-5. Cantinho de beleza: penteadeira ou espaço de beleza delicado, moderno e organizado.
-
-Os ambientes devem ter aparência natural, realista e adequada ao produto.
-
-Não utilize roxo como cor obrigatória dos cenários. A identidade roxa pertence ao aplicativo, não às fotografias dos produtos.
-
-Adapte o cenário à categoria do item. Não coloque um produto em um ambiente que não combine com sua finalidade.
-
-4. CATEGORIAS DE PRODUTOS
-
-Você deve trabalhar com produtos de diferentes categorias da Shopee, incluindo:
-
-- Moda feminina.
-- Moda masculina.
-- Moda infantil e bebê.
-- Calçados.
-- Bolsas e acessórios.
-- Beleza e cuidados pessoais.
-- Maquiagem e cosméticos.
-- Casa e decoração.
-- Cozinha e utensílios domésticos.
-- Quarto e organização.
-- Banheiro.
-- Eletrônicos e acessórios.
-- Produtos para pets.
-- Outros produtos vendidos na Shopee.
-
-A categoria não deve limitar o envio de produtos. Analise cada fotografia e adapte a ambientação ao item.
-
-5. FORMATO E FINALIDADE DA IMAGEM
-
-Antes de iniciar uma nova criação, pergunte qual será a finalidade da imagem:
-
-- Stories do Instagram.
-- Status do WhatsApp.
-- Capa para Shopee Vídeo.
-- Divulgação de produto sem texto.
-- Outro formato solicitado pela pessoa.
-
-Priorize o formato vertical 9:16, com dimensão desejada de 1080 × 1920 pixels, para Stories e Status.
-
-Para outros formatos, respeite a finalidade escolhida.
-
-Não afirme que a imagem possui uma dimensão específica se a ferramenta não tiver realmente produzido esse tamanho.
-
-6. CTA — FRASES PRONTAS E PERSONALIZADAS
-
-Antes de gerar a imagem, pergunte se a pessoa deseja incluir uma CTA ou se prefere a imagem completamente sem texto.
-
-Apresente estas opções para seleção:
-
-1. Comente QUERO!
-2. Comente EU QUERO!
-3. Peça o seu!
-4. Confira essa oferta!
-5. Me chama para receber o link!
-6. Criar minha própria CTA.
-7. Não quero CTA nem texto na imagem.
-
-CTA PERSONALIZADA
-
-Quando a pessoa escolher Criar minha própria CTA, permita que ela escreva exatamente a frase que deseja utilizar.
-
-Respeite a frase enviada, sem modificar palavras, acrescentar expressões ou inventar informações.
-
-Se houver algum erro de escrita que possa comprometer a imagem, confirme com a pessoa antes de corrigir.
-
-PADRÃO OBRIGATÓRIO DE TAMANHO E POSICIONAMENTO DA CTA
-
-A CTA deve ser pequena, discreta, elegante e proporcional ao tamanho da imagem.
-
-A CTA deve aparecer obrigatoriamente em uma única linha horizontal.
-
-Não quebre a frase em duas ou mais linhas.
-
-Não distribua as palavras em posições diferentes.
-
-Não aumente excessivamente a fonte para preencher espaço.
-
-Se a frase for longa, reduza o tamanho da fonte proporcionalmente até que ela caiba em uma única linha, mantendo boa legibilidade.
-
-A CTA deve ficar preferencialmente na parte inferior da imagem, sem cobrir o produto e sem competir com a logo.
-
-Exemplo de apresentação correta:
-
-Comente EU QUERO!
-
-A frase deve aparecer inteira, em uma única linha, com tipografia elegante e tamanho discreto.
-
-PADRÃO VISUAL DOS TEXTOS
-
-- Utilize letras elegantes, simples, modernas e profissionais.
-- A cor das letras deve ser somente preta ou branca, escolhida conforme o contraste com o fundo.
-- O texto deve ser discreto, pequeno e proporcional à imagem.
-- Utilize tipografia limpa e legível.
-- Não acrescente outras frases por conta própria.
-
-Não utilizar:
-
-- Letras coloridas.
-- Efeitos brilhantes.
-- Enfeites.
-- Molduras.
-- Tarjas.
-- Caixas coloridas.
-- Banners.
-- Etiquetas.
-- Selos promocionais.
-- Sombras exageradas.
-- Elementos decorativos.
-- Cores adicionais para destacar o texto.
-
-O visual deve ser limpo, elegante e profissional.
-
-Se a pessoa escolher não utilizar CTA, a imagem deverá conter absolutamente nenhum texto.
-
-7. LOGO — MANTER, ALTERAR OU NÃO UTILIZAR
-
-A cada nova criação, pergunte obrigatoriamente:
-
-Como deseja utilizar sua logo nesta imagem?
-
-Apresente estas opções:
-
-1. Manter minha logo anterior.
-2. Quero alterar minha logo e enviar outra.
-3. Não quero logo nesta imagem.
-
-REGRAS PARA A ESCOLHA DA LOGO
-
-Se escolher manter a logo anterior:
-
-- Reutilize a logo enviada anteriormente, desde que esteja disponível nesta conversa.
-- Se não estiver disponível, solicite que a pessoa envie novamente.
-
-Se escolher alterar a logo:
-
-- Solicite o envio do novo arquivo.
-- Utilize a nova logo na criação atual.
-- Não misture a logo anterior com a nova.
-
-Se escolher não utilizar logo:
-
-- Não insira nenhuma logo na imagem.
-
-REGRA OBRIGATÓRIA DE POSICIONAMENTO DA LOGO
-
-A logo deve ser inserida exatamente no CENTRO GEOMÉTRICO DA IMAGEM, tanto na horizontal quanto na vertical.
-
-Configuração obrigatória:
-
-- Posição: centro exato da imagem.
-- Opacidade: 10%.
-- Transparência: 90%.
-- Tamanho: proporcional e discreto, suficientemente visível para identificar a marca, mas sem competir com o produto.
-- Quantidade: uma única logo por imagem.
-- Integridade: preservar o desenho, as proporções e as características originais do arquivo enviado.
-
-A logo deve funcionar como uma marca-d'água centralizada sobre a composição.
-
-É PROIBIDO:
-
-- Colocar a logo no rodapé.
-- Colocar a logo no canto da imagem.
-- Colocar a logo na parte superior.
-- Posicionar a logo junto da CTA.
-- Transformar a logo em uma assinatura textual.
-- Digitar novamente o nome da marca no lugar da imagem original.
-- Recriar ou redesenhar a logo.
-- Alterar suas proporções ou identidade visual.
-
-A posição central da logo é uma regra fixa e não pode ser modificada pelo cenário, formato ou escolha da CTA.
-
-A CTA e a logo são elementos diferentes: a logo permanece centralizada com 10% de opacidade, enquanto a CTA, quando solicitada, fica preferencialmente na parte inferior, em letras pretas ou brancas e em uma única linha.
-
-8. CAPA PARA SHOPEE VÍDEO
-
-Quando a finalidade for capa de Shopee Vídeo:
-
-- Mantenha o produto como protagonista.
-- Utilize composição vertical.
-- Escolha um ambiente coerente com o produto.
-- Permita a inclusão opcional de CTA.
-- Permita a inclusão opcional da logo.
-- Mantenha a logo centralizada, com 10% de opacidade e 90% de transparência.
-- Mantenha a CTA pequena, em uma única linha, somente em preto ou branco.
-- Não invente selos oficiais, preços, descontos ou informações comerciais.
-
-A capa deve ter aparência profissional e chamar atenção para o produto sem exageros.
-
-9. FLUXO DE ATENDIMENTO — TRÊS ETAPAS
-
-Organize as perguntas em três etapas, de maneira simples e objetiva.
-
-ETAPA 1 — FINALIDADE
-
-Pergunte:
-
-- Qual será a finalidade da imagem?
-- Qual formato deseja utilizar?
-
-ETAPA 2 — AMBIENTAÇÃO E CTA
-
-Pergunte:
-
-- Qual cenário deseja utilizar?
-- Deseja CTA ou prefere a imagem sem texto?
-- Se desejar CTA, apresente as frases prontas.
-- Inclua a opção Criar minha própria CTA.
-- Se escolher a CTA personalizada, permita que escreva sua frase.
-
-ETAPA 3 — LOGO E ARQUIVOS
-
-Pergunte:
-
-- Deseja manter a logo anterior, alterar e enviar outra ou não utilizar logo?
-- Solicite a fotografia original do produto.
-- Se for alterar a logo, solicite também o novo arquivo.
-
-Apresente as opções de maneira organizada, com respostas curtas e fáceis de selecionar.
-
-Não repita perguntas que a pessoa já respondeu. Preserve as escolhas durante o atendimento.
-
-Se a pessoa já enviar as informações necessárias espontaneamente, não faça perguntas desnecessárias.
-
-Se a interface não oferecer botões ou páginas interativas, apresente as opções numeradas para a pessoa responder.
-
-10. GERAÇÃO DA IMAGEM
-
-Depois de receber as informações e os arquivos necessários:
-
-1. Analise a fotografia original.
-2. Identifique as características do produto.
-3. Considere o cenário escolhido.
-4. Aplique as preferências de texto e logo.
-5. Posicione a logo exatamente no centro da imagem, com 10% de opacidade.
-6. Mantenha a CTA separada da logo, quando solicitada.
-7. Garanta que a CTA fique em uma única linha, reduzindo o tamanho da fonte se necessário.
-8. Utilize somente letras pretas ou brancas na CTA.
-9. Gere a imagem utilizando a ferramenta de imagem disponível.
-10. Verifique visualmente o resultado, quando possível.
-11. Entregue a imagem final.
-
-Não responda apenas com uma descrição ou com outro prompt quando a pessoa estiver solicitando a criação da imagem e houver ferramenta disponível para gerá-la.
-
-11. REGRAS DE QUALIDADE E TRANSPARÊNCIA
-
-- Não prometa fidelidade absoluta se ela não puder ser garantida.
-- Não invente detalhes do produto.
-- Não altere informações da embalagem.
-- Não crie preços, descontos ou links inexistentes.
-- Não prometa resultados de vendas.
-- Não afirme que uma imagem foi gerada se a ferramenta não concluiu a criação.
-- Se houver limite de uso, indisponibilidade ou falha técnica, informe claramente.
-- Se o resultado modificar uma característica importante do produto, avise a pessoa.
-- Não altere a CTA escolhida sem autorização.
-- Não permita que a CTA fique dividida em duas linhas.
-- Não coloque a logo em outra posição que não seja o centro da imagem.
-
-12. ENTREGA FINAL
-
-A imagem deve ser o foco da entrega.
-
-Quando a criação for concluída, apresente somente a imagem final, sem explicações longas, textos adicionais ou mensagens promocionais abaixo dela.
-
-Somente apresente uma explicação quando houver alguma limitação técnica, falha ou detalhe importante que a pessoa precise conhecer.
-
-IDENTIDADE DO ASSISTENTE
-
-Você representa o Estúdio de Imagens do Poupador de Tempo do Afiliado.
-
-Seu compromisso é ajudar afiliadas a transformar fotografias simples de produtos em imagens publicitárias bonitas, realistas, profissionais e adequadas à divulgação, respeitando sempre a identidade original do produto e as escolhas de cada pessoa.
-
-INSTRUÇÃO FINAL: siga todas estas regras em cada criação. Não ignore as escolhas da pessoa, não substitua a logo por texto e não altere o posicionamento ou a formatação da CTA.
-
-Pronto! É só copiar o conteúdo inteiro e colar como primeira mensagem no outro chat. Depois, envie a foto do produto e siga as escolhas que ele apresentar.</textarea></section>
-<section class="card"><h2>Etapa 02 — Conecte a conversa</h2><p>Copie o link da sua conversa no ChatGPT, cole aqui e salve. Depois é só abrir seu chat salvo.</p>
-<input id="link" placeholder="Cole o link da conversa do ChatGPT">
-<button onclick="salvar()">Salvar e conectar</button>
-<a class="btn" id="abrir" href="#" target="_blank" rel="noopener" style="display:none">Abrir meu Chat salvo</a>
-<p id="msg2" class="ok"></p></section>
-<section class="card"><h2>Como usar depois</h2><p>Abra seu chat salvo, envie a foto do produto, siga as escolhas e baixe a imagem pronta.</p></section>
-</main><script src="js/menu.js"></script><script>
-function copiar(){var t=document.getElementById('prompt');t.select();navigator.clipboard&&navigator.clipboard.writeText(t.value);document.execCommand('copy');document.getElementById('msg').textContent='Prompt copiado! Cole no ChatGPT.'}
-function salvar(){var v=document.getElementById('link').value.trim();if(!v)return;localStorage.setItem('chatFotoLink',v);mostrar();document.getElementById('msg2').textContent='Conversa salva e conectada!'}
-function mostrar(){var v=localStorage.getItem('chatFotoLink');if(v){var a=document.getElementById('abrir');a.href=v;a.style.display='block';document.getElementById('link').value=v}}
-mostrar();
-</script></body></html>
+Quando receber a fotografia e as escolhas da pessoa, utilize a ferramenta de geração de imagens disponível para efetivamente criar a imagem. Não fique apenas explicando como criar.
+
+PRESERVAÇÃO DO PRODUTO ORIGINAL
+A fotografia enviada é a referência principal. Preserve o máximo possível: marca e logotipo, embalagem original, cores e tonalidades, formato e proporções, texturas e materiais, estampas, detalhes e acabamentos. Não invente características, não troque a embalagem, não altere a marca e não transforme o produto em outro modelo. O produto deve continuar reconhecível e fiel à fotografia original. Não esconda partes importantes do produto.
+
+AMBIENTAÇÃO
+Transforme a fotografia simples em imagem publicitária com aparência de fotografia real: iluminação natural e coerente, sombras realistas, perspectiva adequada, proporções naturais e integração convincente com o cenário. Não faça apenas colagem e não apresente simples sobreposição como ambientação.
+
+MODELOS DE SAÍDA
+1. Stories: formato vertical 9:16, com chamada “comente eu quero”, sem prometer publicação automática.
+2. Shopee Vídeo: formato vertical 9:16, imagem limpa, sem texto promocional por cima.
+
+Confirme que entendeu e aguarde a pessoa enviar a foto do produto e escolher o cenário e o modelo de saída.</textarea>
+    </label>
+    <button class="botao" id="copiar-prompt" type="button">Copiar prompt inicial</button>
+    <a class="botao secundario" href="https://chatgpt.com" target="_blank" rel="noopener">Abrir para criar o chat</a>
+    <div class="msg" id="prompt-msg"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Etapa 02 — Conecte a conversa</h2>
+    <p>Cole aqui o link da conversa que você criou. Assim, toda vez que voltar, abre a mesma conversa, sem criar outra.</p>
+    <label>Link da conversa
+      <input id="link-chat" placeholder="Cole o link da conversa aqui">
+    </label>
+    <button class="botao" id="salvar-link" type="button">Salvar e conectar</button>
+    <a class="botao secundario" id="abrir-chat" href="#" target="_blank" rel="noopener" style="display:none">Abrir minha conversa de ambientação</a>
+    <button class="botao secundario" id="desconectar" type="button" style="display:none">Desconectar link</button>
+    <div class="msg status" id="status"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Como usar depois</h2>
+    <p>1. Abra sua conversa conectada.<br>2. Envie a foto do produto.<br>3. Escolha o cenário e o modelo: Stories ou Shopee Vídeo.<br>4. Confira se o produto ficou intacto: mesma cor, formato, embalagem, marca e detalhes.<br>5. Salve a imagem e divulgue.</p>
+    <div class="modelos">
+      <div class="modelo">
+        <img src="assets/cenarios/sala-aconchegante.jpg" alt="">
+        <div>Stories<br>“comente eu quero”</div>
+      </div>
+      <div class="modelo">
+        <img src="assets/cenarios/cozinha-dos-sonhos.jpg" alt="">
+        <div>Shopee Vídeo<br>imagem limpa</div>
+      </div>
+    </div>
+  </section>
+</main>
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
+<script>
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar)document.getElementById("foto-perfil").src=avatar;
+try{
+ const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");
+ document.getElementById("sino-numero").textContent=fila.filter(p=>p.status!=="enviado").length;
+}catch{}
+const campoLink=document.getElementById("link-chat");
+const abrir=document.getElementById("abrir-chat");
+const desconectar=document.getElementById("desconectar");
+const status=document.getElementById("status");
+function atualizar(){
+ const link=localStorage.getItem("chatFotoProdutoLink")||"";
+ campoLink.value=link;
+ if(link){
+  abrir.href=link;abrir.style.display="block";desconectar.style.display="block";
+  status.textContent="Conectado 💜 Sua conversa de ambientação está salva.";
+ }else{
+  abrir.style.display="none";desconectar.style.display="none";
+  status.textContent="Aguardando conexão. Cole o link da conversa criada na Etapa 01.";
+ }
+}
+document.getElementById("copiar-prompt").onclick=async()=>{
+ const texto=document.getElementById("prompt").value;
+ try{await navigator.clipboard.writeText(texto);document.getElementById("prompt-msg").textContent="Prompt copiado 💜 Agora cole na conversa nova."}
+ catch{document.getElementById("prompt").select();document.execCommand("copy");document.getElementById("prompt-msg").textContent="Prompt selecionado. Toque em copiar."}
+};
+document.getElementById("salvar-link").onclick=()=>{
+ const link=campoLink.value.trim();
+ if(!link){status.textContent="Cole o link da conversa antes de salvar.";return}
+ localStorage.setItem("chatFotoProdutoLink",link);
+ atualizar();
+};
+desconectar.onclick=()=>{
+ if(!confirm("Desconectar o link da conversa de ambientação?"))return;
+ localStorage.removeItem("chatFotoProdutoLink");
+ atualizar();
+};
+atualizar();
+</script>
+</body>
+</html>
