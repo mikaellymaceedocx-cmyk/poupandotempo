@@ -43,6 +43,7 @@ input::placeholder{color:#5b5470;opacity:1}
 .botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px}
 .dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
 .roxo{background:#7620c8;color:#fff}
+.desconectar{background:#7f1d3d;color:#fff;border-color:#fb7185}
 .regra{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;color:#f4e9ff;line-height:1.55}
 .regra strong{color:#ffe6a8}
 footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
@@ -139,6 +140,7 @@ Entregue tudo organizado, compacto e pronto para copiar e publicar.</textarea>
 <div class="botoes">
 <button class="botao dourado" type="button" onclick="salvarLink()">Salvar e conectar minha conversa</button>
 <button class="botao roxo" type="button" onclick="abrirChat()">Abrir meu Chat salvo →</button>
+<button class="botao desconectar" type="button" onclick="desconectarLink()">Desconectar link</button>
 </div>
 
 <p class="regra"><strong>Regra importante:</strong> não crie uma nova conversa para cada conteúdo. Títulos, ganchos, descrição, legenda e narrativa devem continuar neste mesmo Chat para preservar o contexto.</p>
@@ -181,6 +183,20 @@ function salvarLink(){
  localStorage.setItem('chatConteudoLink',link);
  atualizarStatus();
  alert('Chat conectado.');
+}
+function desconectarLink(){
+ if(!localStorage.getItem('chatConteudoLink')){
+  document.getElementById('link').value='';
+  atualizarStatus();
+  alert('Já está sem link conectado.');
+  return;
+ }
+ if(confirm('Desconectar este link? Você poderá colar outro ou deixar sem link.')){
+  localStorage.removeItem('chatConteudoLink');
+  document.getElementById('link').value='';
+  atualizarStatus();
+  alert('Link desconectado.');
+ }
 }
 function abrirChat(){
  var link=localStorage.getItem('chatConteudoLink');
