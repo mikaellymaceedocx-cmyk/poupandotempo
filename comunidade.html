@@ -44,10 +44,15 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
 textarea,select{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:14px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:8px 0}
 textarea{min-height:104px;resize:vertical}
 textarea::placeholder{color:#5b5470;opacity:1}
+.enviar-foto{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.enviar-foto input{display:none}
+.previa-foto{display:none;width:100%;max-height:420px;object-fit:cover;border:2px solid rgba(231,189,104,.72);border-radius:18px;margin:8px 0}
+.nome-foto{color:#ead7ff;font-size:13px}
 .publicacao{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;margin-top:13px}
 .publicacao strong{color:#ffe6a8;font-size:17px}
 .publicacao small{display:block;color:#ead7ff;margin:4px 0 9px}
 .publicacao p{color:#fff;line-height:1.55;margin:0 0 12px;white-space:pre-wrap}
+.foto-publicacao{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:16px;border:1px solid rgba(231,189,104,.55);margin:0 0 12px}
 .reacoes{display:flex;gap:8px;flex-wrap:wrap}
 .reacao{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif}
 .vazio{color:#ead7ff;line-height:1.55}
@@ -102,6 +107,15 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 </div>
 
 <textarea id="texto" placeholder="Compartilhe seu dia, uma anotação ou uma dúvida..."></textarea>
+
+<div class="enviar-foto">
+<label class="botao roxo" for="foto">📸 Enviar foto</label>
+<input id="foto" type="file" accept="image/*">
+<span class="nome-foto" id="nome-foto">Nenhuma foto escolhida</span>
+<button class="botao" id="remover-foto" type="button" style="display:none;background:#36164e;color:#fff" onclick="removerFoto()">Remover foto</button>
+</div>
+<img class="previa-foto" id="previa-foto" alt="Prévia da foto escolhida">
+
 <select id="tipo" aria-label="Tipo de publicação">
 <option>Conversa</option>
 <option>Dúvida</option>
@@ -120,6 +134,7 @@ var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
 if(avatarSalvo){document.getElementById('foto-perfil').src=avatarSalvo;}
 
 var filtroAtual='Feed';
+var fotoPublicacao='';
 
 function carregar(){
  try{
@@ -131,14 +146,16 @@ function guardar(dados){
  localStorage.setItem('comunidadeAfiliadas',JSON.stringify(dados));
 }
 function escapar(texto){
- return String(texto||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ return String(texto||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function cartaoPublicacao(item,indice){
  var reacoes=item.reacoes||{coracao:0,fogo:0,palmas:0};
+ var foto=item.foto?'<img class="foto-publicacao" src="'+escapar(item.foto)+'" alt="Foto da publicação">':'';
  return '<article class="publicacao">' +
   '<strong>'+escapar(item.nome||'Afiliada')+'</strong>' +
   '<small>'+escapar(item.tipo||'Conversa')+' · '+escapar(item.data||'')+'</small>' +
-  '<p>'+escapar(item.texto||'')+'</p>' +
+  (item.texto?'<p>'+escapar(item.texto)+'</p>':'') +
+  foto +
   '<div class="reacoes">' +
    '<button class="reacao" type="button" onclick="reagir('+indice+',\'coracao\')">❤️ '+(reacoes.coracao||0)+'</button>' +
    '<button class="reacao" type="button" onclick="reagir('+indice+',\'fogo\')">🔥 '+(reacoes.fogo||0)+'</button>' +
@@ -176,11 +193,48 @@ function mostrar(){
   ? visiveis.map(function(registro){return cartaoPublicacao(registro.item,registro.indice);}).join('')
   : '<p class="vazio">Nenhuma publicação aqui ainda. Compartilhe a primeira. 💜</p>';
 }
+function removerFoto(){
+ fotoPublicacao='';
+ document.getElementById('foto').value='';
+ document.getElementById('previa-foto').style.display='none';
+ document.getElementById('previa-foto').removeAttribute('src');
+ document.getElementById('nome-foto').textContent='Nenhuma foto escolhida';
+ document.getElementById('remover-foto').style.display='none';
+}
+document.getElementById('foto').addEventListener('change',function(){
+ var arquivo=this.files&&this.files[0];
+ if(!arquivo){removerFoto();return;}
+ if(!arquivo.type.startsWith('image/')){
+  alert('Escolha uma foto para enviar.');
+  removerFoto();
+  return;
+ }
+ var leitor=new FileReader();
+ leitor.onload=function(){
+  var imagem=new Image();
+  imagem.onload=function(){
+   var larguraMaxima=1200;
+   var escala=Math.min(1,larguraMaxima/imagem.width);
+   var canvas=document.createElement('canvas');
+   canvas.width=Math.round(imagem.width*escala);
+   canvas.height=Math.round(imagem.height*escala);
+   canvas.getContext('2d').drawImage(imagem,0,0,canvas.width,canvas.height);
+   fotoPublicacao=canvas.toDataURL('image/jpeg',0.82);
+   var previa=document.getElementById('previa-foto');
+   previa.src=fotoPublicacao;
+   previa.style.display='block';
+   document.getElementById('nome-foto').textContent=arquivo.name;
+   document.getElementById('remover-foto').style.display='inline-block';
+  };
+  imagem.src=leitor.result;
+ };
+ leitor.readAsDataURL(arquivo);
+});
 function salvar(){
  var campo=document.getElementById('texto');
  var texto=campo.value.trim();
- if(!texto){
-  alert('Escreva sua publicação antes de publicar.');
+ if(!texto && !fotoPublicacao){
+  alert('Escreva sua publicação ou escolha uma foto antes de publicar.');
   campo.focus();
   return;
  }
@@ -188,12 +242,19 @@ function salvar(){
  dados.unshift({
   nome:localStorage.getItem('instagramUsuario')||localStorage.getItem('nomeExibicao')||'Afiliada',
   texto:texto,
+  foto:fotoPublicacao,
   tipo:document.getElementById('tipo').value,
   data:new Date().toLocaleDateString('pt-BR'),
   reacoes:{coracao:0,fogo:0,palmas:0}
  });
- guardar(dados);
+ try{
+  guardar(dados);
+ }catch(e){
+  alert('A foto ficou grande demais para salvar neste aparelho. Escolha uma foto menor.');
+  return;
+ }
  campo.value='';
+ removerFoto();
  filtroAtual='Feed';
  document.querySelectorAll('#abas .aba').forEach(function(aba){
   aba.classList.toggle('ativa',aba.dataset.filtro==='Feed');
