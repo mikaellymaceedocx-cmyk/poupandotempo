@@ -63,13 +63,32 @@ function notaFacilVender(produto) {
     Math.min(25, Number(produto.vendas || 0) / 20);
 }
 
+function misturarLojas(lista) {
+  const porLoja = new Map();
+  lista.forEach((produto) => {
+    const loja = String(produto.loja || produto.shopId || "loja").toLowerCase();
+    if (!porLoja.has(loja)) porLoja.set(loja, []);
+    porLoja.get(loja).push(produto);
+  });
+  const grupos = [...porLoja.values()];
+  const misturados = [];
+  let maior = Math.max(0, ...grupos.map((grupo) => grupo.length));
+  for (let i = 0; i < maior; i++) {
+    grupos.forEach((grupo) => {
+      if (grupo[i]) misturados.push(grupo[i]);
+    });
+  }
+  return misturados;
+}
+
 function ordenarComQualidade(lista, comparador) {
-  return lista.sort((a, b) => {
+  const ordenados = lista.sort((a, b) => {
     const qualidadeA = a.vendedorSelecionado ? 1 : 0;
     const qualidadeB = b.vendedorSelecionado ? 1 : 0;
     if (qualidadeB !== qualidadeA) return qualidadeB - qualidadeA;
     return comparador(a, b);
   });
+  return misturarLojas(ordenados);
 }
 
 function mostrarMensagem(texto, tipo = "") {
@@ -337,7 +356,7 @@ function lerCache(chave) {
   const item = cacheBuscas.get(chave);
   if (item && Date.now() - item.quando < 10 * 60 * 1000) return item.produtos;
   try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV3") || "{}");
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV4") || "{}");
     const guardado = salvo[chave];
     if (guardado && Date.now() - guardado.quando < 10 * 60 * 1000) {
       cacheBuscas.set(chave, guardado);
@@ -351,9 +370,9 @@ function guardarCache(chave, lista) {
   const item = { quando: Date.now(), produtos: lista };
   cacheBuscas.set(chave, item);
   try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV3") || "{}");
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV4") || "{}");
     salvo[chave] = item;
-    sessionStorage.setItem("radarCacheV3", JSON.stringify(salvo));
+    sessionStorage.setItem("radarCacheV4", JSON.stringify(salvo));
   } catch {}
 }
 
@@ -369,14 +388,17 @@ async function buscarTermo(termo, sinal) {
 function juntarProdutos(listas) {
   const vistos = new Set();
   const juntados = [];
-  listas.forEach((lista) => {
-    (lista || []).forEach((produto) => {
+  const maior = Math.max(0, ...listas.map((lista) => (lista || []).length));
+  for (let i = 0; i < maior; i++) {
+    listas.forEach((lista) => {
+      const produto = (lista || [])[i];
+      if (!produto) return;
       const id = String(produto.itemId || produto.nome);
       if (vistos.has(id)) return;
       vistos.add(id);
       juntados.push(produto);
     });
-  });
+  }
   return juntados;
 }
 
@@ -384,6 +406,12 @@ async function buscar() {
   const termoBusca = document.getElementById("busca").value.trim();
   const nicho = document.getElementById("nicho").value;
   const palavraChave = termoBusca || nicho;
+
+  if (!palavraChave) {
+    buscarExpandido("ordenar");
+    return;
+  }
+
   const chave = palavraChave.toLowerCase();
   limiteVisivel = 30;
   mostrarMensagem("");
@@ -446,7 +474,9 @@ function termosParaGarimpar(modo) {
     "beleza maquiagem",
     "moda feminina",
     "eletronico gadget",
-    "decoracao casa"
+    "decoracao casa",
+    "bolsa mochila",
+    "pet cachorro gato"
   ];
 }
 
