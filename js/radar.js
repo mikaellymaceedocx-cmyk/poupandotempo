@@ -76,6 +76,19 @@ function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quand
 function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV11",JSON.stringify(s))}catch{}}
 function guardarOfertasIniciais(lista){try{localStorage.setItem("radarOfertasIniciais",JSON.stringify({quando:Date.now(),produtos:lista.slice(0,180)}))}catch{}}
 function lerOfertasIniciais(){try{const g=JSON.parse(localStorage.getItem("radarOfertasIniciais")||"null");if(g&&Array.isArray(g.produtos)&&g.produtos.length)return g.produtos}catch{}return null}
+function girarOfertas(lista){
+ if(!lista||lista.length<=30)return lista||[];
+ let giro=0;try{giro=Number(localStorage.getItem("radarGiroOfertas")||0)}catch{}
+ const inicio=(giro*30)%lista.length;
+ try{localStorage.setItem("radarGiroOfertas",String(giro+1))}catch{}
+ return lista.slice(inicio).concat(lista.slice(0,inicio));
+}
+function tirarRepetidosDaFrente(novos,antigos){
+ const vistos=new Set((antigos||[]).slice(0,30).map(p=>String(p.itemId||p.nome)));
+ const diferentes=novos.filter(p=>!vistos.has(String(p.itemId||p.nome)));
+ const repetidos=novos.filter(p=>vistos.has(String(p.itemId||p.nome)));
+ return diferentes.concat(repetidos);
+}
 const esperar=ms=>new Promise(r=>setTimeout(r,ms));
 async function buscarTermo(termo,sinal){
  let ultimoErro=null;
@@ -102,7 +115,7 @@ async function buscar(){
 function abrirOfertasIniciais(){
  modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");
  const guardadas=lerOfertasIniciais();
- if(guardadas){produtos=guardadas;desenhar();buscarExpandido("ordenar",true);return}
+ if(guardadas){produtos=girarOfertas(guardadas);desenhar();buscarExpandido("ordenar",true);return}
  buscarExpandido("ordenar",false);
 }
 function termosVirais(){const m=new Date().getMonth();return {0:["fantasia carnaval","acessorio carnaval","moda praia","volta as aulas","garrafa termica","protetor solar"],1:["fantasia carnaval","glitter maquiagem","acessorio carnaval","moda praia","bolsa praia","protetor solar"],2:["decoracao pascoa","forma ovo pascoa","presente dia da mulher","organizador casa","perfume feminino","bolsa feminina"],3:["decoracao pascoa","presente dia das maes","bolsa feminina presente","perfume feminino","kit skincare","flor artificial"],4:["presente dia das maes","decoracao festa junina","vestido festa junina","bolsa feminina","perfume feminino","kit maquiagem"],5:["decoracao festa junina","vestido festa junina","presente dia dos namorados","manta sofa","pijama inverno","luminaria"],6:["manta sofa","pijama inverno","aquecedor portatil","garrafa termica","organizador casa","luminaria mesa"],7:["presente dia dos pais","relogio masculino","carteira masculina","organizador casa","fone bluetooth","garrafa termica"],8:["planta artificial","vaso decorativo","kit jardinagem","decoracao casa","organizador casa","luminaria"],9:["brinquedo infantil presente","fantasia halloween","decoracao halloween","presente dia das criancas","mochila infantil","pelucia"],10:["oferta black friday","decoracao natal","enfeite natalino","presente natal","eletronico promocao","arvore natal"],11:["roupa ano novo","moda praia","fantasia carnaval","garrafa termica","bolsa praia","protetor solar"]}[m]||["produto viral"]}
@@ -113,17 +126,23 @@ function termosParaGarimpar(modo){
  return ["utilidades cozinha","organizador casa","beleza maquiagem","moda feminina","eletronico gadget","decoracao casa","bolsa mochila","pet cachorro gato"];
 }
 async function buscarExpandido(modo,silencioso=false){
- const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|"),geracao=++geracaoBusca;
+ const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|"),geracao=++geracaoBusca,antigos=produtos;
  limiteVisivel=30;modoAtual=modo;mostrarMensagem("");
  const guardados=lerCache(chave);
- if(guardados){produtos=guardados;desenhar();if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);return}
+ if(guardados){
+  produtos=silencioso?tirarRepetidosDaFrente(guardados,antigos):guardados;
+  desenhar();
+  if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);
+  return;
+ }
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();
  if(!silencioso){resumo.textContent="Buscando na Shopee...";grade.innerHTML=""}
  try{
   const respostas=await Promise.allSettled(termos.map(t=>buscarTermo(t,controladorBusca.signal)));
   if(geracao!==geracaoBusca)return;
-  const novos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
+  let novos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
   if(!novos.length)throw new Error("Não foi possível buscar agora.");
+  if(silencioso)novos=tirarRepetidosDaFrente(novos,antigos);
   produtos=novos;guardarCache(chave,produtos);
   if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);
   desenhar();
