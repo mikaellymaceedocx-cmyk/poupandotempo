@@ -20,12 +20,7 @@ module.exports = async (req, res) => {
   }
 
   let keyword = String((req.query && req.query.keyword) || "").slice(0, 300).trim();
-  // Importar produto colando o link da Shopee: tira o nome do
-  // endereco e os numeros da loja/produto, busca pelo nome e
-  // coloca o produto exato na frente quando ele aparecer.
   let itemImportado = "";
-  // Link curtinho de compartilhamento: abre ele no servidor para
-  // descobrir o endereco completo do produto.
   if (/s\.shopee|shp\.ee/i.test(keyword)) {
     try {
       const abertura = await fetch(keyword, { redirect: "follow" });
@@ -39,8 +34,6 @@ module.exports = async (req, res) => {
     const caminho = keyword.split("?")[0].split("/").filter(Boolean).pop() || "";
     keyword = decodeURIComponent(caminho)
       .replace(/-i\.\d+\.\d+.*$/, "").replace(/[-_]+/g, " ").trim().slice(0, 80);
-    // Link encurtado cai em /product/loja/item, sem nome no
-    // endereco: le o titulo da pagina do produto.
     const produtoNumerico = enderecoProduto.match(/product\/(\d+)\/(\d+)/);
     if (produtoNumerico) {
       itemImportado = produtoNumerico[2];
@@ -61,9 +54,12 @@ module.exports = async (req, res) => {
     keyword = keyword.slice(0, 80);
   }
 
-  async function tentar(termo, pagina) {
+  async function tentar(termo, pagina, somenteVendedorSelecionado) {
     const argumentos = ["limit: 50", "page: " + (pagina || 1)];
     if (termo) argumentos.push("keyword: " + JSON.stringify(termo));
+    // Qualidade do Clube: vendedor selecionado pela Shopee tem
+    // menos chance de estar de ferias ou com estoque inativo.
+    if (somenteVendedorSelecionado) argumentos.push("isKeySeller: true");
     const payload = JSON.stringify({
       query:
         "query { productOfferV2(" + argumentos.join(", ") + ") { " +
@@ -85,8 +81,6 @@ module.exports = async (req, res) => {
     return { resposta, dados };
   }
 
-  // Cada nicho busca vários produtos diferentes e mistura tudo,
-  // para não aparecer só talher, só um tipo de coisa.
   const variacoes = {
     "utilidades cozinha": ["air fryer acessorio", "panela antiaderente", "jogo utensilios cozinha", "forma silicone", "cortador legumes", "processador alimentos", "garrafa termica", "jogo copos", "marmita termica", "organizador geladeira", "pote hermetico", "tabua corte", "kit facas", "acessorio confeitaria", "mesa posta", "acessorio churrasco"],
     "organizador casa": ["caixa organizadora", "organizador gaveta", "prateleira banheiro", "cabide organizador", "cesto roupa", "sapateira", "organizador geladeira", "gancho parede adesivo", "suporte papel higienico", "organizador maquiagem", "organizador guarda roupa", "organizador lavanderia", "dispenser sabao", "organizador sapatos"],
@@ -115,7 +109,7 @@ module.exports = async (req, res) => {
     "jardim planta": ["vaso planta", "kit jardinagem", "regador planta", "suporte planta", "semente horta", "jardim vertical", "planta artificial", "iluminacao solar jardim", "rede descanso", "fonte decorativa jardim"],
     "viagem mala": ["mala viagem", "organizador mala", "necessaire viagem", "almofada pescoco", "mochila viagem", "bolsa termica viagem", "acessorio praia", "barraca camping", "cadeira dobravel", "lanterna camping"],
   };
-  // Tendencia sazonal do Brasil: termos da epoca entram na frente da busca.
+
   const sazonaisPorMes = {
     0: ["organizador casa", "moda praia", "garrafa termica academia"],
     1: ["fantasia carnaval", "acessorio carnaval", "glitter maquiagem"],
@@ -130,9 +124,7 @@ module.exports = async (req, res) => {
     10: ["oferta black friday", "eletronico promocao", "decoracao natal"],
     11: ["arvore natal", "enfeite natalino", "pisca pisca natal", "presente natal", "roupa festa ano novo"],
   };
-  // Busca por nome/link: a Shopee recusa nome comprido e devolve
-  // lista generica. Encurta para as 2 palavras que importam,
-  // pulando "jogo", "kit", "de" e parecidas.
+
   function termoCurto(nome) {
     const pular = ["jogo", "kit", "conjunto", "de", "da", "do", "para", "com", "e"];
     const palavras = String(nome || "").toLowerCase().normalize("NFD")
@@ -140,16 +132,12 @@ module.exports = async (req, res) => {
       .split(/\s+/).filter((w) => w && !pular.includes(w) && !/^\d+$/.test(w));
     return palavras.slice(0, 2).join(" ") || nome;
   }
+
   const termosBase = variacoes[keyword] || (keyword ? [termoCurto(keyword)] : [""]);
-  // A cada dia uma parte diferente das subcategorias entra, para a
-  // busca nao ficar lenta e sempre aparecer descoberta nova.
   const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
   const inicio = termosBase.length > 10 ? (diaDoAno * 5) % termosBase.length : 0;
   const termosDoDia = termosBase.slice(inicio).concat(termosBase.slice(0, inicio)).slice(0, 10);
-  // Sazonal entra com equilibrio: no maximo 2 termos, so nos nichos
-  // onde a epoca combina, e depois das subcategorias do nicho.
-  // Sem isso, dezembro enche ate "organizador casa" de Natal e
-  // coloca roupa de festa na frente de "decoracao casa".
+
   function termosSazonaisDoNicho() {
     const doMes = sazonaisPorMes[new Date().getMonth()] || [];
     const regras = [
@@ -167,12 +155,11 @@ module.exports = async (req, res) => {
     }
     return [];
   }
+
   const termos = keyword && variacoes[keyword]
     ? [...termosDoDia, ...termosSazonaisDoNicho()]
     : termosBase;
 
-  // Tipo do produto = primeira palavra útil do nome.
-  // "Kit 2 potes" e "Pote hermético" contam como o mesmo tipo: pote.
   function tipoDoProduto(nome) {
     const genericas = ["kit", "jogo", "conjunto", "box", "combo", "par", "unidade", "pecas", "peca"];
     const palavras = String(nome || "").toLowerCase().normalize("NFD")
@@ -191,13 +178,7 @@ module.exports = async (req, res) => {
       .split(/\s+/).filter(Boolean).slice(0, 3).join(" ");
   }
 
-  // Mistura os termos em rodízio e segura no máximo 3 do mesmo tipo
-  // na frente. Se faltar produto pra encher a grade, completa depois
-  // com o resto, sem perder quantidade.
   function selecionarVariados(listasPorTermo, limite) {
-    // Em alta dentro de cada subcategoria: vendas, avaliacao e
-    // desconto ordenam a lista daquele termo. A frente continua em
-    // rodizio de subcategorias, sem um tema so tomar os primeiros.
     const nota = (item) => Math.min(Number(item.sales || 0), 5000) / 50 + Number(item.ratingStar || 0) * 10 + Number(item.priceDiscountRate || 0);
     const listas = listasPorTermo.map((lista) => [...lista].sort((a, b) => nota(b) - nota(a)));
     const fila = [];
@@ -228,14 +209,11 @@ module.exports = async (req, res) => {
       const tipo = tipoDoProduto(item.productName);
       porTipo[tipo] = (porTipo[tipo] || 0) + 1;
       const precoItem = Number(item.priceMin || item.priceMax || 0);
-      // Produto muito caro nao toma a frente: fica mais pra tras.
       if (porTipo[tipo] <= 3 && precoItem <= 150) frente.push(item);
       else if (precoItem > 150) meio.push(item);
       else if (porTipo[tipo] <= 8) meio.push(item);
       else resto.push(item);
     }
-    // Ticket variado na frente: mistura preco baixo, medio e alto
-    // em rodizio, sem encher de produto caro nem so de baratinho.
     const precoDe = (item) => Number(item.priceMin || item.priceMax || 0);
     const faixas = [
       frente.filter((i) => precoDe(i) <= 30),
@@ -250,22 +228,18 @@ module.exports = async (req, res) => {
     return frenteVariada.concat(meio, resto).slice(0, limite);
   }
 
-  try {
+  async function buscarListas(somenteVendedorSelecionado) {
     let resposta, dados;
     const listasPorTermo = termos.map(() => []);
-    // Busca pagina 1 e 2 de cada termo para chegar a 100 ofertas
-    // diferentes, sem repetir produto nem encher a frente de um tipo só.
     for (const pagina of itemImportado ? [1, 2, 3, 4, 5] : (keyword && !variacoes[keyword] ? [1, 2, 3, 4] : [1, 2])) {
       for (let i = 0; i < termos.length; i++) {
-        const r = await tentar(termos[i], pagina);
+        const r = await tentar(termos[i], pagina, somenteVendedorSelecionado);
         resposta = r.resposta; dados = r.dados;
         const nodes = (dados.data && dados.data.productOfferV2 && dados.data.productOfferV2.nodes) || [];
         listasPorTermo[i].push(...nodes);
       }
       if (!itemImportado && selecionarVariados(listasPorTermo, 150).length >= 130) break;
     }
-    // Busca por nome/link: segura so produto que tem a palavra
-    // principal no nome, para nao vir colher quando procurou panela.
     if (keyword && !variacoes[keyword]) {
       const palavrasBusca = termoCurto(keyword).split(" ").map((w) => w.replace(/s$/, ""));
       listasPorTermo[0] = listasPorTermo[0].filter((item) => {
@@ -274,18 +248,44 @@ module.exports = async (req, res) => {
         return palavrasBusca.every((palavra) => inicioNome.some((w) => w.includes(palavra)));
       });
     }
+    return { resposta, dados, listasPorTermo };
+  }
+
+  try {
+    // Primeiro garimpa so vendedor selecionado pela Shopee.
+    // Produto importado por link continua exato, sem esse filtro.
+    let { resposta, dados, listasPorTermo } = await buscarListas(!itemImportado);
     let selecionados = selecionarVariados(listasPorTermo, 150);
+    const idsVendedorSelecionado = new Set(selecionados.map((item) => String(item.itemId)));
+
+    // Se vier pouco produto selecionado, completa a grade com a
+    // busca normal, mantendo os selecionados na frente.
+    if (!itemImportado && selecionados.length < 60) {
+      const complemento = await buscarListas(false);
+      const todos = selecionarVariados(complemento.listasPorTermo, 150);
+      const vistos = new Set(selecionados.map((item) => String(item.itemId)));
+      for (const item of todos) {
+        if (vistos.has(String(item.itemId))) continue;
+        vistos.add(String(item.itemId));
+        selecionados.push(item);
+        if (selecionados.length >= 150) break;
+      }
+      if (selecionados.length) {
+        resposta = { ok: true };
+        dados = { data: { productOfferV2: { nodes: selecionados } } };
+      }
+    }
+
     if (itemImportado) {
       selecionados = [...selecionados].sort((a, b) =>
         (String(b.itemId) === itemImportado ? 1 : 0) - (String(a.itemId) === itemImportado ? 1 : 0));
     }
-    // Nome comprido colado da Shopee pode voltar vazio: tenta
-    // encurtar o nome aos poucos ate achar produto parecido.
+
     if (!selecionados.length && keyword.includes(" ")) {
       const palavras = keyword.split(/\s+/).filter(Boolean);
       for (const qtd of [6, 4, 3, 2]) {
         if (palavras.length <= qtd) continue;
-        const r = await tentar(palavras.slice(0, qtd).join(" "));
+        const r = await tentar(palavras.slice(0, qtd).join(" "), 1, false);
         const nodes = (r.dados.data && r.dados.data.productOfferV2 && r.dados.data.productOfferV2.nodes) || [];
         if (nodes.length) {
           selecionados = selecionarVariados([nodes], 150);
@@ -293,16 +293,17 @@ module.exports = async (req, res) => {
         }
       }
     }
+
     if (selecionados.length) {
       dados = { data: { productOfferV2: { nodes: selecionados } } };
       resposta = { ok: true };
     }
-    // Alguns nichos com várias palavras são recusados: tenta a primeira palavra e depois sem termo.
+
     if ((!resposta.ok || dados.errors) && keyword.includes(" ")) {
-      ({ resposta, dados } = await tentar(keyword.split(/\s+/)[0]));
+      ({ resposta, dados } = await tentar(keyword.split(/\s+/)[0], 1, false));
     }
     if ((!resposta.ok || dados.errors) && keyword) {
-      ({ resposta, dados } = await tentar(""));
+      ({ resposta, dados } = await tentar("", 1, false));
     }
 
     if (!resposta.ok || dados.errors) {
@@ -330,12 +331,12 @@ module.exports = async (req, res) => {
         nome: item.productName || "Produto sem nome",
         imagem: item.imageUrl || "",
         preco: Number(item.priceMin || item.priceMax || 0),
-        // A API pode devolver a taxa como fração (0.14) ou percentual (14).
         comissao: taxa > 0 && taxa <= 1 ? Math.round(taxa * 100) : Math.round(taxa),
         vendas: Number(item.sales || 0),
         avaliacao: Number(item.ratingStar || 0),
         loja: item.shopName || "",
         link: item.offerLink || item.productLink || "",
+        vendedorSelecionado: idsVendedorSelecionado.has(String(item.itemId)),
       };
     });
 
