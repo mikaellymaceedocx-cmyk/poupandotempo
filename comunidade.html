@@ -53,13 +53,15 @@ textarea::placeholder{color:#5b5470;opacity:1}
 .publicacao small{display:block;color:#ead7ff;margin:4px 0 9px}
 .publicacao p{color:#fff;line-height:1.55;margin:0 0 12px;white-space:pre-wrap}
 .foto-publicacao{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:16px;border:1px solid rgba(231,189,104,.55);margin:0 0 12px}
-.reacoes{display:flex;gap:8px;flex-wrap:wrap}
+.reacoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .reacao{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif}
+.excluir{background:#7f1d3d;color:#fff;border:1px solid #fb7185;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;margin-left:auto}
 .vazio{color:#ead7ff;line-height:1.55}
 footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 @media(max-width:700px){
  main{padding:16px 12px 80px}.cartao{padding:16px;border-radius:20px}
  .cabecalho-cartao img{width:58px;height:58px}
+ .excluir{margin-left:0}
 }
 </style>
 </head>
@@ -160,6 +162,7 @@ function cartaoPublicacao(item,indice){
    '<button class="reacao" type="button" onclick="reagir('+indice+',\'coracao\')">❤️ '+(reacoes.coracao||0)+'</button>' +
    '<button class="reacao" type="button" onclick="reagir('+indice+',\'fogo\')">🔥 '+(reacoes.fogo||0)+'</button>' +
    '<button class="reacao" type="button" onclick="reagir('+indice+',\'palmas\')">👏 '+(reacoes.palmas||0)+'</button>' +
+   '<button class="excluir" type="button" onclick="excluirPublicacao('+indice+')">🗑️ Excluir</button>' +
   '</div></article>';
 }
 function mostrar(){
@@ -260,6 +263,15 @@ function salvar(){
   aba.classList.toggle('ativa',aba.dataset.filtro==='Feed');
  });
  mostrar();
+}
+function excluirPublicacao(indice){
+ var dados=carregar();
+ if(!dados[indice]) return;
+ if(confirm('Excluir esta publicação?')){
+  dados.splice(indice,1);
+  guardar(dados);
+  mostrar();
+ }
 }
 function postarVitoria(){
  document.getElementById('tipo').value='Avanço';
