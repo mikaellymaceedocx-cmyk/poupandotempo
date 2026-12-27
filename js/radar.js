@@ -74,6 +74,8 @@ document.getElementById("baixar-foto").onclick=async()=>{if(!produtoAtual||!prod
 document.getElementById("salvar-fila").onclick=()=>{if(!produtoAtual)return;const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");fila.push({...produtoAtual,texto:document.getElementById("texto-oferta").value,modelo:modeloAtual,salvoEm:new Date().toISOString(),status:"pronto"});localStorage.setItem("filaDivulgacao",JSON.stringify(fila));document.getElementById("modal-mensagem").textContent="Salvo na sua fila de divulgação."};
 function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quando<3*60*1000)return i.produtos;try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}"),g=s[chave];if(g&&Date.now()-g.quando<3*60*1000){cacheBuscas.set(chave,g);return g.produtos}}catch{}return null}
 function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV11",JSON.stringify(s))}catch{}}
+function guardarOfertasIniciais(lista){try{localStorage.setItem("radarOfertasIniciais",JSON.stringify({quando:Date.now(),produtos:lista.slice(0,180)}))}catch{}}
+function lerOfertasIniciais(){try{const g=JSON.parse(localStorage.getItem("radarOfertasIniciais")||"null");if(g&&Array.isArray(g.produtos)&&g.produtos.length)return g.produtos}catch{}return null}
 const esperar=ms=>new Promise(r=>setTimeout(r,ms));
 async function buscarTermo(termo,sinal){
  let ultimoErro=null;
@@ -91,11 +93,17 @@ async function buscarTermo(termo,sinal){
 function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return r.slice(0,180)}
 async function buscar(){
  const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value,palavra=termo||nicho;
- if(!palavra){buscarExpandido("ordenar");return}
+ if(!palavra){abrirOfertasIniciais();return}
  const chave=palavra.toLowerCase(),geracao=++geracaoBusca;limiteVisivel=30;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
  try{const lista=await buscarTermo(palavra,controladorBusca.signal);if(geracao!==geracaoBusca)return;produtos=lista;guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+}
+function abrirOfertasIniciais(){
+ modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");
+ const guardadas=lerOfertasIniciais();
+ if(guardadas){produtos=guardadas;desenhar();buscarExpandido("ordenar",true);return}
+ buscarExpandido("ordenar",false);
 }
 function termosVirais(){const m=new Date().getMonth();return {0:["fantasia carnaval","acessorio carnaval","moda praia","volta as aulas","garrafa termica","protetor solar"],1:["fantasia carnaval","glitter maquiagem","acessorio carnaval","moda praia","bolsa praia","protetor solar"],2:["decoracao pascoa","forma ovo pascoa","presente dia da mulher","organizador casa","perfume feminino","bolsa feminina"],3:["decoracao pascoa","presente dia das maes","bolsa feminina presente","perfume feminino","kit skincare","flor artificial"],4:["presente dia das maes","decoracao festa junina","vestido festa junina","bolsa feminina","perfume feminino","kit maquiagem"],5:["decoracao festa junina","vestido festa junina","presente dia dos namorados","manta sofa","pijama inverno","luminaria"],6:["manta sofa","pijama inverno","aquecedor portatil","garrafa termica","organizador casa","luminaria mesa"],7:["presente dia dos pais","relogio masculino","carteira masculina","organizador casa","fone bluetooth","garrafa termica"],8:["planta artificial","vaso decorativo","kit jardinagem","decoracao casa","organizador casa","luminaria"],9:["brinquedo infantil presente","fantasia halloween","decoracao halloween","presente dia das criancas","mochila infantil","pelucia"],10:["oferta black friday","decoracao natal","enfeite natalino","presente natal","eletronico promocao","arvore natal"],11:["roupa ano novo","moda praia","fantasia carnaval","garrafa termica","bolsa praia","protetor solar"]}[m]||["produto viral"]}
 function termosParaGarimpar(modo){
@@ -104,18 +112,26 @@ function termosParaGarimpar(modo){
  if(termo)return [termo];if(nicho)return [nicho];
  return ["utilidades cozinha","organizador casa","beleza maquiagem","moda feminina","eletronico gadget","decoracao casa","bolsa mochila","pet cachorro gato"];
 }
-async function buscarExpandido(modo){
+async function buscarExpandido(modo,silencioso=false){
  const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|"),geracao=++geracaoBusca;
  limiteVisivel=30;modoAtual=modo;mostrarMensagem("");
- const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
- if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
+ const guardados=lerCache(chave);
+ if(guardados){produtos=guardados;desenhar();if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);return}
+ if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();
+ if(!silencioso){resumo.textContent="Buscando na Shopee...";grade.innerHTML=""}
  try{
   const respostas=await Promise.allSettled(termos.map(t=>buscarTermo(t,controladorBusca.signal)));
   if(geracao!==geracaoBusca)return;
-  produtos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
-  if(!produtos.length)throw new Error("Não foi possível buscar agora.");
-  guardarCache(chave,produtos);desenhar();
- }catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+  const novos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
+  if(!novos.length)throw new Error("Não foi possível buscar agora.");
+  produtos=novos;guardarCache(chave,produtos);
+  if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);
+  desenhar();
+ }catch(e){
+  if(e.name==="AbortError"||geracao!==geracaoBusca)return;
+  if(silencioso&&produtos.length){desenhar();return}
+  produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")
+ }
 }
 document.getElementById("form-busca").addEventListener("submit",e=>{e.preventDefault();document.getElementById("nicho").value="";modoAtual="ordenar";buscar()});
 document.getElementById("nicho").addEventListener("change",()=>{document.getElementById("busca").value="";modoAtual="ordenar";buscar()});
@@ -145,5 +161,5 @@ document.getElementById("atalhos").addEventListener("click",e=>{
   if(opcao)seletor.value=opcao.value;else document.getElementById("busca").value=nichoUrl;
   document.getElementById("preco-max").value="";buscar();return;
  }
- buscar();
+ abrirOfertasIniciais();
 })();
