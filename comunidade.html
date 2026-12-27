@@ -1,2 +1,228 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comunidade — Poupador de Tempo do Afiliado</title><style>body{margin:0;font-family:Georgia,serif;color:#fff;background:url('assets/fundo-comunidade.jpg') center top/cover fixed #000}main{max-width:900px;margin:auto;padding:22px}.card{background:linear-gradient(160deg,rgba(91,33,182,.92),rgba(42,7,82,.94));border:2px solid #d8a63f;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 28px rgba(216,166,63,.35)}p{color:#fff!important;font-size:17px;line-height:1.5}h1,h2{color:#ffd98a}textarea,select{width:100%;padding:13px;border-radius:14px;border:2px solid #d8a63f;margin:8px 0;background:linear-gradient(160deg,#fff,#f3efff);font-family:Georgia,serif;font-size:17px}button,a.botao{display:inline-block;background:linear-gradient(135deg,#d8a63f,#7c3aed);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:bold;text-decoration:none;margin:6px 4px}.verde{background:linear-gradient(135deg,#22c55e,#15803d)!important}.aba{background:rgba(255,255,255,.14);border:2px solid #ffd98a}</style><link rel="stylesheet" href="css/tema-magnetico.css">
-</head><body><main><section class="card"><p>FERRAMENTAS</p><h1>Comunidade Shô Magnética</h1><p>Compartilhe o seu dia a dia, tire dúvidas, poste fotos e comemore cada avanço.</p><a class="botao verde" href="#" onclick="alert('Cole aqui o link da sua comunidade no WhatsApp');return false">🟢 Comunidade no WhatsApp</a></section><section class="card"><p>🏆 MURAL DE VITÓRIAS</p><h2>Prova de que funciona</h2><p>Vendas, resultados e conquistas das afiliadas.</p><button onclick="document.getElementById('texto').focus()">🏆 Postar a minha vitória</button><div id="mural"></div></section><section class="card"><p>COMUNIDADE</p><h2>Compartilhe e converse</h2><p>Compartilhe seu dia a dia, anotações e dúvidas, e converse com outras afiliadas.</p><div><button class="aba">Feed</button><button class="aba">Networking das Afiliadas</button><button class="aba">Avanços</button><button class="aba">Desafios Ativos</button><button class="aba">Ranking</button></div><textarea id="texto" placeholder="Compartilhe seu dia, uma anotação ou uma dúvida..."></textarea><select id="tipo"><option>Conversa</option><option>Dúvida</option><option>Avanço</option><option>Desafio</option></select><button onclick="salvar()">Publicar</button><div id="lista"></div></section></main><script src="js/menu.js"></script><script>function mostrar(){let a=JSON.parse(localStorage.getItem('comunidadeAfiliadas')||'[]');document.getElementById('lista').innerHTML=a.map(x=>'<div class=card><strong>'+x.nome+'</strong><p>'+x.tipo+' · '+x.data+'</p><p>'+x.texto+'</p><p>❤️ 0 · 🔥 0 · 👏 0</p></div>').join('')}function salvar(){let a=JSON.parse(localStorage.getItem('comunidadeAfiliadas')||'[]');a.unshift({nome:(localStorage.getItem('instagramUsuario')||localStorage.getItem('nomeExibicao')||'Afiliada'),texto:document.getElementById('texto').value,tipo:document.getElementById('tipo').value,data:new Date().toLocaleDateString('pt-BR')});localStorage.setItem('comunidadeAfiliadas',JSON.stringify(a));mostrar()}mostrar()</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d0536">
+<title>Comunidade — Clube Shô Magnético</title>
+<link rel="icon" href="ampulheta.png">
+<link rel="apple-touch-icon" href="ampulheta.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#160526;overscroll-behavior-y:auto}
+body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#160526 url('assets/Background%20aprovado%20salvar.jpg') center top/cover no-repeat;background-attachment:scroll;min-height:100vh;overscroll-behavior-y:auto}
+.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:#130522;border-bottom:1px solid rgba(231,189,104,.55)}
+.avatar-wrap{position:relative;flex:0 0 auto;display:block;text-decoration:none}
+.foto-perfil{width:58px;height:58px;display:block;object-fit:cover;border-radius:50%;border:2px solid #d8a63f;box-shadow:0 0 0 3px rgba(123,44,191,.55)}
+.check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;color:#fff;font-size:12px;font-weight:900}
+.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px;color:#fff}
+.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
+.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;white-space:nowrap}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:#130522;border-bottom:2px solid #d8a63f}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:#36164e;white-space:nowrap}
+.menu a.ativo{border-color:#d8a63f;background:#4b2a12;color:#ffe6a8}
+main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 90px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:20px;margin-bottom:16px}
+.legenda{color:#f4d78f;font-size:11px;font-weight:800;letter-spacing:2.2px}
+.titulo{margin:8px 0;font-size:clamp(31px,7vw,48px);line-height:1.05}
+.titulo em{color:#f0c65d}
+.texto{color:#f4e9ff;font-size:16px;line-height:1.55}
+.botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px}
+.whatsapp{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
+.dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
+.roxo{background:#7620c8;color:#fff}
+.cabecalho-cartao{display:flex;align-items:center;gap:15px}
+.cabecalho-cartao img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.cabecalho-cartao h2{margin:4px 0;font-size:clamp(25px,6vw,36px)}
+.abas{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:0 0 auto;background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif}
+.aba.ativa{background:#4b2a12;color:#ffe6a8;border-color:#e8c46f}
+textarea,select{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:14px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:8px 0}
+textarea{min-height:104px;resize:vertical}
+textarea::placeholder{color:#5b5470;opacity:1}
+.publicacao{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;margin-top:13px}
+.publicacao strong{color:#ffe6a8;font-size:17px}
+.publicacao small{display:block;color:#ead7ff;margin:4px 0 9px}
+.publicacao p{color:#fff;line-height:1.55;margin:0 0 12px;white-space:pre-wrap}
+.reacoes{display:flex;gap:8px;flex-wrap:wrap}
+.reacao{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif}
+.vazio{color:#ead7ff;line-height:1.55}
+footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
+@media(max-width:700px){
+ main{padding:16px 12px 80px}.cartao{padding:16px;border-radius:20px}
+ .cabecalho-cartao img{width:58px;height:58px}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+<a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil"><img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil"><span class="check">✓</span></a>
+<div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
+</header>
+<nav class="menu" aria-label="Menu principal">
+<a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a class="ativo" href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+</nav>
+
+<main>
+<section class="cartao">
+<div class="legenda">COMUNIDADE</div>
+<h1 class="titulo">Comunidade Shô <em>Magnética</em></h1>
+<p class="texto">Compartilhe o seu dia a dia, tire dúvidas, poste fotos e comemore cada avanço.</p>
+<a class="botao whatsapp" href="#" onclick="alert('Cole aqui o link da sua comunidade no WhatsApp');return false">🟢 Comunidade no WhatsApp</a>
+</section>
+
+<section class="cartao">
+<div class="cabecalho-cartao">
+<img src="assets/Coroa%203d.png" alt="Coroa">
+<div>
+<div class="legenda">🏆 MURAL DE VITÓRIAS</div>
+<h2>Prova de que funciona</h2>
+<p class="texto" style="margin:0">Vendas, resultados e conquistas das afiliadas.</p>
+</div>
+</div>
+<p><button class="botao dourado" type="button" onclick="postarVitoria()">🏆 Postar a minha vitória</button></p>
+<div id="mural"></div>
+</section>
+
+<section class="cartao">
+<div class="legenda">COMUNIDADE</div>
+<h2 style="margin:8px 0;font-size:clamp(25px,6vw,36px)">Compartilhe e converse</h2>
+<p class="texto">Compartilhe seu dia a dia, anotações e dúvidas, e converse com outras afiliadas.</p>
+
+<div class="abas" id="abas">
+<button class="aba ativa" type="button" data-filtro="Feed">Feed</button>
+<button class="aba" type="button" data-filtro="Networking das Afiliadas">Networking das Afiliadas</button>
+<button class="aba" type="button" data-filtro="Avanço">Avanços</button>
+<button class="aba" type="button" data-filtro="Desafio">Desafios Ativos</button>
+<button class="aba" type="button" data-filtro="Ranking">Ranking</button>
+</div>
+
+<textarea id="texto" placeholder="Compartilhe seu dia, uma anotação ou uma dúvida..."></textarea>
+<select id="tipo" aria-label="Tipo de publicação">
+<option>Conversa</option>
+<option>Dúvida</option>
+<option>Avanço</option>
+<option>Desafio</option>
+</select>
+<button class="botao dourado" type="button" onclick="salvar()">Publicar</button>
+<div id="lista"></div>
+</section>
+
+<footer>Clube Shô Magnético · Juntas, um passo de cada vez 💜</footer>
+</main>
+
+<script>
+var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
+if(avatarSalvo){document.getElementById('foto-perfil').src=avatarSalvo;}
+
+var filtroAtual='Feed';
+
+function carregar(){
+ try{
+  var dados=JSON.parse(localStorage.getItem('comunidadeAfiliadas')||'[]');
+  return Array.isArray(dados)?dados:[];
+ }catch(e){return [];}
+}
+function guardar(dados){
+ localStorage.setItem('comunidadeAfiliadas',JSON.stringify(dados));
+}
+function escapar(texto){
+ return String(texto||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function cartaoPublicacao(item,indice){
+ var reacoes=item.reacoes||{coracao:0,fogo:0,palmas:0};
+ return '<article class="publicacao">' +
+  '<strong>'+escapar(item.nome||'Afiliada')+'</strong>' +
+  '<small>'+escapar(item.tipo||'Conversa')+' · '+escapar(item.data||'')+'</small>' +
+  '<p>'+escapar(item.texto||'')+'</p>' +
+  '<div class="reacoes">' +
+   '<button class="reacao" type="button" onclick="reagir('+indice+',\'coracao\')">❤️ '+(reacoes.coracao||0)+'</button>' +
+   '<button class="reacao" type="button" onclick="reagir('+indice+',\'fogo\')">🔥 '+(reacoes.fogo||0)+'</button>' +
+   '<button class="reacao" type="button" onclick="reagir('+indice+',\'palmas\')">👏 '+(reacoes.palmas||0)+'</button>' +
+  '</div></article>';
+}
+function mostrar(){
+ var dados=carregar();
+
+ var vitorias=dados
+  .map(function(item,indice){return {item:item,indice:indice};})
+  .filter(function(registro){return registro.item.tipo==='Avanço';});
+
+ document.getElementById('mural').innerHTML=vitorias.length
+  ? vitorias.map(function(registro){return cartaoPublicacao(registro.item,registro.indice);}).join('')
+  : '<p class="vazio">Ainda não há vitórias por aqui. A primeira pode ser a sua. 💜</p>';
+
+ var visiveis=dados
+  .map(function(item,indice){return {item:item,indice:indice};})
+  .filter(function(registro){
+   if(filtroAtual==='Feed' || filtroAtual==='Networking das Afiliadas' || filtroAtual==='Ranking') return true;
+   return registro.item.tipo===filtroAtual;
+  });
+
+ if(filtroAtual==='Ranking'){
+  visiveis.sort(function(a,b){
+   var ra=a.item.reacoes||{},rb=b.item.reacoes||{};
+   var totalA=(ra.coracao||0)+(ra.fogo||0)+(ra.palmas||0);
+   var totalB=(rb.coracao||0)+(rb.fogo||0)+(rb.palmas||0);
+   return totalB-totalA;
+  });
+ }
+
+ document.getElementById('lista').innerHTML=visiveis.length
+  ? visiveis.map(function(registro){return cartaoPublicacao(registro.item,registro.indice);}).join('')
+  : '<p class="vazio">Nenhuma publicação aqui ainda. Compartilhe a primeira. 💜</p>';
+}
+function salvar(){
+ var campo=document.getElementById('texto');
+ var texto=campo.value.trim();
+ if(!texto){
+  alert('Escreva sua publicação antes de publicar.');
+  campo.focus();
+  return;
+ }
+ var dados=carregar();
+ dados.unshift({
+  nome:localStorage.getItem('instagramUsuario')||localStorage.getItem('nomeExibicao')||'Afiliada',
+  texto:texto,
+  tipo:document.getElementById('tipo').value,
+  data:new Date().toLocaleDateString('pt-BR'),
+  reacoes:{coracao:0,fogo:0,palmas:0}
+ });
+ guardar(dados);
+ campo.value='';
+ filtroAtual='Feed';
+ document.querySelectorAll('#abas .aba').forEach(function(aba){
+  aba.classList.toggle('ativa',aba.dataset.filtro==='Feed');
+ });
+ mostrar();
+}
+function postarVitoria(){
+ document.getElementById('tipo').value='Avanço';
+ document.getElementById('texto').focus();
+ document.getElementById('texto').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function reagir(indice,tipo){
+ var dados=carregar();
+ if(!dados[indice]) return;
+ if(!dados[indice].reacoes) dados[indice].reacoes={coracao:0,fogo:0,palmas:0};
+ dados[indice].reacoes[tipo]=(dados[indice].reacoes[tipo]||0)+1;
+ guardar(dados);
+ mostrar();
+}
+document.querySelectorAll('#abas .aba').forEach(function(aba){
+ aba.onclick=function(){
+  filtroAtual=aba.dataset.filtro;
+  document.querySelectorAll('#abas .aba').forEach(function(item){
+   item.classList.toggle('ativa',item===aba);
+  });
+  mostrar();
+ };
+});
+mostrar();
+</script>
+</body>
+</html>
