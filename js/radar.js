@@ -1,5 +1,5 @@
 const grade=document.getElementById("grade"),resumo=document.getElementById("resumo"),mensagem=document.getElementById("mensagem"),modal=document.getElementById("modal");
-let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="ordenar",controladorBusca=null,modeloAtual="direto",geracaoBusca=0;
+let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="inicial",controladorBusca=null,modeloAtual="direto",geracaoBusca=0;
 const cacheBuscas=new Map();
 try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")sessionStorage.removeItem("radarCacheV11")}catch{}
 const nomeSalvo=localStorage.getItem("nomeExibicao");if(nomeSalvo)document.getElementById("nome-usuario").textContent=nomeSalvo.toUpperCase();
@@ -11,12 +11,15 @@ function notaPoucos(p){const v=Number(p.vendas||0);let n=notaOportunidade(p)+Mat
 const notaViral=p=>Math.log10(Number(p.vendas||0)+1)*35+Number(p.avaliacao||0)*12+Number(p.desconto||0)*.45+Number(p.comissao||0)*1.5-Math.min(20,Number(p.preco||0)/10);
 const notaInteresse=p=>Math.log10(Number(p.vendas||0)+1)*30+Number(p.avaliacao||0)*14+Number(p.desconto||0)*.55+Number(p.comissao||0);
 const notaFacil=p=>notaOportunidade(p)+Math.max(0,30-Number(p.preco||0)/4)-Math.min(25,Number(p.vendas||0)/20);
+function chaveProduto(p){return String(p.nome||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").slice(0,6).join(" ")}
+function semRepetidos(lista){const v=new Set(),r=[];lista.forEach(p=>{const id=String(p.itemId||"")+"|"+chaveProduto(p);if(v.has(id)||v.has(chaveProduto(p)))return;v.add(id);v.add(chaveProduto(p));r.push(p)});return r}
 function misturarLojas(lista){const m=new Map();lista.forEach(p=>{const l=String(p.loja||p.shopId||"loja").toLowerCase();if(!m.has(l))m.set(l,[]);m.get(l).push(p)});const g=[...m.values()],r=[];for(let i=0;i<Math.max(0,...g.map(x=>x.length));i++)g.forEach(x=>{if(x[i])r.push(x[i])});return r}
 function ordenar(lista,cmp){return misturarLojas(lista.sort(cmp))}
 function mostrarMensagem(t,tipo=""){mensagem.textContent=t;mensagem.className="mensagem "+tipo}
 function aplicarFiltros(lista){
  const precoMax=Number(document.getElementById("preco-max").value||0),comissaoMin=Number(document.getElementById("comissao-min").value||0),vendasMin=Number(document.getElementById("vendas-min").value||0),avaliacaoMin=Number(document.getElementById("avaliacao-min").value||0);
- let r=lista.filter(p=>(!precoMax||p.preco<=precoMax)&&(!comissaoMin||p.comissao>=comissaoMin)&&(!vendasMin||p.vendas>=vendasMin)&&(!avaliacaoMin||p.avaliacao>=avaliacaoMin));
+ let r=semRepetidos(lista.filter(p=>(!precoMax||p.preco<=precoMax)&&(!comissaoMin||p.comissao>=comissaoMin)&&(!vendasMin||p.vendas>=vendasMin)&&(!avaliacaoMin||p.avaliacao>=avaliacaoMin)));
+ if(modoAtual==="inicial")return r;
  if(modoAtual==="virais")return ordenar(r.filter(p=>Number(p.avaliacao||0)>=4.5&&Number(p.preco||0)<=200),(a,b)=>notaViral(b)-notaViral(a));
  if(modoAtual==="poucos")return ordenar(r.filter(poucaConcorrencia),(a,b)=>notaPoucos(b)-notaPoucos(a));
  if(modoAtual==="cliques")return ordenar(r.filter(p=>Number(p.vendas||0)>=5&&Number(p.avaliacao||0)>=4.6),(a,b)=>notaInteresse(b)-notaInteresse(a));
@@ -74,8 +77,8 @@ document.getElementById("baixar-foto").onclick=async()=>{if(!produtoAtual||!prod
 document.getElementById("salvar-fila").onclick=()=>{if(!produtoAtual)return;const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");fila.push({...produtoAtual,texto:document.getElementById("texto-oferta").value,modelo:modeloAtual,salvoEm:new Date().toISOString(),status:"pronto"});localStorage.setItem("filaDivulgacao",JSON.stringify(fila));document.getElementById("modal-mensagem").textContent="Salvo na sua fila de divulgação."};
 function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quando<3*60*1000)return i.produtos;try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}"),g=s[chave];if(g&&Date.now()-g.quando<3*60*1000){cacheBuscas.set(chave,g);return g.produtos}}catch{}return null}
 function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV11",JSON.stringify(s))}catch{}}
-function guardarOfertasIniciais(lista){try{localStorage.setItem("radarOfertasIniciais",JSON.stringify({quando:Date.now(),produtos:lista.slice(0,180)}))}catch{}}
-function lerOfertasIniciais(){try{const g=JSON.parse(localStorage.getItem("radarOfertasIniciais")||"null");if(g&&Array.isArray(g.produtos)&&g.produtos.length)return g.produtos}catch{}return null}
+function guardarOfertasIniciais(lista){try{localStorage.setItem("radarOfertasIniciais",JSON.stringify({quando:Date.now(),produtos:semRepetidos(lista).slice(0,180)}))}catch{}}
+function lerOfertasIniciais(){try{const g=JSON.parse(localStorage.getItem("radarOfertasIniciais")||"null");if(g&&Array.isArray(g.produtos)&&g.produtos.length)return semRepetidos(g.produtos)}catch{}return null}
 function girarOfertas(lista){
  if(!lista||lista.length<=30)return lista||[];
  let giro=0;try{giro=Number(localStorage.getItem("radarGiroOfertas")||0)}catch{}
@@ -84,10 +87,10 @@ function girarOfertas(lista){
  return lista.slice(inicio).concat(lista.slice(0,inicio));
 }
 function tirarRepetidosDaFrente(novos,antigos){
- const vistos=new Set((antigos||[]).slice(0,30).map(p=>String(p.itemId||p.nome)));
- const diferentes=novos.filter(p=>!vistos.has(String(p.itemId||p.nome)));
- const repetidos=novos.filter(p=>vistos.has(String(p.itemId||p.nome)));
- return diferentes.concat(repetidos);
+ const vistos=new Set((antigos||[]).slice(0,30).map(chaveProduto));
+ const diferentes=novos.filter(p=>!vistos.has(chaveProduto(p)));
+ const repetidos=novos.filter(p=>vistos.has(chaveProduto(p)));
+ return semRepetidos(diferentes.concat(repetidos));
 }
 const esperar=ms=>new Promise(r=>setTimeout(r,ms));
 async function buscarTermo(termo,sinal){
@@ -103,20 +106,21 @@ async function buscarTermo(termo,sinal){
  }
  throw ultimoErro||new Error("Não foi possível buscar agora.");
 }
-function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return r.slice(0,180)}
+function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return semRepetidos(r).slice(0,180)}
 async function buscar(){
  const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value,palavra=termo||nicho;
  if(!palavra){abrirOfertasIniciais();return}
+ modoAtual="ordenar";
  const chave=palavra.toLowerCase(),geracao=++geracaoBusca;limiteVisivel=30;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
- try{const lista=await buscarTermo(palavra,controladorBusca.signal);if(geracao!==geracaoBusca)return;produtos=lista;guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+ try{const lista=await buscarTermo(palavra,controladorBusca.signal);if(geracao!==geracaoBusca)return;produtos=semRepetidos(lista);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
 }
 function abrirOfertasIniciais(){
- modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");
+ modoAtual="inicial";limiteVisivel=30;mostrarMensagem("");
  const guardadas=lerOfertasIniciais();
- if(guardadas){produtos=girarOfertas(guardadas);desenhar();buscarExpandido("ordenar",true);return}
- buscarExpandido("ordenar",false);
+ if(guardadas){produtos=girarOfertas(guardadas);desenhar();buscarExpandido("inicial",true);return}
+ buscarExpandido("inicial",false);
 }
 function termosVirais(){const m=new Date().getMonth();return {0:["fantasia carnaval","acessorio carnaval","moda praia","volta as aulas","garrafa termica","protetor solar"],1:["fantasia carnaval","glitter maquiagem","acessorio carnaval","moda praia","bolsa praia","protetor solar"],2:["decoracao pascoa","forma ovo pascoa","presente dia da mulher","organizador casa","perfume feminino","bolsa feminina"],3:["decoracao pascoa","presente dia das maes","bolsa feminina presente","perfume feminino","kit skincare","flor artificial"],4:["presente dia das maes","decoracao festa junina","vestido festa junina","bolsa feminina","perfume feminino","kit maquiagem"],5:["decoracao festa junina","vestido festa junina","presente dia dos namorados","manta sofa","pijama inverno","luminaria"],6:["manta sofa","pijama inverno","aquecedor portatil","garrafa termica","organizador casa","luminaria mesa"],7:["presente dia dos pais","relogio masculino","carteira masculina","organizador casa","fone bluetooth","garrafa termica"],8:["planta artificial","vaso decorativo","kit jardinagem","decoracao casa","organizador casa","luminaria"],9:["brinquedo infantil presente","fantasia halloween","decoracao halloween","presente dia das criancas","mochila infantil","pelucia"],10:["oferta black friday","decoracao natal","enfeite natalino","presente natal","eletronico promocao","arvore natal"],11:["roupa ano novo","moda praia","fantasia carnaval","garrafa termica","bolsa praia","protetor solar"]}[m]||["produto viral"]}
 function termosParaGarimpar(modo){
@@ -130,9 +134,9 @@ async function buscarExpandido(modo,silencioso=false){
  limiteVisivel=30;modoAtual=modo;mostrarMensagem("");
  const guardados=lerCache(chave);
  if(guardados){
-  produtos=silencioso?tirarRepetidosDaFrente(guardados,antigos):guardados;
+  produtos=silencioso?tirarRepetidosDaFrente(guardados,antigos):semRepetidos(guardados);
   desenhar();
-  if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);
+  if(modo==="inicial")guardarOfertasIniciais(produtos);
   return;
  }
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();
@@ -144,7 +148,7 @@ async function buscarExpandido(modo,silencioso=false){
   if(!novos.length)throw new Error("Não foi possível buscar agora.");
   if(silencioso)novos=tirarRepetidosDaFrente(novos,antigos);
   produtos=novos;guardarCache(chave,produtos);
-  if(modo==="ordenar"&&!document.getElementById("busca").value.trim()&&!document.getElementById("nicho").value)guardarOfertasIniciais(produtos);
+  if(modo==="inicial")guardarOfertasIniciais(produtos);
   desenhar();
  }catch(e){
   if(e.name==="AbortError"||geracao!==geracaoBusca)return;
