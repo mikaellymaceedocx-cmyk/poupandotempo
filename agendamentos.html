@@ -1,129 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agendamentos — Poupador de Tempo do Afiliado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agendamentos — Clube Shô Magnético</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  .topo { display: flex; gap: 12px; }
-  .topo img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: #ede9fe; }
-  .nome { font-weight: bold; font-size: 15px; line-height: 1.35; }
-  .preco { color: #5b21b6; font-weight: bold; margin-top: 4px; }
-  .quando { margin-top: 12px; font-size: 14px; color: #6b6280; }
-  .quando input { font-size: 16px; padding: 10px; border: 2px solid #ddd6fe; border-radius: 10px; margin-left: 6px; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-verde { background: #16a34a; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .vazio { text-align: center; color: #6b6280; line-height: 1.6; padding: 30px 10px; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:28px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.calendario{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.calendario img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:36px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.86));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 10px;color:#ffd76a;font-size:24px}
+.barra{height:15px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin:12px 0}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#ffe9ad,#d9a441);border-radius:999px}
+.meta{color:#ffe9ad;font-weight:800;margin-top:6px}
+.filtros{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.filtros button{border:1px solid rgba(255,215,130,.55);background:rgba(59,17,102,.78);color:#fff;border-radius:999px;padding:11px 6px;font-weight:900;font-size:13px;cursor:pointer}
+.filtros button.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+.linha{display:grid;grid-template-columns:64px 1fr;gap:12px;margin-bottom:12px}
+.hora{font-weight:900;color:#ffd76a;font-size:18px;padding-top:16px;text-align:center}
+.item{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.88));border:1px solid rgba(255,215,130,.55);border-radius:22px;padding:14px;display:grid;grid-template-columns:92px 1fr;gap:13px;align-items:center}
+.item img{width:92px;height:92px;object-fit:cover;border-radius:16px;background:#3b1166}
+.item strong{display:block;line-height:1.25}
+.preco{color:#ffd76a;font-weight:900;font-size:20px;margin-top:4px}
+.selo{display:inline-block;margin-top:7px;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(124,58,237,.72)}
+.selo.enviado{background:#15803d}.selo.atrasado{background:#e11d48}.selo.pronto{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:14px;padding:13px;font-size:14px;cursor:pointer}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.vazio{text-align:center;font-weight:900;color:#ffe9ad;padding:22px}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
 </style>
-<link rel="stylesheet" href="css/tema-magnetico.css">
 </head>
 <body>
-<header>
-  <h1>🗓️ Agendamentos</h1>
-  <p>Sua fila organizada: você só toca em publicar</p>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a class="ativo" href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
 </header>
-
 <main>
-  <div class="aviso">💜 Tudo fica prontinho aqui, na ordem e no horário que você escolher. Na hora de postar, você confere e toca em <strong>Publicar no WhatsApp</strong>. Nada é enviado sozinho, assim seu número fica seguro.</div>
+  <div class="titulo">
+    <div class="calendario"><img src="assets/Calend%C3%A1rio%203D.png" alt=""></div>
+    <div><h1>Agendamentos</h1><p>Seu dia organizado, sem repetir e sem esquecer.</p></div>
+  </div>
 
-  <p class="msg" id="msg"></p>
+  <section class="cartao">
+    <h2 id="hoje-titulo">Hoje</h2>
+    <div class="barra"><i id="progresso-barra" style="width:0%"></i></div>
+    <div class="meta" id="progresso-texto">0 de 0 enviados</div>
+    <div class="meta" id="resumo-texto"></div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <div class="filtros" id="filtros">
+    <button type="button" data-filtro="hoje" class="ativo">Hoje</button>
+    <button type="button" data-filtro="semana">Semana</button>
+    <button type="button" data-filtro="postadas">Já postadas</button>
+    <button type="button" data-filtro="atrasadas">Atrasadas</button>
+  </div>
+
   <div id="lista"></div>
 
-  <a class="botao" href="radar.html">➕ Adicionar ofertas na fila</a>
+  <a class="botao" href="automacoes.html">Montar ou ajustar minha rotina em Automações</a>
 </main>
-
-<footer>Um passo de cada vez 💜</footer>
-
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
 <script>
-  function lerFila() {
-    return JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar)document.getElementById("foto-perfil").src=avatar;
+const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+let filtroAtual="hoje";
+function rotina(){
+ const r=JSON.parse(localStorage.getItem("rotinaAutomacoes")||"null")||{};
+ const qtd=Number(r.quantidade);
+ return{
+  inicio:/^\d{2}:\d{2}$/.test(r.inicio||"")?r.inicio:"08:00",
+  fim:/^\d{2}:\d{2}$/.test(r.fim||"")?r.fim:"20:00",
+  intervalo:Number(r.intervalo)||60,
+  quantidade:Number.isFinite(qtd)&&qtd>0?Math.min(100,qtd):8
+ };
+}
+function fila(){try{return JSON.parse(localStorage.getItem("filaDivulgacao")||"[]")}catch{return[]}}
+function salvarFila(f){localStorage.setItem("filaDivulgacao",JSON.stringify(f))}
+function horarios(){
+ const r=rotina();
+ const [hi,mi]=r.inicio.split(":").map(Number);
+ const [hf,mf]=r.fim.split(":").map(Number);
+ const lista=[];let t=hi*60+mi;const fim=hf*60+mf;
+ while(t<=fim&&lista.length<r.quantidade){lista.push(t);t+=r.intervalo}
+ return lista;
+}
+function horaTexto(min){return String(Math.floor(min/60)).padStart(2,"0")+":"+String(min%60).padStart(2,"0")}
+function itensAgendados(){
+ const hs=horarios(),agora=new Date(),minAgora=agora.getHours()*60+agora.getMinutes();
+ return fila().map((p,i)=>{
+  const horario=p.horarioAgendado||hs[i%Math.max(1,hs.length)]||hs[0]||480;
+  let estado="pronto";
+  if(p.status==="enviado")estado="enviado";
+  else if(horario<minAgora)estado="atrasado";
+  return{...p,indice:i,horario,estado};
+ }).sort((a,b)=>a.horario-b.horario);
+}
+function textoOferta(p){
+ if(p.texto)return p.texto;
+ const prefs=JSON.parse(localStorage.getItem("configuracoesApp")||"{}");
+ const chamada=prefs.chamada||"ACHADINHO DO DIA 💜";
+ const insta=prefs.instagram?"\n\nNos siga no Instagram: "+prefs.instagram:"";
+ return chamada+"\n\n🛍️ "+p.nome+"\n\n✅ Por "+dinheiro(p.preco)+"\n⭐ "+Number(p.avaliacao||0).toFixed(1).replace(".",",")+"\n\n✨ COMPRE AQUI: "+(p.link||"[cole seu link de afiliado aqui]")+insta+"\n\nConfira cupom e frete antes de fechar. #publi";
+}
+async function compartilhar(p){
+ const texto=textoOferta(p);
+ try{await navigator.clipboard.writeText(texto)}catch{}
+ try{
+  if(p.imagem&&navigator.canShare){
+   const r=await fetch(p.imagem),blob=await r.blob();
+   const arq=new File([blob],"oferta.jpg",{type:blob.type||"image/jpeg"});
+   if(navigator.canShare({files:[arq]})){await navigator.share({files:[arq],text:texto});return true}
   }
-  function salvarFila(fila) {
-    localStorage.setItem("filaDivulgacao", JSON.stringify(fila));
-  }
-  function precoTexto(item) {
-    var p = item.preco || item.price || item.precoMin || "";
-    if (!p) return "";
-    var n = Number(p);
-    if (!isNaN(n) && n > 0) return "R$ " + n.toFixed(2).replace(".", ",");
-    return String(p);
-  }
-  function desenhar() {
-    var fila = lerFila();
-    var lista = document.getElementById("lista");
-    lista.innerHTML = "";
-    if (!fila.length) {
-      lista.innerHTML = '<div class="cartao vazio">Sua fila está vazia.<br>Toque em <strong>Adicionar ofertas na fila</strong>, escolha um produto e toque em <strong>Salvar na fila de divulgação</strong>.</div>';
-      return;
+ }catch(e){if(e.name==="AbortError")return false}
+ window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+ return true;
+}
+function desenhar(){
+ const itens=itensAgendados();
+ const enviados=itens.filter(i=>i.estado==="enviado").length;
+ const prontos=itens.filter(i=>i.estado==="pronto").length;
+ const atrasados=itens.filter(i=>i.estado==="atrasado").length;
+ document.getElementById("sino-numero").textContent=prontos+atrasados;
+ document.getElementById("hoje-titulo").textContent="Hoje — "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"});
+ document.getElementById("progresso-texto").textContent=enviados+" de "+itens.length+" enviados";
+ document.getElementById("progresso-barra").style.width=(itens.length?enviados/itens.length*100:0)+"%";
+ document.getElementById("resumo-texto").textContent=prontos+" prontas · "+atrasados+" atrasadas · "+enviados+" já postadas";
+ let mostrar=itens;
+ if(filtroAtual==="postadas")mostrar=itens.filter(i=>i.estado==="enviado");
+ if(filtroAtual==="atrasadas")mostrar=itens.filter(i=>i.estado==="atrasado");
+ const lista=document.getElementById("lista");lista.innerHTML="";
+ if(!mostrar.length){
+  lista.innerHTML='<section class="cartao vazio">Nenhuma oferta aqui ainda.<br>Monte sua rotina em Automações para encher seu dia.</section>';
+  return;
+ }
+ mostrar.forEach(p=>{
+  const linha=document.createElement("div");linha.className="linha";
+  const hora=document.createElement("div");hora.className="hora";hora.textContent=horaTexto(p.horario);
+  const item=document.createElement("section");item.className="item";
+  const img=document.createElement("img");img.src=p.imagem||"assets/Calend%C3%A1rio%203D.png";img.alt="";
+  const corpo=document.createElement("div");
+  const nome=document.createElement("strong");nome.textContent=p.nome;
+  const preco=document.createElement("div");preco.className="preco";preco.textContent=dinheiro(p.preco);
+  const meta=document.createElement("div");meta.className="meta";meta.textContent="💰 Comissão "+p.comissao+"% · ⭐ "+Number(p.avaliacao||0).toFixed(1).replace(".",",");
+  const selo=document.createElement("span");selo.className="selo "+p.estado;
+  selo.textContent=p.estado==="enviado"?"✅ Enviado":p.estado==="atrasado"?"⏰ Atrasada":"💜 Oferta pronta";
+  corpo.append(nome,preco,meta,selo);
+  if(p.estado!=="enviado"){
+   const acoes=document.createElement("div");acoes.className="acoes";
+   const enviar=document.createElement("button");enviar.type="button";enviar.className="botao";enviar.textContent="Enviar agora";
+   enviar.onclick=async()=>{
+    const ok=await compartilhar(p);
+    if(ok){
+     const f=fila();f[p.indice].status="enviado";f[p.indice].enviadoEm=new Date().toISOString();salvarFila(f);
+     document.getElementById("msg").textContent="Oferta enviada e marcada no calendário 💜";
+     desenhar();
     }
-    fila.forEach(function (item, indice) {
-      var cartao = document.createElement("div");
-      cartao.className = "cartao";
-      var foto = item.imagem || item.imageUrl || item.foto || "";
-      var nome = item.nome || item.productName || item.titulo || "Oferta salva";
-      cartao.innerHTML =
-        '<div class="topo">' +
-          (foto ? '<img src="' + foto + '" alt="">' : "") +
-          '<div><div class="nome"></div><div class="preco"></div></div>' +
-        "</div>" +
-        '<div class="quando">⏰ Publicar às <input type="time" value="' + (item.horario || "") + '"></div>' +
-        '<button class="botao botao-verde" type="button">📲 Publicar no WhatsApp</button>' +
-        '<button class="botao botao-claro" type="button">✅ Já publiquei, tirar da fila</button>';
-      cartao.querySelector(".nome").textContent = (indice + 1) + ". " + nome;
-      cartao.querySelector(".preco").textContent = precoTexto(item);
-      var campoHora = cartao.querySelector("input");
-      campoHora.addEventListener("change", function () {
-        var f = lerFila();
-        f[indice].horario = campoHora.value;
-        salvarFila(f);
-        document.getElementById("msg").textContent = "Horário salvo: " + campoHora.value + " 💜";
-      });
-      var botoes = cartao.querySelectorAll("button");
-      botoes[0].addEventListener("click", async function () {
-        var texto = item.texto || (nome + "\n" + precoTexto(item) + "\n" + (item.link || item.offerLink || item.productLink || ""));
-        var foto = item.imagem || item.imageUrl || item.foto || "";
-        try {
-          if (foto && navigator.share) {
-            var resposta = await fetch(foto);
-            var blob = await resposta.blob();
-            var arquivo = new File([blob], "foto-oferta.jpg", { type: blob.type || "image/jpeg" });
-            if (!navigator.canShare || navigator.canShare({ files: [arquivo] })) {
-              await navigator.share({ files: [arquivo], text: texto });
-              document.getElementById("msg").textContent = "Escolha o grupo no WhatsApp e toque em enviar.";
-              return;
-            }
-          }
-          throw new Error("sem compartilhamento com foto");
-        } catch (e) {
-          window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
-          document.getElementById("msg").textContent = "Abri só o texto. Se a foto não for, baixe a foto na oferta e anexe no grupo.";
-        }
-      });
-      botoes[1].addEventListener("click", function () {
-        var f = lerFila();
-        f.splice(indice, 1);
-        salvarFila(f);
-        desenhar();
-        document.getElementById("msg").textContent = "Tirado da fila. Boa! 💜";
-      });
-      lista.appendChild(cartao);
-    });
+   };
+   const remarcar=document.createElement("button");remarcar.type="button";remarcar.className="botao secundario";remarcar.textContent="Remarcar +1h";
+   remarcar.onclick=()=>{
+    const f=fila();f[p.indice].horarioAgendado=Math.min(23*60+59,p.horario+60);salvarFila(f);
+    document.getElementById("msg").textContent="Remarcada para "+horaTexto(f[p.indice].horarioAgendado)+" 💜";
+    desenhar();
+   };
+   acoes.append(enviar,remarcar);corpo.appendChild(acoes);
   }
-  desenhar();
+  item.append(img,corpo);linha.append(hora,item);lista.appendChild(linha);
+ });
+}
+document.getElementById("filtros").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-filtro]");if(!b)return;
+ filtroAtual=b.dataset.filtro;
+ document.querySelectorAll("#filtros button").forEach(x=>x.classList.toggle("ativo",x===b));
+ desenhar();
+});
+desenhar();
+setInterval(desenhar,60000);
 </script>
-<script src="js/menu.js"></script>
 </body>
 </html>
