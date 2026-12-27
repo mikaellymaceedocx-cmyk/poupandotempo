@@ -61,6 +61,7 @@ input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
 .campo-icone{position:relative}
 .campo-icone img{position:absolute;left:10px;top:50%;width:28px;height:28px;object-fit:contain;transform:translateY(-50%);pointer-events:none}
 .campo-icone input{padding-left:46px}
+.aviso{color:#ead7ff;font-size:13px;line-height:1.45;margin:6px 2px}
 .oferta-pronta{display:flex;gap:14px;align-items:center;background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.5);border-radius:18px;padding:14px;margin:14px 0}
 .oferta-pronta img{width:92px;height:92px;object-fit:cover;border-radius:15px;background:#fff}
 .oferta-pronta h3{margin:4px 0;color:#fff;font-family:"DM Sans",Arial,sans-serif}
@@ -121,20 +122,17 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <img src="assets/Carrinho%20marketplace%203d.png" alt="Carrinho de marketplace">
 <div><h2>Marketplaces</h2><p>Suas lojas conectadas</p></div>
 </div>
-
 <div class="linha">
 <img src="assets/Shopee%203d.png" alt="Shopee">
 <div><strong>Shopee</strong><small>Sua loja principal</small></div>
 <span class="estado conectado">● Conectado</span>
 </div>
-
 <div class="lojas-pequenas" aria-label="Lojas em breve">
 <span class="loja-pequena"><img src="assets/Mercado%20Livre%203d.png" alt="">Mercado Livre <span>Em breve</span></span>
 <span class="loja-pequena">amazon <span>Em breve</span></span>
 <span class="loja-pequena">Magalu <span>Em breve</span></span>
 <span class="loja-pequena">Shein <span>Em breve</span></span>
 </div>
-
 <button class="botao dourado largo" type="button" onclick="location.href='radar.html'">Ver ofertas da Shopee →</button>
 </section>
 
@@ -143,28 +141,10 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <img src="assets/Seus%20canais%203d.png" alt="Seus canais">
 <div><h2>Seus canais</h2><p>Acesse e publique com facilidade</p></div>
 </div>
-
-<div class="linha">
-<img src="assets/WhatsApp%203d.png" alt="WhatsApp">
-<div><strong>WhatsApp</strong><small>Seu grupo vinculado</small></div>
-<button class="botao claro abrir" id="abrir-whatsapp" type="button">Abrir</button>
-</div>
-<div class="linha">
-<img src="assets/Facebook%203d.png" alt="Facebook">
-<div><strong>Facebook</strong><small>Sua página conectada</small></div>
-<button class="botao claro abrir" id="abrir-facebook" type="button">Abrir</button>
-</div>
-<div class="linha">
-<img src="assets/Tik%20tok%203d.png" alt="TikTok">
-<div><strong>TikTok</strong><small>Seu perfil criador</small></div>
-<button class="botao claro abrir" id="abrir-tiktok" type="button">Abrir</button>
-</div>
-<div class="linha">
-<img src="assets/Instagram%203d.png" alt="Instagram">
-<div><strong>Instagram</strong><small>Seu perfil profissional</small></div>
-<button class="botao claro abrir" id="abrir-instagram" type="button">Abrir</button>
-</div>
-
+<div class="linha"><img src="assets/WhatsApp%203d.png" alt="WhatsApp"><div><strong>WhatsApp</strong><small>Seu grupo vinculado</small></div><button class="botao claro abrir" id="abrir-whatsapp" type="button">Abrir</button></div>
+<div class="linha"><img src="assets/Facebook%203d.png" alt="Facebook"><div><strong>Facebook</strong><small>Sua página conectada</small></div><button class="botao claro abrir" id="abrir-facebook" type="button">Abrir</button></div>
+<div class="linha"><img src="assets/Tik%20tok%203d.png" alt="TikTok"><div><strong>TikTok</strong><small>Seu perfil criador</small></div><button class="botao claro abrir" id="abrir-tiktok" type="button">Abrir</button></div>
+<div class="linha"><img src="assets/Instagram%203d.png" alt="Instagram"><div><strong>Instagram</strong><small>Seu perfil profissional</small></div><button class="botao claro abrir" id="abrir-instagram" type="button">Abrir</button></div>
 <details>
 <summary>Editar meus canais</summary>
 <label for="whatsapp">Link do seu grupo de WhatsApp</label>
@@ -186,8 +166,15 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <section class="cartao">
 <div class="secao-cabecalho">
 <img src="assets/Etiqueta%20oferta%203d.png" alt="Etiqueta de oferta">
-<div><h2>Montar oferta pro grupo</h2><p>Crie uma oferta pronta para compartilhar</p></div>
+<div><h2>Montar oferta pro grupo</h2><p>Cole o link e a ferramenta ajuda a preencher</p></div>
 </div>
+
+<label for="oferta-link">Link da Shopee</label>
+<div class="campo-icone">
+<img src="assets/Link%203d.png" alt="">
+<input id="oferta-link" type="url" placeholder="Cole o link do produto aqui...">
+</div>
+<p class="aviso" id="aviso-link">Ao colar o link completo do produto, o nome aparece automaticamente. Preço e foto você confirma aqui.</p>
 
 <div class="grade">
 <div>
@@ -201,12 +188,6 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <label for="oferta-preco">Preço</label>
 <input id="oferta-preco" placeholder="Ex.: R$ 49,90">
 </div>
-</div>
-
-<label for="oferta-link">Link</label>
-<div class="campo-icone">
-<img src="assets/Link%203d.png" alt="">
-<input id="oferta-link" type="url" placeholder="Cole o link do produto aqui...">
 </div>
 
 <label for="oferta-foto">Foto do produto</label>
@@ -252,24 +233,9 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <div><h2>Ofertas prontas</h2><p>Variadas, prontas para copiar</p></div>
 </div>
 <div class="templates">
-<div class="template">
-<img src="assets/Ofertas%20prontas%203d.png" alt="">
-<h3>Direto</h3>
-<p>🔥 OFERTA RELÂMPAGO!<br>Desconto só hoje 👇</p>
-<button class="botao claro" type="button" onclick="copiarTemplate('direto')">Copiar</button>
-</div>
-<div class="template">
-<img src="assets/Etiqueta%20oferta%203d.png" alt="">
-<h3>Urgência</h3>
-<p>⏰ Últimas unidades!<br>Garanta já 👇</p>
-<button class="botao claro" type="button" onclick="copiarTemplate('urgencia')">Copiar</button>
-</div>
-<div class="template">
-<img src="assets/Templates%20mensagem%203d.png" alt="">
-<h3>Simples</h3>
-<p>😍 Olha que achadinho!<br>Preço baixo 👇</p>
-<button class="botao claro" type="button" onclick="copiarTemplate('simples')">Copiar</button>
-</div>
+<div class="template"><img src="assets/Ofertas%20prontas%203d.png" alt=""><h3>Direto</h3><p>🔥 OFERTA RELÂMPAGO!<br>Desconto só hoje 👇</p><button class="botao claro" type="button" onclick="copiarTemplate('direto')">Copiar</button></div>
+<div class="template"><img src="assets/Etiqueta%20oferta%203d.png" alt=""><h3>Urgência</h3><p>⏰ Últimas unidades!<br>Garanta já 👇</p><button class="botao claro" type="button" onclick="copiarTemplate('urgencia')">Copiar</button></div>
+<div class="template"><img src="assets/Templates%20mensagem%203d.png" alt=""><h3>Simples</h3><p>😍 Olha que achadinho!<br>Preço baixo 👇</p><button class="botao claro" type="button" onclick="copiarTemplate('simples')">Copiar</button></div>
 </div>
 </section>
 
@@ -312,7 +278,7 @@ function lerObjeto(chave){
  }catch(e){return {};}
 }
 function copiarTexto(texto,mensagem){
- function pronto(){alert(mensagem);}
+ function pronto(){if(mensagem)alert(mensagem);}
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(texto).then(pronto).catch(function(){
    var campo=document.createElement('textarea');
@@ -404,6 +370,38 @@ $('copiar-ideia').onclick=function(){
  copiarTexto($('ideia-tiktok').textContent,'Ideia copiada 💜');
 };
 
+function nomeDoLink(link){
+ try{
+  var url=new URL(link);
+  var caminho=decodeURIComponent(url.pathname).replace(/^\/+/,'');
+  var partes=caminho.split('/').filter(Boolean);
+  var trecho=partes[0]||'';
+  trecho=trecho.replace(/-i\.\d+\.\d+.*$/,'');
+  trecho=trecho.replace(/[-_]+/g,' ').trim();
+  if(trecho.length<4||/^\d+$/.test(trecho)) return '';
+  return trecho.charAt(0).toUpperCase()+trecho.slice(1);
+ }catch(e){
+  return '';
+ }
+}
+function puxarInformacoesDoLink(){
+ var link=$('oferta-link').value.trim();
+ if(!link) return;
+ var nome=nomeDoLink(link);
+ if(nome){
+  $('oferta-nome').value=nome;
+  $('aviso-link').textContent='Nome puxado do link automaticamente 💜 Confira o preço e escolha a foto.';
+ }else{
+  $('aviso-link').textContent='Este link é encurtado, então o nome não vem nele. Cole o nome do produto aqui embaixo.';
+ }
+ atualizarPrevia();
+ montarOferta();
+}
+$('oferta-link').addEventListener('input',puxarInformacoesDoLink);
+$('oferta-link').addEventListener('paste',function(){
+ setTimeout(puxarInformacoesDoLink,50);
+});
+
 $('oferta-foto').addEventListener('change',function(){
  var foto=this.files&&this.files[0];
  if(foto){$('previa-oferta').src=URL.createObjectURL(foto);}
@@ -413,7 +411,10 @@ function atualizarPrevia(){
  $('previa-preco').textContent=$('oferta-preco').value||'R$ 0,00';
 }
 ['oferta-nome','oferta-preco'].forEach(function(id){
- $(id).addEventListener('input',atualizarPrevia);
+ $(id).addEventListener('input',function(){
+  atualizarPrevia();
+  montarOferta();
+ });
 });
 function abrirProduto(){
  var link=$('oferta-link').value.trim();
@@ -424,21 +425,46 @@ function abrirProduto(){
  }
  window.open(link,'_blank');
 }
-$('montar-oferta').onclick=function(){
+function montarOferta(){
  var cfg=lerObjeto('configuracoesApp');
  var chamada=cfg.chamada||'ACHADINHO DO DIA 💜';
  atualizarPrevia();
- $('oferta-pronta').value=chamada+'\n🛍️ '+$('oferta-nome').value+'\n✅ Por '+$('oferta-preco').value+'\n✨ COMPRE AQUI: '+$('oferta-link').value+(cfg.instagram?'\nNos siga no Instagram: '+cfg.instagram:'')+'\n#publi';
+ $('oferta-pronta').value=chamada+'\n🛍️ '+($('oferta-nome').value||'Seu produto aqui')+'\n✅ Por '+($('oferta-preco').value||'R$ 0,00')+'\n✨ COMPRE AQUI: '+$('oferta-link').value+(cfg.instagram?'\nNos siga no Instagram: '+cfg.instagram:'')+'\n#publi';
+ return $('oferta-pronta').value;
+}
+$('montar-oferta').onclick=function(){
+ if(!$('oferta-link').value.trim()){
+  alert('Cole o link da Shopee primeiro.');
+  $('oferta-link').focus();
+  return;
+ }
+ montarOferta();
+ alert('Oferta pronta montada 💜');
 };
 $('copiar-oferta').onclick=function(){
- copiarTexto($('oferta-pronta').value,'Oferta copiada 💜');
+ copiarTexto(montarOferta(),'Oferta copiada 💜');
 };
 $('enviar-oferta').onclick=async function(){
+ if(!$('oferta-link').value.trim()){
+  alert('Cole o link da Shopee primeiro.');
+  $('oferta-link').focus();
+  return;
+ }
+ var texto=montarOferta();
  var foto=$('oferta-foto').files[0];
- var texto=$('oferta-pronta').value;
- if(foto&&navigator.canShare&&navigator.canShare({files:[foto]})){
-  await navigator.share({files:[foto],text:texto});
- }else{
+ try{
+  if(foto&&navigator.canShare&&navigator.canShare({files:[foto],text:texto})){
+   await navigator.share({files:[foto],text:texto,title:'Oferta pronta'});
+   return;
+  }
+  if(navigator.share){
+   await navigator.share({text:texto,title:'Oferta pronta'});
+   return;
+  }
+  throw new Error('Compartilhamento não disponível');
+ }catch(e){
+  if(e&&e.name==='AbortError') return;
+  copiarTexto(texto,'');
   window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
  }
 };
