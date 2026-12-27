@@ -1,81 +1,291 @@
-<!DOCTYPE html><html lang="pt-BR"><head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canais & Templates — Poupador de Tempo do Afiliado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
-header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
-main{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
-h2{color:#6d28d9}label{font-weight:700}input,textarea{width:100%;padding:13px;border:2px solid #ddd6fe;border-radius:12px;font-size:16px;margin:6px 0 12px}
-button{border:0;border-radius:13px;padding:14px;background:#7c3aed;color:#fff;font-weight:800;width:100%;cursor:pointer;margin-top:8px}
-button.claro{background:#ede9fe;color:#5b21b6}.linha{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #ede9fe}
-.selo{background:#dcfce7;color:#166534;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800}.breve{background:#fef3c7;color:#92400e}
-</style><link rel="stylesheet" href="css/tema-magnetico.css">
-</head><body><header><h1>📣 Canais & Templates</h1><p>Configure seus canais uma vez.</p></header><main>
-<section class="card"><h2>Marketplaces</h2>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d0536">
+<title>Canais & Templates — Clube Shô Magnético</title>
+<link rel="icon" href="ampulheta.png">
+<link rel="apple-touch-icon" href="ampulheta.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#160526;overscroll-behavior-y:auto}
+body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#160526 url('assets/Background%20aprovado%20salvar.jpg') center top/cover no-repeat;background-attachment:scroll;min-height:100vh;overscroll-behavior-y:auto}
+.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:#130522;border-bottom:1px solid rgba(231,189,104,.55)}
+.avatar-wrap{position:relative;flex:0 0 auto;display:block;text-decoration:none}
+.foto-perfil{width:58px;height:58px;display:block;object-fit:cover;border-radius:50%;border:2px solid #d8a63f;box-shadow:0 0 0 3px rgba(123,44,191,.55)}
+.check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;color:#fff;font-size:12px;font-weight:900}
+.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px;color:#fff}
+.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
+.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;white-space:nowrap}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:#130522;border-bottom:2px solid #d8a63f}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:#36164e;white-space:nowrap}
+.menu a.ativo{border-color:#d8a63f;background:#4b2a12;color:#ffe6a8}
+main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 90px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:20px;margin-bottom:16px}
+.legenda{color:#f4d78f;font-size:11px;font-weight:800;letter-spacing:2.2px}
+.cabecalho{display:flex;align-items:center;gap:15px}
+.cabecalho img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.titulo{margin:4px 0;font-size:clamp(31px,7vw,48px);line-height:1.05}
+.titulo em{color:#f0c65d}
+.texto{color:#f4e9ff;font-size:16px;line-height:1.55}
+.secao{margin:6px 0 14px;font-size:clamp(25px,6vw,36px)}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(231,189,104,.35);color:#fff;font-size:16px}
+.selo{background:#14532d;color:#bbf7d0;border:1px solid #22c55e;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.breve{background:#713f12;color:#fde68a;border-color:#f59e0b}
+label{display:block;color:#ffe6a8;font-weight:800;margin:12px 0 4px}
+input,textarea{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:14px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:6px 0}
+textarea{resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
+.botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px}
+.dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
+.roxo{background:#7620c8;color:#fff}
+.claro{background:#36164e;color:#fff}
+.mensagem{color:#bbf7d0;font-weight:800}
+.ideia{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;color:#fff;line-height:1.55}
+footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
+@media(max-width:700px){
+ main{padding:16px 12px 80px}.cartao{padding:16px;border-radius:20px}
+ .cabecalho img{width:60px;height:60px}
+ .botao{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+<a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil"><img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil"><span class="check">✓</span></a>
+<div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
+</header>
+<nav class="menu" aria-label="Menu principal">
+<a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a class="ativo" href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+</nav>
+
+<main>
+<section class="cartao">
+<div class="cabecalho">
+<img src="assets/Autofalante%203d.png" alt="Autofalante">
+<div>
+<div class="legenda">CANAIS &amp; TEMPLATES</div>
+<h1 class="titulo">Divulgue com <em>organização</em></h1>
+</div>
+</div>
+<p class="texto">Configure seus canais uma vez e monte suas ofertas prontas para divulgar.</p>
+</section>
+
+<section class="cartao">
+<div class="legenda">MARKETPLACES</div>
+<h2 class="secao">Onde você vende</h2>
 <div class="linha"><span>🛍️ Shopee</span><span class="selo">CONECTADO</span></div>
 <div class="linha"><span>Mercado Livre</span><span class="selo breve">EM BREVE</span></div>
 <div class="linha"><span>Amazon / Magalu / Shein</span><span class="selo breve">EM BREVE</span></div>
-<button onclick="location.href='radar.html'">Ver ofertas da Shopee</button></section>
-<section class="card"><h2>Seus canais</h2>
-<label>Link do seu grupo de WhatsApp</label><input id="whatsapp" placeholder="https://chat.whatsapp.com/...">
-<label>Link da sua página do Facebook</label><input id="facebook" placeholder="https://facebook.com/suapagina">
-<label>Link do seu TikTok</label><input id="tiktok" placeholder="https://tiktok.com/@seuusuario">
-<label>Seu Instagram</label><input id="instagram" placeholder="@seuusuario">
-<button id="salvar">Salvar meus canais</button><p id="mensagem"></p>
-<button class="claro" id="abrir-whatsapp">Abrir WhatsApp</button>
-<button class="claro" id="abrir-facebook">Abrir Facebook</button>
-<button class="claro" id="abrir-tiktok">Abrir TikTok</button>
-<button class="claro" onclick="window.open('https://www.facebook.com/commerce','_blank')">Abrir Facebook Shopping</button></section>
-<section class="card"><h2>Montar oferta pro grupo</h2>
-<label>Nome do produto</label><input id="oferta-nome" placeholder="Cole o nome do produto">
-<label>Preço</label><input id="oferta-preco" placeholder="R$ 29,90">
-<label>Link da Shopee</label><input id="oferta-link" placeholder="https://s.shopee.com.br/...">
-<label>Foto do produto</label><input id="oferta-foto" type="file" accept="image/*">
-<button id="montar-oferta">Montar oferta pronta</button>
+<div class="botoes">
+<button class="botao dourado" type="button" onclick="location.href='radar.html'">Ver ofertas da Shopee</button>
+</div>
+</section>
+
+<section class="cartao">
+<div class="legenda">SEUS CANAIS</div>
+<h2 class="secao">Links de divulgação</h2>
+
+<label for="whatsapp">Link do seu grupo de WhatsApp</label>
+<input id="whatsapp" type="url" placeholder="https://chat.whatsapp.com/...">
+
+<label for="facebook">Link da sua página do Facebook</label>
+<input id="facebook" type="url" placeholder="https://facebook.com/suapagina">
+
+<label for="tiktok">Link do seu TikTok</label>
+<input id="tiktok" type="url" placeholder="https://tiktok.com/@seuusuario">
+
+<label for="instagram">Seu Instagram</label>
+<input id="instagram" placeholder="@seuusuario">
+
+<div class="botoes">
+<button class="botao dourado" id="salvar" type="button">Salvar meus canais</button>
+</div>
+<p class="mensagem" id="mensagem"></p>
+
+<div class="botoes">
+<button class="botao claro" id="abrir-whatsapp" type="button">Abrir WhatsApp</button>
+<button class="botao claro" id="abrir-facebook" type="button">Abrir Facebook</button>
+<button class="botao claro" id="abrir-tiktok" type="button">Abrir TikTok</button>
+<button class="botao claro" type="button" onclick="window.open('https://www.facebook.com/commerce','_blank')">Abrir Facebook Shopping</button>
+</div>
+</section>
+
+<section class="cartao">
+<div class="legenda">OFERTA PRONTA</div>
+<h2 class="secao">Montar oferta pro grupo</h2>
+
+<label for="oferta-nome">Nome do produto</label>
+<input id="oferta-nome" placeholder="Cole o nome do produto">
+
+<label for="oferta-preco">Preço</label>
+<input id="oferta-preco" placeholder="R$ 29,90">
+
+<label for="oferta-link">Link da Shopee</label>
+<input id="oferta-link" type="url" placeholder="https://s.shopee.com.br/...">
+
+<label for="oferta-foto">Foto do produto</label>
+<input id="oferta-foto" type="file" accept="image/*">
+
+<div class="botoes">
+<button class="botao dourado" id="montar-oferta" type="button">Montar oferta pronta</button>
+</div>
+
 <textarea id="oferta-pronta" rows="7" placeholder="A oferta pronta aparece aqui"></textarea>
-<button class="claro" id="copiar-oferta">Copiar oferta</button>
-<button class="claro" id="enviar-oferta">Enviar no WhatsApp com foto</button></section>
-<section class="card"><h2>TikTok: ideias de carrossel</h2><p id="ideia-tiktok"></p>
-<button id="outra-ideia">Outra ideia</button><button class="claro" id="copiar-ideia">Copiar ideia</button></section>
-<section class="card"><h2>Templates de mensagem</h2>
-<label>Direto</label><textarea id="direto" rows="3"></textarea>
-<label>Urgência</label><textarea id="urgencia" rows="3"></textarea>
-<label>Simples</label><textarea id="simples" rows="3"></textarea>
-<button id="salvar-templates">Salvar meus templates</button></section>
-</main><script>
-const $=id=>document.getElementById(id);
-const canais=JSON.parse(localStorage.getItem("canaisApp")||"{}");
-["whatsapp","facebook","tiktok","instagram"].forEach(k=>$(k).value=canais[k]||"");
-const templates=JSON.parse(localStorage.getItem("templatesCanais")||"{}");
-$("direto").value=templates.direto||"🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}";
-$("urgencia").value=templates.urgencia||"CORRE QUE PODE ACABAR! 🔥\n🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}";
-$("simples").value=templates.simples||"{nome} por {preco}: {link}";
-$("salvar").onclick=()=>{const c={};["whatsapp","facebook","tiktok","instagram"].forEach(k=>c[k]=$(k).value.trim());
- localStorage.setItem("canaisApp",JSON.stringify(c));$("mensagem").textContent="Canais salvos 💜";};
-function abrir(id){const url=$(id).value.trim();if(!url)return alert("Cole o link primeiro e salve.");window.open(url,"_blank");}
-$("abrir-whatsapp").onclick=()=>abrir("whatsapp");
-$("abrir-facebook").onclick=()=>abrir("facebook");
-$("abrir-tiktok").onclick=()=>abrir("tiktok");
-$("salvar-templates").onclick=()=>{localStorage.setItem("templatesCanais",JSON.stringify(
- {direto:$("direto").value,urgencia:$("urgencia").value,simples:$("simples").value}));alert("Templates salvos 💜");};
-const ideias=[
+
+<div class="botoes">
+<button class="botao claro" id="copiar-oferta" type="button">Copiar oferta</button>
+<button class="botao roxo" id="enviar-oferta" type="button">Enviar no WhatsApp com foto</button>
+</div>
+</section>
+
+<section class="cartao">
+<div class="legenda">TIKTOK</div>
+<h2 class="secao">Ideias de carrossel</h2>
+<p class="ideia" id="ideia-tiktok"></p>
+<div class="botoes">
+<button class="botao dourado" id="outra-ideia" type="button">Outra ideia</button>
+<button class="botao claro" id="copiar-ideia" type="button">Copiar ideia</button>
+</div>
+</section>
+
+<section class="cartao">
+<div class="legenda">TEMPLATES</div>
+<h2 class="secao">Templates de mensagem</h2>
+
+<label for="direto">Direto</label>
+<textarea id="direto" rows="3"></textarea>
+
+<label for="urgencia">Urgência</label>
+<textarea id="urgencia" rows="3"></textarea>
+
+<label for="simples">Simples</label>
+<textarea id="simples" rows="3"></textarea>
+
+<div class="botoes">
+<button class="botao dourado" id="salvar-templates" type="button">Salvar meus templates</button>
+</div>
+</section>
+
+<footer>Clube Shô Magnético · Divulgação organizada, um passo de cada vez 💜</footer>
+</main>
+
+<script>
+var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
+if(avatarSalvo){document.getElementById('foto-perfil').src=avatarSalvo;}
+
+function $(id){return document.getElementById(id);}
+function lerObjeto(chave){
+ try{
+  var dados=JSON.parse(localStorage.getItem(chave)||'{}');
+  return dados&&typeof dados==='object'?dados:{};
+ }catch(e){return {};}
+}
+function copiarTexto(texto,mensagem){
+ function pronto(){alert(mensagem);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(texto).then(pronto).catch(function(){
+   var campo=document.createElement('textarea');
+   campo.value=texto;
+   document.body.appendChild(campo);
+   campo.select();
+   document.execCommand('copy');
+   campo.remove();
+   pronto();
+  });
+ }else{
+  var campo=document.createElement('textarea');
+  campo.value=texto;
+  document.body.appendChild(campo);
+  campo.select();
+  document.execCommand('copy');
+  campo.remove();
+  pronto();
+ }
+}
+
+var canais=lerObjeto('canaisApp');
+['whatsapp','facebook','tiktok','instagram'].forEach(function(chave){
+ $(chave).value=canais[chave]||'';
+});
+
+var templates=lerObjeto('templatesCanais');
+$('direto').value=templates.direto||'🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}';
+$('urgencia').value=templates.urgencia||'CORRE QUE PODE ACABAR! 🔥\n🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}';
+$('simples').value=templates.simples||'{nome} por {preco}: {link}';
+
+$('salvar').onclick=function(){
+ var dados={};
+ ['whatsapp','facebook','tiktok','instagram'].forEach(function(chave){
+  dados[chave]=$(chave).value.trim();
+ });
+ localStorage.setItem('canaisApp',JSON.stringify(dados));
+ $('mensagem').textContent='Canais salvos 💜';
+};
+
+function abrir(id){
+ var url=$(id).value.trim();
+ if(!url){
+  alert('Cole o link primeiro e salve.');
+  $(id).focus();
+  return;
+ }
+ window.open(url,'_blank');
+}
+$('abrir-whatsapp').onclick=function(){abrir('whatsapp');};
+$('abrir-facebook').onclick=function(){abrir('facebook');};
+$('abrir-tiktok').onclick=function(){abrir('tiktok');};
+
+$('salvar-templates').onclick=function(){
+ localStorage.setItem('templatesCanais',JSON.stringify({
+  direto:$('direto').value,
+  urgencia:$('urgencia').value,
+  simples:$('simples').value
+ }));
+ alert('Templates salvos 💜');
+};
+
+var ideias=[
 "Carrossel 5 fotos: capa 'Mãe, olha isso 😍' → problema → produto de perto → usando → preço + EU QUERO",
 "Carrossel achadinhos: capa '3 achadinhos que valem cada centavo' → 1 por foto → última foto chama pro grupo",
 "Carrossel antes/depois: bagunça → produto → organizado → 'link no grupo, comenta EU QUERO'",
 "Carrossel erro x certo: 'Você faz isso errado' → jeito certo com produto → preço",
 "Carrossel top 5 do nicho: capa forte → 5 produtos → favorito no final + CTA grupo",
-"Carrossel preço de bug: capa com preço → prova do desconto → produto usando → corre pro grupo"];
-let indiceIdeia=new Date().getDate()%ideias.length;
-function mostrarIdeia(){$("ideia-tiktok").textContent=ideias[indiceIdeia];}
+"Carrossel preço de bug: capa com preço → prova do desconto → produto usando → corre pro grupo"
+];
+var indiceIdeia=new Date().getDate()%ideias.length;
+function mostrarIdeia(){$('ideia-tiktok').textContent=ideias[indiceIdeia];}
 mostrarIdeia();
-$("outra-ideia").onclick=()=>{indiceIdeia=(indiceIdeia+1)%ideias.length;mostrarIdeia();};
-$("copiar-ideia").onclick=async()=>{await navigator.clipboard.writeText($("ideia-tiktok").textContent);alert("Ideia copiada 💜");};
-$("montar-oferta").onclick=()=>{const cfg=JSON.parse(localStorage.getItem("configuracoesApp")||"{}");
- const chamada=cfg.chamada||"ACHADINHO DO DIA 💜";
- $("oferta-pronta").value=chamada+"\n🛍️ "+$("oferta-nome").value+"\n✅ Por "+$("oferta-preco").value+
- "\n✨ COMPRE AQUI: "+$("oferta-link").value+(cfg.instagram?"\nNos siga no Instagram: "+cfg.instagram:"")+"\n#publi";};
-$("copiar-oferta").onclick=async()=>{await navigator.clipboard.writeText($("oferta-pronta").value);alert("Oferta copiada 💜");};
-$("enviar-oferta").onclick=async()=>{const foto=$("oferta-foto").files[0];const texto=$("oferta-pronta").value;
- if(foto&&navigator.canShare&&navigator.canShare({files:[foto]})){await navigator.share({files:[foto],text:texto});}
- else window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");};
-</script><script src="js/menu.js"></script></body></html>
+$('outra-ideia').onclick=function(){
+ indiceIdeia=(indiceIdeia+1)%ideias.length;
+ mostrarIdeia();
+};
+$('copiar-ideia').onclick=function(){
+ copiarTexto($('ideia-tiktok').textContent,'Ideia copiada 💜');
+};
+
+$('montar-oferta').onclick=function(){
+ var cfg=lerObjeto('configuracoesApp');
+ var chamada=cfg.chamada||'ACHADINHO DO DIA 💜';
+ $('oferta-pronta').value=chamada+'\n🛍️ '+$('oferta-nome').value+'\n✅ Por '+$('oferta-preco').value+'\n✨ COMPRE AQUI: '+$('oferta-link').value+(cfg.instagram?'\nNos siga no Instagram: '+cfg.instagram:'')+'\n#publi';
+};
+$('copiar-oferta').onclick=function(){
+ copiarTexto($('oferta-pronta').value,'Oferta copiada 💜');
+};
+$('enviar-oferta').onclick=async function(){
+ var foto=$('oferta-foto').files[0];
+ var texto=$('oferta-pronta').value;
+ if(foto&&navigator.canShare&&navigator.canShare({files:[foto]})){
+  await navigator.share({files:[foto],text:texto});
+ }else{
+  window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
+ }
+};
+</script>
+</body>
+</html>
