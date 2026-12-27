@@ -1,7 +1,7 @@
 const grade=document.getElementById("grade"),resumo=document.getElementById("resumo"),mensagem=document.getElementById("mensagem"),modal=document.getElementById("modal");
-let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="ordenar",controladorBusca=null,modeloAtual="direto";
+let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="ordenar",controladorBusca=null,modeloAtual="direto",geracaoBusca=0;
 const cacheBuscas=new Map();
-try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")sessionStorage.removeItem("radarCacheV10")}catch{}
+try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")sessionStorage.removeItem("radarCacheV11")}catch{}
 const nomeSalvo=localStorage.getItem("nomeExibicao");if(nomeSalvo)document.getElementById("nome-usuario").textContent=nomeSalvo.toUpperCase();
 const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const ganho=p=>Number(p.preco||0)*Number(p.comissao||0)/100;
@@ -72,17 +72,30 @@ document.getElementById("enviar-texto").onclick=()=>window.open("https://wa.me/?
 document.getElementById("compartilhar-whatsapp").onclick=async()=>{const texto=document.getElementById("texto-oferta").value;try{if(produtoAtual&&produtoAtual.imagem&&navigator.canShare){const r=await fetch(produtoAtual.imagem),blob=await r.blob(),arq=new File([blob],"oferta.jpg",{type:blob.type||"image/jpeg"});if(navigator.canShare({files:[arq]})){await navigator.share({files:[arq],text:texto});return}}throw new Error("sem foto")}catch(e){if(e.name==="AbortError")return;window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");document.getElementById("modal-mensagem").textContent="Abri o WhatsApp com o texto. Para mandar a foto junto, toque em Baixar foto e anexe na conversa."}};
 document.getElementById("baixar-foto").onclick=async()=>{if(!produtoAtual||!produtoAtual.imagem){document.getElementById("modal-mensagem").textContent="Este produto não tem foto para baixar.";return}try{const r=await fetch(produtoAtual.imagem),blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="foto-oferta.jpg";a.click();URL.revokeObjectURL(url)}catch{window.open(produtoAtual.imagem,"_blank");document.getElementById("modal-mensagem").textContent="Abri a foto. Segure nela para salvar no celular."}};
 document.getElementById("salvar-fila").onclick=()=>{if(!produtoAtual)return;const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");fila.push({...produtoAtual,texto:document.getElementById("texto-oferta").value,modelo:modeloAtual,salvoEm:new Date().toISOString(),status:"pronto"});localStorage.setItem("filaDivulgacao",JSON.stringify(fila));document.getElementById("modal-mensagem").textContent="Salvo na sua fila de divulgação."};
-function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quando<3*60*1000)return i.produtos;try{const s=JSON.parse(sessionStorage.getItem("radarCacheV10")||"{}"),g=s[chave];if(g&&Date.now()-g.quando<3*60*1000){cacheBuscas.set(chave,g);return g.produtos}}catch{}return null}
-function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV10")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV10",JSON.stringify(s))}catch{}}
-async function buscarTermo(termo,sinal){const p=new URLSearchParams();if(termo)p.set("keyword",termo);p.set("_",String(Date.now()));const r=await fetch("/api/offers?"+p.toString(),{signal:sinal,cache:"no-store"}),d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.mensagem||"Não foi possível buscar agora.");return d.produtos||[]}
+function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quando<3*60*1000)return i.produtos;try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}"),g=s[chave];if(g&&Date.now()-g.quando<3*60*1000){cacheBuscas.set(chave,g);return g.produtos}}catch{}return null}
+function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV11",JSON.stringify(s))}catch{}}
+const esperar=ms=>new Promise(r=>setTimeout(r,ms));
+async function buscarTermo(termo,sinal){
+ let ultimoErro=null;
+ for(let tentativa=0;tentativa<3;tentativa++){
+  try{
+   const p=new URLSearchParams();if(termo)p.set("keyword",termo);p.set("_",String(Date.now())+"_"+tentativa);
+   const r=await fetch("/api/offers?"+p.toString(),{signal:sinal,cache:"no-store"}),d=await r.json().catch(()=>({}));
+   if(r.ok&&d.ok&&(d.produtos||[]).length)return d.produtos;
+   ultimoErro=new Error(d.mensagem||"Não foi possível buscar agora.");
+  }catch(e){if(e.name==="AbortError")throw e;ultimoErro=e}
+  if(tentativa<2)await esperar(1200*(tentativa+1));
+ }
+ throw ultimoErro||new Error("Não foi possível buscar agora.");
+}
 function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return r.slice(0,180)}
 async function buscar(){
  const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value,palavra=termo||nicho;
  if(!palavra){buscarExpandido("ordenar");return}
- const chave=palavra.toLowerCase();limiteVisivel=30;mostrarMensagem("");
+ const chave=palavra.toLowerCase(),geracao=++geracaoBusca;limiteVisivel=30;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
- try{produtos=await buscarTermo(palavra,controladorBusca.signal);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError")return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+ try{const lista=await buscarTermo(palavra,controladorBusca.signal);if(geracao!==geracaoBusca)return;produtos=lista;guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
 }
 function termosVirais(){const m=new Date().getMonth();return {0:["fantasia carnaval","acessorio carnaval","moda praia","volta as aulas","garrafa termica","protetor solar"],1:["fantasia carnaval","glitter maquiagem","acessorio carnaval","moda praia","bolsa praia","protetor solar"],2:["decoracao pascoa","forma ovo pascoa","presente dia da mulher","organizador casa","perfume feminino","bolsa feminina"],3:["decoracao pascoa","presente dia das maes","bolsa feminina presente","perfume feminino","kit skincare","flor artificial"],4:["presente dia das maes","decoracao festa junina","vestido festa junina","bolsa feminina","perfume feminino","kit maquiagem"],5:["decoracao festa junina","vestido festa junina","presente dia dos namorados","manta sofa","pijama inverno","luminaria"],6:["manta sofa","pijama inverno","aquecedor portatil","garrafa termica","organizador casa","luminaria mesa"],7:["presente dia dos pais","relogio masculino","carteira masculina","organizador casa","fone bluetooth","garrafa termica"],8:["planta artificial","vaso decorativo","kit jardinagem","decoracao casa","organizador casa","luminaria"],9:["brinquedo infantil presente","fantasia halloween","decoracao halloween","presente dia das criancas","mochila infantil","pelucia"],10:["oferta black friday","decoracao natal","enfeite natalino","presente natal","eletronico promocao","arvore natal"],11:["roupa ano novo","moda praia","fantasia carnaval","garrafa termica","bolsa praia","protetor solar"]}[m]||["produto viral"]}
 function termosParaGarimpar(modo){
@@ -92,16 +105,17 @@ function termosParaGarimpar(modo){
  return ["utilidades cozinha","organizador casa","beleza maquiagem","moda feminina","eletronico gadget","decoracao casa","bolsa mochila","pet cachorro gato"];
 }
 async function buscarExpandido(modo){
- const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|");
+ const termos=termosParaGarimpar(modo),chave="expandido:"+modo+":"+termos.join("|"),geracao=++geracaoBusca;
  limiteVisivel=30;modoAtual=modo;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
  try{
   const respostas=await Promise.allSettled(termos.map(t=>buscarTermo(t,controladorBusca.signal)));
+  if(geracao!==geracaoBusca)return;
   produtos=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));
   if(!produtos.length)throw new Error("Não foi possível buscar agora.");
   guardarCache(chave,produtos);desenhar();
- }catch(e){if(e.name==="AbortError")return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+ }catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
 }
 document.getElementById("form-busca").addEventListener("submit",e=>{e.preventDefault();document.getElementById("nicho").value="";modoAtual="ordenar";buscar()});
 document.getElementById("nicho").addEventListener("change",()=>{document.getElementById("busca").value="";modoAtual="ordenar";buscar()});
@@ -122,13 +136,14 @@ document.getElementById("atalhos").addEventListener("click",e=>{
  else if(texto.includes("ofertas"))buscarExpandido("ofertas");
  else{modoAtual="ordenar";document.getElementById("ordenar").value=atalho==="vendidos"?"vendas":atalho==="avaliados"?"avaliacao":atalho==="comissao"?"comissaoValor":"oportunidade";buscarExpandido("ordenar")}
 });
-buscar();
 (function(){
  const params=new URLSearchParams(location.search),nichoUrl=params.get("nicho"),buscaUrl=params.get("busca");
  if(buscaUrl){document.getElementById("busca").value=buscaUrl;document.getElementById("nicho").value="";document.getElementById("preco-max").value="";buscar();return}
- if(!nichoUrl)return;
- const seletor=document.getElementById("nicho"),opcao=[...seletor.options].find(o=>o.value===nichoUrl||o.textContent.toLowerCase().includes(nichoUrl.toLowerCase()));
- document.getElementById("busca").value="";
- if(opcao)seletor.value=opcao.value;else document.getElementById("busca").value=nichoUrl;
- document.getElementById("preco-max").value="";buscar();
+ if(nichoUrl){
+  const seletor=document.getElementById("nicho"),opcao=[...seletor.options].find(o=>o.value===nichoUrl||o.textContent.toLowerCase().includes(nichoUrl.toLowerCase()));
+  document.getElementById("busca").value="";
+  if(opcao)seletor.value=opcao.value;else document.getElementById("busca").value=nichoUrl;
+  document.getElementById("preco-max").value="";buscar();return;
+ }
+ buscar();
 })();
