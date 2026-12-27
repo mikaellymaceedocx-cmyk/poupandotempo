@@ -22,9 +22,12 @@ function ganho(produto) {
 }
 
 function poucaConcorrencia(produto) {
-  return Number(produto.vendas || 0) >= 5 &&
-    Number(produto.comissao || 0) >= 8 &&
-    Number(produto.avaliacao || 0) >= 4.6 &&
+  // Diferencial do Clube: comissao extra/alta, boa avaliacao,
+  // vendedor selecionado/ativo e preco com boa saida.
+  return produto.vendedorSelecionado &&
+    Number(produto.comissao || 0) >= 15 &&
+    Number(produto.avaliacao || 0) >= 4.8 &&
+    Number(produto.vendas || 0) >= 5 &&
     Number(produto.preco || 0) <= 100;
 }
 
@@ -38,6 +41,18 @@ function notaOportunidade(produto) {
   if (poucaConcorrencia(produto)) nota += 15;
   if (produto.vendedorSelecionado) nota += 20;
   return Math.min(120, Math.round(nota));
+}
+
+function notaPoucosAfiliados(produto) {
+  const vendas = Number(produto.vendas || 0);
+  let nota = Number(produto.comissao || 0) * 3 +
+    Number(produto.avaliacao || 0) * 15 +
+    Math.log10(vendas + 1) * 12 -
+    Math.min(15, Number(produto.preco || 0) / 8);
+  // Produto gigante costuma ja ter muita gente divulgando.
+  if (vendas > 1000) nota -= 25;
+  if (vendas > 5000) nota -= 35;
+  return nota;
 }
 
 function notaViral(produto) {
@@ -118,7 +133,7 @@ function aplicarFiltros(lista) {
   }
   if (modoAtual === "poucos") {
     resultado = resultado.filter(poucaConcorrencia);
-    return ordenarComQualidade(resultado, (a, b) => notaOportunidade(b) - notaOportunidade(a));
+    return ordenarComQualidade(resultado, (a, b) => notaPoucosAfiliados(b) - notaPoucosAfiliados(a));
   }
   if (modoAtual === "cliques") {
     resultado = resultado.filter((p) =>
@@ -356,7 +371,7 @@ function lerCache(chave) {
   const item = cacheBuscas.get(chave);
   if (item && Date.now() - item.quando < 10 * 60 * 1000) return item.produtos;
   try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV4") || "{}");
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV5") || "{}");
     const guardado = salvo[chave];
     if (guardado && Date.now() - guardado.quando < 10 * 60 * 1000) {
       cacheBuscas.set(chave, guardado);
@@ -370,9 +385,9 @@ function guardarCache(chave, lista) {
   const item = { quando: Date.now(), produtos: lista };
   cacheBuscas.set(chave, item);
   try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV4") || "{}");
+    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV5") || "{}");
     salvo[chave] = item;
-    sessionStorage.setItem("radarCacheV4", JSON.stringify(salvo));
+    sessionStorage.setItem("radarCacheV5", JSON.stringify(salvo));
   } catch {}
 }
 
