@@ -23,35 +23,70 @@ body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#1605
 .menu::-webkit-scrollbar{display:none}
 .menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:#36164e;white-space:nowrap}
 .menu a.ativo{border-color:#d8a63f;background:#4b2a12;color:#ffe6a8}
-main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 90px}
+main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 100px}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
-.cartao{background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:20px;margin-bottom:16px}
-.legenda{color:#f4d78f;font-size:11px;font-weight:800;letter-spacing:2.2px}
-.cabecalho{display:flex;align-items:center;gap:15px}
-.cabecalho img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.titulo{margin:4px 0;font-size:clamp(31px,7vw,48px);line-height:1.05}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.92),rgba(20,6,35,.95));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:18px;margin-bottom:16px}
+.cabecalho{display:flex;align-items:center;gap:14px}
+.cabecalho img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.titulo{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.05}
 .titulo em{color:#f0c65d}
-.texto{color:#f4e9ff;font-size:16px;line-height:1.55}
-.secao{margin:6px 0 14px;font-size:clamp(25px,6vw,36px)}
-.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(231,189,104,.35);color:#fff;font-size:16px}
-.selo{background:#14532d;color:#bbf7d0;border:1px solid #22c55e;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.breve{background:#713f12;color:#fde68a;border-color:#f59e0b}
-label{display:block;color:#ffe6a8;font-weight:800;margin:12px 0 4px}
-input,textarea{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:14px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:6px 0}
-textarea{resize:vertical;line-height:1.5}
-input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
-.botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px}
+.subtitulo{color:#f4e9ff;margin:5px 0 0;line-height:1.45}
+.secao-cabecalho{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.secao-cabecalho img{width:48px;height:48px;object-fit:contain}
+.secao-cabecalho h2{margin:0;font-size:clamp(23px,5vw,32px)}
+.secao-cabecalho p{margin:2px 0 0;color:#ead7ff;font-size:14px}
+.linha{display:flex;align-items:center;gap:12px;background:rgba(117,69,181,.22);border:1px solid rgba(231,189,104,.42);border-radius:16px;padding:11px 13px;margin:9px 0}
+.linha img{width:42px;height:42px;object-fit:contain;flex:0 0 auto}
+.linha strong{display:block;color:#fff;font-size:16px}
+.linha small{color:#ead7ff}
+.estado{margin-left:auto;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.conectado{background:#14532d;color:#bbf7d0;border:1px solid #22c55e}
+.breve{background:#3b2458;color:#fde68a;border:1px solid rgba(231,189,104,.65)}
+.lojas{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}
+.loja{background:rgba(117,69,181,.22);border:1px solid rgba(231,189,104,.42);border-radius:16px;padding:12px;text-align:center}
+.loja strong{display:block;font-size:17px;color:#fff}
+.loja span{display:inline-block;margin-top:6px;background:#3b2458;color:#fde68a;border:1px solid rgba(231,189,104,.65);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800}
+.botao{display:inline-block;border:1px solid #e8c46f;border-radius:999px;padding:11px 17px;font-weight:800;text-decoration:none;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px;text-align:center}
 .dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
 .roxo{background:#7620c8;color:#fff}
 .claro{background:#36164e;color:#fff}
+.largo{width:100%}
+.abrir{margin-left:auto;flex:0 0 auto}
+details{margin-top:12px}
+summary{cursor:pointer;color:#ffe6a8;font-weight:800}
+label{display:block;color:#ffe6a8;font-weight:800;margin:12px 0 4px}
+input,textarea{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:13px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:6px 0}
+textarea{resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campo-icone{position:relative}
+.campo-icone img{position:absolute;left:10px;top:50%;width:28px;height:28px;object-fit:contain;transform:translateY(-50%);pointer-events:none}
+.campo-icone input{padding-left:46px}
+.oferta-pronta{display:flex;gap:14px;align-items:center;background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.5);border-radius:18px;padding:14px;margin:14px 0}
+.oferta-pronta img{width:92px;height:92px;object-fit:cover;border-radius:15px;background:#fff}
+.oferta-pronta h3{margin:4px 0;color:#fff;font-family:"DM Sans",Arial,sans-serif}
+.selo-oferta{display:inline-block;background:#ea580c;color:#fff;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900}
+.preco{color:#4ade80;font-size:22px;font-weight:900}
+.botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.carrossel{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.ideia{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:14px;color:#fff;line-height:1.45}
+.ideia strong{color:#ffe6a8;display:block;margin-bottom:6px}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.template{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:14px;text-align:center}
+.template img{width:46px;height:46px;object-fit:contain}
+.template h3{margin:6px 0;color:#ffe6a8;font-family:"DM Sans",Arial,sans-serif}
+.template p{color:#f4e9ff;line-height:1.45;min-height:68px}
 .mensagem{color:#bbf7d0;font-weight:800}
-.ideia{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;color:#fff;line-height:1.55}
 footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
-@media(max-width:700px){
- main{padding:16px 12px 80px}.cartao{padding:16px;border-radius:20px}
- .cabecalho img{width:60px;height:60px}
- .botao{width:100%;text-align:center}
+.barra-inferior{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:#130522;border-top:2px solid #d8a63f;padding:8px 4px}
+.barra-inferior a{color:#fff;text-decoration:none;text-align:center;font-size:12px;font-weight:700;padding:5px 2px;border-radius:12px}
+.barra-inferior a.ativo{background:#4b2a12;color:#ffe6a8}
+@media(max-width:760px){
+ main{padding:16px 12px 100px}.cartao{padding:15px;border-radius:20px}
+ .cabecalho img{width:58px;height:58px}
+ .grade,.carrossel,.templates{grid-template-columns:1fr}
+ .lojas{grid-template-columns:1fr}
+ .botao.largo{width:100%}
 }
 </style>
 </head>
@@ -69,65 +104,109 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <div class="cabecalho">
 <img src="assets/Autofalante%203d.png" alt="Autofalante">
 <div>
-<div class="legenda">CANAIS &amp; TEMPLATES</div>
-<h1 class="titulo">Divulgue com <em>organização</em></h1>
+<h1 class="titulo">Canais e <em>Templates</em></h1>
+<p class="subtitulo">Conecte, crie e venda mais todos os dias.</p>
 </div>
-</div>
-<p class="texto">Configure seus canais uma vez e monte suas ofertas prontas para divulgar.</p>
-</section>
-
-<section class="cartao">
-<div class="legenda">MARKETPLACES</div>
-<h2 class="secao">Onde você vende</h2>
-<div class="linha"><span>🛍️ Shopee</span><span class="selo">CONECTADO</span></div>
-<div class="linha"><span>Mercado Livre</span><span class="selo breve">EM BREVE</span></div>
-<div class="linha"><span>Amazon / Magalu / Shein</span><span class="selo breve">EM BREVE</span></div>
-<div class="botoes">
-<button class="botao dourado" type="button" onclick="location.href='radar.html'">Ver ofertas da Shopee</button>
 </div>
 </section>
 
 <section class="cartao">
-<div class="legenda">SEUS CANAIS</div>
-<h2 class="secao">Links de divulgação</h2>
+<div class="secao-cabecalho">
+<img src="assets/Carrinho%20marketplace%203d.png" alt="Carrinho de marketplace">
+<div><h2>Marketplaces</h2><p>Suas lojas conectadas</p></div>
+</div>
 
+<div class="linha">
+<img src="assets/Shopee%203d.png" alt="Shopee">
+<div><strong>Shopee</strong><small>Sua loja principal</small></div>
+<span class="estado conectado">● Conectado</span>
+</div>
+
+<div class="linha">
+<img src="assets/Mercado%20Livre%203d.png" alt="Mercado Livre">
+<div><strong>Mercado Livre</strong><small>Conectar mais pra frente</small></div>
+<span class="estado breve">◷ Em breve</span>
+</div>
+
+<div class="lojas">
+<div class="loja"><strong>amazon</strong><span>Em breve</span></div>
+<div class="loja"><strong>Magalu</strong><span>Em breve</span></div>
+<div class="loja"><strong>Shein</strong><span>Em breve</span></div>
+</div>
+
+<button class="botao dourado largo" type="button" onclick="location.href='radar.html'">Ver ofertas da Shopee →</button>
+</section>
+
+<section class="cartao">
+<div class="secao-cabecalho">
+<img src="assets/Seus%20canais%203d.png" alt="Seus canais">
+<div><h2>Seus canais</h2><p>Acesse e publique com facilidade</p></div>
+</div>
+
+<div class="linha">
+<img src="assets/WhatsApp%203d.png" alt="WhatsApp">
+<div><strong>WhatsApp</strong><small>Seu grupo vinculado</small></div>
+<button class="botao claro abrir" id="abrir-whatsapp" type="button">Abrir</button>
+</div>
+<div class="linha">
+<img src="assets/Facebook%203d.png" alt="Facebook">
+<div><strong>Facebook</strong><small>Sua página conectada</small></div>
+<button class="botao claro abrir" id="abrir-facebook" type="button">Abrir</button>
+</div>
+<div class="linha">
+<img src="assets/Tik%20tok%203d.png" alt="TikTok">
+<div><strong>TikTok</strong><small>Seu perfil criador</small></div>
+<button class="botao claro abrir" id="abrir-tiktok" type="button">Abrir</button>
+</div>
+<div class="linha">
+<img src="assets/Instagram%203d.png" alt="Instagram">
+<div><strong>Instagram</strong><small>Seu perfil profissional</small></div>
+<button class="botao claro abrir" id="abrir-instagram" type="button">Abrir</button>
+</div>
+
+<details>
+<summary>Editar meus canais</summary>
 <label for="whatsapp">Link do seu grupo de WhatsApp</label>
 <input id="whatsapp" type="url" placeholder="https://chat.whatsapp.com/...">
-
 <label for="facebook">Link da sua página do Facebook</label>
 <input id="facebook" type="url" placeholder="https://facebook.com/suapagina">
-
 <label for="tiktok">Link do seu TikTok</label>
 <input id="tiktok" type="url" placeholder="https://tiktok.com/@seuusuario">
-
 <label for="instagram">Seu Instagram</label>
 <input id="instagram" placeholder="@seuusuario">
-
 <div class="botoes">
 <button class="botao dourado" id="salvar" type="button">Salvar meus canais</button>
-</div>
-<p class="mensagem" id="mensagem"></p>
-
-<div class="botoes">
-<button class="botao claro" id="abrir-whatsapp" type="button">Abrir WhatsApp</button>
-<button class="botao claro" id="abrir-facebook" type="button">Abrir Facebook</button>
-<button class="botao claro" id="abrir-tiktok" type="button">Abrir TikTok</button>
 <button class="botao claro" type="button" onclick="window.open('https://www.facebook.com/commerce','_blank')">Abrir Facebook Shopping</button>
 </div>
+<p class="mensagem" id="mensagem"></p>
+</details>
 </section>
 
 <section class="cartao">
-<div class="legenda">OFERTA PRONTA</div>
-<h2 class="secao">Montar oferta pro grupo</h2>
+<div class="secao-cabecalho">
+<img src="assets/Etiqueta%20oferta%203d.png" alt="Etiqueta de oferta">
+<div><h2>Montar oferta pro grupo</h2><p>Crie uma oferta pronta para compartilhar</p></div>
+</div>
 
+<div class="grade">
+<div>
 <label for="oferta-nome">Nome do produto</label>
-<input id="oferta-nome" placeholder="Cole o nome do produto">
-
+<div class="campo-icone">
+<img src="assets/Etiqueta%20oferta%203d.png" alt="">
+<input id="oferta-nome" placeholder="Ex.: Fone Bluetooth">
+</div>
+</div>
+<div>
 <label for="oferta-preco">Preço</label>
-<input id="oferta-preco" placeholder="R$ 29,90">
+<input id="oferta-preco" placeholder="Ex.: R$ 49,90">
+</div>
+</div>
 
-<label for="oferta-link">Link da Shopee</label>
-<input id="oferta-link" type="url" placeholder="https://s.shopee.com.br/...">
+<label for="oferta-link">Link</label>
+<div class="campo-icone">
+<img src="assets/Link%203d.png" alt="">
+<input id="oferta-link" type="url" placeholder="Cole o link do produto aqui...">
+</div>
 
 <label for="oferta-foto">Foto do produto</label>
 <input id="oferta-foto" type="file" accept="image/*">
@@ -136,37 +215,74 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <button class="botao dourado" id="montar-oferta" type="button">Montar oferta pronta</button>
 </div>
 
-<textarea id="oferta-pronta" rows="7" placeholder="A oferta pronta aparece aqui"></textarea>
+<div class="oferta-pronta">
+<img id="previa-oferta" src="assets/Bolsa%203d.png" alt="Foto da oferta">
+<div>
+<span class="selo-oferta">OFERTA IMPERDÍVEL 🔥</span>
+<h3 id="previa-nome">Seu produto aqui</h3>
+<div class="preco" id="previa-preco">R$ 0,00</div>
+<button class="botao roxo" type="button" onclick="abrirProduto()">Quero comprar</button>
+</div>
+</div>
 
+<textarea id="oferta-pronta" rows="7" placeholder="A oferta pronta aparece aqui"></textarea>
 <div class="botoes">
 <button class="botao claro" id="copiar-oferta" type="button">Copiar oferta</button>
-<button class="botao roxo" id="enviar-oferta" type="button">Enviar no WhatsApp com foto</button>
+<button class="botao dourado" id="enviar-oferta" type="button">Compartilhar oferta →</button>
 </div>
 </section>
 
 <section class="cartao">
-<div class="legenda">TIKTOK</div>
-<h2 class="secao">Ideias de carrossel</h2>
-<p class="ideia" id="ideia-tiktok"></p>
+<div class="secao-cabecalho">
+<img src="assets/Tik%20tok%203d.png" alt="TikTok">
+<div><h2>TikTok ideias de carrossel</h2><p>Conteúdos que prendem atenção</p></div>
+</div>
+<div class="carrossel" id="ideias-carrossel"></div>
 <div class="botoes">
-<button class="botao dourado" id="outra-ideia" type="button">Outra ideia</button>
+<button class="botao dourado" id="outra-ideia" type="button">Ver mais ideias</button>
 <button class="botao claro" id="copiar-ideia" type="button">Copiar ideia</button>
 </div>
+<p id="ideia-tiktok" style="color:#f4e9ff;line-height:1.55"></p>
 </section>
 
 <section class="cartao">
-<div class="legenda">TEMPLATES</div>
-<h2 class="secao">Templates de mensagem</h2>
+<div class="secao-cabecalho">
+<img src="assets/Ofertas%20prontas%203d.png" alt="Ofertas prontas">
+<div><h2>Ofertas prontas</h2><p>Variadas, prontas para copiar</p></div>
+</div>
+<div class="templates">
+<div class="template">
+<img src="assets/Ofertas%20prontas%203d.png" alt="">
+<h3>Direto</h3>
+<p>🔥 OFERTA RELÂMPAGO!<br>Esse produto está com desconto só hoje 👇</p>
+<button class="botao claro" type="button" onclick="copiarTemplate('direto')">Copiar</button>
+</div>
+<div class="template">
+<img src="assets/Etiqueta%20oferta%203d.png" alt="">
+<h3>Urgência</h3>
+<p>⏰ Últimas unidades!<br>Garanta antes que acabe 👇</p>
+<button class="botao claro" type="button" onclick="copiarTemplate('urgencia')">Copiar</button>
+</div>
+<div class="template">
+<img src="assets/Templates%20mensagem%203d.png" alt="">
+<h3>Simples</h3>
+<p>😍 Olha que achadinho!<br>Preço baixo e qualidade incrível 👇</p>
+<button class="botao claro" type="button" onclick="copiarTemplate('simples')">Copiar</button>
+</div>
+</div>
+</section>
 
+<section class="cartao">
+<div class="secao-cabecalho">
+<img src="assets/Templates%20mensagem%203d.png" alt="Templates de mensagem">
+<div><h2>Templates de mensagem</h2><p>Copie, personalize e envie</p></div>
+</div>
 <label for="direto">Direto</label>
 <textarea id="direto" rows="3"></textarea>
-
 <label for="urgencia">Urgência</label>
 <textarea id="urgencia" rows="3"></textarea>
-
 <label for="simples">Simples</label>
 <textarea id="simples" rows="3"></textarea>
-
 <div class="botoes">
 <button class="botao dourado" id="salvar-templates" type="button">Salvar meus templates</button>
 </div>
@@ -174,6 +290,14 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 
 <footer>Clube Shô Magnético · Divulgação organizada, um passo de cada vez 💜</footer>
 </main>
+
+<nav class="barra-inferior" aria-label="Navegação inferior">
+<a href="painel.html">⌂<br>Início</a>
+<a href="hoje.html">☀️<br>Meu dia</a>
+<a href="comunidade.html">👥<br>Comunidade</a>
+<a href="lago-conteudos.html">🌊<br>Lago</a>
+<a class="ativo" href="canais.html">📣<br>Canais</a>
+</nav>
 
 <script>
 var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
@@ -191,21 +315,13 @@ function copiarTexto(texto,mensagem){
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(texto).then(pronto).catch(function(){
    var campo=document.createElement('textarea');
-   campo.value=texto;
-   document.body.appendChild(campo);
-   campo.select();
-   document.execCommand('copy');
-   campo.remove();
-   pronto();
+   campo.value=texto;document.body.appendChild(campo);campo.select();
+   document.execCommand('copy');campo.remove();pronto();
   });
  }else{
   var campo=document.createElement('textarea');
-  campo.value=texto;
-  document.body.appendChild(campo);
-  campo.select();
-  document.execCommand('copy');
-  campo.remove();
-  pronto();
+  campo.value=texto;document.body.appendChild(campo);campo.select();
+  document.execCommand('copy');campo.remove();pronto();
  }
 }
 
@@ -213,7 +329,6 @@ var canais=lerObjeto('canaisApp');
 ['whatsapp','facebook','tiktok','instagram'].forEach(function(chave){
  $(chave).value=canais[chave]||'';
 });
-
 var templates=lerObjeto('templatesCanais');
 $('direto').value=templates.direto||'🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}';
 $('urgencia').value=templates.urgencia||'CORRE QUE PODE ACABAR! 🔥\n🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}';
@@ -227,19 +342,21 @@ $('salvar').onclick=function(){
  localStorage.setItem('canaisApp',JSON.stringify(dados));
  $('mensagem').textContent='Canais salvos 💜';
 };
-
 function abrir(id){
  var url=$(id).value.trim();
  if(!url){
-  alert('Cole o link primeiro e salve.');
-  $(id).focus();
+  alert('Cole o link primeiro em Editar meus canais e salve.');
   return;
+ }
+ if(id==='instagram'&&url.charAt(0)==='@'){
+  url='https://www.instagram.com/'+url.slice(1);
  }
  window.open(url,'_blank');
 }
 $('abrir-whatsapp').onclick=function(){abrir('whatsapp');};
 $('abrir-facebook').onclick=function(){abrir('facebook');};
 $('abrir-tiktok').onclick=function(){abrir('tiktok');};
+$('abrir-instagram').onclick=function(){abrir('instagram');};
 
 $('salvar-templates').onclick=function(){
  localStorage.setItem('templatesCanais',JSON.stringify({
@@ -249,6 +366,15 @@ $('salvar-templates').onclick=function(){
  }));
  alert('Templates salvos 💜');
 };
+function preencherTemplate(texto){
+ return texto
+  .replaceAll('{nome}',$('oferta-nome').value||'Seu produto aqui')
+  .replaceAll('{preco}',$('oferta-preco').value||'R$ 0,00')
+  .replaceAll('{link}',$('oferta-link').value||'Cole o link do produto');
+}
+function copiarTemplate(id){
+ copiarTexto(preencherTemplate($(id).value),'Oferta pronta copiada 💜');
+}
 
 var ideias=[
 "Carrossel 5 fotos: capa 'Mãe, olha isso 😍' → problema → produto de perto → usando → preço + EU QUERO",
@@ -259,19 +385,48 @@ var ideias=[
 "Carrossel preço de bug: capa com preço → prova do desconto → produto usando → corre pro grupo"
 ];
 var indiceIdeia=new Date().getDate()%ideias.length;
-function mostrarIdeia(){$('ideia-tiktok').textContent=ideias[indiceIdeia];}
-mostrarIdeia();
+function mostrarIdeias(){
+ var grupo=[0,1,2].map(function(passo){
+  return ideias[(indiceIdeia+passo)%ideias.length];
+ });
+ $('ideias-carrossel').innerHTML=grupo.map(function(ideia,indice){
+  return '<div class="ideia"><strong>Ideia '+(indice+1)+'</strong>'+ideia+'</div>';
+ }).join('');
+ $('ideia-tiktok').textContent=ideias[indiceIdeia];
+}
+mostrarIdeias();
 $('outra-ideia').onclick=function(){
  indiceIdeia=(indiceIdeia+1)%ideias.length;
- mostrarIdeia();
+ mostrarIdeias();
 };
 $('copiar-ideia').onclick=function(){
  copiarTexto($('ideia-tiktok').textContent,'Ideia copiada 💜');
 };
 
+$('oferta-foto').addEventListener('change',function(){
+ var foto=this.files&&this.files[0];
+ if(foto){$('previa-oferta').src=URL.createObjectURL(foto);}
+});
+function atualizarPrevia(){
+ $('previa-nome').textContent=$('oferta-nome').value||'Seu produto aqui';
+ $('previa-preco').textContent=$('oferta-preco').value||'R$ 0,00';
+}
+['oferta-nome','oferta-preco'].forEach(function(id){
+ $(id).addEventListener('input',atualizarPrevia);
+});
+function abrirProduto(){
+ var link=$('oferta-link').value.trim();
+ if(!link){
+  alert('Cole o link do produto primeiro.');
+  $('oferta-link').focus();
+  return;
+ }
+ window.open(link,'_blank');
+}
 $('montar-oferta').onclick=function(){
  var cfg=lerObjeto('configuracoesApp');
  var chamada=cfg.chamada||'ACHADINHO DO DIA 💜';
+ atualizarPrevia();
  $('oferta-pronta').value=chamada+'\n🛍️ '+$('oferta-nome').value+'\n✅ Por '+$('oferta-preco').value+'\n✨ COMPRE AQUI: '+$('oferta-link').value+(cfg.instagram?'\nNos siga no Instagram: '+cfg.instagram:'')+'\n#publi';
 };
 $('copiar-oferta').onclick=function(){
