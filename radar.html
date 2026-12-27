@@ -45,26 +45,26 @@ details{margin-top:12px}
 summary{cursor:pointer;color:#ffe6a8;font-weight:800}
 .filtros-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .ofertas-titulo{margin:4px 0 14px;font-size:clamp(28px,7vw,42px);letter-spacing:1px}
-.atalhos{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.atalhos button{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);padding:8px 11px;font-size:12px}
-.atalhos button:first-child{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
+.atalhos{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;align-items:center}
+.atalhos button{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);padding:8px 11px;font-size:12px;white-space:nowrap}
+.atalhos button.ativo{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;border-color:#ffe6a8}
 .ordenar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}
 .resumo,.mensagem{color:#f4e9ff;line-height:1.5}
 .mensagem{color:#bbf7d0;font-weight:700}
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
-.grade .cartao{padding:0;margin:0;overflow:hidden;background:linear-gradient(160deg,#fff,#f3efff);color:#2a0752;border:2px solid #d8a63f;border-radius:22px}
+.grade .cartao{padding:0;margin:0;overflow:hidden;background:linear-gradient(160deg,#fff,#f3efff);color:#2a0752;border:2px solid #d8a63f;border-radius:22px;display:flex;flex-direction:column}
 .foto{position:relative;min-height:170px;display:grid;place-items:center;background:#fff;font-size:64px}
 .foto img{width:100%;height:210px;object-fit:cover;display:block}
 .selo-comissao,.selo-exemplo{position:absolute;left:9px;bottom:9px;background:#4b2a12;color:#ffe6a8;border:1px solid #e8c46f;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900}
 .selo-exemplo{top:9px;bottom:auto;background:#7f1d3d;color:#fff}
-.cartao-corpo{padding:14px}
+.cartao-corpo{padding:14px;display:flex;flex-direction:column;flex:1}
 .nome{font-weight:800;line-height:1.35;min-height:44px}
 .preco{color:#15803d;font-size:24px;font-weight:900;margin:7px 0}
 .meta{display:flex;gap:10px;flex-wrap:wrap;color:#5b5470;font-size:13px;font-weight:700}
-.loja{color:#5b5470;font-size:13px;margin:6px 0}
+.loja{color:#5b5470;font-size:13px;margin:6px 0;min-height:18px}
 .ganho{color:#7c2d12;font-weight:900}
 .concorrencia{color:#166534;font-weight:800;margin-top:6px}
-.acoes-cartao{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acoes-cartao{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px;align-items:center}
 .ver-shopee{color:#7c2d12;font-weight:900;text-decoration:none;padding:10px 4px}
 .criar{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;flex:1}
 .modal{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:12px;background:rgba(22,5,38,.78)}
@@ -187,7 +187,6 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <button type="button" data-atalho="vendidos">🚀 Produtos virais</button>
 <button type="button" data-atalho="concorrencia">👥 Poucos afiliados</button>
 <button type="button" data-atalho="vendidos">👆 Mais cliques</button>
-<button type="button" data-atalho="ofertas">🎬 Sem vídeo em destaque</button>
 <button type="button" data-atalho="oportunidade">💎 Fácil de vender, pouco vendido</button>
 <button type="button" data-atalho="ofertas">🔥 Ofertas</button>
 <button type="button" data-atalho="avaliados">⭐ Bem avaliados</button>
