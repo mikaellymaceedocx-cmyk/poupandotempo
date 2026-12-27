@@ -49,6 +49,8 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
 .dourado{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
 .roxo{background:#7620c8;color:#fff}
 .claro{background:#36164e;color:#fff}
+.whatsapp{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border-color:#86efac}
+.excluir{background:#7f1d3d;color:#fff;border-color:#fb7185}
 .largo{width:100%}
 .abrir{margin-left:auto;flex:0 0 auto}
 details{margin-top:12px}
@@ -62,12 +64,22 @@ input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
 .campo-icone img{position:absolute;left:10px;top:50%;width:28px;height:28px;object-fit:contain;transform:translateY(-50%);pointer-events:none}
 .campo-icone input{padding-left:46px}
 .aviso{color:#ead7ff;font-size:13px;line-height:1.45;margin:6px 2px}
-.oferta-pronta{display:flex;gap:14px;align-items:center;background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.5);border-radius:18px;padding:14px;margin:14px 0}
-.oferta-pronta img{width:92px;height:92px;object-fit:cover;border-radius:15px;background:#fff}
-.oferta-pronta h3{margin:4px 0;color:#fff;font-family:"DM Sans",Arial,sans-serif}
-.selo-oferta{display:inline-block;background:#ea580c;color:#fff;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900}
-.preco{color:#4ade80;font-size:22px;font-weight:900}
-.botoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grupo-fixo{background:rgba(34,197,94,.13);border:1px solid rgba(134,239,172,.65);border-radius:20px;padding:15px;margin-bottom:14px}
+.grupo-fixo-cabecalho{display:flex;align-items:center;gap:12px}
+.grupo-fixo-cabecalho img{width:48px;height:48px;object-fit:contain}
+.grupo-fixo-cabecalho h3{margin:0;color:#bbf7d0;font-family:"DM Sans",Arial,sans-serif;font-size:20px}
+.grupo-fixo-cabecalho p{margin:2px 0 0;color:#ead7ff;font-size:14px}
+.ofertas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.oferta-card{background:rgba(117,69,181,.2);border:1px solid rgba(231,189,104,.55);border-radius:20px;padding:15px}
+.oferta-topo{display:flex;align-items:center;gap:10px}
+.oferta-topo img{width:38px;height:38px;object-fit:contain}
+.oferta-topo h3{margin:0;color:#ffe6a8;font-family:"DM Sans",Arial,sans-serif;font-size:18px}
+.oferta-pronta{display:flex;gap:12px;align-items:center;background:rgba(20,6,35,.45);border:1px solid rgba(231,189,104,.42);border-radius:16px;padding:12px;margin:12px 0}
+.oferta-pronta img{width:76px;height:76px;object-fit:cover;border-radius:13px;background:#fff}
+.oferta-pronta h4{margin:4px 0;color:#fff;font-size:16px}
+.selo-oferta{display:inline-block;background:#ea580c;color:#fff;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:900}
+.preco{color:#4ade80;font-size:20px;font-weight:900}
+.botoes{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 .carrossel{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 .ideia{background:rgba(117,69,181,.24);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:14px;color:#fff;line-height:1.45}
 .ideia strong{color:#ffe6a8;display:block;margin-bottom:6px}
@@ -85,7 +97,7 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 @media(max-width:760px){
  main{padding:16px 12px 100px}.cartao{padding:15px;border-radius:20px}
  .cabecalho img{width:58px;height:58px}
- .grade,.carrossel{grid-template-columns:1fr}
+ .grade,.carrossel,.ofertas{grid-template-columns:1fr}
  .templates{grid-template-columns:repeat(3,1fr);gap:7px}
  .template{padding:9px 5px;border-radius:14px}
  .template img{width:30px;height:30px}
@@ -141,14 +153,12 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <img src="assets/Seus%20canais%203d.png" alt="Seus canais">
 <div><h2>Seus canais</h2><p>Acesse e publique com facilidade</p></div>
 </div>
-<div class="linha"><img src="assets/WhatsApp%203d.png" alt="WhatsApp"><div><strong>WhatsApp</strong><small>Seu grupo vinculado</small></div><button class="botao claro abrir" id="abrir-whatsapp" type="button">Abrir</button></div>
+<div class="linha"><img src="assets/WhatsApp%203d.png" alt="WhatsApp"><div><strong>WhatsApp</strong><small id="resumo-grupo-fixo">Seu grupo fixo de trabalho</small></div><button class="botao claro abrir" id="abrir-whatsapp" type="button">Abrir</button></div>
 <div class="linha"><img src="assets/Facebook%203d.png" alt="Facebook"><div><strong>Facebook</strong><small>Sua página conectada</small></div><button class="botao claro abrir" id="abrir-facebook" type="button">Abrir</button></div>
 <div class="linha"><img src="assets/Tik%20tok%203d.png" alt="TikTok"><div><strong>TikTok</strong><small>Seu perfil criador</small></div><button class="botao claro abrir" id="abrir-tiktok" type="button">Abrir</button></div>
 <div class="linha"><img src="assets/Instagram%203d.png" alt="Instagram"><div><strong>Instagram</strong><small>Seu perfil profissional</small></div><button class="botao claro abrir" id="abrir-instagram" type="button">Abrir</button></div>
 <details>
 <summary>Editar meus canais</summary>
-<label for="whatsapp">Link do seu grupo de WhatsApp</label>
-<input id="whatsapp" type="url" placeholder="https://chat.whatsapp.com/...">
 <label for="facebook">Link da sua página do Facebook</label>
 <input id="facebook" type="url" placeholder="https://facebook.com/suapagina">
 <label for="tiktok">Link do seu TikTok</label>
@@ -166,52 +176,39 @@ footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
 <section class="cartao">
 <div class="secao-cabecalho">
 <img src="assets/Etiqueta%20oferta%203d.png" alt="Etiqueta de oferta">
-<div><h2>Montar oferta pro grupo</h2><p>Crie uma oferta pronta para compartilhar</p></div>
+<div><h2>Montar oferta pro grupo</h2><p>Crie uma ou mais ofertas, cada uma no seu cardzinho</p></div>
 </div>
 
-<label for="oferta-link">Link da Shopee</label>
+<div class="grupo-fixo">
+<div class="grupo-fixo-cabecalho">
+<img src="assets/WhatsApp%203d.png" alt="WhatsApp">
+<div>
+<h3>Meu grupo fixo de WhatsApp</h3>
+<p>O grupo principal que você trabalha todos os dias</p>
+</div>
+</div>
+<label for="grupo-fixo-nome">Nome do meu grupo fixo</label>
+<input id="grupo-fixo-nome" placeholder="Ex.: Achadinhos da Roselly">
+<label for="grupo-fixo-link">Link do meu grupo fixo</label>
 <div class="campo-icone">
 <img src="assets/Link%203d.png" alt="">
-<input id="oferta-link" type="url" placeholder="Cole o link do produto aqui...">
+<input id="grupo-fixo-link" type="url" placeholder="https://chat.whatsapp.com/...">
 </div>
-<p class="aviso">Cole o link e confirme nome, preço e foto do produto aqui embaixo.</p>
-
-<div class="grade">
-<div>
-<label for="oferta-nome">Nome do produto</label>
-<div class="campo-icone">
-<img src="assets/Etiqueta%20oferta%203d.png" alt="">
-<input id="oferta-nome" placeholder="Ex.: Fone Bluetooth">
+<div class="botoes">
+<button class="botao whatsapp" id="salvar-grupo-fixo" type="button">Salvar meu grupo fixo</button>
+<button class="botao claro" id="abrir-grupo-fixo" type="button">Abrir meu grupo fixo</button>
+<button class="botao excluir" id="desconectar-grupo-fixo" type="button">Desconectar grupo</button>
 </div>
-</div>
-<div>
-<label for="oferta-preco">Preço</label>
-<input id="oferta-preco" placeholder="Ex.: R$ 49,90">
-</div>
+<p class="mensagem" id="mensagem-grupo-fixo"></p>
+<p class="aviso">Para os outros grupos, use <strong>Compartilhar em outros grupos</strong> em cada oferta e escolha dentro do próprio WhatsApp.</p>
 </div>
 
-<label for="oferta-foto">Foto do produto</label>
-<input id="oferta-foto" type="file" accept="image/*">
+<div class="ofertas" id="ofertas"></div>
 
 <div class="botoes">
-<button class="botao dourado" id="montar-oferta" type="button">Montar oferta pronta</button>
+<button class="botao dourado largo" id="criar-mais" type="button">+ Criar mais ofertas</button>
 </div>
-
-<div class="oferta-pronta">
-<img id="previa-oferta" src="assets/Bolsa%203d.png" alt="Foto da oferta">
-<div>
-<span class="selo-oferta">OFERTA IMPERDÍVEL 🔥</span>
-<h3 id="previa-nome">Seu produto aqui</h3>
-<div class="preco" id="previa-preco">R$ 0,00</div>
-<button class="botao roxo" type="button" onclick="abrirProduto()">Quero comprar</button>
-</div>
-</div>
-
-<textarea id="oferta-pronta" rows="7" placeholder="A oferta pronta aparece aqui"></textarea>
-<div class="botoes">
-<button class="botao claro" id="copiar-oferta" type="button">Copiar oferta</button>
-<button class="botao dourado" id="enviar-oferta" type="button">Compartilhar oferta →</button>
-</div>
+<p class="aviso">Você pode criar 7 ou mais ofertas. Cada card compartilha a sua oferta separadinha.</p>
 </section>
 
 <section class="cartao">
@@ -293,22 +290,70 @@ function copiarTexto(texto,mensagem){
 }
 
 var canais=lerObjeto('canaisApp');
-['whatsapp','facebook','tiktok','instagram'].forEach(function(chave){
+['facebook','tiktok','instagram'].forEach(function(chave){
  $(chave).value=canais[chave]||'';
 });
+$('grupo-fixo-nome').value=canais.grupoFixoNome||'';
+$('grupo-fixo-link').value=canais.grupoFixoLink||canais.whatsapp||'';
+
+function atualizarResumoGrupo(){
+ var nome=$('grupo-fixo-nome').value.trim();
+ $('resumo-grupo-fixo').textContent=nome?('Grupo fixo: '+nome):'Seu grupo fixo de trabalho';
+}
+atualizarResumoGrupo();
+
 var templates=lerObjeto('templatesCanais');
 $('direto').value=templates.direto||'🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}';
 $('urgencia').value=templates.urgencia||'CORRE QUE PODE ACABAR! 🔥\n🛍️ {nome}\n✅ Por {preco}\n✨ COMPRE AQUI: {link}';
 $('simples').value=templates.simples||'{nome} por {preco}: {link}';
 
-$('salvar').onclick=function(){
- var dados={};
- ['whatsapp','facebook','tiktok','instagram'].forEach(function(chave){
+function salvarCanais(){
+ var dados=lerObjeto('canaisApp');
+ ['facebook','tiktok','instagram'].forEach(function(chave){
   dados[chave]=$(chave).value.trim();
  });
+ dados.grupoFixoNome=$('grupo-fixo-nome').value.trim();
+ dados.grupoFixoLink=$('grupo-fixo-link').value.trim();
+ dados.whatsapp=dados.grupoFixoLink;
  localStorage.setItem('canaisApp',JSON.stringify(dados));
+ atualizarResumoGrupo();
+ return dados;
+}
+$('salvar').onclick=function(){
+ salvarCanais();
  $('mensagem').textContent='Canais salvos 💜';
 };
+$('salvar-grupo-fixo').onclick=function(){
+ if(!$('grupo-fixo-link').value.trim()){
+  alert('Cole o link do seu grupo fixo de WhatsApp.');
+  $('grupo-fixo-link').focus();
+  return;
+ }
+ salvarCanais();
+ $('mensagem-grupo-fixo').textContent='Grupo fixo salvo 💜';
+ alert('Meu grupo fixo salvo 💜');
+};
+function abrirGrupoFixo(){
+ var link=$('grupo-fixo-link').value.trim();
+ if(!link){
+  alert('Cole e salve o link do seu grupo fixo primeiro.');
+  $('grupo-fixo-link').focus();
+  return false;
+ }
+ window.open(link,'_blank');
+ return true;
+}
+$('abrir-grupo-fixo').onclick=abrirGrupoFixo;
+$('abrir-whatsapp').onclick=abrirGrupoFixo;
+$('desconectar-grupo-fixo').onclick=function(){
+ if(confirm('Desconectar o grupo fixo? Você poderá colocar outro depois.')){
+  $('grupo-fixo-nome').value='';
+  $('grupo-fixo-link').value='';
+  salvarCanais();
+  $('mensagem-grupo-fixo').textContent='Grupo fixo desconectado.';
+ }
+};
+
 function abrir(id){
  var url=$(id).value.trim();
  if(!url){
@@ -320,7 +365,6 @@ function abrir(id){
  }
  window.open(url,'_blank');
 }
-$('abrir-whatsapp').onclick=function(){abrir('whatsapp');};
 $('abrir-facebook').onclick=function(){abrir('facebook');};
 $('abrir-tiktok').onclick=function(){abrir('tiktok');};
 $('abrir-instagram').onclick=function(){abrir('instagram');};
@@ -333,11 +377,20 @@ $('salvar-templates').onclick=function(){
  }));
  alert('Templates salvos 💜');
 };
+function primeiraOferta(){
+ var card=document.querySelector('.oferta-card');
+ return card?{
+  nome:card.querySelector('.oferta-nome').value,
+  preco:card.querySelector('.oferta-preco').value,
+  link:card.querySelector('.oferta-link').value
+ }:{nome:'',preco:'',link:''};
+}
 function preencherTemplate(texto){
+ var oferta=primeiraOferta();
  return texto
-  .replaceAll('{nome}',$('oferta-nome').value||'Seu produto aqui')
-  .replaceAll('{preco}',$('oferta-preco').value||'R$ 0,00')
-  .replaceAll('{link}',$('oferta-link').value||'Cole o link do produto');
+  .replaceAll('{nome}',oferta.nome||'Seu produto aqui')
+  .replaceAll('{preco}',oferta.preco||'R$ 0,00')
+  .replaceAll('{link}',oferta.link||'Cole o link do produto');
 }
 function copiarTemplate(id){
  copiarTexto(preencherTemplate($(id).value),'Oferta pronta copiada 💜');
@@ -370,66 +423,66 @@ $('copiar-ideia').onclick=function(){
  copiarTexto($('ideia-tiktok').textContent,'Ideia copiada 💜');
 };
 
-$('oferta-foto').addEventListener('change',function(){
- var foto=this.files&&this.files[0];
- if(foto){$('previa-oferta').src=URL.createObjectURL(foto);}
-});
-function atualizarPrevia(){
- $('previa-nome').textContent=$('oferta-nome').value||'Seu produto aqui';
- $('previa-preco').textContent=$('oferta-preco').value||'R$ 0,00';
-}
-['oferta-nome','oferta-preco','oferta-link'].forEach(function(id){
- $(id).addEventListener('input',function(){
-  atualizarPrevia();
-  montarOferta();
+var totalOfertas=0;
+function renumerarOfertas(){
+ document.querySelectorAll('.oferta-card').forEach(function(card,indice){
+  card.querySelector('.oferta-numero').textContent='Oferta '+(indice+1);
  });
-});
-function abrirProduto(){
- var link=$('oferta-link').value.trim();
- if(!link){
-  alert('Cole o link do produto primeiro.');
-  $('oferta-link').focus();
-  return;
- }
- window.open(link,'_blank');
 }
-function montarOferta(){
+function textoDaOferta(card){
  var cfg=lerObjeto('configuracoesApp');
  var chamada=cfg.chamada||'ACHADINHO DO DIA 💜';
- atualizarPrevia();
- $('oferta-pronta').value=chamada+'\n🛍️ '+($('oferta-nome').value||'Seu produto aqui')+'\n✅ Por '+($('oferta-preco').value||'R$ 0,00')+'\n✨ COMPRE AQUI: '+$('oferta-link').value+(cfg.instagram?'\nNos siga no Instagram: '+cfg.instagram:'')+'\n#publi';
- return $('oferta-pronta').value;
+ var nome=card.querySelector('.oferta-nome').value.trim();
+ var preco=card.querySelector('.oferta-preco').value.trim();
+ var link=card.querySelector('.oferta-link').value.trim();
+ return chamada+'\n🛍️ '+(nome||'Seu produto aqui')+'\n✅ Por '+(preco||'R$ 0,00')+'\n✨ COMPRE AQUI: '+link+(cfg.instagram?'\nNos siga no Instagram: '+cfg.instagram:'')+'\n#publi';
 }
-$('montar-oferta').onclick=function(){
- if(!$('oferta-link').value.trim()){
+function atualizarCard(card){
+ card.querySelector('.previa-nome').textContent=card.querySelector('.oferta-nome').value||'Seu produto aqui';
+ card.querySelector('.previa-preco').textContent=card.querySelector('.oferta-preco').value||'R$ 0,00';
+ card.querySelector('.oferta-pronta-texto').value=textoDaOferta(card);
+}
+function validarCard(card){
+ if(!card.querySelector('.oferta-link').value.trim()){
   alert('Cole o link da Shopee primeiro.');
-  $('oferta-link').focus();
-  return;
+  card.querySelector('.oferta-link').focus();
+  return false;
  }
- if(!$('oferta-nome').value.trim()){
+ if(!card.querySelector('.oferta-nome').value.trim()){
   alert('Coloque o nome certinho do produto.');
-  $('oferta-nome').focus();
+  card.querySelector('.oferta-nome').focus();
+  return false;
+ }
+ return true;
+}
+async function compartilharOferta(card,paraGrupoFixo){
+ if(!validarCard(card)) return;
+ atualizarCard(card);
+ var texto=card.querySelector('.oferta-pronta-texto').value;
+ var foto=card.querySelector('.oferta-foto').files[0];
+
+ if(paraGrupoFixo){
+  if(!$('grupo-fixo-link').value.trim()){
+   alert('Salve o link do seu grupo fixo de WhatsApp primeiro.');
+   $('grupo-fixo-link').focus();
+   $('grupo-fixo-link').scrollIntoView({behavior:'smooth',block:'center'});
+   return;
+  }
+  salvarCanais();
+  copiarTexto(texto,'');
+  try{
+   if(foto&&navigator.canShare&&navigator.canShare({files:[foto],text:texto})){
+    await navigator.share({files:[foto],text:texto,title:'Oferta para meu grupo fixo'});
+    return;
+   }
+  }catch(e){
+   if(e&&e.name==='AbortError') return;
+  }
+  alert('Oferta copiada 💜 Agora vou abrir seu grupo fixo para você colar e enviar.');
+  abrirGrupoFixo();
   return;
  }
- montarOferta();
- alert('Oferta pronta montada 💜');
-};
-$('copiar-oferta').onclick=function(){
- copiarTexto(montarOferta(),'Oferta copiada 💜');
-};
-$('enviar-oferta').onclick=async function(){
- if(!$('oferta-link').value.trim()){
-  alert('Cole o link da Shopee primeiro.');
-  $('oferta-link').focus();
-  return;
- }
- if(!$('oferta-nome').value.trim()){
-  alert('Coloque o nome certinho do produto.');
-  $('oferta-nome').focus();
-  return;
- }
- var texto=montarOferta();
- var foto=$('oferta-foto').files[0];
+
  try{
   if(foto&&navigator.canShare&&navigator.canShare({files:[foto],text:texto})){
    await navigator.share({files:[foto],text:texto,title:'Oferta pronta'});
@@ -445,6 +498,69 @@ $('enviar-oferta').onclick=async function(){
   copiarTexto(texto,'');
   window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
  }
+}
+function criarOferta(){
+ totalOfertas++;
+ var card=document.createElement('article');
+ card.className='oferta-card';
+ card.innerHTML=
+ '<div class="oferta-topo"><img src="assets/Etiqueta%20oferta%203d.png" alt=""><h3 class="oferta-numero">Oferta '+totalOfertas+'</h3></div>'+
+ '<label>Link da Shopee</label>'+
+ '<div class="campo-icone"><img src="assets/Link%203d.png" alt=""><input class="oferta-link" type="url" placeholder="Cole o link do produto aqui..."></div>'+
+ '<label>Nome do produto</label>'+
+ '<div class="campo-icone"><img src="assets/Etiqueta%20oferta%203d.png" alt=""><input class="oferta-nome" placeholder="Ex.: Fone Bluetooth"></div>'+
+ '<label>Preço</label>'+
+ '<input class="oferta-preco" placeholder="Ex.: R$ 49,90">'+
+ '<label>Foto do produto</label>'+
+ '<input class="oferta-foto" type="file" accept="image/*">'+
+ '<div class="oferta-pronta"><img class="previa-oferta" src="assets/Bolsa%203d.png" alt="Foto da oferta"><div><span class="selo-oferta">OFERTA IMPERDÍVEL 🔥</span><h4 class="previa-nome">Seu produto aqui</h4><div class="preco previa-preco">R$ 0,00</div></div></div>'+
+ '<textarea class="oferta-pronta-texto" rows="6" placeholder="A oferta pronta aparece aqui"></textarea>'+
+ '<div class="botoes">'+
+ '<button class="botao claro copiar-oferta" type="button">Copiar</button>'+
+ '<button class="botao whatsapp enviar-grupo-fixo" type="button">Enviar para meu grupo fixo</button>'+
+ '<button class="botao dourado compartilhar-outros" type="button">Compartilhar em outros grupos</button>'+
+ '<button class="botao excluir excluir-oferta" type="button">Excluir</button>'+
+ '</div>';
+
+ card.querySelectorAll('.oferta-link,.oferta-nome,.oferta-preco').forEach(function(campo){
+  campo.addEventListener('input',function(){atualizarCard(card);});
+ });
+ card.querySelector('.oferta-foto').addEventListener('change',function(){
+  var foto=this.files&&this.files[0];
+  if(foto){card.querySelector('.previa-oferta').src=URL.createObjectURL(foto);}
+ });
+ card.querySelector('.copiar-oferta').onclick=function(){
+  if(!validarCard(card)) return;
+  atualizarCard(card);
+  copiarTexto(card.querySelector('.oferta-pronta-texto').value,'Oferta copiada 💜');
+ };
+ card.querySelector('.enviar-grupo-fixo').onclick=function(){
+  compartilharOferta(card,true);
+ };
+ card.querySelector('.compartilhar-outros').onclick=function(){
+  compartilharOferta(card,false);
+ };
+ card.querySelector('.excluir-oferta').onclick=function(){
+  if(document.querySelectorAll('.oferta-card').length===1){
+   alert('Deixe pelo menos uma oferta aqui.');
+   return;
+  }
+  if(confirm('Excluir esta oferta?')){
+   card.remove();
+   renumerarOfertas();
+  }
+ };
+
+ $('ofertas').appendChild(card);
+ atualizarCard(card);
+ renumerarOfertas();
+ return card;
+}
+criarOferta();
+$('criar-mais').onclick=function(){
+ var card=criarOferta();
+ card.scrollIntoView({behavior:'smooth',block:'center'});
+ card.querySelector('.oferta-link').focus();
 };
 </script>
 </body>
