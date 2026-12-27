@@ -1,624 +1,284 @@
-const grade = document.getElementById("grade");
-const resumo = document.getElementById("resumo");
-const mensagem = document.getElementById("mensagem");
-const modal = document.getElementById("modal");
-
-let produtos = [];
-let produtoAtual = null;
-let limiteVisivel = 30;
-let modoAtual = "ordenar";
-let controladorBusca = null;
-const cacheBuscas = new Map();
-
-const nomeSalvo = localStorage.getItem("nomeExibicao");
-if (nomeSalvo) document.getElementById("nome-usuario").textContent = nomeSalvo.toUpperCase();
-
-function dinheiro(valor) {
-  return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d0536">
+<title>Produtos / Ofertas — Clube Shô Magnético</title>
+<link rel="icon" href="ampulheta.png">
+<link rel="apple-touch-icon" href="ampulheta.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#160526;overscroll-behavior-y:auto}
+body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;background:#160526;min-height:100vh;overscroll-behavior-y:auto;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url('assets/Background%20aprovado%20salvar.jpg') center/cover no-repeat}
+.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(19,5,34,.88);border-bottom:1px solid rgba(231,189,104,.55)}
+.avatar-wrap{position:relative;flex:0 0 auto;display:block;text-decoration:none}
+.foto-perfil{width:58px;height:58px;display:block;object-fit:cover;border-radius:50%;border:2px solid #d8a63f;box-shadow:0 0 0 3px rgba(123,44,191,.55)}
+.check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;color:#fff;font-size:12px;font-weight:900}
+.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px;color:#fff}
+.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
+.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;white-space:nowrap}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:rgba(19,5,34,.86);border-bottom:2px solid #d8a63f}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:rgba(54,22,78,.88);white-space:nowrap}
+.menu a.ativo{border-color:#d8a63f;background:#4b2a12;color:#ffe6a8}
+main{width:min(1060px,100%);margin:0 auto;padding:20px 15px 100px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#ffd98a}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.78),rgba(20,6,35,.82));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34);padding:18px;margin-bottom:16px;backdrop-filter:blur(7px)}
+.cabecalho{display:flex;align-items:center;gap:14px}
+.cabecalho img{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.titulo{margin:0;font-size:clamp(30px,7vw,46px);line-height:1.05}
+.titulo em{color:#f0c65d}
+.subtitulo{color:#f4e9ff;margin:5px 0 0;line-height:1.45}
+label{display:block;color:#ffe6a8;font-weight:800;margin:12px 0 4px}
+input,select,textarea{width:100%;border:2px solid rgba(231,189,104,.65);border-radius:16px;padding:13px;font-size:16px;background:#fff;color:#2a0752;font-family:"DM Sans",Arial,sans-serif;margin:6px 0}
+textarea{resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#5b5470;opacity:1}
+.busca{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center}
+.botao,button{border:1px solid #e8c46f;border-radius:999px;padding:11px 17px;font-weight:800;cursor:pointer;font-family:"DM Sans",Arial,sans-serif;font-size:15px;text-align:center}
+.dourado,.botao-principal{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f}
+.roxo{background:#7620c8;color:#fff}
+.claro,.botao-secundario,.copiar{background:#36164e;color:#fff}
+.largo{width:100%}
+details{margin-top:12px}
+summary{cursor:pointer;color:#ffe6a8;font-weight:800}
+.filtros-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ofertas-titulo{margin:4px 0 14px;font-size:clamp(28px,7vw,42px);letter-spacing:1px}
+.atalhos{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0;align-items:center}
+.atalhos button{background:rgba(54,22,78,.92);color:#fff;border:1px solid rgba(231,189,104,.55);padding:8px 11px;font-size:12px;white-space:nowrap}
+.atalhos button.ativo{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;border-color:#ffe6a8}
+.ordenar{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}
+.resumo,.mensagem{color:#f4e9ff;line-height:1.5}
+.mensagem{color:#bbf7d0;font-weight:700}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.grade .cartao{padding:0;margin:0;overflow:hidden;background:linear-gradient(160deg,#fff,#f3efff);color:#2a0752;border:2px solid #d8a63f;border-radius:20px;display:flex;flex-direction:column;backdrop-filter:none}
+.foto{position:relative;min-height:130px;display:grid;place-items:center;background:#fff;font-size:52px}
+.foto img{width:100%;height:150px;object-fit:cover;display:block}
+.selo-comissao,.selo-exemplo{position:absolute;left:8px;bottom:8px;background:#4b2a12;color:#ffe6a8;border:1px solid #e8c46f;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
+.selo-exemplo{top:8px;bottom:auto;background:#7f1d3d;color:#fff}
+.cartao-corpo{padding:11px;display:flex;flex-direction:column;flex:1}
+.nome{font-weight:800;line-height:1.25;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.preco{color:#15803d;font-size:22px;font-weight:900;margin:5px 0 3px;line-height:1.1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;color:#5b5470;font-size:12px;font-weight:700;line-height:1.3}
+.loja{color:#5b5470;font-size:12px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ganho{color:#7c2d12;font-weight:900;font-size:14px;line-height:1.25}
+.concorrencia{color:#166534;font-weight:800;margin-top:3px;font-size:12px;line-height:1.25}
+.acoes-cartao{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:9px}
+.ver-shopee{color:#7c2d12;font-weight:900;text-decoration:none;font-size:13px;text-align:center}
+.criar{background:linear-gradient(135deg,#f4d58a,#c58b35);color:#32113f;width:100%;padding:10px 8px;font-size:13px;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:12px;background:rgba(22,5,38,.78)}
+.modal[hidden]{display:none!important}
+.modal-caixa{position:relative;width:min(94vw,620px);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#36164e,#140623);color:#fff;border:2px solid #d8a63f;border-radius:26px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.fechar{position:absolute;right:14px;top:14px;width:40px;height:40px;padding:0;border-radius:50%;background:#7f1d3d;color:#fff}
+.modal-produto{display:flex;gap:14px;align-items:center}
+.modal-produto img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#fff}
+.modal-preco{color:#4ade80;font-size:26px;font-weight:900}
+.modal-comissao{color:#ffe6a8;font-weight:900}
+.modal-ajuda{color:#ead7ff;line-height:1.5}
+.tiktok-buscas{display:flex;gap:8px;flex-wrap:wrap}
+.tiktok-buscas a{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:999px;padding:8px 11px;text-decoration:none;font-weight:800;font-size:13px}
+.modelos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modelos button{background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.55);border-radius:16px;padding:10px 7px}
+.modelos button.ativo{background:#4b2a12;color:#ffe6a8;border-color:#e8c46f}
+.modelos span{display:block;font-size:11px;line-height:1.35;margin-top:4px}
+.modal-acoes{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.ver-na-shopee{display:block;color:#ffe6a8;font-weight:900;margin:14px 0}
+footer{text-align:center;color:#e2d4ef;font-size:12px;padding:8px 16px 28px}
+.barra-inferior{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(19,5,34,.94);border-top:2px solid #d8a63f;padding:8px 4px}
+.barra-inferior a{color:#fff;text-decoration:none;text-align:center;font-size:12px;font-weight:700;padding:5px 2px;border-radius:12px}
+.barra-inferior a.ativo{background:#4b2a12;color:#ffe6a8}
+@media(max-width:760px){
+ main{padding:16px 10px 100px}.cartao{padding:14px;border-radius:20px}
+ .cabecalho img{width:58px;height:58px}
+ .grade{grid-template-columns:repeat(2,1fr);gap:9px}
+ .filtros-grade{grid-template-columns:1fr}
+ .foto{min-height:105px}.foto img{height:118px}
+ .nome{font-size:14px;min-height:35px}
+ .preco{font-size:20px}
+ .modelos{grid-template-columns:repeat(3,1fr)}
 }
+</style>
+</head>
+<body>
+<header class="topo">
+<a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil"><img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil"><span class="check">✓</span></a>
+<div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
+</header>
+<nav class="menu" aria-label="Menu principal">
+<a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a class="ativo" href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+</nav>
 
-function ganho(produto) {
-  return Number(produto.preco || 0) * Number(produto.comissao || 0) / 100;
-}
+<main>
+<span id="nome-usuario" hidden>DAILYOFERTAS</span>
 
-function poucaConcorrencia(produto) {
-  // Diferencial do Clube: comissao extra/alta, boa avaliacao,
-  // vendedor selecionado/ativo e preco com boa saida.
-  return produto.vendedorSelecionado &&
-    Number(produto.comissao || 0) >= 15 &&
-    Number(produto.avaliacao || 0) >= 4.8 &&
-    Number(produto.vendas || 0) >= 5 &&
-    Number(produto.preco || 0) <= 100;
-}
+<section class="cartao">
+<div class="cabecalho">
+<img src="assets/Bolsa%203d.png" alt="Bolsa de compras">
+<div>
+<h1 class="titulo">Produtos e <em>Ofertas</em></h1>
+<p class="subtitulo">Encontre ofertas da Shopee para divulgar.</p>
+</div>
+</div>
 
-function notaOportunidade(produto) {
-  let nota = 0;
-  nota += Math.min(35, Number(produto.comissao || 0) * 2);
-  nota += Math.min(30, Math.log10(Number(produto.vendas || 0) + 1) * 10);
-  nota += Math.max(0, (Number(produto.avaliacao || 0) - 4) * 25);
-  if (Number(produto.preco || 0) <= 50) nota += 20;
-  else if (Number(produto.preco || 0) <= 100) nota += 12;
-  if (poucaConcorrencia(produto)) nota += 15;
-  if (produto.vendedorSelecionado) nota += 20;
-  return Math.min(120, Math.round(nota));
-}
+<form id="form-busca" class="busca">
+<input id="busca" type="search" placeholder="Buscar ofertas na Shopee" aria-label="Buscar ofertas na Shopee">
+<button class="dourado" type="submit" aria-label="Buscar">🔎 Buscar</button>
+</form>
 
-function notaPoucosAfiliados(produto) {
-  const vendas = Number(produto.vendas || 0);
-  let nota = Number(produto.comissao || 0) * 3 +
-    Number(produto.avaliacao || 0) * 15 +
-    Math.log10(vendas + 1) * 12 -
-    Math.min(15, Number(produto.preco || 0) / 8);
-  // Produto gigante costuma ja ter muita gente divulgando.
-  if (vendas > 1000) nota -= 25;
-  if (vendas > 5000) nota -= 35;
-  return nota;
-}
+<label for="nicho">▦ Nicho</label>
+<select id="nicho">
+<option value="">🌐 Todos os nichos</option>
+<optgroup label="Casa e família">
+<option value="utilidades cozinha">🍳 Cozinha prática</option>
+<option value="organizador casa">🏠 Casa e organização</option>
+<option value="decoracao casa">🛋️ Decoração</option>
+<option value="enxoval bebe maternidade">🤱 Maternidade e enxoval</option>
+<option value="brinquedo infantil">🧸 Brinquedos e infantil</option>
+<option value="pet cachorro gato">🐶 Pet</option>
+<option value="limpeza casa">🧹 Limpeza</option>
+<option value="ferramentas casa">🔧 Ferramentas</option>
+</optgroup>
+<optgroup label="Beleza e moda">
+<option value="beleza maquiagem">💄 Beleza e maquiagem</option>
+<option value="skincare cuidado pele">✨ Skincare</option>
+<option value="cabelo">💇 Cabelo</option>
+<option value="moda feminina">👗 Moda feminina</option>
+<option value="moda masculina">👕 Moda masculina</option>
+<option value="calcado tenis">👟 Calçados</option>
+<option value="bolsa mochila">🎒 Bolsas e mochilas</option>
+<option value="relogio acessorio">⌚ Relógios e acessórios</option>
+</optgroup>
+<optgroup label="Tecnologia e outros">
+<option value="celular acessorio">📱 Celular e acessórios</option>
+<option value="eletronico gadget">🎧 Eletrônicos e gadgets</option>
+<option value="informatica computador">💻 Informática</option>
+<option value="game gamer">🎮 Games</option>
+<option value="esporte fitness academia">🏋️ Esporte e fitness</option>
+<option value="saude bem estar">❤️ Saúde e bem-estar</option>
+<option value="papelaria escritorio">✏️ Papelaria e escritório</option>
+<option value="automotivo carro moto">🚗 Automotivo</option>
+<option value="jardim planta">🌱 Jardim</option>
+<option value="viagem mala">✈️ Viagem</option>
+</optgroup>
+</select>
 
-function notaViral(produto) {
-  return Math.log10(Number(produto.vendas || 0) + 1) * 35 +
-    Number(produto.avaliacao || 0) * 12 +
-    Number(produto.desconto || 0) * 0.45 +
-    Number(produto.comissao || 0) * 1.5 -
-    Math.min(20, Number(produto.preco || 0) / 10) +
-    (produto.vendedorSelecionado ? 20 : 0);
-}
+<details class="filtros">
+<summary>⚙️ Filtros avançados</summary>
+<div class="filtros-grade">
+<label>Preço máximo (R$)
+<input id="preco-max" type="number" min="0" step="1" value="100" placeholder="Ex.: 100">
+</label>
+<label>Comissão mínima (%)
+<input id="comissao-min" type="number" min="0" step="1" placeholder="Ex.: 10">
+</label>
+<label>Vendas mínimas
+<input id="vendas-min" type="number" min="0" step="1" placeholder="Ex.: 100">
+</label>
+<label>Avaliação mínima
+<input id="avaliacao-min" type="number" min="0" max="5" step="0.1" placeholder="Ex.: 4.7">
+</label>
+</div>
+</details>
+</section>
 
-function notaInteresse(produto) {
-  return Math.log10(Number(produto.vendas || 0) + 1) * 30 +
-    Number(produto.avaliacao || 0) * 14 +
-    Number(produto.desconto || 0) * 0.55 +
-    Number(produto.comissao || 0) +
-    (produto.vendedorSelecionado ? 20 : 0);
-}
+<section class="cartao">
+<h2 class="ofertas-titulo">OFERTAS DO DIA</h2>
 
-function notaFacilVender(produto) {
-  return notaOportunidade(produto) +
-    Math.max(0, 30 - Number(produto.preco || 0) / 4) -
-    Math.min(25, Number(produto.vendas || 0) / 20);
-}
+<div class="atalhos" id="atalhos">
+<button type="button" data-atalho="vendidos">🚀 Produtos virais</button>
+<button type="button" data-atalho="concorrencia">👥 Poucos afiliados</button>
+<button type="button" data-atalho="vendidos">👆 Mais cliques</button>
+<button type="button" data-atalho="oportunidade">💎 Fácil de vender, pouco vendido</button>
+<button type="button" data-atalho="ofertas">🔥 Ofertas</button>
+<button type="button" data-atalho="avaliados">⭐ Bem avaliados</button>
+<button type="button" data-atalho="vendidos">🛒 Mais vendidos</button>
+<button type="button" data-atalho="comissao">💰 Maior comissão</button>
+<button type="button" data-atalho="20">🏷️ Até R$ 20</button>
+<button type="button" data-atalho="50">🏷️ Até R$ 50</button>
+<button type="button" data-atalho="100">🏷️ Até R$ 100</button>
+<button type="button" data-atalho="concorrencia">🎯 Pouca concorrência</button>
+</div>
 
-function misturarLojas(lista) {
-  const porLoja = new Map();
-  lista.forEach((produto) => {
-    const loja = String(produto.loja || produto.shopId || "loja").toLowerCase();
-    if (!porLoja.has(loja)) porLoja.set(loja, []);
-    porLoja.get(loja).push(produto);
-  });
-  const grupos = [...porLoja.values()];
-  const misturados = [];
-  let maior = Math.max(0, ...grupos.map((grupo) => grupo.length));
-  for (let i = 0; i < maior; i++) {
-    grupos.forEach((grupo) => {
-      if (grupo[i]) misturados.push(grupo[i]);
-    });
-  }
-  return misturados;
-}
+<div class="ordenar">
+<label for="ordenar">Ordenar por</label>
+<select id="ordenar">
+<option value="comissaoValor">Maior comissão (R$)</option>
+<option value="comissao">Maior comissão (%)</option>
+<option value="vendas">Mais vendidos</option>
+<option value="avaliacao">Melhor avaliação</option>
+<option value="preco">Menor preço</option>
+<option value="oportunidade" selected>🎯 Pouca concorrência e preço bom</option>
+</select>
+</div>
 
-function ordenarComQualidade(lista, comparador) {
-  const ordenados = lista.sort((a, b) => {
-    const qualidadeA = a.vendedorSelecionado ? 1 : 0;
-    const qualidadeB = b.vendedorSelecionado ? 1 : 0;
-    if (qualidadeB !== qualidadeA) return qualidadeB - qualidadeA;
-    return comparador(a, b);
-  });
-  return misturarLojas(ordenados);
-}
+<p id="resumo" class="resumo">Toque em buscar para carregar as ofertas.</p>
+<p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
 
-function mostrarMensagem(texto, tipo = "") {
-  mensagem.textContent = texto;
-  mensagem.className = "mensagem " + tipo;
-}
+<div id="grade" class="grade"></div>
+<button id="carregar-exemplos" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+</section>
 
-function aplicarFiltros(lista) {
-  const precoMax = Number(document.getElementById("preco-max").value || 0);
-  const comissaoMin = Number(document.getElementById("comissao-min").value || 0);
-  const vendasMin = Number(document.getElementById("vendas-min").value || 0);
-  const avaliacaoMin = Number(document.getElementById("avaliacao-min").value || 0);
+<footer>Clube Shô Magnético · Ofertas da Shopee organizadas 💜</footer>
+</main>
 
-  let resultado = lista.filter((p) =>
-    (!precoMax || p.preco <= precoMax) &&
-    (!comissaoMin || p.comissao >= comissaoMin) &&
-    (!vendasMin || p.vendas >= vendasMin) &&
-    (!avaliacaoMin || p.avaliacao >= avaliacaoMin)
-  );
+<div id="modal" class="modal" hidden>
+<div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+<button id="fechar-modal" class="fechar" type="button" aria-label="Fechar">✕</button>
+<h2 id="modal-titulo">Criar oferta</h2>
 
-  if (modoAtual === "virais") {
-    resultado = resultado.filter((p) =>
-      Number(p.avaliacao || 0) >= 4.5 &&
-      Number(p.preco || 0) <= 200
-    );
-    return ordenarComQualidade(resultado, (a, b) => notaViral(b) - notaViral(a));
-  }
-  if (modoAtual === "poucos") {
-    resultado = resultado.filter(poucaConcorrencia);
-    return ordenarComQualidade(resultado, (a, b) => notaPoucosAfiliados(b) - notaPoucosAfiliados(a));
-  }
-  if (modoAtual === "cliques") {
-    resultado = resultado.filter((p) =>
-      Number(p.vendas || 0) >= 5 &&
-      Number(p.avaliacao || 0) >= 4.6
-    );
-    return ordenarComQualidade(resultado, (a, b) => notaInteresse(b) - notaInteresse(a));
-  }
-  if (modoAtual === "facil") {
-    resultado = resultado.filter((p) =>
-      Number(p.preco || 0) <= 100 &&
-      Number(p.avaliacao || 0) >= 4.6 &&
-      Number(p.comissao || 0) >= 8
-    );
-    return ordenarComQualidade(resultado, (a, b) => notaFacilVender(b) - notaFacilVender(a));
-  }
-  if (modoAtual === "ofertas") {
-    resultado = resultado.filter((p) => Number(p.desconto || 0) >= 20);
-    return ordenarComQualidade(resultado, (a, b) => Number(b.desconto || 0) - Number(a.desconto || 0));
-  }
+<div class="modal-produto">
+<img id="modal-foto" alt="">
+<div>
+<strong id="modal-nome"></strong>
+<p id="modal-loja"></p>
+<p id="modal-preco" class="modal-preco"></p>
+<p id="modal-meta"></p>
+<p id="modal-comissao" class="modal-comissao"></p>
+</div>
+</div>
 
-  const ordem = document.getElementById("ordenar").value;
-  const ordenadores = {
-    comissaoValor: (a, b) => ganho(b) - ganho(a),
-    comissao: (a, b) => b.comissao - a.comissao,
-    vendas: (a, b) => b.vendas - a.vendas,
-    avaliacao: (a, b) => b.avaliacao - a.avaliacao,
-    preco: (a, b) => a.preco - b.preco,
-    oportunidade: (a, b) => notaOportunidade(b) - notaOportunidade(a),
-  };
-  return ordenarComQualidade(resultado, ordenadores[ordem] || ordenadores.comissaoValor);
-}
+<h3>Vídeos no TikTok</h3>
+<p class="modal-ajuda">Veja vídeos de produtos parecidos na busca do TikTok.</p>
+<div id="tiktok-buscas" class="tiktok-buscas"></div>
 
-function desenhar() {
-  const lista = aplicarFiltros([...produtos]);
-  const visiveis = lista.slice(0, limiteVisivel);
-  resumo.textContent = lista.length + (lista.length === 1 ? " oferta" : " ofertas") +
-    (lista.length > visiveis.length ? " · mostrando " + visiveis.length : "");
-  grade.innerHTML = "";
+<h3>Escolha o modelo da mensagem</h3>
+<div class="modelos">
+<button type="button" data-modelo="direto" class="ativo"><strong>Direto</strong><span>Oferta completa, com aviso de preço</span></button>
+<button type="button" data-modelo="urgencia"><strong>Urgência</strong><span>Chamada mais forte, para grupos</span></button>
+<button type="button" data-modelo="simples"><strong>Simples</strong><span>Curto, só o essencial</span></button>
+</div>
 
-  if (!lista.length) {
-    grade.innerHTML = "<p>Nenhuma oferta com esses filtros. Afrouxe um filtro e tente de novo.</p>";
-    return;
-  }
+<label for="texto-oferta">Prévia da mensagem (você pode editar)</label>
+<textarea id="texto-oferta" rows="8"></textarea>
 
-  visiveis.forEach((produto) => {
-    const cartao = document.createElement("article");
-    cartao.className = "cartao";
-    const foto = produto.imagem
-      ? `<img src="${produto.imagem}" alt="" loading="lazy" onerror="this.outerHTML='<span aria-hidden=\\'true\\'>🛍️</span>'" />`
-      : `<span aria-hidden="true">${produto.emoji || "🛍️"}</span>`;
-    cartao.innerHTML = `
-      <div class="foto">
-        ${foto}
-        <span class="selo-comissao">💰 Comissão ${produto.comissao}%</span>
-      </div>
-      <div class="cartao-corpo">
-        <div class="nome"></div>
-        <div class="preco">${dinheiro(produto.preco)}</div>
-        <div class="meta">
-          <span>⭐ ${Number(produto.avaliacao || 0).toFixed(1).replace(".", ",")}</span>
-          ${Number(produto.desconto || 0) ? `<span>🏷️ ${produto.desconto}% OFF</span>` : ""}
-          ${produto.vendedorSelecionado ? `<span>✅ Vendedor selecionado</span>` : ""}
-        </div>
-        <div class="loja"></div>
-        <div class="ganho">Você ganha ~${dinheiro(ganho(produto))}</div>
-        <div class="acoes-cartao">
-          ${produto.link ? `<a class="ver-shopee" href="${produto.link}" target="_blank" rel="noopener">Ver na Shopee</a>` : ""}
-          <button class="criar" type="button">CRIAR OFERTA</button>
-        </div>
-      </div>
-    `;
-    cartao.querySelector(".nome").textContent = produto.nome;
-    cartao.querySelector(".loja").textContent = produto.loja || "";
-    cartao.querySelector(".criar").addEventListener("click", () => abrirOferta(produto));
-    grade.appendChild(cartao);
-  });
+<button class="copiar largo" type="button" id="copiar-oferta">Copiar mensagem</button>
+<button class="botao-principal largo" type="button" id="compartilhar-whatsapp" style="margin-top:9px">Compartilhar no WhatsApp com foto</button>
+<div class="modal-acoes">
+<button class="copiar" type="button" id="enviar-texto">Enviar só o texto</button>
+<button class="copiar" type="button" id="baixar-foto">Baixar foto</button>
+</div>
+<a id="ver-na-shopee" class="ver-na-shopee" href="#" target="_blank" rel="noopener">↗ Ver na Shopee</a>
 
-  if (lista.length > visiveis.length) {
-    const botao = document.createElement("button");
-    botao.type = "button";
-    botao.className = "botao-secundario";
-    botao.style.gridColumn = "1 / -1";
-    botao.textContent = "Ver mais ofertas";
-    botao.addEventListener("click", () => {
-      limiteVisivel += 30;
-      desenhar();
-    });
-    grade.appendChild(botao);
-  }
-}
+<p class="modal-ajuda">Confira preço, cupom e frete antes de postar. Você escolhe a conversa e aperta enviar. Nada é enviado automaticamente.</p>
+<button id="salvar-fila" class="botao-secundario largo" type="button">Salvar na fila de divulgação</button>
+<p id="modal-mensagem" class="mensagem" role="status" aria-live="polite"></p>
+</div>
+</div>
 
-let modeloAtual = "direto";
+<nav class="barra-inferior" aria-label="Navegação inferior">
+<a href="painel.html">⌂<br>Início</a>
+<a href="hoje.html">☀️<br>Meu dia</a>
+<a href="comunidade.html">👥<br>Comunidade</a>
+<a href="lago-conteudos.html">🌊<br>Lago</a>
+<a href="canais.html">📣<br>Canais</a>
+</nav>
 
-function textoModelo(produto, modelo) {
-  const link = produto.link || "[cole seu link de afiliado aqui]";
-  const avaliacao = Number(produto.avaliacao || 0).toFixed(1).replace(".", ",");
-  const prefs = JSON.parse(localStorage.getItem("configuracoesApp") || "{}");
-  const chamada = prefs.chamada || "ACHADINHO DO DIA 💜";
-  const instagram = prefs.instagram ? `\n\nNos siga no Instagram: ${prefs.instagram}` : "";
-  const grupo = prefs.grupo ? `\n💜 ${prefs.grupo}` : "";
-  const de = Number(produto.precoOriginal || produto.precoDe || 0);
-  const precoDe = de > Number(produto.preco || 0) ? `❌ De ~${dinheiro(de)}~\n` : "";
-  if (modelo === "simples") return `🔥 ${produto.nome}\n💰 ${dinheiro(produto.preco)}\n👉 ${link}${instagram}\n#publi`;
-  if (modelo === "urgencia") return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nPreço pode mudar. Confira cupom e frete. #publi`;
-  return `${chamada}\n\n🛍️ ${produto.nome}\n\n${precoDe}✅ Por ${dinheiro(produto.preco)}\n⭐ ${avaliacao}\n\n✨ COMPRE AQUI: ${link}${instagram}${grupo}\n\nConfira cupom e frete antes de fechar. #publi`;
-}
-
-function buscasTikTok(nome) {
-  const palavras = nome.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/gi, " ").split(/\s+/).filter(Boolean);
-  return [...new Set([
-    palavras.slice(0, 5).join(" "),
-    palavras.slice(0, 3).join(" "),
-    palavras.slice(0, 2).join(" "),
-  ].filter(Boolean))];
-}
-
-function abrirOferta(produto) {
-  produtoAtual = produto;
-  modeloAtual = "direto";
-  document.querySelectorAll("[data-modelo]").forEach((b) => b.classList.toggle("ativo", b.dataset.modelo === "direto"));
-  const foto = document.getElementById("modal-foto");
-  foto.src = produto.imagem || "";
-  foto.style.display = produto.imagem ? "block" : "none";
-  document.getElementById("modal-nome").textContent = produto.nome;
-  document.getElementById("modal-loja").textContent = produto.loja || "";
-  document.getElementById("modal-preco").textContent = dinheiro(produto.preco);
-  document.getElementById("modal-meta").textContent =
-    "⭐ " + Number(produto.avaliacao || 0).toFixed(1).replace(".", ",") +
-    (produto.vendedorSelecionado ? " · ✅ Vendedor selecionado" : "");
-  document.getElementById("modal-comissao").textContent =
-    "Comissão " + produto.comissao + "% · ~" + dinheiro(ganho(produto));
-  const caixa = document.getElementById("tiktok-buscas");
-  caixa.innerHTML = "";
-  buscasTikTok(produto.nome).forEach((termo) => {
-    const a = document.createElement("a");
-    a.href = "https://www.tiktok.com/search?q=" + encodeURIComponent(termo);
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = termo + " ↗";
-    caixa.appendChild(a);
-  });
-  document.getElementById("texto-oferta").value = textoModelo(produto, modeloAtual);
-  const ver = document.getElementById("ver-na-shopee");
-  ver.href = produto.link || "#";
-  ver.style.display = produto.link ? "block" : "none";
-  document.getElementById("modal-mensagem").textContent = "";
-  modal.hidden = false;
-}
-
-document.querySelectorAll("[data-modelo]").forEach((botao) => {
-  botao.addEventListener("click", () => {
-    if (!produtoAtual) return;
-    modeloAtual = botao.dataset.modelo;
-    document.querySelectorAll("[data-modelo]").forEach((b) => b.classList.toggle("ativo", b === botao));
-    document.getElementById("texto-oferta").value = textoModelo(produtoAtual, modeloAtual);
-  });
-});
-
-document.getElementById("fechar-modal").addEventListener("click", () => { modal.hidden = true; });
-modal.addEventListener("click", (evento) => { if (evento.target === modal) modal.hidden = true; });
-
-document.getElementById("copiar-oferta").addEventListener("click", async () => {
-  const campo = document.getElementById("texto-oferta");
-  try {
-    await navigator.clipboard.writeText(campo.value);
-    document.getElementById("modal-mensagem").textContent = "Mensagem copiada! Agora é só colar onde você vai postar.";
-  } catch {
-    campo.select();
-    document.execCommand("copy");
-    document.getElementById("modal-mensagem").textContent = "Texto selecionado. Toque em copiar.";
-  }
-});
-
-document.getElementById("enviar-texto").addEventListener("click", () => {
-  const texto = document.getElementById("texto-oferta").value;
-  window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
-});
-
-document.getElementById("compartilhar-whatsapp").addEventListener("click", async () => {
-  const texto = document.getElementById("texto-oferta").value;
-  try {
-    if (produtoAtual && produtoAtual.imagem && navigator.canShare) {
-      const resposta = await fetch(produtoAtual.imagem);
-      const blob = await resposta.blob();
-      const arquivo = new File([blob], "oferta.jpg", { type: blob.type || "image/jpeg" });
-      if (navigator.canShare({ files: [arquivo] })) {
-        await navigator.share({ files: [arquivo], text: texto });
-        return;
-      }
-    }
-    throw new Error("sem compartilhamento com foto");
-  } catch (erro) {
-    if (erro.name === "AbortError") return;
-    window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
-    document.getElementById("modal-mensagem").textContent = "Abri o WhatsApp com o texto. Para mandar a foto junto, toque em Baixar foto e anexe na conversa.";
-  }
-});
-
-document.getElementById("baixar-foto").addEventListener("click", async () => {
-  if (!produtoAtual || !produtoAtual.imagem) {
-    document.getElementById("modal-mensagem").textContent = "Este produto não tem foto para baixar.";
-    return;
-  }
-  try {
-    const resposta = await fetch(produtoAtual.imagem);
-    const blob = await resposta.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "foto-oferta.jpg";
-    a.click();
-    URL.revokeObjectURL(url);
-  } catch {
-    window.open(produtoAtual.imagem, "_blank");
-    document.getElementById("modal-mensagem").textContent = "Abri a foto. Segure nela para salvar no celular.";
-  }
-});
-
-document.getElementById("salvar-fila").addEventListener("click", () => {
-  if (!produtoAtual) return;
-  const fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
-  fila.push({
-    ...produtoAtual,
-    texto: document.getElementById("texto-oferta").value,
-    modelo: modeloAtual,
-    salvoEm: new Date().toISOString(),
-    status: "pronto"
-  });
-  localStorage.setItem("filaDivulgacao", JSON.stringify(fila));
-  document.getElementById("modal-mensagem").textContent = "Salvo na sua fila de divulgação.";
-});
-
-function lerCache(chave) {
-  const item = cacheBuscas.get(chave);
-  if (item && Date.now() - item.quando < 10 * 60 * 1000) return item.produtos;
-  try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV5") || "{}");
-    const guardado = salvo[chave];
-    if (guardado && Date.now() - guardado.quando < 10 * 60 * 1000) {
-      cacheBuscas.set(chave, guardado);
-      return guardado.produtos;
-    }
-  } catch {}
-  return null;
-}
-
-function guardarCache(chave, lista) {
-  const item = { quando: Date.now(), produtos: lista };
-  cacheBuscas.set(chave, item);
-  try {
-    const salvo = JSON.parse(sessionStorage.getItem("radarCacheV5") || "{}");
-    salvo[chave] = item;
-    sessionStorage.setItem("radarCacheV5", JSON.stringify(salvo));
-  } catch {}
-}
-
-async function buscarTermo(termo, sinal) {
-  const parametros = new URLSearchParams();
-  if (termo) parametros.set("keyword", termo);
-  const resposta = await fetch("/api/offers?" + parametros.toString(), { signal: sinal });
-  const dados = await resposta.json().catch(() => ({}));
-  if (!resposta.ok || !dados.ok) throw new Error(dados.mensagem || "Não foi possível buscar agora.");
-  return dados.produtos || [];
-}
-
-function juntarProdutos(listas) {
-  const vistos = new Set();
-  const juntados = [];
-  const maior = Math.max(0, ...listas.map((lista) => (lista || []).length));
-  for (let i = 0; i < maior; i++) {
-    listas.forEach((lista) => {
-      const produto = (lista || [])[i];
-      if (!produto) return;
-      const id = String(produto.itemId || produto.nome);
-      if (vistos.has(id)) return;
-      vistos.add(id);
-      juntados.push(produto);
-    });
-  }
-  return juntados;
-}
-
-async function buscar() {
-  const termoBusca = document.getElementById("busca").value.trim();
-  const nicho = document.getElementById("nicho").value;
-  const palavraChave = termoBusca || nicho;
-
-  if (!palavraChave) {
-    buscarExpandido("ordenar");
-    return;
-  }
-
-  const chave = palavraChave.toLowerCase();
-  limiteVisivel = 30;
-  mostrarMensagem("");
-
-  const guardados = lerCache(chave);
-  if (guardados) {
-    produtos = guardados;
-    desenhar();
-    return;
-  }
-
-  if (controladorBusca) controladorBusca.abort();
-  controladorBusca = new AbortController();
-  resumo.textContent = "Carregando...";
-  grade.innerHTML = "";
-
-  try {
-    produtos = await buscarTermo(palavraChave, controladorBusca.signal);
-    guardarCache(chave, produtos);
-    desenhar();
-  } catch (erro) {
-    if (erro.name === "AbortError") return;
-    produtos = [];
-    grade.innerHTML = "";
-    resumo.textContent = "0 ofertas";
-    mostrarMensagem(erro.message + " Tente novamente em alguns instantes.", "erro");
-  }
-}
-
-function termosViraisDaEpoca() {
-  const mes = new Date().getMonth();
-  const termosPorMes = {
-    0: ["fantasia carnaval", "acessorio carnaval", "moda praia", "volta as aulas", "garrafa termica", "protetor solar"],
-    1: ["fantasia carnaval", "glitter maquiagem", "acessorio carnaval", "moda praia", "bolsa praia", "protetor solar"],
-    2: ["decoracao pascoa", "forma ovo pascoa", "presente dia da mulher", "organizador casa", "perfume feminino", "bolsa feminina"],
-    3: ["decoracao pascoa", "presente dia das maes", "bolsa feminina presente", "perfume feminino", "kit skincare", "flor artificial"],
-    4: ["presente dia das maes", "decoracao festa junina", "vestido festa junina", "bolsa feminina", "perfume feminino", "kit maquiagem"],
-    5: ["decoracao festa junina", "vestido festa junina", "presente dia dos namorados", "manta sofa", "pijama inverno", "luminaria"],
-    6: ["manta sofa", "pijama inverno", "aquecedor portatil", "garrafa termica", "organizador casa", "luminaria mesa"],
-    7: ["presente dia dos pais", "relogio masculino", "carteira masculina", "organizador casa", "fone bluetooth", "garrafa termica"],
-    8: ["planta artificial", "vaso decorativo", "kit jardinagem", "decoracao casa", "organizador casa", "luminaria"],
-    9: ["brinquedo infantil presente", "fantasia halloween", "decoracao halloween", "presente dia das criancas", "mochila infantil", "pelucia"],
-    10: ["oferta black friday", "decoracao natal", "enfeite natalino", "presente natal", "eletronico promocao", "arvore natal"],
-    11: ["roupa ano novo", "moda praia", "fantasia carnaval", "garrafa termica", "bolsa praia", "protetor solar"]
-  };
-  return termosPorMes[mes] || ["produto viral"];
-}
-
-function termosParaGarimpar(modo) {
-  if (modo === "virais") return termosViraisDaEpoca();
-
-  const termoBusca = document.getElementById("busca").value.trim();
-  const nicho = document.getElementById("nicho").value;
-  if (termoBusca) return [termoBusca];
-  if (nicho) return [nicho];
-
-  return [
-    "utilidades cozinha",
-    "organizador casa",
-    "beleza maquiagem",
-    "moda feminina",
-    "eletronico gadget",
-    "decoracao casa",
-    "bolsa mochila",
-    "pet cachorro gato"
-  ];
-}
-
-async function buscarExpandido(modo) {
-  const termos = termosParaGarimpar(modo);
-  const chave = "expandido:" + modo + ":" + termos.join("|");
-  limiteVisivel = 30;
-  modoAtual = modo;
-  mostrarMensagem("");
-
-  const guardados = lerCache(chave);
-  if (guardados) {
-    produtos = guardados;
-    desenhar();
-    return;
-  }
-
-  if (controladorBusca) controladorBusca.abort();
-  controladorBusca = new AbortController();
-  resumo.textContent = "Carregando...";
-  grade.innerHTML = "";
-
-  try {
-    const respostas = await Promise.allSettled(
-      termos.map((termo) => buscarTermo(termo, controladorBusca.signal))
-    );
-    produtos = juntarProdutos(
-      respostas.filter((r) => r.status === "fulfilled").map((r) => r.value)
-    );
-    if (!produtos.length) throw new Error("Não foi possível buscar agora.");
-    guardarCache(chave, produtos);
-    desenhar();
-  } catch (erro) {
-    if (erro.name === "AbortError") return;
-    produtos = [];
-    grade.innerHTML = "";
-    resumo.textContent = "0 ofertas";
-    mostrarMensagem(erro.message + " Tente novamente em alguns instantes.", "erro");
-  }
-}
-
-document.getElementById("form-busca").addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  document.getElementById("nicho").value = "";
-  modoAtual = "ordenar";
-  buscar();
-});
-
-document.getElementById("nicho").addEventListener("change", () => {
-  document.getElementById("busca").value = "";
-  modoAtual = "ordenar";
-  buscar();
-});
-
-document.getElementById("ordenar").addEventListener("change", () => {
-  modoAtual = "ordenar";
-  limiteVisivel = 30;
-  mostrarMensagem("");
-  desenhar();
-});
-
-["preco-max", "comissao-min", "vendas-min", "avaliacao-min"].forEach((id) => {
-  document.getElementById(id).addEventListener("input", () => {
-    limiteVisivel = 30;
-    mostrarMensagem("");
-    desenhar();
-  });
-});
-
-document.getElementById("atalhos").addEventListener("click", (evento) => {
-  const botao = evento.target.closest("button[data-atalho]");
-  if (!botao) return;
-  document.querySelectorAll("#atalhos button").forEach((b) => b.classList.remove("ativo"));
-  botao.classList.add("ativo");
-
-  const texto = botao.textContent.toLowerCase();
-  const atalho = botao.dataset.atalho;
-  limiteVisivel = 30;
-  mostrarMensagem("");
-
-  document.getElementById("preco-max").value = ["20", "50", "100"].includes(atalho) ? atalho : "";
-  document.getElementById("avaliacao-min").value = atalho === "avaliados" ? "4.7" : "";
-  document.getElementById("vendas-min").value = "";
-  document.getElementById("comissao-min").value = atalho === "comissao" ? "10" : "";
-
-  if (texto.includes("virais")) {
-    buscarExpandido("virais");
-  } else if (texto.includes("poucos afiliados") || texto.includes("pouca concorrência")) {
-    buscarExpandido("poucos");
-  } else if (texto.includes("mais cliques")) {
-    buscarExpandido("cliques");
-  } else if (texto.includes("fácil de vender")) {
-    buscarExpandido("facil");
-  } else if (texto.includes("ofertas")) {
-    buscarExpandido("ofertas");
-  } else {
-    modoAtual = "ordenar";
-    document.getElementById("ordenar").value =
-      atalho === "vendidos" ? "vendas" :
-      atalho === "avaliados" ? "avaliacao" :
-      atalho === "comissao" ? "comissaoValor" :
-      "oportunidade";
-    buscarExpandido("ordenar");
-  }
-});
-
-buscar();
-
-(function () {
-  const params = new URLSearchParams(location.search);
-  const nichoUrl = params.get("nicho");
-  const buscaUrl = params.get("busca");
-  if (buscaUrl) {
-    document.getElementById("busca").value = buscaUrl;
-    document.getElementById("nicho").value = "";
-    document.getElementById("preco-max").value = "";
-    buscar();
-    return;
-  }
-  if (!nichoUrl) return;
-  const seletor = document.getElementById("nicho");
-  const opcao = [...seletor.options].find((o) =>
-    o.value === nichoUrl || o.textContent.toLowerCase().includes(nichoUrl.toLowerCase())
-  );
-  document.getElementById("busca").value = "";
-  if (opcao) seletor.value = opcao.value;
-  else document.getElementById("busca").value = nichoUrl;
-  document.getElementById("preco-max").value = "";
-  buscar();
-})();
+<script>
+var avatarSalvo=localStorage.getItem('avatarUsuarioImagem');
+if(avatarSalvo){document.getElementById('foto-perfil').src=avatarSalvo;}
+</script>
+<script src="js/radar.js"></script>
+</body>
+</html>
