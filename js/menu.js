@@ -1,4 +1,4 @@
-/* Clube Shô Magnético — menu superior clicável, sem item Painel, com puxar para atualizar liberado */
+/* Clube Shô Magnético — menu superior clicável, sem Painel, sem sombra nas letras e com puxar para atualizar liberado */
 (function () {
   function montarMenu() {
     if (document.querySelector(".clube-menu-topo")) return;
@@ -95,6 +95,7 @@
         color: #fff;
         font-size: 21px;
         line-height: 1.15;
+        text-shadow: none !important;
       }
 
       .clube-perfil-texto span {
@@ -102,6 +103,7 @@
         margin-top: 2px;
         color: #ead7ff;
         font-size: 13px;
+        text-shadow: none !important;
       }
 
       .clube-estrelas {
@@ -109,8 +111,8 @@
         color: #e8cfa0;
         font-size: 19px;
         letter-spacing: 6px;
-        text-shadow: 0 0 12px #ffd98a;
         white-space: nowrap;
+        text-shadow: none !important;
       }
 
       .clube-menu-topo {
@@ -138,6 +140,7 @@
         background: rgba(54,22,78,.72);
         white-space: nowrap;
         box-sizing: border-box;
+        text-shadow: none !important;
       }
 
       .clube-menu-topo a.ativo {
@@ -146,13 +149,12 @@
         color: #ffe6a8 !important;
       }
 
-      h1, h2, h3 {
-        color: #ffd98a;
-        text-shadow: 0 2px 8px rgba(0,0,0,.55);
+      h1, h2, h3, p, li, label, small {
+        text-shadow: none !important;
       }
 
-      p, li, label, small {
-        text-shadow: 0 1px 6px rgba(0,0,0,.45);
+      h1, h2, h3 {
+        color: #ffd98a;
       }
 
       input, textarea, select {
