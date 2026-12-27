@@ -7,45 +7,48 @@
 <style>
 *{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
-body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.45);z-index:-1}
-.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.45);padding:10px 14px 0}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
 .perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
-.perfil img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#3b1166}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
 .perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
 .estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
-.sino{position:relative;font-size:26px;text-decoration:none}
+.sino{position:relative;font-size:28px;text-decoration:none}
 .sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
 .menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
 .menu::-webkit-scrollbar{display:none}
-.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.72)}
-.menu a.ativo{background:linear-gradient(135deg,#f6d98a,#d9a441);color:#2b0a4a}
-main{max-width:980px;margin:auto;padding:18px 14px 96px}
-.titulo{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
-.titulo img{width:70px;height:70px;object-fit:contain}
-.titulo h1{margin:0;font-size:34px}.titulo p{margin:4px 0 0;color:#ffe9ad;font-weight:700}
-.cartao{background:rgba(28,7,52,.82);border:1px solid rgba(255,215,130,.55);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.cartao h2{margin:0 0 8px;color:#ffd76a;font-size:23px}
-.alarme{font-size:20px;font-weight:900;line-height:1.35}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.robo{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.robo img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:36px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.86));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 10px;color:#ffd76a;font-size:24px}
+.alarme{font-size:21px;font-weight:900;line-height:1.4}
 .alarme span{color:#ffd76a}
-.barra{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:10px 0}
-.barra i{display:block;height:100%;background:linear-gradient(90deg,#f6d98a,#d9a441);border-radius:999px}
+.barra{height:15px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin:12px 0}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#ffe9ad,#d9a441);border-radius:999px}
+.meta{color:#ffe9ad;font-weight:800;margin-top:6px}
 .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{font-weight:800;font-size:14px}
-input,select,textarea{width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid rgba(255,215,130,.55);background:rgba(22,5,38,.82);color:#fff;font-size:16px}
-textarea{min-height:130px}
-.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:15px;padding:15px;margin-top:12px;font-size:16px;cursor:pointer}
-.botao.secundario{background:rgba(124,58,237,.72);color:#fff;border:1px solid rgba(255,255,255,.3)}
-.nichos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(min-width:760px){.nichos{grid-template-columns:1fr 1fr 1fr}}
-.nicho{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:10px;border-radius:14px;background:rgba(124,58,237,.45);border:1px solid rgba(255,255,255,.22);font-weight:800;cursor:pointer}
-.nicho input{width:auto;margin:0 8px 0 0}
+input,select,textarea{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.88);color:#fff;font-size:16px}
+textarea{min-height:128px}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:16px;margin-top:12px;font-size:16px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.nichos{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.nicho{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:11px;border-radius:16px;background:rgba(124,58,237,.58);border:1px solid rgba(255,255,255,.28);font-weight:900;cursor:pointer;line-height:1.15}
+.nicho input{width:18px;height:18px;margin:0 8px 0 0;flex:0 0 auto}
 .nicho:has(input:checked){background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
-.oferta{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
-.oferta img{width:110px;height:110px;object-fit:cover;border-radius:16px;background:#3b1166}
-.preco{font-size:24px;font-weight:900;color:#ffd76a}
-.meta{color:#ffe9ad;font-weight:800;margin-top:4px}
+.oferta{display:grid;grid-template-columns:124px 1fr;gap:15px;align-items:center}
+.oferta-foto{width:124px;height:124px;border-radius:20px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.92));border:1px solid rgba(255,215,130,.75);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.oferta-foto img{width:112px;height:112px;object-fit:contain}
+.oferta-foto img.produto{width:100%;height:100%;object-fit:cover}
+.preco{font-size:26px;font-weight:900;color:#ffd76a;margin-top:5px}
 .msg{color:#ffe9ad;font-weight:800;margin-top:10px}
-.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.94);border-top:1px solid rgba(255,215,130,.45);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 .rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
 .rodape a span{display:block;font-size:19px;margin-bottom:2px}
 </style>
@@ -64,7 +67,7 @@ textarea{min-height:130px}
 </header>
 <main>
   <div class="titulo">
-    <img src="assets/autom%C3%A1tico%203d.png" alt="">
+    <div class="robo"><img src="assets/autom%C3%A1tico%203d.png" alt=""></div>
     <div><h1>Automações</h1><p>Sua fila pronta, no horário certo, com um toque para enviar.</p></div>
   </div>
 
@@ -72,7 +75,7 @@ textarea{min-height:130px}
     <h2>⏰ Alarme da próxima oferta</h2>
     <div class="alarme" id="alarme">Configure sua rotina para começar.</div>
     <div class="barra"><i id="progresso-barra" style="width:0%"></i></div>
-    <div class="meta" id="progresso-texto">0 de 0 ofertas enviadas hoje</div>
+    <div class="meta" id="progresso-texto">0 de 8 ofertas enviadas hoje</div>
     <div class="meta" id="sequencia-texto">🔥 Comece hoje sua sequência</div>
     <button class="botao secundario" id="ativar-alarme" type="button">🔔 Ativar alarme no celular</button>
     <div class="msg" id="alarme-msg"></div>
@@ -81,15 +84,15 @@ textarea{min-height:130px}
   <section class="cartao" id="oferta-pronta">
     <h2>💜 Oferta pronta</h2>
     <div class="oferta">
-      <img id="oferta-foto" src="assets/autom%C3%A1tico%203d.png" alt="">
+      <div class="oferta-foto"><img id="oferta-foto" src="assets/autom%C3%A1tico%203d.png" alt=""></div>
       <div>
         <strong id="oferta-nome">Nenhuma oferta na fila ainda</strong>
         <div class="preco" id="oferta-preco"></div>
-        <div class="meta" id="oferta-meta"></div>
+        <div class="meta" id="oferta-meta">Salve a rotina para montar a fila do dia.</div>
       </div>
     </div>
     <label>Mensagem pronta
-      <textarea id="oferta-texto"></textarea>
+      <textarea id="oferta-texto" placeholder="Sua mensagem de oferta vai aparecer aqui, pronta para enviar."></textarea>
     </label>
     <button class="botao" id="enviar-fixo" type="button">Enviar para meu grupo fixo</button>
     <button class="botao secundario" id="compartilhar-outros" type="button">Compartilhar para outros grupos</button>
@@ -124,14 +127,14 @@ textarea{min-height:130px}
       <label>Intervalo
         <select id="intervalo">
           <option value="30">30 minutos</option>
-          <option value="60" selected>1 hora</option>
+          <option value="60">1 hora</option>
           <option value="90">1 hora e meia</option>
           <option value="120">2 horas</option>
           <option value="180">3 horas</option>
         </select>
       </label>
     </div>
-    <h2 style="margin-top:18px">🎯 Nichos no rodízio</h2>
+    <h2 style="margin-top:20px">🎯 Nichos no rodízio</h2>
     <div class="nichos" id="nichos"></div>
     <button class="botao" id="salvar" type="button">Salvar rotina e montar fila</button>
     <div class="msg" id="msg"></div>
@@ -151,31 +154,46 @@ const nichosLista=[
 const caixaNichos=document.getElementById("nichos");
 nichosLista.forEach(([nome,valor])=>{
  const l=document.createElement("label");l.className="nicho";
- const i=document.createElement("input");i.type="checkbox";i.value=valor;i.dataset.nome=nome;
+ const i=document.createElement("input");i.type="checkbox";i.value=valor;
  l.appendChild(i);l.appendChild(document.createTextNode(nome));caixaNichos.appendChild(l);
 });
-let rotina=JSON.parse(localStorage.getItem("rotinaAutomacoes")||"null")||{canal:"whatsapp",inicio:"08:00",fim:"20:00",intervalo:"60",quantidade:"8",nichos:["utilidades cozinha","organizador casa","beleza maquiagem"]};
-document.getElementById("canal").value=rotina.canal||"whatsapp";
-document.getElementById("inicio").value=rotina.inicio||"08:00";
-document.getElementById("fim").value=rotina.fim||"20:00";
-document.getElementById("intervalo").value=rotina.intervalo||"60";
-document.getElementById("quantidade").value=rotina.quantidade||"8";
-document.querySelectorAll("#nichos input").forEach(i=>i.checked=(rotina.nichos||[]).includes(i.value));
+function rotinaSegura(r){
+ r=r||{};
+ const canais=["whatsapp","instagram","facebook","tiktok"];
+ const intervalos=["30","60","90","120","180"];
+ const qtd=Number(r.quantidade);
+ return{
+  canal:canais.includes(r.canal)?r.canal:"whatsapp",
+  inicio:/^\d{2}:\d{2}$/.test(r.inicio||"")?r.inicio:"08:00",
+  fim:/^\d{2}:\d{2}$/.test(r.fim||"")?r.fim:"20:00",
+  intervalo:intervalos.includes(String(r.intervalo))?String(r.intervalo):"60",
+  quantidade:Number.isFinite(qtd)&&qtd>0?String(Math.min(30,qtd)):"8",
+  nichos:Array.isArray(r.nichos)&&r.nichos.length?r.nichos:["utilidades cozinha","organizador casa","beleza maquiagem"]
+ };
+}
+let rotina=rotinaSegura(JSON.parse(localStorage.getItem("rotinaAutomacoes")||"null"));
+localStorage.setItem("rotinaAutomacoes",JSON.stringify(rotina));
+document.getElementById("canal").value=rotina.canal;
+document.getElementById("inicio").value=rotina.inicio;
+document.getElementById("fim").value=rotina.fim;
+document.getElementById("intervalo").value=rotina.intervalo;
+document.getElementById("quantidade").value=rotina.quantidade;
+document.querySelectorAll("#nichos input").forEach(i=>i.checked=rotina.nichos.includes(i.value));
 let grupo=JSON.parse(localStorage.getItem("grupoFixoWhatsapp")||"null")||{};
 document.getElementById("grupo-nome").value=grupo.nome||"";
 document.getElementById("grupo-link").value=grupo.link||"";
 function fila(){try{return JSON.parse(localStorage.getItem("filaDivulgacao")||"[]")}catch{return[]}}
 function salvarFila(f){localStorage.setItem("filaDivulgacao",JSON.stringify(f))}
 function horarios(){
- const [hi,mi]=(rotina.inicio||"08:00").split(":").map(Number);
- const [hf,mf]=(rotina.fim||"20:00").split(":").map(Number);
- const intervalo=Number(rotina.intervalo||60),qtd=Number(rotina.quantidade||8),lista=[];
+ const [hi,mi]=rotina.inicio.split(":").map(Number);
+ const [hf,mf]=rotina.fim.split(":").map(Number);
+ const intervalo=Number(rotina.intervalo),qtd=Number(rotina.quantidade),lista=[];
  let t=hi*60+mi;const fim=hf*60+mf;
  while(t<=fim&&lista.length<qtd){lista.push(t);t+=intervalo}
  return lista;
 }
 function horaTexto(min){return String(Math.floor(min/60)).padStart(2,"0")+":"+String(min%60).padStart(2,"0")}
-function enviadosHoje(){try{const g=JSON.parse(localStorage.getItem("automacoesEnviadas")||"{}");return g.data===hoje()?g.quantidade||0:0}catch{return 0}}
+function enviadosHoje(){try{const g=JSON.parse(localStorage.getItem("automacoesEnviadas")||"{}");return g.data===hoje()?Number(g.quantidade)||0:0}catch{return 0}}
 function marcarEnviada(){
  const q=enviadosHoje()+1;
  localStorage.setItem("automacoesEnviadas",JSON.stringify({data:hoje(),quantidade:q}));
@@ -198,29 +216,31 @@ function textoOferta(p){
 function atualizarTela(){
  const f=fila(),prontas=f.filter(p=>p.status!=="enviado"),atual=prontas[0]||null;
  document.getElementById("sino-numero").textContent=prontas.length;
- const qtd=Number(rotina.quantidade||8),env=enviadosHoje();
+ const qtd=Number(rotina.quantidade)||8,env=enviadosHoje();
  document.getElementById("progresso-texto").textContent=env+" de "+qtd+" ofertas enviadas hoje";
- document.getElementById("progresso-barra").style.width=Math.min(100,qtd?env/qtd*100:0)+"%";
+ document.getElementById("progresso-barra").style.width=Math.min(100,env/qtd*100)+"%";
  const seq=JSON.parse(localStorage.getItem("automacoesSequencia")||"null");
  document.getElementById("sequencia-texto").textContent=seq&&seq.dias?"🔥 Você postou "+seq.dias+(seq.dias===1?" dia":" dias seguidos")+" — não quebra hoje":"🔥 Comece hoje sua sequência";
  const agora=new Date(),minAgora=agora.getHours()*60+agora.getMinutes();
  const proximo=horarios().find(h=>h>minAgora);
- const nomes=(rotina.nichos||[]).map(v=>(nichosLista.find(n=>n[1]===v)||[v])[0]);
- if(prontas.length&&(!proximo||horarios().some(h=>h<=minAgora))){
+ const nomes=rotina.nichos.map(v=>(nichosLista.find(n=>n[1]===v)||[v])[0]);
+ if(prontas.length&&horarios().some(h=>h<=minAgora)){
   document.getElementById("alarme").innerHTML="💜 Você tem <span>"+prontas.length+(prontas.length===1?" oferta pronta":" ofertas prontas")+"</span> esperando envio.";
  }else if(proximo){
-  const falta=proximo-minAgora;
-  document.getElementById("alarme").innerHTML="Próxima oferta em <span>"+falta+" minutos</span>, às "+horaTexto(proximo)+(nomes.length?" — "+nomes[env%nomes.length]:"")+".";
+  document.getElementById("alarme").innerHTML="Próxima oferta em <span>"+(proximo-minAgora)+" minutos</span>, às "+horaTexto(proximo)+(nomes.length?" — "+nomes[env%nomes.length]:"")+".";
  }else{
-  document.getElementById("alarme").innerHTML="Rotina de hoje encerrada. Amanhã começa às <span>"+(rotina.inicio||"08:00")+"</span>.";
+  document.getElementById("alarme").innerHTML="Rotina de hoje encerrada. Amanhã começa às <span>"+rotina.inicio+"</span>.";
  }
+ const foto=document.getElementById("oferta-foto");
  if(atual){
-  document.getElementById("oferta-foto").src=atual.imagem||"assets/autom%C3%A1tico%203d.png";
+  foto.src=atual.imagem||"assets/autom%C3%A1tico%203d.png";
+  foto.className=atual.imagem?"produto":"";
   document.getElementById("oferta-nome").textContent=atual.nome;
   document.getElementById("oferta-preco").textContent=dinheiro(atual.preco);
   document.getElementById("oferta-meta").textContent="💰 Comissão "+atual.comissao+"% · ⭐ "+Number(atual.avaliacao||0).toFixed(1).replace(".",",");
   document.getElementById("oferta-texto").value=textoOferta(atual);
  }else{
+  foto.src="assets/autom%C3%A1tico%203d.png";foto.className="";
   document.getElementById("oferta-nome").textContent="Nenhuma oferta na fila ainda";
   document.getElementById("oferta-preco").textContent="";
   document.getElementById("oferta-meta").textContent="Salve a rotina para montar a fila do dia.";
@@ -228,8 +248,7 @@ function atualizarTela(){
  }
 }
 async function montarFila(){
- const nichos=rotina.nichos&&rotina.nichos.length?rotina.nichos:["utilidades cozinha"];
- const qtd=Number(rotina.quantidade||8);
+ const nichos=rotina.nichos,qtd=Number(rotina.quantidade)||8;
  document.getElementById("msg").textContent="Montando sua fila na Shopee...";
  const listas=await Promise.allSettled(nichos.map(async n=>{
   const r=await fetch("/api/offers?keyword="+encodeURIComponent(n)+"&_="+Date.now(),{cache:"no-store"});
@@ -253,7 +272,7 @@ async function montarFila(){
 document.getElementById("salvar").onclick=async()=>{
  const nichos=[...document.querySelectorAll("#nichos input:checked")].map(i=>i.value);
  if(!nichos.length){document.getElementById("msg").textContent="Escolha pelo menos um nicho no rodízio.";return}
- rotina={canal:document.getElementById("canal").value,inicio:document.getElementById("inicio").value,fim:document.getElementById("fim").value,intervalo:document.getElementById("intervalo").value,quantidade:document.getElementById("quantidade").value,nichos};
+ rotina=rotinaSegura({canal:document.getElementById("canal").value,inicio:document.getElementById("inicio").value,fim:document.getElementById("fim").value,intervalo:document.getElementById("intervalo").value,quantidade:document.getElementById("quantidade").value,nichos});
  localStorage.setItem("rotinaAutomacoes",JSON.stringify(rotina));
  atualizarTela();await montarFila();
 };
@@ -290,8 +309,7 @@ document.getElementById("enviar-fixo").onclick=async()=>{
 document.getElementById("compartilhar-outros").onclick=async()=>{
  const atual=ofertaAtual();
  if(!atual){document.getElementById("oferta-msg").textContent="Monte a fila primeiro, salvando a rotina.";return}
- const texto=document.getElementById("oferta-texto").value;
- const ok=await compartilhar(texto,atual);
+ const ok=await compartilhar(document.getElementById("oferta-texto").value,atual);
  if(ok)document.getElementById("oferta-msg").textContent="Escolha o grupo no compartilhamento e confirme o envio 💜";
 };
 document.getElementById("proxima-oferta").onclick=()=>{
