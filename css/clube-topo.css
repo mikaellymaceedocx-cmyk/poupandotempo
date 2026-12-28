@@ -14,17 +14,25 @@ body{
   font-family:"DM Sans",Arial,sans-serif !important;
   min-height:100vh;
   overscroll-behavior-y:auto;
-  background-color:#160526 !important;
-  background-image:linear-gradient(rgba(22,5,38,.45),rgba(22,5,38,.45)),url("../assets/Background%20aprovado%20salvar.jpg") !important;
-  background-position:center,center top !important;
-  background-size:cover,cover !important;
-  background-repeat:no-repeat,no-repeat !important;
-  background-attachment:fixed,fixed !important;
+  background:#160526 !important;
 }
-body::before,
+/* Background aprovado, camada única atrás de tudo,
+   do jeito que estava perfeito e puxar para atualizar dava certo */
+body::before{
+  content:"" !important;
+  display:block !important;
+  position:fixed !important;
+  inset:0 !important;
+  background:url("../assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat !important;
+  z-index:-2 !important;
+}
 body::after{
-  display:none !important;
-  content:none !important;
+  content:"" !important;
+  display:block !important;
+  position:fixed !important;
+  inset:0 !important;
+  background:rgba(22,5,38,.45) !important;
+  z-index:-1 !important;
 }
 
 /* Sem menu de baixo em nenhuma tela */
