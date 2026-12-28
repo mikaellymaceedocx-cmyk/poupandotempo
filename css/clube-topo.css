@@ -322,3 +322,7 @@ body.claro .marca-nome em{color:#b97d10!important}
    Não mexer em mais nada. */
 .acao{color:#fff!important;font-weight:800!important}
 .acao *{color:#fff!important}
+
+/* Só este ponto: cartão escuro letra branca também no Claro (Ações Rápidas, atalhos do Início, números dos Relatórios).
+   Não mexer em mais nada. */
+body.claro .acao,body.claro .acao *,body.claro .atalho,body.claro .atalho *,body.claro .numeros>*,body.claro .numeros>* *{color:#fff!important}
