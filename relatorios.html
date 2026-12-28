@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Relatórios — Clube Shô Magnético</title>
+<link rel="stylesheet" href="css/clube-topo.css?v=3">
 <style>
 *{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
@@ -42,9 +43,6 @@ main{max-width:980px;margin:auto;padding:18px 14px 104px}
 .botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:16px;margin-top:12px;font-size:16px;cursor:pointer}
 .botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .msg{color:#ffe9ad;font-weight:800;margin-top:10px}
-.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
-.rodape a span{display:block;font-size:19px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -56,8 +54,9 @@ main{max-width:980px;margin:auto;padding:18px 14px 104px}
     <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
   </div>
   <nav class="menu" aria-label="Menu do Clube">
-    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a class="ativo" href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+    <a href="painel.html"><span class="menu-icone">⌂</span><span class="menu-nome">Início</span></a><a href="hoje.html"><span class="menu-icone">✅</span><span class="menu-nome">Meu dia</span></a><a href="comunidade.html"><span class="menu-icone">💜</span><span class="menu-nome">Comunidade</span></a><a href="lago-conteudos.html"><span class="menu-icone">🌊</span><span class="menu-nome">Lago de conteúdos</span></a><a href="canais.html"><span class="menu-icone">📣</span><span class="menu-nome">Canais &amp; Templates</span></a><a href="radar.html"><span class="menu-icone">🛍️</span><span class="menu-nome">Produtos / Ofertas</span></a><a href="nichos.html"><span class="menu-icone">🎯</span><span class="menu-nome">Nichos</span></a><a href="automacoes.html"><span class="menu-icone">🤖</span><span class="menu-nome">Automações</span></a><a href="foto.html"><span class="menu-icone">📸</span><span class="menu-nome">Foto do produto</span></a><a href="agendamentos.html"><span class="menu-icone">🗓️</span><span class="menu-nome">Agendamentos</span></a><a class="ativo" href="relatorios.html"><span class="menu-icone">📊</span><span class="menu-nome">Relatórios</span></a><a href="cupons.html"><span class="menu-icone">🎟️</span><span class="menu-nome">Cupons</span></a><a href="plano.html"><span class="menu-icone">💎</span><span class="menu-nome">Seu plano</span></a><a href="conta.html"><span class="menu-icone">👤</span><span class="menu-nome">Conta</span></a><a href="configuracoes.html"><span class="menu-icone">⚙️</span><span class="menu-nome">Configurações</span></a><a href="entrar.html"><span class="menu-icone">🚪</span><span class="menu-nome">Sair</span></a>
   </nav>
+<script src="js/clube-topo.js?v=3"></script>
 </header>
 <main>
   <div class="titulo">
@@ -94,9 +93,6 @@ main{max-width:980px;margin:auto;padding:18px 14px 104px}
     <div class="msg" id="msg"></div>
   </section>
 </main>
-<nav class="rodape" aria-label="Navegação inferior">
-  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
-</nav>
 <script>
 const avatar=localStorage.getItem("avatarUsuarioImagem");
 if(avatar)document.getElementById("foto-perfil").src=avatar;
