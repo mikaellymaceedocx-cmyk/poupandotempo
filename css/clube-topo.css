@@ -15,6 +15,9 @@ body{
   min-height:100vh;
   overscroll-behavior-y:auto;
   background:transparent !important;
+  /* Só este ponto: tirar a camada dupla ao puxar para atualizar.
+     Não mexer em mais nada além disto. */
+  background-image:none !important;
 }
 /* Background aprovado, camada única atrás de tudo,
    do jeito que estava perfeito e puxar para atualizar dava certo */
