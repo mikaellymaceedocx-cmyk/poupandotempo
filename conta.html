@@ -77,6 +77,16 @@ input{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid
     </div>
   </section>
 
+  <!-- Só este ponto: cardzinho Meu acesso com botão Quero o Vitalício.
+       Não fazer nenhuma alteração além do que foi pedido.
+       Tudo que já está organizado e perfeito está bloqueado. -->
+  <section class="cartao" id="meu-acesso">
+    <h2>Meu acesso</h2>
+    <p style="font-weight:800;font-size:17px;margin:0 0 6px">✨ Clube Shô Magnético</p>
+    <span class="ativo" id="acesso-ativo">Nenhum plano ativo ainda</span>
+    <a class="botao" id="quero-vitalicio" href="plano.html">💎 Quero o Vitalício</a>
+  </section>
+
   <section class="cartao">
     <h2>Meus dados</h2>
     <label>Nome que aparece no Clube<input id="nome" placeholder="Seu nome"></label>
@@ -147,12 +157,15 @@ function mostrar(){
  document.getElementById("nome-mostrado").textContent=nome||"Afiliada";
  document.getElementById("instagram-mostrado").textContent=insta||"@seuinstagram";
  document.getElementById("plano-ativo").textContent=textoPlano();
+ document.getElementById("acesso-ativo").textContent=textoPlano();
+ const ehVitalicio=(localStorage.getItem("planoAtual")||"").toLowerCase().includes("vital");
+ document.getElementById("quero-vitalicio").style.display=ehVitalicio?"none":"block";
  mostrarGrupo();
 }
 document.getElementById("salvar").onclick=()=>{
  localStorage.setItem("nomeExibicao",document.getElementById("nome").value.trim());
  let insta=document.getElementById("instagram").value.trim();
- if(insta&&!insta.startsWith("@"))insta="@"+insta;
+ if(insta&&!insta.startsWith("@"))insta="@" + insta;
  localStorage.setItem("instagramUsuario",insta);
  mostrar();
  document.getElementById("msg").textContent="Dados salvos 💜";
