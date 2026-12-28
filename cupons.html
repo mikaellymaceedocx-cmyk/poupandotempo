@@ -1,130 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cupons — Poupador de Tempo do Afiliado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cupons — Clube Shô Magnético</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 12px 0 6px; }
-  input { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; }
-  .codigo { font-size: 22px; font-weight: bold; letter-spacing: 1px; color: #5b21b6; }
-  .desc { font-size: 14px; color: #6b6280; margin-top: 4px; line-height: 1.5; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .vazio { text-align: center; color: #6b6280; line-height: 1.6; padding: 24px 10px; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:28px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.icone{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.icone img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:36px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.86));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 12px;color:#ffd76a;font-size:24px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-weight:800;font-size:14px}
+input{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.88);color:#fff;font-size:16px}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:15px;margin-top:12px;font-size:15px;cursor:pointer}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.cupom{border:2px dashed rgba(255,215,130,.75);border-radius:22px;padding:16px;margin-bottom:12px;background:linear-gradient(145deg,rgba(124,58,237,.55),rgba(28,7,52,.88))}
+.cupom.vencido{opacity:.55}
+.desconto{font-size:30px;font-weight:900;color:#ffd76a}
+.codigo{font-size:20px;font-weight:900;letter-spacing:1px;margin-top:5px}
+.meta{color:#ffe9ad;font-weight:800;margin-top:5px}
+.acoes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
 </style>
-<link rel="stylesheet" href="css/tema-magnetico.css">
 </head>
 <body>
-<header>
-  <h1>🎟️ Cupons</h1>
-  <p>Seus cupons organizados pra divulgar</p>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a class="ativo" href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
 </header>
-
 <main>
-  <div class="aviso">💜 Achou um cupom bom na Shopee? Salva aqui com o desconto e a validade. Na hora de divulgar, é só copiar e colar na oferta. Confira sempre se o cupom ainda vale antes de postar.</div>
-
-  <h2>Adicionar cupom</h2>
-  <div class="cartao">
-    <label for="codigo">Código do cupom</label>
-    <input id="codigo" type="text" placeholder="Ex.: SHOPEE10" autocomplete="off">
-    <label for="desconto">Desconto</label>
-    <input id="desconto" type="text" placeholder="Ex.: 10% OFF ou R$ 15 OFF">
-    <label for="validade">Válido até</label>
-    <input id="validade" type="date">
-    <label for="obs">Observação (opcional)</label>
-    <input id="obs" type="text" placeholder="Ex.: compras acima de R$ 50">
-    <button class="botao" type="button" id="adicionar">➕ Salvar cupom</button>
+  <div class="titulo">
+    <div class="icone"><img src="assets/Cupons%203d.png" alt=""></div>
+    <div><h1>Cupons</h1><p>Copie e compartilhe com a oferta.</p></div>
   </div>
 
-  <p class="msg" id="msg"></p>
+  <section class="cartao">
+    <h2>Meus cupons salvos</h2>
+    <div id="lista"></div>
+    <div class="msg" id="msg"></div>
+  </section>
 
-  <h2>Meus cupons</h2>
-  <div id="lista"></div>
-
-  <a class="botao botao-claro" href="https://affiliate.shopee.com.br/" target="_blank" rel="noopener">Ver cupons no painel da Shopee ↗</a>
+  <section class="cartao">
+    <h2>Adicionar cupom</h2>
+    <div class="grade">
+      <label>Desconto<input id="desconto" placeholder="Ex.: 15% OFF"></label>
+      <label>Código<input id="codigo" placeholder="Ex.: SHOPEE15"></label>
+      <label>Validade<input id="validade" type="date"></label>
+      <label>Loja ou observação<input id="obs" placeholder="Ex.: Frete grátis"></label>
+    </div>
+    <button class="botao" id="adicionar" type="button">Salvar cupom</button>
+  </section>
 </main>
-
-<footer>Um passo de cada vez 💜</footer>
-
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
 <script>
-  function ler() { return JSON.parse(localStorage.getItem("cuponsSalvos") || "[]"); }
-  function salvar(cupons) { localStorage.setItem("cuponsSalvos", JSON.stringify(cupons)); }
-  function desenhar() {
-    var cupons = ler();
-    var lista = document.getElementById("lista");
-    lista.innerHTML = "";
-    if (!cupons.length) {
-      lista.innerHTML = '<div class="cartao vazio">Nenhum cupom salvo ainda.<br>Adicione o primeiro aqui em cima.</div>';
-      return;
-    }
-    cupons.forEach(function (cupom, indice) {
-      var cartao = document.createElement("div");
-      cartao.className = "cartao";
-      var validade = cupom.validade ? new Date(cupom.validade + "T12:00:00").toLocaleDateString("pt-BR") : "sem data";
-      cartao.innerHTML =
-        '<div class="codigo"></div>' +
-        '<div class="desc"></div>' +
-        '<button class="botao" type="button">📋 Copiar cupom pra oferta</button>' +
-        '<button class="botao botao-claro" type="button">🗑️ Apagar cupom</button>';
-      cartao.querySelector(".codigo").textContent = "🎟️ " + cupom.codigo;
-      cartao.querySelector(".desc").textContent =
-        (cupom.desconto || "") + " • válido até " + validade + (cupom.obs ? " • " + cupom.obs : "");
-      var botoes = cartao.querySelectorAll("button");
-      botoes[0].addEventListener("click", function () {
-        var texto = "🎟️ Use o cupom " + cupom.codigo +
-          (cupom.desconto ? " e ganhe " + cupom.desconto : "") +
-          (cupom.obs ? " (" + cupom.obs + ")" : "") +
-          ". Válido até " + validade + ", confira na página.";
-        if (navigator.clipboard) { navigator.clipboard.writeText(texto); }
-        document.getElementById("msg").textContent = "Cupom copiado. É só colar na oferta 💜";
-      });
-      botoes[1].addEventListener("click", function () {
-        var c = ler();
-        c.splice(indice, 1);
-        salvar(c);
-        desenhar();
-        document.getElementById("msg").textContent = "Cupom apagado.";
-      });
-      lista.appendChild(cartao);
-    });
-  }
-  document.getElementById("adicionar").addEventListener("click", function () {
-    var codigo = document.getElementById("codigo").value.trim().toUpperCase();
-    if (!codigo) {
-      document.getElementById("msg").textContent = "Escreve o código do cupom primeiro.";
-      return;
-    }
-    var cupons = ler();
-    cupons.unshift({
-      codigo: codigo,
-      desconto: document.getElementById("desconto").value.trim(),
-      validade: document.getElementById("validade").value,
-      obs: document.getElementById("obs").value.trim()
-    });
-    salvar(cupons);
-    document.getElementById("codigo").value = "";
-    document.getElementById("desconto").value = "";
-    document.getElementById("validade").value = "";
-    document.getElementById("obs").value = "";
-    desenhar();
-    document.getElementById("msg").textContent = "Cupom salvo 💜";
-  });
-  desenhar();
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar)document.getElementById("foto-perfil").src=avatar;
+try{
+ const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");
+ document.getElementById("sino-numero").textContent=fila.filter(p=>p.status!=="enviado").length;
+}catch{}
+function cupons(){try{return JSON.parse(localStorage.getItem("cuponsSalvos")||"[]")}catch{return[]}}
+function salvar(c){localStorage.setItem("cuponsSalvos",JSON.stringify(c))}
+function desenhar(){
+ const lista=document.getElementById("lista"),cs=cupons();
+ lista.innerHTML="";
+ if(!cs.length){lista.innerHTML='<p class="meta">Nenhum cupom salvo ainda. Adicione o primeiro aqui embaixo.</p>';return}
+ const hoje=new Date().toISOString().slice(0,10);
+ cs.forEach((c,i)=>{
+  const vencido=c.validade&&c.validade<hoje;
+  const div=document.createElement("div");div.className="cupom"+(vencido?" vencido":"");
+  const desconto=document.createElement("div");desconto.className="desconto";desconto.textContent=c.desconto||"Cupom";
+  const codigo=document.createElement("div");codigo.className="codigo";codigo.textContent=c.codigo||"";
+  const meta=document.createElement("div");meta.className="meta";
+  meta.textContent=(c.obs?c.obs+" · ":"")+(c.validade?"Válido até "+new Date(c.validade+"T12:00:00").toLocaleDateString("pt-BR"):"Sem validade informada")+(vencido?" · vencido":"");
+  const acoes=document.createElement("div");acoes.className="acoes";
+  const copiar=document.createElement("button");copiar.type="button";copiar.className="botao";copiar.textContent="Copiar código";
+  copiar.onclick=async()=>{try{await navigator.clipboard.writeText(c.codigo||"");document.getElementById("msg").textContent="Código copiado 💜"}catch{document.getElementById("msg").textContent=c.codigo}};
+  const compartilhar=document.createElement("button");compartilhar.type="button";compartilhar.className="botao secundario";compartilhar.textContent="Compartilhar";
+  compartilhar.onclick=async()=>{
+   const texto="🎟️ Cupom "+(c.desconto||"")+"\nCódigo: "+(c.codigo||"")+(c.validade?"\nVálido até "+new Date(c.validade+"T12:00:00").toLocaleDateString("pt-BR"):"");
+   if(navigator.share){try{await navigator.share({text:texto});return}catch{}}
+   window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+  };
+  const excluir=document.createElement("button");excluir.type="button";excluir.className="botao secundario";excluir.textContent="Excluir";
+  excluir.onclick=()=>{if(!confirm("Excluir este cupom?"))return;const todos=cupons();todos.splice(i,1);salvar(todos);desenhar()};
+  acoes.append(copiar,compartilhar,excluir);
+  div.append(desconto,codigo,meta,acoes);lista.appendChild(div);
+ });
+}
+document.getElementById("adicionar").onclick=()=>{
+ const desconto=document.getElementById("desconto").value.trim();
+ const codigo=document.getElementById("codigo").value.trim();
+ if(!codigo){document.getElementById("msg").textContent="Digite o código do cupom.";return}
+ const cs=cupons();
+ cs.unshift({desconto,codigo,validade:document.getElementById("validade").value,obs:document.getElementById("obs").value.trim()});
+ salvar(cs);
+ document.getElementById("desconto").value="";document.getElementById("codigo").value="";
+ document.getElementById("validade").value="";document.getElementById("obs").value="";
+ document.getElementById("msg").textContent="Cupom salvo 💜";
+ desenhar();
+};
+desenhar();
 </script>
-<script src="js/menu.js"></script>
 </body>
 </html>
