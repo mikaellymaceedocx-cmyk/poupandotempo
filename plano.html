@@ -1,24 +1,187 @@
-<!DOCTYPE html><html lang="pt-BR"><head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seu plano — Poupador de Tempo do Afiliado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
-header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
-main{max-width:760px;margin:auto;padding:16px}.card{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;border-radius:20px;padding:24px;box-shadow:0 8px 24px #6d28d944}
-.card b{font-size:34px;display:block;margin:8px 0}.selo{display:inline-block;background:#facc15;color:#713f12;border-radius:999px;padding:6px 14px;font-weight:900}
-.linha{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ffffff44}
-</style><link rel="stylesheet" href="css/tema-magnetico.css">
-</head><body><header><h1>💎 Seu plano</h1></header><main>
-<section class="card"><span class="selo" id="selo">ATIVO</span><b id="plano">Plano Mensal</b>
-<div class="linha"><span>Valor</span><strong id="valor">R$ 60,00/mês</strong></div>
-<div class="linha"><span>Vencimento</span><strong id="vencimento">—</strong></div>
-<div class="linha"><span>Status</span><strong>✅ Ativo</strong></div></section>
-</main><script>
-const plano=localStorage.getItem("planoAtual")||"Mensal";
-const venc=localStorage.getItem("planoVencimento")||"—";
-if(plano==="Vitalício"){document.getElementById("plano").textContent="Plano Vitalício";
- document.getElementById("selo").textContent="💎 VITALÍCIO";
- document.getElementById("valor").textContent="R$ 97,00 uma vez";
- document.getElementById("vencimento").textContent="Sem vencimento";}
-else{document.getElementById("vencimento").textContent=venc;}
-</script><script src="js/menu.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seu plano — Clube Shô Magnético</title>
+<style>
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:28px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.icone{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.icone img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:36px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.atual{background:linear-gradient(145deg,rgba(255,233,173,.95),rgba(217,164,65,.92));color:#2b0a4a;border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.atual h2{margin:0 0 8px;font-size:24px}
+.ativo{display:inline-block;background:#15803d;color:#fff;font-weight:900;padding:9px 15px;border-radius:999px;font-size:16px}
+.planos{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.planos{grid-template-columns:1fr 1fr}}
+.plano{background:linear-gradient(145deg,rgba(76,29,149,.86),rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.65);border-radius:26px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.32);position:relative}
+.plano.destaque{border:2px solid #ffd76a;background:linear-gradient(145deg,rgba(124,58,237,.9),rgba(43,10,74,.94))}
+.plano.ativo-plano{outline:3px solid #22c55e;outline-offset:2px}
+.selo{position:absolute;top:14px;right:14px;background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a;font-weight:900;font-size:12px;padding:6px 11px;border-radius:999px}
+.selo.ativo-selo{background:#15803d;color:#fff;font-size:14px;padding:8px 14px}
+.plano h2{margin:0 0 8px;color:#ffd76a;font-size:27px}
+.preco{font-size:42px;font-weight:900;line-height:1}
+.preco small{font-size:16px;color:#ffe9ad}
+.aviso{color:#ffe9ad;font-weight:900;margin-top:8px;line-height:1.4}
+.plano ul{margin:16px 0;padding-left:20px;line-height:1.75;font-weight:700}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:16px;margin-top:12px;font-size:16px;cursor:pointer}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.botao:disabled{background:#15803d;color:#fff;cursor:default}
+.msg{color:#ffe9ad;font-weight:800;margin-top:12px;text-align:center}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a class="ativo" href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
+</header>
+<main>
+  <div class="titulo">
+    <div class="icone"><img src="assets/diamante.png" alt=""></div>
+    <div><h1>Seu plano</h1><p>Escolha como quer entrar para o Clube.</p></div>
+  </div>
+
+  <section class="atual">
+    <h2>Seu plano atual</h2>
+    <span class="ativo" id="plano-atual">Nenhum plano ativo ainda</span>
+  </section>
+
+  <div class="planos">
+    <section class="plano" id="cartao-mensal">
+      <span class="selo ativo-selo" id="selo-mensal" style="display:none">✅ Mensal ativo</span>
+      <h2>Mensal</h2>
+      <div class="preco">R$ 60<small>/mês</small></div>
+      <ul>
+        <li>Produtos / Ofertas e Nichos</li>
+        <li>Automações e Agendamentos</li>
+        <li>Canais &amp; Templates</li>
+        <li>Comunidade Shô Magnética</li>
+        <li>Lago de conteúdos</li>
+        <li>Foto do produto com IA</li>
+        <li>Relatórios e Cupons</li>
+      </ul>
+      <button class="botao secundario" type="button" id="botao-mensal" data-plano="mensal">Assinar Mensal — R$ 60</button>
+    </section>
+
+    <section class="plano destaque" id="cartao-vitalicio">
+      <span class="selo" id="selo-vitalicio">Inicialmente</span>
+      <h2>Vitalício</h2>
+      <div class="preco" id="preco-vitalicio">R$ 97<small> uma vez</small></div>
+      <div class="aviso" id="aviso-vitalicio">Valor inicial para quem entra direto no Vitalício.</div>
+      <ul>
+        <li>Tudo do plano Mensal</li>
+        <li>Sem mensalidade</li>
+        <li>Acesso vitalício ao Clube</li>
+        <li>Automações até 100 por dia</li>
+        <li>Grupo fixo e compartilhar</li>
+        <li>Atualizações da ferramenta</li>
+      </ul>
+      <button class="botao" type="button" id="botao-vitalicio" data-plano="vitalicio">Assinar Vitalício — R$ 97</button>
+    </section>
+  </div>
+
+  <div class="msg" id="msg"></div>
+</main>
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
+<script>
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar)document.getElementById("foto-perfil").src=avatar;
+try{
+ const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");
+ document.getElementById("sino-numero").textContent=fila.filter(p=>p.status!=="enviado").length;
+}catch{}
+function planoSalvo(){
+ const p=(localStorage.getItem("planoAtual")||"").toLowerCase();
+ if(p.includes("vital"))return"vitalicio";
+ if(p.includes("mensal"))return"mensal";
+ return"";
+}
+function valorVitalicioSalvo(){
+ const p=localStorage.getItem("planoAtual")||"";
+ if(p.includes("127"))return 127;
+ if(p.includes("97"))return 97;
+ return localStorage.getItem("jaFoiMensal")==="sim"?127:97;
+}
+function jaFoiMensal(){
+ return planoSalvo()==="mensal"||localStorage.getItem("jaFoiMensal")==="sim";
+}
+function precoVitalicio(){
+ if(planoSalvo()==="vitalicio")return valorVitalicioSalvo();
+ return jaFoiMensal()?127:97;
+}
+function atualizar(){
+ const plano=planoSalvo();
+ const atual=document.getElementById("plano-atual");
+ const cartaoMensal=document.getElementById("cartao-mensal");
+ const cartaoVitalicio=document.getElementById("cartao-vitalicio");
+ const seloMensal=document.getElementById("selo-mensal");
+ const seloVitalicio=document.getElementById("selo-vitalicio");
+ const botaoMensal=document.getElementById("botao-mensal");
+ const botaoVitalicio=document.getElementById("botao-vitalicio");
+ const preco=document.getElementById("preco-vitalicio");
+ const aviso=document.getElementById("aviso-vitalicio");
+ cartaoMensal.classList.toggle("ativo-plano",plano==="mensal");
+ cartaoVitalicio.classList.toggle("ativo-plano",plano==="vitalicio");
+ seloMensal.style.display=plano==="mensal"?"inline-block":"none";
+ if(plano==="vitalicio"){
+  seloVitalicio.textContent="✅ Vitalício "+precoVitalicio()+" ativo";
+  seloVitalicio.className="selo ativo-selo";
+ }else{
+  seloVitalicio.textContent=jaFoiMensal()?"Para quem veio do Mensal":"Inicialmente";
+  seloVitalicio.className="selo";
+ }
+ preco.innerHTML="R$ "+precoVitalicio()+"<small> uma vez</small>";
+ aviso.textContent=plano==="vitalicio"?"Seu Vitalício já está ativo. Você não paga mais nada.":jaFoiMensal()?"Você entrou primeiro no Mensal, por isso o Vitalício agora é R$ 127.":"Valor inicial para quem entra direto no Vitalício.";
+ botaoMensal.disabled=plano==="mensal"||plano==="vitalicio";
+ botaoMensal.textContent=plano==="mensal"?"✅ Mensal ativo":plano==="vitalicio"?"Você já é Vitalício":"Assinar Mensal — R$ 60";
+ botaoVitalicio.disabled=plano==="vitalicio";
+ botaoVitalicio.textContent=plano==="vitalicio"?"✅ Vitalício "+precoVitalicio()+" ativo":"Assinar Vitalício — R$ "+precoVitalicio();
+ atual.textContent=plano==="mensal"?"✅ Mensal ativo — R$ 60/mês":plano==="vitalicio"?"✅ Vitalício "+precoVitalicio()+" ativo":"Nenhum plano ativo ainda";
+}
+document.querySelectorAll("[data-plano]").forEach(b=>{
+ b.onclick=()=>{
+  if(b.dataset.plano==="mensal"){
+   localStorage.setItem("planoAtual","Mensal — R$ 60/mês");
+   localStorage.setItem("jaFoiMensal","sim");
+   atualizar();
+   document.getElementById("msg").textContent="✅ Mensal ativo 💜 Se depois quiser o Vitalício, ele será R$ 127.";
+  }else{
+   const valor=precoVitalicio();
+   localStorage.setItem("planoAtual","Vitalício — R$ "+valor);
+   atualizar();
+   document.getElementById("msg").textContent="✅ Vitalício "+valor+" ativo 💜 Você não paga mais nada.";
+  }
+ };
+});
+atualizar();
+</script>
+</body>
+</html>
