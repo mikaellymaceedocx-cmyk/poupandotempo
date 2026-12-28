@@ -120,13 +120,13 @@ body::after{
   align-items:center !important;
   justify-content:center !important;
   gap:3px !important;
-  min-width:64px !important;
-  max-width:84px !important;
-  min-height:52px !important;
+  min-width:72px !important;
+  max-width:92px !important;
+  min-height:58px !important;
   padding:6px 6px !important;
   color:#fff !important;
   text-decoration:none !important;
-  font-size:11px !important;
+  font-size:12px !important;
   font-weight:700 !important;
   line-height:1.15 !important;
   text-align:center !important;
@@ -136,7 +136,7 @@ body::after{
   background:#36164e !important;
 }
 .menu a .menu-icone{
-  font-size:17px !important;
+  font-size:19px !important;
   line-height:1 !important;
 }
 .menu a .menu-nome{
