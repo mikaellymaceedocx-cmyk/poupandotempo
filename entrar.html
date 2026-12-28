@@ -1,70 +1,108 @@
+<!-- Só este ponto: tela de entrar profissional, tema do Clube e Aparência antes de acessar.
+     Não fazer nenhuma alteração além do que foi pedido.
+     Tudo que já está organizado e perfeito está bloqueado. -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entrar — Poupador de Tempo do Afiliado</title>
-  <meta name="description" content="Conecte sua Shopee Affiliate Open API e encontre produtos para divulgar com poucos cliques." />
-  <link rel="stylesheet" href="css/entrar.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entrar — Clube Shô Magnético</title>
+<meta name="description" content="Conecte sua Shopee Affiliate Open API e encontre produtos para divulgar com poucos cliques.">
+<style>
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}
+body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:#fff;min-height:100vh;background:#160526}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(rgba(22,5,38,.45),rgba(22,5,38,.45)),url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-1}
+main{max-width:560px;margin:auto;padding:26px 16px 56px}
+.topo{text-align:center;margin-bottom:18px}
+.topo img{width:72px;height:72px;object-fit:contain}
+.topo h1{font-family:"Playfair Display",Georgia,serif;font-size:34px;margin:8px 0 4px;color:#fff}
+.topo h1 em{color:#ffd98a}
+.topo p{margin:0;font-weight:800;color:#ffe6a8}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.94),rgba(20,6,35,.96));border:2px solid #e8c26a;border-radius:26px;padding:22px;box-shadow:0 0 0 1px rgba(255,230,168,.5),0 14px 36px rgba(216,166,63,.35)}
+.cartao h2{margin:0 0 8px;font-size:28px;color:#fff}
+.descricao,.cartao small{color:#fff;line-height:1.5}
+label{display:block;font-weight:900;margin-top:16px;color:#fff}
+label span{font-weight:700}
+input{width:100%;margin-top:7px;padding:15px;border-radius:16px;border:1px solid rgba(231,189,104,.7);background:rgba(22,5,38,.92);color:#fff;font-size:16px}
+input::placeholder{color:#e9d5ff}
+.campo-senha{display:flex;gap:8px}.campo-senha input{flex:1}
+.campo-senha button{margin-top:7px;border-radius:16px;border:1px solid rgba(231,189,104,.7);background:rgba(22,5,38,.92);color:#fff;padding:0 16px;font-size:18px;cursor:pointer}
+.aviso{margin-top:18px;background:rgba(255,255,255,.08);border:1px solid rgba(231,189,104,.55);border-radius:18px;padding:15px;line-height:1.55;color:#fff}
+.botao-entrar{width:100%;margin-top:18px;border:1px solid #d9a441;border-radius:18px;padding:17px;background:linear-gradient(145deg,#ffe9ad,#e8c26a);color:#2b0a4a;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.rodape{text-align:center;line-height:1.6;color:#fff}.rodape a{color:#ffe6a8;font-weight:900}
+.aparencia{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 4px}
+.aparencia button{padding:12px 4px;border-radius:15px;border:1px solid rgba(231,189,104,.7);background:rgba(22,5,38,.8);color:#fff;font-weight:900;cursor:pointer}
+.aparencia button.selecionado{background:linear-gradient(145deg,#ffe9ad,#e8c26a);color:#2b0a4a}
+body.claro{color:#1a0b2e}
+body.claro::before{background:linear-gradient(rgba(246,240,255,.78),rgba(246,240,255,.78)),url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat}
+body.claro .topo h1,body.claro .cartao h2,body.claro label,body.claro .descricao,body.claro .cartao small,body.claro .rodape{color:#1a0b2e}
+body.claro .topo h1 em{color:#b97d10}body.claro .topo p{color:#8a5a00}
+body.claro .cartao{background:#fff}
+body.claro input{background:#fff;color:#1a0b2e}body.claro input::placeholder{color:#7c6a9a}
+body.claro .aviso{background:#efe6ff;color:#1a0b2e}
+body.claro .aparencia button{background:#efe6ff;color:#1a0b2e}
+body.claro .aparencia button.selecionado{background:linear-gradient(145deg,#ffe9ad,#e8c26a);color:#2b0a4a}
+body.claro .rodape a{color:#8a5a00}
+</style>
 </head>
 <body>
-  <main class="pagina">
-    <header class="topo">
-      <div class="logo" aria-hidden="true">🛒</div>
-      <h1>Poupador de Tempo<br />do Afiliado</h1>
-      <p>Encontre. Compartilhe. Ganhe.</p>
-    </header>
-
-    <section class="cartao" aria-labelledby="titulo-entrar">
-      <h2 id="titulo-entrar">Entrar</h2>
-      <p class="descricao">
-        Conecte sua aplicação da Shopee Affiliate Open API.
-        Não há cadastro: estes três dados são a sua identificação.
-      </p>
-
-      <form id="form-entrar" novalidate>
-        <label for="nome">Nome <span>(opcional)</span></label>
-        <input id="nome" name="nome" type="text" autocomplete="organization"
-               placeholder="Seu nome ou o nome da sua loja" />
-        <small>Aparece no topo do aplicativo no lugar do App ID.</small>
-
-        <label for="appId">App ID</label>
-        <input id="appId" name="appId" type="text" inputmode="numeric" autocomplete="username"
-               placeholder="O Credential / App ID da sua aplicação" required />
-        <small>Você encontra em affiliate.shopee.com.br, na área Open API.</small>
-
-        <label for="secret">Secret</label>
-        <div class="campo-senha">
-          <input id="secret" name="secret" type="password" autocomplete="current-password"
-                 placeholder="O Secret privado da aplicação" required />
-          <button type="button" id="mostrar-secret" aria-label="Mostrar ou ocultar o Secret">👁️</button>
-        </div>
-        <small>Trate como senha de banco. Ele é enviado só para validar a conexão e nunca fica salvo nesta página.</small>
-
-        <label for="apiUrl">URL da API (GraphQL)</label>
-        <input id="apiUrl" name="apiUrl" type="url" inputmode="url"
-               value="https://open-api.affiliate.shopee.com.br/graphql" required />
-        <small>A mesma URL do GraphiQL oficial onde você testou o <code>productOfferV2</code>.</small>
-
-        <div class="aviso">
-          <strong>Segurança:</strong> em celular ou computador compartilhado, use
-          <strong>Sair</strong> ao terminar. Nunca envie seu Secret por mensagem para ninguém.
-        </div>
-
-        <p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
-
-        <button class="botao-entrar" type="submit" id="botao-entrar">
-          <span aria-hidden="true">➜</span> ENTRAR
-        </button>
-      </form>
-
-      <p class="rodape">
-        Ainda não tem acesso à Open API?
-        <a href="https://affiliate.shopee.com.br" target="_blank" rel="noopener">Abrir o portal de afiliado da Shopee</a>
-      </p>
-    </section>
-  </main>
-
-  <script src="js/entrar.js"></script>
+<main>
+<header class="topo">
+<img src="assets/ampulheta3d.png" alt="">
+<h1>Clube Shô <em>Magnético</em></h1>
+<p>Encontre. Compartilhe. Ganhe.</p>
+</header>
+<section class="cartao" aria-labelledby="titulo-entrar">
+<h2 id="titulo-entrar">Entrar</h2>
+<p class="descricao">Conecte sua aplicação da Shopee Affiliate Open API. Não há cadastro: estes três dados são a sua identificação.</p>
+<p class="descricao" style="font-weight:900;margin-bottom:0">Aparência</p>
+<div class="aparencia">
+<button type="button" data-aparencia="claro">☀️ Claro</button>
+<button type="button" data-aparencia="escuro">🌙 Escuro</button>
+<button type="button" data-aparencia="automatico">💻 Automático</button>
+</div>
+<form id="form-entrar" novalidate>
+<label for="nome">Nome <span>(opcional)</span></label>
+<input id="nome" name="nome" type="text" autocomplete="organization" placeholder="Seu nome ou o nome da sua loja">
+<small>Aparece no topo do aplicativo no lugar do App ID.</small>
+<label for="appId">App ID</label>
+<input id="appId" name="appId" type="text" inputmode="numeric" autocomplete="username" placeholder="O Credential / App ID da sua aplicação" required>
+<small>Você encontra em affiliate.shopee.com.br, na área Open API.</small>
+<label for="secret">Secret</label>
+<div class="campo-senha">
+<input id="secret" name="secret" type="password" autocomplete="current-password" placeholder="O Secret privado da aplicação" required>
+<button type="button" id="mostrar-secret" aria-label="Mostrar ou ocultar o Secret">👁️</button>
+</div>
+<small>Trate como senha de banco. Ele é enviado só para validar a conexão e nunca fica salvo nesta página.</small>
+<label for="apiUrl">URL da API (GraphQL)</label>
+<input id="apiUrl" name="apiUrl" type="url" inputmode="url" value="https://open-api.affiliate.shopee.com.br/graphql" required>
+<small>A mesma URL do GraphiQL oficial onde você testou o <code>productOfferV2</code>.</small>
+<div class="aviso"><strong>Segurança:</strong> em celular ou computador compartilhado, use <strong>Sair</strong> ao terminar. Nunca envie seu Secret por mensagem para ninguém.</div>
+<p id="mensagem" class="mensagem" role="status" aria-live="polite"></p>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:800"><input id="aceito-termos" type="checkbox" style="width:auto;margin-top:4px"> Li e aceito os Termos de Uso do Clube Shô Magnético. Sei que, se eu cancelar a assinatura, perco o acesso à ferramenta.</label>
+<button class="botao-entrar" type="submit" id="botao-entrar"><span aria-hidden="true">➜</span> ENTRAR</button>
+</form>
+<p class="rodape">Ainda não tem acesso à Open API? <a href="https://affiliate.shopee.com.br" target="_blank" rel="noopener">Abrir o portal de afiliado da Shopee</a></p>
+</section>
+</main>
+<script>
+(function(){
+function aplicar(escolha){
+var claro=escolha==="claro"||(escolha==="automatico"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);
+document.body.classList.toggle("claro",claro);
+document.querySelectorAll("[data-aparencia]").forEach(function(b){b.classList.toggle("selecionado",b.dataset.aparencia===escolha);});
+}
+var escolha=localStorage.getItem("aparenciaClube")||"escuro";
+aplicar(escolha);
+document.querySelectorAll("[data-aparencia]").forEach(function(b){
+b.onclick=function(){localStorage.setItem("aparenciaClube",b.dataset.aparencia);aplicar(b.dataset.aparencia);};
+});
+})();
+document.getElementById("form-entrar").addEventListener("submit",function(e){
+if(!document.getElementById("aceito-termos").checked){e.preventDefault();e.stopImmediatePropagation();document.getElementById("mensagem").textContent="Para entrar, confirme que leu e aceita os Termos de Uso 💜";return;}
+localStorage.setItem("termosClubeAceitos","sim");
+},true);
+</script>
+<script src="js/entrar.js"></script>
 </body>
 </html>
