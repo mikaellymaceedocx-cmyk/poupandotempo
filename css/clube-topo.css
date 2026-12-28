@@ -326,3 +326,7 @@ body.claro .marca-nome em{color:#b97d10!important}
 /* Só este ponto: cartão escuro letra branca também no Claro (Ações Rápidas, atalhos do Início, números dos Relatórios).
    Não mexer em mais nada. */
 body.claro .acao,body.claro .acao *,body.claro .atalho,body.claro .atalho *,body.claro .numeros>*,body.claro .numeros>* *{color:#fff!important}
+
+/* Só este ponto: Melhores ofertas/Criar imagens/Criar conteúdo, cartão escuro letra branca no Claro.
+   Escuro não muda. Não mexer em mais nada. */
+body.claro .destaque,body.claro .destaque *{color:#fff!important}
