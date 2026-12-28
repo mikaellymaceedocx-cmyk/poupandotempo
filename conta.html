@@ -38,7 +38,7 @@ input{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid
 .botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:15px;margin-top:12px;font-size:15px;cursor:pointer}
 .botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .botao.sair{background:#7f1d1d;color:#fff;border:1px solid rgba(255,255,255,.35)}
-.grupo-salvo{background:rgba(21,128,61,.25);border:1px solid rgba(34,197,94,.7);border-radius:16px;padding:13px;font-weight:900;color:#bbf7d0;margin-bottom:6px}
+.grupo-salvo{background:rgba(21,128,61,.25);border:1px solid rgba(34,197,94,.7);border-radius:16px;padding:14px;font-weight:900;color:#bbf7d0;font-size:17px}
 .msg{color:#ffe9ad;font-weight:800;margin-top:10px}
 .rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 .rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
@@ -88,13 +88,7 @@ input{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid
 
   <section class="cartao">
     <h2>Grupo fixo do WhatsApp</h2>
-    <div class="grupo-salvo" id="grupo-salvo" style="display:none"></div>
-    <label>Nome do grupo<input id="grupo-nome" placeholder="Ex.: Ofertas da Roselly"></label>
-    <label>Link do grupo<input id="grupo-link" placeholder="https://chat.whatsapp.com/..."></label>
-    <div class="lado">
-      <button class="botao" id="salvar-grupo" type="button">Salvar grupo fixo</button>
-      <button class="botao secundario" id="abrir-grupo" type="button">Abrir meu grupo</button>
-    </div>
+    <div id="grupo-area"></div>
   </section>
 
   <section class="cartao">
@@ -122,6 +116,33 @@ function textoPlano(){
  if(p.includes("mensal"))return"✅ Mensal ativo";
  return"Nenhum plano ativo ainda";
 }
+function mostrarGrupo(){
+ const area=document.getElementById("grupo-area");
+ area.innerHTML="";
+ let g={};
+ try{g=JSON.parse(localStorage.getItem("grupoFixoWhatsapp")||"{}")}catch{}
+ if(g.link){
+  const caixa=document.createElement("div");
+  caixa.className="grupo-salvo";
+  caixa.textContent="✅ Grupo fixo salvo"+(g.nome?": "+g.nome:"");
+  const abrir=document.createElement("a");
+  abrir.className="botao";
+  abrir.href=g.link;
+  abrir.target="_blank";
+  abrir.rel="noopener";
+  abrir.textContent="Abrir meu grupo";
+  area.append(caixa,abrir);
+ }else{
+  const texto=document.createElement("p");
+  texto.className="msg";
+  texto.textContent="Você ainda não salvou seu grupo fixo.";
+  const ir=document.createElement("a");
+  ir.className="botao";
+  ir.href="canais.html";
+  ir.textContent="Salvar meu grupo fixo";
+  area.append(texto,ir);
+ }
+}
 function mostrar(){
  const nome=localStorage.getItem("nomeExibicao")||"";
  const insta=localStorage.getItem("instagramUsuario")||"";
@@ -130,18 +151,7 @@ function mostrar(){
  document.getElementById("nome-mostrado").textContent=nome||"Afiliada";
  document.getElementById("instagram-mostrado").textContent=insta||"@seuinstagram";
  document.getElementById("plano-ativo").textContent=textoPlano();
- try{
-  const g=JSON.parse(localStorage.getItem("grupoFixoWhatsapp")||"{}");
-  document.getElementById("grupo-nome").value=g.nome||"";
-  document.getElementById("grupo-link").value=g.link||"";
-  const caixa=document.getElementById("grupo-salvo");
-  if(g.link){
-   caixa.style.display="block";
-   caixa.textContent="✅ Grupo fixo já salvo"+(g.nome?": "+g.nome:"")+". Toque em Abrir meu grupo.";
-  }else{
-   caixa.style.display="none";
-  }
- }catch{}
+ mostrarGrupo();
 }
 document.getElementById("salvar").onclick=()=>{
  localStorage.setItem("nomeExibicao",document.getElementById("nome").value.trim());
@@ -150,19 +160,6 @@ document.getElementById("salvar").onclick=()=>{
  localStorage.setItem("instagramUsuario",insta);
  mostrar();
  document.getElementById("msg").textContent="Dados salvos 💜";
-};
-document.getElementById("salvar-grupo").onclick=()=>{
- localStorage.setItem("grupoFixoWhatsapp",JSON.stringify({
-  nome:document.getElementById("grupo-nome").value.trim(),
-  link:document.getElementById("grupo-link").value.trim()
- }));
- mostrar();
- document.getElementById("msg").textContent="Grupo fixo salvo 💜 Ele já fica aqui automaticamente.";
-};
-document.getElementById("abrir-grupo").onclick=()=>{
- const link=document.getElementById("grupo-link").value.trim();
- if(link)window.open(link,"_blank");
- else document.getElementById("msg").textContent="Cole o link do seu grupo fixo primeiro.";
 };
 mostrar();
 </script>
