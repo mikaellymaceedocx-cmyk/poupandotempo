@@ -198,7 +198,7 @@
     tela.id = "carregando-clube";
     tela.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(145deg,#36164e,#140620);color:#fff;font-family:'DM Sans',Arial,sans-serif;text-align:center;padding:24px;";
     tela.innerHTML = '<img src="assets/ampulheta3d.png" alt="" style="width:64px;height:64px;object-fit:contain;">' +
-      '<strong style="font-size:18px;line-height:1.35;">Carregando o Clube Shô Magnético...</strong>';
+      '<strong style="font-size:18px;line-height:1.35;color:#ffe6a8;">Carregando o Clube Shô Magnético...</strong>';
     document.body.appendChild(tela);
     function tirar() {
       setTimeout(function () { tela.remove(); }, 1400);
