@@ -33,6 +33,14 @@
     var menu = document.querySelector(".menu");
     if (!menu) return;
 
+    /* Início aparece sempre no menu, inclusive estando no Início,
+       para a faixa não dar salto ao trocar de tela */
+    if (!menu.querySelector('a[href="painel.html"]')) {
+      var inicio = document.createElement("a");
+      inicio.href = "painel.html";
+      inicio.innerHTML = '<span class="menu-icone">⌂</span><span class="menu-nome">Início</span>';
+      menu.insertBefore(inicio, menu.firstChild);
+    }
     var paginaAtual = (location.pathname.split("/").pop() || "painel.html").toLowerCase();
     if (!paginaAtual) paginaAtual = "painel.html";
 
@@ -78,8 +86,10 @@
 
   /* ===== Sininho de avisos do Clube =====
      O sino fica no lugar dele, lá em cima, sem mexer em nada.
-     As notificações vão chegando com o tempo: cada atualização
-     nova entra no topo da lista, com a data. */
+     Clicou, abre em tela cheia e rola para baixo mostrando
+     todas as notificações até o final. As notificações vão
+     chegando com o tempo: cada atualização nova entra no topo
+     da lista, com a data. */
   var NOTIFICACOES = [
     { id: "2026-12-28-ferramenta-organizada", data: "28/12/2026", titulo: "✨ Atualização na ferramenta", texto: "Menu de cima igual em todas as telas, background em todos os menus e letras brancas destacadas." },
     { id: "2026-12-28-comunidade", data: "28/12/2026", titulo: "💜 Comunidade Shô Magnética", texto: "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos." },
@@ -125,26 +135,25 @@
     var lidas = notificacoesLidas();
     var caixa = document.createElement("div");
     caixa.id = "notificacoes-clube";
-    var lugar = sino.getBoundingClientRect();
-    caixa.style.cssText = "position:fixed;z-index:999;top:" + (lugar.bottom + 10) + "px;right:12px;width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(145deg,#36164e,#140620);border:1px solid rgba(231,189,104,.85);border-radius:22px;padding:16px;color:#fff;font-family:'DM Sans',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.55);";
+    caixa.style.cssText = "position:fixed;z-index:999;inset:0;width:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(145deg,#36164e,#140620);padding:20px 16px 40px;color:#fff;font-family:'DM Sans',Arial,sans-serif;";
     var html = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
-      '<strong style="font-size:19px;color:#fff;">🔔 Notificações</strong>' +
-      '<button id="notificacoes-fechar" type="button" style="background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.7);border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;">✕</button></div>';
+      '<strong style="font-size:24px;color:#fff;">🔔 Notificações</strong>' +
+      '<button id="notificacoes-fechar" type="button" style="background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.7);border-radius:999px;width:42px;height:42px;font-size:19px;cursor:pointer;">✕</button></div>';
     var prontas = ofertasProntas();
     if (prontas > 0) {
-      html += '<a href="automacoes.html" style="display:block;margin-top:12px;background:rgba(21,128,61,.3);border:1px solid rgba(34,197,94,.8);border-radius:16px;padding:12px;color:#fff;text-decoration:none;font-weight:800;line-height:1.45;">🤖 ' + prontas + ' oferta(s) pronta(s) nas Automações. Toque para enviar.</a>';
+      html += '<a href="automacoes.html" style="display:block;margin-top:16px;background:rgba(21,128,61,.3);border:1px solid rgba(34,197,94,.8);border-radius:18px;padding:16px;color:#fff;text-decoration:none;font-weight:800;line-height:1.5;">🤖 ' + prontas + ' oferta(s) pronta(s) nas Automações. Toque para enviar.</a>';
     }
     NOTIFICACOES.forEach(function (n) {
       var nova = !lidas.includes(n.id);
-      html += '<div style="margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:16px;padding:12px;">' +
+      html += '<div style="margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;">' +
         '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
-        '<strong style="color:#fff;font-size:15px;">' + n.titulo + '</strong>' +
+        '<strong style="color:#fff;font-size:17px;">' + n.titulo + '</strong>' +
         (nova ? '<span style="flex:0 0 auto;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:2px 8px;">NOVA</span>' : '') +
         '</div>' +
-        '<p style="margin:5px 0 0;line-height:1.5;color:#fff;font-size:14px;">' + n.texto + '</p>' +
-        '<div style="margin-top:6px;font-size:12px;color:#ffe6a8;font-weight:700;">' + n.data + '</div></div>';
+        '<p style="margin:6px 0 0;line-height:1.55;color:#fff;font-size:15px;">' + n.texto + '</p>' +
+        '<div style="margin-top:8px;font-size:12px;color:#ffe6a8;font-weight:700;">' + n.data + '</div></div>';
     });
-    html += '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:13px;">💜 Abrir a Comunidade</a>';
+    html += '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:16px;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:18px;padding:16px;">💜 Abrir a Comunidade</a>';
     caixa.innerHTML = html;
     document.body.appendChild(caixa);
     document.body.style.overflow = "hidden";
