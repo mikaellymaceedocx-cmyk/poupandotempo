@@ -341,3 +341,11 @@ body.claro .marca-nome em{color:#b97d10!important}
    Não mexer em mais nada. */
 body .destaque{background:linear-gradient(145deg,#ffe9ad,#e8c26a)!important;color:#2b0a4a!important;border:1px solid #d9a441!important}
 body .destaque,body .destaque *{color:#2b0a4a!important}
+
+/* Só este ponto: quadrado dourado bonito, com sombra escura atrás do próprio botão.
+   Não mexer em mais nada. */
+body .destaque{box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7)!important}
+
+/* Só este ponto: tirar o fundo branco atrás dos quadrados dourados, deixar só o dourado.
+   Não mexer em mais nada. */
+body.claro .destaques,body .destaques{background:transparent!important;border:none!important;box-shadow:none!important}
