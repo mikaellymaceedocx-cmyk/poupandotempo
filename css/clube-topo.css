@@ -317,3 +317,8 @@ main .botao.excluir *,main button.excluir *{color:#fff!important}
 .marca-nome em{color:#ffd98a!important;font-style:italic!important}
 body.claro .marca-nome{color:#2b0a4a!important}
 body.claro .marca-nome em{color:#b97d10!important}
+
+/* Só este ponto: Ações Rápidas, cartão escuro letra branca visível no Claro e no Escuro.
+   Não mexer em mais nada. */
+.acao{color:#fff!important;font-weight:800!important}
+.acao *{color:#fff!important}
