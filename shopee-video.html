@@ -1,0 +1,116 @@
+<!-- Só este ponto: Shopee Vídeo com título e legenda virais, hashtags e limite da Shopee.
+     Sem logo. Não fazer nenhuma alteração além do que foi pedido.
+     Tudo que já está organizado e perfeito está bloqueado. -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shopee Vídeo — Clube Shô Magnético</title>
+<link rel="stylesheet" href="css/clube-topo.css?v=3">
+<style>
+*{box-sizing:border-box}main{max-width:980px;margin:auto;padding:18px 14px 60px}
+.cartao{background:linear-gradient(145deg,rgba(54,22,78,.94),rgba(20,6,35,.96));border:2px solid #e8c26a;border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:0 12px 34px rgba(216,166,63,.35)}
+h1{font-family:"Playfair Display",Georgia,serif;color:#fff;margin:0 0 8px}h2{color:#fff}
+p,label{color:#fff;line-height:1.55}label{display:block;font-weight:900;margin-top:14px}
+input,textarea{width:100%;margin-top:7px;padding:15px;border-radius:16px;border:1px solid rgba(231,189,104,.7);background:rgba(22,5,38,.92);color:#fff;font-size:16px}
+video{width:100%;max-height:520px;border-radius:20px;background:#140620;margin-top:12px}
+.botao{display:block;width:100%;text-align:center;border:1px solid #d9a441;border-radius:18px;padding:16px;margin-top:12px;background:linear-gradient(145deg,#ffe9ad,#e8c26a);color:#2b0a4a;font-weight:900;font-size:16px;cursor:pointer}
+.contador{font-weight:900;color:#ffe6a8}
+body.claro .cartao{background:#fff}body.claro h1,body.claro h2,body.claro p,body.claro label{color:#1a0b2e}
+body.claro input,body.claro textarea{background:#fff;color:#1a0b2e}body.claro .contador{color:#8a5a00}
+</style>
+</head>
+<body>
+<header class="topo"><div class="perfil"><img id="foto-perfil" src="assets/avatares/unicornio.jpg" alt=""><div><strong>Clube Shô Magnético</strong><span>Shopee Vídeo</span></div><span class="estrelas">☆★☆</span></div>
+<nav class="menu">
+<a href="painel.html"><span class="menu-icone">⌂</span><span class="menu-nome">Início</span></a>
+<a href="hoje.html"><span class="menu-icone">✅</span><span class="menu-nome">Meu dia</span></a>
+<a href="comunidade.html"><span class="menu-icone">💜</span><span class="menu-nome">Comunidade</span></a>
+<a href="lago-conteudos.html"><span class="menu-icone">🌊</span><span class="menu-nome">Lago de conteúdos</span></a>
+<a href="canais.html"><span class="menu-icone">📣</span><span class="menu-nome">Canais &amp; Templates</span></a>
+<a href="radar.html"><span class="menu-icone">🛍️</span><span class="menu-nome">Produtos / Ofertas</span></a>
+<a href="nichos.html"><span class="menu-icone">🎯</span><span class="menu-nome">Nichos</span></a>
+<a href="automacoes.html"><span class="menu-icone">🤖</span><span class="menu-nome">Automações</span></a>
+<a href="foto.html"><span class="menu-icone">📸</span><span class="menu-nome">Foto do produto</span></a>
+<a href="shopee-video.html" class="ativo"><span class="menu-icone">🎬</span><span class="menu-nome">Shopee Vídeo</span></a>
+<a href="agendamentos.html"><span class="menu-icone">🗓️</span><span class="menu-nome">Agendamentos</span></a>
+<a href="relatorios.html"><span class="menu-icone">📊</span><span class="menu-nome">Relatórios</span></a>
+<a href="cupons.html"><span class="menu-icone">🎟️</span><span class="menu-nome">Cupons</span></a>
+<a href="plano.html"><span class="menu-icone">💎</span><span class="menu-nome">Seu plano</span></a>
+<a href="conta.html"><span class="menu-icone">👤</span><span class="menu-nome">Conta</span></a>
+<a href="configuracoes.html"><span class="menu-icone">⚙️</span><span class="menu-nome">Configurações</span></a>
+<a href="entrar.html"><span class="menu-nome">Sair</span></a>
+</nav></header>
+<main>
+<section class="cartao">
+<h1>🎬 Shopee Vídeo</h1>
+<p>Escolha seu vídeo, informe o produto e a ferramenta monta título e legenda virais com hashtags, dentro do limite da Shopee. Depois é só compartilhar e confirmar na Shopee.</p>
+<label>Seu vídeo<input id="video" type="file" accept="video/*"></label>
+<video id="previa" controls playsinline style="display:none"></video>
+<label>Nome do produto<input id="produto" placeholder="Ex.: centrífuga de salada manual"></label>
+<label>Link do produto (opcional)<input id="link" placeholder="Cole o link da Shopee"></label>
+<button class="botao" id="montar" type="button">✨ Montar título e legenda viral</button>
+</section>
+<section class="cartao">
+<h2>Título do vídeo</h2>
+<textarea id="titulo" rows="2" maxlength="100"></textarea>
+<p class="contador" id="cont-titulo">0/100</p>
+<h2>Legenda</h2>
+<textarea id="legenda" rows="4" maxlength="130"></textarea>
+<p class="contador" id="cont-legenda">0/130</p>
+<button class="botao" id="copiar" type="button">📋 Copiar título e legenda</button>
+<button class="botao" id="compartilhar" type="button">🎬 Compartilhar para a Shopee</button>
+<p id="msg"></p>
+</section>
+</main>
+<script src="js/clube-topo.js?v=3"></script>
+<script>
+(function(){
+var arquivo=null;
+document.getElementById("video").onchange=function(e){
+arquivo=e.target.files[0]||null;
+if(arquivo){var v=document.getElementById("previa");v.src=URL.createObjectURL(arquivo);v.style.display="block";}
+};
+function hashtags(nome){
+var base=nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").split(" ").filter(function(p){return p.length>2;}).slice(0,3).map(function(p){return "#"+p;});
+return base.concat(["#shopee","#achadinhos","#ofertas"]).slice(0,6).join(" ");
+}
+function contar(){
+document.getElementById("cont-titulo").textContent=document.getElementById("titulo").value.length+"/100";
+document.getElementById("cont-legenda").textContent=document.getElementById("legenda").value.length+"/130";
+}
+document.getElementById("titulo").oninput=contar;
+document.getElementById("legenda").oninput=contar;
+document.getElementById("montar").onclick=function(){
+var nome=document.getElementById("produto").value.trim();
+if(!nome){document.getElementById("msg").textContent="Informe o nome do produto 💜";return;}
+var titulo=("Você precisa ver esse "+nome+" 😍").slice(0,100);
+var legenda=("Olha esse achadinho: "+nome+" ✨ Corre para garantir o seu! "+hashtags(nome)).slice(0,130);
+document.getElementById("titulo").value=titulo;
+document.getElementById("legenda").value=legenda;
+contar();
+document.getElementById("msg").textContent="Título e legenda prontos, dentro do limite 💜";
+};
+document.getElementById("copiar").onclick=async function(){
+var texto=document.getElementById("titulo").value+"\n"+document.getElementById("legenda").value;
+try{await navigator.clipboard.writeText(texto);document.getElementById("msg").textContent="Copiado 💜";}catch(e){document.getElementById("msg").textContent=texto;}
+};
+document.getElementById("compartilhar").onclick=async function(){
+var texto=document.getElementById("titulo").value+"\n"+document.getElementById("legenda").value;
+try{
+if(arquivo&&navigator.canShare&&navigator.canShare({files:[arquivo]})){
+await navigator.share({files:[arquivo],title:document.getElementById("titulo").value,text:texto});
+}else if(navigator.share){
+await navigator.share({title:document.getElementById("titulo").value,text:texto});
+}else{
+await navigator.clipboard.writeText(texto);
+document.getElementById("msg").textContent="Título e legenda copiados. Abra a Shopee e cole ao publicar 💜";
+}
+}catch(e){}
+};
+contar();
+})();
+</script>
+</body>
+</html>
