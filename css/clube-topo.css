@@ -353,3 +353,11 @@ body.claro .destaques,body .destaques{background:transparent!important;border:no
 /* Só este ponto: Painel inicial, tirar o branco só de Atalhos principais e Acompanhamento.
    Os demais ficam como estão. Não mexer em mais nada. */
 body.claro section:has(.atalho),body.claro .grade:has(.atalho){background:transparent!important;border:none!important;box-shadow:none!important}
+
+/* Só este ponto: Seu plano, mesma cor em cima e embaixo no Escuro,
+   e letra visível no Claro. Não mexer em mais nada. */
+body:not(.claro) .planos .plano{background:linear-gradient(145deg,rgba(54,22,78,.94),rgba(20,6,35,.96))!important;color:#fff!important}
+body:not(.claro) .planos .plano *{color:#fff!important}
+body.claro .planos .plano{background:#fff!important;color:#1a0b2e!important}
+body.claro .planos .plano *{color:#1a0b2e!important}
+body.claro .planos .plano button,body.claro .planos .plano .botao{color:#2b0a4a!important}
