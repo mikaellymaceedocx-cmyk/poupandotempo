@@ -120,14 +120,15 @@ body::after{
   align-items:center !important;
   justify-content:center !important;
   gap:3px !important;
-  min-width:72px !important;
+  min-width:76px !important;
   max-width:92px !important;
-  min-height:58px !important;
+  height:64px !important;
+  min-height:64px !important;
   padding:6px 6px !important;
   color:#fff !important;
   text-decoration:none !important;
-  font-size:12px !important;
-  font-weight:700 !important;
+  font-size:13px !important;
+  font-weight:800 !important;
   line-height:1.15 !important;
   text-align:center !important;
   white-space:normal !important;
@@ -136,7 +137,7 @@ body::after{
   background:#36164e !important;
 }
 .menu a .menu-icone{
-  font-size:19px !important;
+  font-size:20px !important;
   line-height:1 !important;
 }
 .menu a .menu-nome{
@@ -192,4 +193,18 @@ main .cartao,main .bloco,main .dica{
   border:1px solid rgba(231,189,104,.72) !important;
   border-radius:23px !important;
   box-shadow:0 14px 32px rgba(0,0,0,.34) !important;
+}
+
+/* Letras maiores, mais destacadas e do mesmo tamanho em tudo */
+body{font-size:16px !important;}
+main p,main li,main label{font-size:16px !important;line-height:1.55 !important;}
+main .titulo p{font-size:16px !important;font-weight:700 !important;}
+main h2{font-size:clamp(23px,5vw,30px) !important;line-height:1.15 !important;}
+main .botao,main button{font-size:16px !important;font-weight:800 !important;}
+main input,main select,main textarea{font-size:16px !important;}
+.menu a .menu-nome{
+  display:-webkit-box !important;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden !important;
 }
