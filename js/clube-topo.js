@@ -33,8 +33,6 @@
     var menu = document.querySelector(".menu");
     if (!menu) return;
 
-    /* Início aparece sempre no menu, inclusive estando no Início,
-       para a faixa não dar salto ao trocar de tela */
     if (!menu.querySelector('a[href="painel.html"]')) {
       var inicio = document.createElement("a");
       inicio.href = "painel.html";
@@ -183,21 +181,43 @@
     menu.scrollLeft += centroItem - centroMenu;
   }
 
-  function comecar() {
-    arrumarTopo();
-    ligarSininho();
-    pararNoItemAtual();
-    requestAnimationFrame(pararNoItemAtual);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(pararNoItemAtual);
+  /* Só este ponto: ao puxar para atualizar, em qualquer menu,
+     aparece "Carregando o Clube Shô Magnético..." em vez da tela duplicada.
+     Não mexer em mais nada além disto. */
+  function mostrarCarregando() {
+    var tipo = "";
+    try {
+      var nav = performance.getEntriesByType("navigation")[0];
+      tipo = nav ? nav.type : "";
+    } catch (e) {}
+    if (tipo !== "reload") return;
+    var tela = document.createElement("div");
+    tela.id = "carregando-clube";
+    tela.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(145deg,#36164e,#140620);color:#fff;font-family:'DM Sans',Arial,sans-serif;text-align:center;padding:24px;";
+    tela.innerHTML = '<img src="assets/ampulheta3d.png" alt="" style="width:84px;height:84px;object-fit:contain;">' +
+      '<strong style="font-size:24px;line-height:1.35;">Carregando o Clube Shô Magnético...</strong>';
+    document.body.appendChild(tela);
+    function tirar() {
+      setTimeout(function () { tela.remove(); }, 450);
     }
-    window.addEventListener("load", pararNoItemAtual);
-    setTimeout(pararNoItemAtual, 350);
+    if (document.readyState === "complete") tirar();
+    else window.addEventListener("load", tirar);
+    setTimeout(function () { tela.remove(); }, 4000);
   }
 
+  function comecar() {
+    mostrarCarregando();
+    arrumarTopo();
+    ligarSininho();
+    /* Só este ponto: parar no item atual uma vez só, antes de a
+       tela aparecer, para não duplicar ao puxar para atualizar.
+       Não mexer em mais nada além disto. */
+    pararNoItemAtual();
+  }
+
+  /* Roda na hora, antes de a tela aparecer, sem esperar carregar tudo */
+  comecar();
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", comecar);
-  } else {
-    comecar();
+    document.addEventListener("DOMContentLoaded", ligarSininho);
   }
 })();
