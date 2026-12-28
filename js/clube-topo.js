@@ -7,6 +7,10 @@
   var pessoaArrastou = false;
 
   function arrumarTopo() {
+    /* Força a versão nova do visual, sem ficar preso na antiga */
+    document.querySelectorAll('link[href*="clube-topo.css"]').forEach(function (link) {
+      link.href = "css/clube-topo.css?v=4";
+    });
     document.querySelectorAll(".rodape,.barra-inferior,.menu-inferior").forEach(function (el) {
       el.remove();
     });
@@ -36,6 +40,16 @@
           '<span class="menu-nome">' + nome + "</span>";
       }
       var destino = (link.getAttribute("href") || "").split("?")[0].split("#")[0].toLowerCase();
+      /* Sem porta no Sair, e todos os quadradinhos do mesmo tamanho */
+      if (destino === "entrar.html") {
+        var iconeSair = link.querySelector(".menu-icone");
+        if (iconeSair) iconeSair.remove();
+      }
+      link.style.setProperty("width", "92px", "important");
+      link.style.setProperty("min-width", "92px", "important");
+      link.style.setProperty("max-width", "92px", "important");
+      link.style.setProperty("height", "64px", "important");
+      link.style.setProperty("flex", "0 0 92px", "important");
       if (destino === paginaAtual) {
         link.classList.add("ativo");
         link.setAttribute("aria-current", "page");
