@@ -151,7 +151,7 @@
         (nova ? '<span style="flex:0 0 auto;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:2px 8px;">NOVA</span>' : '') +
         '</div>' +
         '<p style="margin:6px 0 0;line-height:1.55;color:#fff;font-size:15px;">' + n.texto + '</p>' +
-        '<div style="margin-top:8px;font-size:12px;color:#ffe6a8;font-weight:700;">' + n.data + '</div></div>';
+        '<div style="margin-top:8px;font-size:12px;color:#ffe6a8 !important;font-weight:700;">' + n.data + '</div></div>';
     });
     html += '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:16px;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:18px;padding:16px;">💜 Abrir a Comunidade</a>';
     caixa.innerHTML = html;
@@ -198,7 +198,7 @@
     tela.id = "carregando-clube";
     tela.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(145deg,#36164e,#140620);color:#fff;font-family:'DM Sans',Arial,sans-serif;text-align:center;padding:24px;";
     tela.innerHTML = '<img src="assets/ampulheta3d.png" alt="" style="width:64px;height:64px;object-fit:contain;">' +
-      '<strong style="font-size:18px;line-height:1.35;color:#ffe6a8;">Carregando o Clube Shô Magnético...</strong>';
+      '<strong style="font-size:18px;line-height:1.35;color:#ffe6a8 !important;">Carregando o Clube Shô Magnético...</strong>';
     document.body.appendChild(tela);
     function tirar() {
       setTimeout(function () { tela.remove(); }, 1400);
