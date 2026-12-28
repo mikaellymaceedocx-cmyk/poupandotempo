@@ -1,137 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Configurações — Poupador de Tempo do Afiliado</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Configurações — Clube Shô Magnético</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Arial, Helvetica, sans-serif; background: #f4f0fa; color: #2b2140; }
-  header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 22px 18px 20px 70px; }
-  header h1 { font-size: 22px; }
-  header p { font-size: 14px; opacity: .9; margin-top: 4px; }
-  main { max-width: 640px; margin: 0 auto; padding: 18px 16px 40px; }
-  h2 { font-size: 15px; letter-spacing: 1px; color: #5b21b6; margin: 24px 0 10px; text-transform: uppercase; }
-  .cartao { background: #fff; border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(91,33,182,.08); }
-  .desc { font-size: 14px; color: #6b6280; line-height: 1.5; }
-  label { display: block; font-size: 14px; font-weight: bold; color: #5b21b6; margin: 14px 0 6px; }
-  input, select { width: 100%; font-size: 16px; padding: 13px; border: 2px solid #ddd6fe; border-radius: 12px; font-family: inherit; background: #fff; }
-  .botao { display: block; width: 100%; text-align: center; background: #7c3aed; color: #fff; font-weight: bold; font-size: 16px; padding: 15px; border: none; border-radius: 14px; text-decoration: none; margin-top: 12px; cursor: pointer; }
-  .botao-claro { background: #ede9fe; color: #5b21b6; }
-  .botao-perigo { background: #fee2e2; color: #991b1b; }
-  .aviso { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
-  .msg { text-align: center; color: #166534; font-weight: bold; min-height: 20px; margin: 8px 0; }
-  footer { text-align: center; color: #6b6280; font-size: 13px; padding: 10px 16px 30px; }
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:28px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.icone{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.icone img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:34px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.86));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 10px;color:#ffd76a;font-size:24px}
+.cartao p{line-height:1.5;font-weight:700}
+label{font-weight:800;font-size:14px;display:block;margin-top:12px}
+input,select{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.88);color:#fff;font-size:16px}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:15px;margin-top:12px;font-size:15px;cursor:pointer}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,215,130,.25);font-weight:900}
+.linha:last-child{border-bottom:0}
+.linha input{width:26px;height:26px;margin:0;accent-color:#d9a441}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
 </style>
-<link rel="stylesheet" href="css/tema-magnetico.css">
 </head>
 <body>
-<header>
-  <h1>⚙️ Configurações</h1>
-  <p>Do seu jeito, um passo de cada vez</p>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a class="ativo" href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
 </header>
-
 <main>
-  <h2>Suas preferências</h2>
-  <div class="cartao">
-    <label for="nome">Nome que aparece no aplicativo</label>
-    <input id="nome" type="text" placeholder="Ex.: DAILYOFERTAS" autocomplete="off">
-
-    <label for="nicho">Nicho favorito</label>
-    <select id="nicho">
-      <option>Cozinha prática</option>
-      <option>Casa e organização</option>
-      <option>Maternidade e enxoval</option>
-      <option>Beleza e maquiagem</option>
-      <option>Moda feminina</option>
-      <option>Limpeza</option>
-      <option>Pet</option>
-      <option>Eletrônicos e gadgets</option>
-    </select>
-
-    <label for="preco">Preço máximo favorito nas ofertas</label>
-    <select id="preco">
-      <option value="20">Até R$ 20</option>
-      <option value="50">Até R$ 50</option>
-      <option value="100" selected>Até R$ 100</option>
-      <option value="200">Até R$ 200</option>
-    </select>
-
-    <label for="modelo">Modelo de mensagem favorito</label>
-    <select id="modelo">
-      <option>Direto</option>
-      <option>Urgência</option>
-      <option>Simples</option>
-    </select>
-
-    <label for="instagram">Seu Instagram (aparece no final da oferta)</label>
-    <input id="instagram" type="text" placeholder="Ex.: @dailyofertaas" autocomplete="off">
-
-    <label for="grupo">Nome do seu grupo de achadinhos</label>
-    <input id="grupo" type="text" placeholder="Ex.: Achadinhos da família" autocomplete="off">
-
-    <label for="chamada">Chamada da oferta</label>
-    <select id="chamada">
-      <option>PREÇO DE BUG, CORRE ❤️</option>
-      <option>ACHADINHO DO DIA 💜</option>
-      <option>OFERTA RELÂMPAGO ⚡</option>
-      <option>PREÇO BAIXOU, APROVEITA 🛍️</option>
-    </select>
-
-    <button class="botao" type="button" id="salvar">💾 Salvar configurações</button>
-  </div>
-  <p class="msg" id="msg"></p>
-
-  <h2>Conta e conexão</h2>
-  <a class="botao botao-claro" href="conta.html">👤 Ver minha conta</a>
-  <a class="botao botao-claro" href="entrar.html">🔑 Trocar de conta Shopee</a>
-
-  <h2>Limpeza</h2>
-  <div class="cartao">
-    <p class="desc">Apaga só o que está salvo neste aparelho: fila de ofertas, cupons e rotina. Sua conta da Shopee não é afetada.</p>
-    <button class="botao botao-perigo" type="button" id="limpar">🗑️ Limpar dados salvos neste aparelho</button>
+  <div class="titulo">
+    <div class="icone"><img src="assets/Configura%C3%A7%C3%A3o%203d.png" alt=""></div>
+    <div><h1>Configurações</h1><p>Do seu jeito, no Clube Shô Magnético.</p></div>
   </div>
 
-  <div class="aviso"></div>
-<section style="background:linear-gradient(160deg,#5b21b6,#2a0752);color:#fff;border:2px solid #d8a63f;border-radius:24px;padding:20px;margin:16px 0"><h2>📸 Conectar Instagram</h2><p>Conecte seu Instagram para preparar Stories e divulgar ofertas. A conexão oficial é pela Meta, sem senha dentro da ferramenta.</p><a href="https://www.instagram.com/accounts/login/" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#d8a63f,#7c3aed);color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Conectar Instagram</a></section><section style="background:linear-gradient(160deg,#5b21b6,#2a0752);color:#fff;border:2px solid #d8a63f;border-radius:24px;padding:20px;margin:16px 0"><h2>🗺️ Tendências por região</h2><p>Busque o produto pela palavra-chave no Google Trends, veja onde está em alta e crie o conteúdo para sua região.</p><input id="palavra-chave-trends" type="text" placeholder="Ex.: organizador de gavetas" style="width:100%;padding:13px;border-radius:14px;border:2px solid #d8a63f"><button type="button" onclick="window.open('https://trends.google.com.br/trends/explore?geo=BR&q='+encodeURIComponent(document.getElementById('palavra-chave-trends').value||'ofertas shopee'),'_blank')" style="margin-top:12px;background:linear-gradient(135deg,#d8a63f,#7c3aed);color:#fff;border:0;padding:12px 18px;border-radius:999px;font-weight:bold">Buscar no Google Trends</button></section></main>
+  <section class="cartao">
+    <h2>Instagram</h2>
+    <p>Conecte pela Meta, sem colocar senha dentro da ferramenta.</p>
+    <label>Seu Instagram<input id="instagram" placeholder="@seuinstagram"></label>
+    <a class="botao" href="https://www.facebook.com/settings/?tab=business_tools" target="_blank" rel="noopener">Conectar ao Instagram pela Meta</a>
+  </section>
 
-<footer>Um passo de cada vez 💜</footer>
+  <section class="cartao">
+    <h2>Tendência por região</h2>
+    <p>Veja o que está em alta na sua região no Google Trends.</p>
+    <label>Sua cidade ou estado<input id="regiao" placeholder="Ex.: Petrolina, Pernambuco"></label>
+    <label>Produto ou nicho para pesquisar<input id="termo" placeholder="Ex.: organizador de cozinha"></label>
+    <button class="botao" id="trends" type="button">Ver tendência por região</button>
+  </section>
 
+  <section class="cartao">
+    <h2>Notificações e alarme</h2>
+    <div class="linha"><span>🔔 Avisar quando a oferta estiver pronta</span><input id="notificacoes" type="checkbox"></div>
+    <div class="linha"><span>⏰ Alarme das automações</span><input id="alarme" type="checkbox"></div>
+    <div class="linha"><span>📳 Vibrar no horário da oferta</span><input id="vibrar" type="checkbox"></div>
+    <button class="botao secundario" id="permitir" type="button">Permitir notificações no celular</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Meu nicho principal</h2>
+    <label>Nicho que você mais divulga
+      <select id="nicho">
+        <option value="">Escolha seu nicho</option>
+        <option>Cozinha prática</option><option>Casa e organização</option><option>Decoração</option>
+        <option>Maternidade e enxoval</option><option>Produtos coreanos</option><option>Beleza e maquiagem</option>
+        <option>Moda feminina</option><option>Moda masculina</option><option>Pet</option><option>Limpeza</option>
+        <option>Eletrônicos e gadgets</option><option>Fitness e saúde</option><option>Brinquedos e infantil</option>
+        <option>Bolsas e mochilas</option><option>Papelaria e escritório</option><option>Automotivo</option>
+        <option>Jardim</option><option>Viagem</option>
+      </select>
+    </label>
+    <button class="botao" id="salvar" type="button">Salvar configurações</button>
+    <div class="msg" id="msg"></div>
+  </section>
+</main>
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
 <script>
-  var nomeSalvo = localStorage.getItem("nomeExibicao");
-  if (nomeSalvo) document.getElementById("nome").value = nomeSalvo;
-  var prefs = JSON.parse(localStorage.getItem("configuracoesApp") || "null");
-  if (prefs) {
-    document.getElementById("nicho").value = prefs.nicho;
-    document.getElementById("preco").value = prefs.preco;
-    document.getElementById("modelo").value = prefs.modelo;
-    if (prefs.instagram) document.getElementById("instagram").value = prefs.instagram;
-    if (prefs.grupo) document.getElementById("grupo").value = prefs.grupo;
-    if (prefs.chamada) document.getElementById("chamada").value = prefs.chamada;
-  }
-  document.getElementById("salvar").addEventListener("click", function () {
-    var nome = document.getElementById("nome").value.trim();
-    if (nome) localStorage.setItem("nomeExibicao", nome);
-    localStorage.setItem("configuracoesApp", JSON.stringify({
-      nicho: document.getElementById("nicho").value,
-      preco: document.getElementById("preco").value,
-      modelo: document.getElementById("modelo").value,
-      instagram: document.getElementById("instagram").value.trim(),
-      grupo: document.getElementById("grupo").value.trim(),
-      chamada: document.getElementById("chamada").value
-    }));
-    document.getElementById("msg").textContent = "Configurações salvas 💜";
-  });
-  document.getElementById("limpar").addEventListener("click", function () {
-    if (!confirm("Tem certeza? Isso apaga a fila, os cupons e a rotina salvos neste aparelho.")) return;
-    localStorage.removeItem("filaDivulgacao");
-    localStorage.removeItem("cuponsSalvos");
-    localStorage.removeItem("rotinaAutomacoes");
-    document.getElementById("msg").textContent = "Dados deste aparelho apagados.";
-  });
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar)document.getElementById("foto-perfil").src=avatar;
+try{
+ const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");
+ document.getElementById("sino-numero").textContent=fila.filter(p=>p.status!=="enviado").length;
+}catch{}
+function config(){
+ try{return JSON.parse(localStorage.getItem("configuracoesApp")||"{}")}catch{return{}}
+}
+function mostrar(){
+ const c=config();
+ document.getElementById("instagram").value=localStorage.getItem("instagramUsuario")||c.instagram||"";
+ document.getElementById("regiao").value=c.regiao||"";
+ document.getElementById("termo").value=c.termo||"";
+ document.getElementById("nicho").value=c.nicho||"";
+ document.getElementById("notificacoes").checked=c.notificacoes!==false;
+ document.getElementById("alarme").checked=c.alarme!==false;
+ document.getElementById("vibrar").checked=c.vibrar!==false;
+}
+document.getElementById("trends").onclick=()=>{
+ const termo=document.getElementById("termo").value.trim()||document.getElementById("nicho").value||"ofertas shopee";
+ window.open("https://trends.google.com.br/trends/explore?geo=BR&q="+encodeURIComponent(termo),"_blank");
+};
+document.getElementById("permitir").onclick=async()=>{
+ if(!("Notification" in window)){
+  document.getElementById("msg").textContent="Este celular não liberou notificações aqui.";
+  return;
+ }
+ const r=await Notification.requestPermission();
+ document.getElementById("msg").textContent=r==="granted"?"Notificações permitidas 💜":"Notificações não permitidas.";
+};
+document.getElementById("salvar").onclick=()=>{
+ let insta=document.getElementById("instagram").value.trim();
+ if(insta&&!insta.startsWith("@"))insta="@"+insta;
+ localStorage.setItem("instagramUsuario",insta);
+ localStorage.setItem("configuracoesApp",JSON.stringify({
+  instagram:insta,
+  regiao:document.getElementById("regiao").value.trim(),
+  termo:document.getElementById("termo").value.trim(),
+  nicho:document.getElementById("nicho").value,
+  notificacoes:document.getElementById("notificacoes").checked,
+  alarme:document.getElementById("alarme").checked,
+  vibrar:document.getElementById("vibrar").checked
+ }));
+ document.getElementById("msg").textContent="Configurações salvas 💜";
+};
+mostrar();
 </script>
-<script src="js/menu.js"></script>
 </body>
 </html>
