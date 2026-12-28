@@ -1,31 +1,155 @@
-<!DOCTYPE html><html lang="pt-BR"><head>
-<style>html{background:#160526}body{opacity:0;animation:revelar .01s .35s forwards}@keyframes revelar{to{opacity:1}}</style>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conta — Poupador de Tempo do Afiliado</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3efff;color:#241243}
-header{background:linear-gradient(135deg,#6d28d9,#9333ea);color:#fff;padding:22px 18px 18px 64px}header h1{margin:0;font-size:25px}
-main{max-width:720px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #6d28d922}
-h2{color:#6d28d9;margin:0 0 12px}.linha{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ede9fe}
-button{border:0;border-radius:13px;padding:15px 16px;background:#7c3aed;color:#fff;font-weight:800;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
-button.claro{background:#ede9fe;color:#5b21b6}.aviso{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:13px;line-height:1.45}
-label{display:flex;gap:10px;align-items:center;font-weight:700;padding:12px 0}input{width:22px;height:22px}
-</style><link rel="stylesheet" href="css/tema-magnetico.css">
-</head><body><header><h1>👤 Conta</h1><p>Sua conta Shopee conectada.</p></header><main>
-<section class="card"><h2>Conexão com a Shopee</h2>
-<div class="linha"><span>Nome</span><b id="nome">DAILYOFERTAS</b></div>
-<div class="linha"><span>App ID</span><b>guardado no servidor</b></div>
-<div class="linha"><span>Secret</span><b>••••••••</b></div>
-<div class="linha"><span>Status</span><b>✅ Conectado</b></div>
-<label><input type="checkbox" id="salvar"> Deixar minha conta salva neste aparelho</label>
-<p id="mensagem"></p></section>
-<section class="card"><div class="aviso">Seu Secret nunca aparece aqui e nunca deve ser enviado pelo chat.</div>
-<button class="claro" onclick="location.href='entrar.html'">Trocar de conta</button>
-<button id="sair">Sair</button></section>
-</main><script>
-const $=id=>document.getElementById(id);
-$("nome").textContent=localStorage.getItem("nomeExibicao")||"DAILYOFERTAS";
-$("salvar").checked=localStorage.getItem("contaSalva")==="sim";
-$("salvar").onchange=()=>{localStorage.setItem("contaSalva",$("salvar").checked?"sim":"nao");
- $("mensagem").textContent=$("salvar").checked?"Conta salva neste aparelho 💜":"Conta não ficará salva.";};
-$("sair").onclick=()=>{if(localStorage.getItem("contaSalva")!=="sim")localStorage.removeItem("nomeExibicao");location.href="entrar.html";};
-</script><script src="js/menu.js"></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Conta — Clube Shô Magnético</title>
+<style>
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.35);z-index:-1}
+.topo{position:sticky;top:0;z-index:10;background:rgba(22,5,38,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,215,130,.5);padding:10px 14px 0}
+.perfil{display:flex;align-items:center;gap:12px;max-width:980px;margin:auto}
+.perfil img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#3b1166;border:2px solid #f6d98a}
+.perfil strong{display:block;font-size:18px}.perfil span{color:#f6d98a;font-size:13px}
+.estrelas{margin-left:auto;color:#ffd76a;font-size:22px;letter-spacing:4px}
+.sino{position:relative;font-size:28px;text-decoration:none}
+.sino b{position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;padding:2px 7px}
+.menu{display:flex;gap:8px;overflow-x:auto;max-width:980px;margin:12px auto 0;padding:0 0 10px;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 13px;border:1px solid rgba(255,215,130,.55);border-radius:999px;background:rgba(59,17,102,.78)}
+.menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+main{max-width:980px;margin:auto;padding:18px 14px 104px}
+.titulo{display:flex;align-items:center;gap:16px;margin:6px 0 16px}
+.icone{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 35% 25%,rgba(255,233,173,.95),rgba(124,58,237,.75) 55%,rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.8);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.icone img{width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.titulo h1{margin:0;font-size:36px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.titulo p{margin:5px 0 0;color:#ffe9ad;font-weight:800;font-size:16px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.82),rgba(28,7,52,.86));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 12px;color:#ffd76a;font-size:24px}
+.quem{display:flex;align-items:center;gap:16px}
+.quem img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#3b1166;border:3px solid #f6d98a}
+.quem strong{display:block;font-size:24px}
+.quem span{color:#ffe9ad;font-weight:800}
+.ativo{display:inline-block;background:#15803d;color:#fff;font-weight:900;padding:9px 15px;border-radius:999px;font-size:16px;margin-top:10px}
+label{font-weight:800;font-size:14px;display:block;margin-top:12px}
+input{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.88);color:#fff;font-size:16px}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:15px;margin-top:12px;font-size:15px;cursor:pointer}
+.botao.secundario{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.botao.sair{background:#7f1d1d;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.rodape{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(22,5,38,.96);border-top:1px solid rgba(255,215,130,.5);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.rodape a{color:#fff;text-decoration:none;text-align:center;font-size:11px;font-weight:800}
+.rodape a span{display:block;font-size:19px;margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="perfil">
+    <a href="perfil.html" aria-label="Meu Perfil"><img id="foto-perfil" src="assets/Produtividade%203d.png" alt=""></a>
+    <div><strong>Meu Perfil</strong><span>Personalize seu avatar</span></div>
+    <div class="estrelas">✧ ✦ ✧</div>
+    <a class="sino" href="automacoes.html" aria-label="Automações">🔔<b id="sino-numero">0</b></a>
+  </div>
+  <nav class="menu" aria-label="Menu do Clube">
+    <a href="painel.html">⌂ Início</a><a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a class="ativo" href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+  </nav>
+</header>
+<main>
+  <div class="titulo">
+    <div class="icone"><img src="assets/conta%203d.png" alt=""></div>
+    <div><h1>Conta</h1><p>Seus dados no Clube Shô Magnético.</p></div>
+  </div>
+
+  <section class="cartao">
+    <div class="quem">
+      <img id="avatar-grande" src="assets/Produtividade%203d.png" alt="">
+      <div>
+        <strong id="nome-mostrado">Afiliada</strong>
+        <span id="instagram-mostrado">@seuinstagram</span><br>
+        <span class="ativo" id="plano-ativo">Nenhum plano ativo ainda</span>
+      </div>
+    </div>
+    <a class="botao secundario" href="perfil.html">Trocar meu avatar</a>
+    <a class="botao" href="plano.html">Ver meu plano</a>
+  </section>
+
+  <section class="cartao">
+    <h2>Meus dados</h2>
+    <label>Nome que aparece no Clube<input id="nome" placeholder="Seu nome"></label>
+    <label>Instagram<input id="instagram" placeholder="@seuinstagram"></label>
+    <button class="botao" id="salvar" type="button">Salvar meus dados</button>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>Grupo fixo do WhatsApp</h2>
+    <label>Nome do grupo<input id="grupo-nome" placeholder="Ex.: Ofertas da Roselly"></label>
+    <label>Link do grupo<input id="grupo-link" placeholder="https://chat.whatsapp.com/..."></label>
+    <button class="botao" id="salvar-grupo" type="button">Salvar grupo fixo</button>
+    <button class="botao secundario" id="abrir-grupo" type="button">Abrir meu grupo fixo</button>
+  </section>
+
+  <section class="cartao">
+    <h2>Sair</h2>
+    <a class="botao sair" href="entrar.html">Sair da conta</a>
+  </section>
+</main>
+<nav class="rodape" aria-label="Navegação inferior">
+  <a href="painel.html"><span>⌂</span>Início</a><a href="hoje.html"><span>✅</span>Meu dia</a><a href="comunidade.html"><span>💜</span>Comunidade</a><a href="lago-conteudos.html"><span>🌊</span>Lago</a><a href="canais.html"><span>📣</span>Canais</a>
+</nav>
+<script>
+const avatar=localStorage.getItem("avatarUsuarioImagem");
+if(avatar){
+ document.getElementById("foto-perfil").src=avatar;
+ document.getElementById("avatar-grande").src=avatar;
+}
+try{
+ const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");
+ document.getElementById("sino-numero").textContent=fila.filter(p=>p.status!=="enviado").length;
+}catch{}
+function textoPlano(){
+ const p=(localStorage.getItem("planoAtual")||"").toLowerCase();
+ if(p.includes("vital")&&p.includes("127"))return"✅ Vitalício 127 ativo";
+ if(p.includes("vital"))return"✅ Vitalício 97 ativo";
+ if(p.includes("mensal"))return"✅ Mensal ativo";
+ return"Nenhum plano ativo ainda";
+}
+function mostrar(){
+ const nome=localStorage.getItem("nomeExibicao")||"";
+ const insta=localStorage.getItem("instagramUsuario")||"";
+ document.getElementById("nome").value=nome;
+ document.getElementById("instagram").value=insta;
+ document.getElementById("nome-mostrado").textContent=nome||"Afiliada";
+ document.getElementById("instagram-mostrado").textContent=insta||"@seuinstagram";
+ document.getElementById("plano-ativo").textContent=textoPlano();
+ try{
+  const g=JSON.parse(localStorage.getItem("grupoFixoWhatsapp")||"{}");
+  document.getElementById("grupo-nome").value=g.nome||"";
+  document.getElementById("grupo-link").value=g.link||"";
+ }catch{}
+}
+document.getElementById("salvar").onclick=()=>{
+ localStorage.setItem("nomeExibicao",document.getElementById("nome").value.trim());
+ let insta=document.getElementById("instagram").value.trim();
+ if(insta&&!insta.startsWith("@"))insta="@"+insta;
+ localStorage.setItem("instagramUsuario",insta);
+ mostrar();
+ document.getElementById("msg").textContent="Dados salvos 💜";
+};
+document.getElementById("salvar-grupo").onclick=()=>{
+ localStorage.setItem("grupoFixoWhatsapp",JSON.stringify({
+  nome:document.getElementById("grupo-nome").value.trim(),
+  link:document.getElementById("grupo-link").value.trim()
+ }));
+ document.getElementById("msg").textContent="Grupo fixo salvo 💜";
+};
+document.getElementById("abrir-grupo").onclick=()=>{
+ const link=document.getElementById("grupo-link").value.trim();
+ if(link)window.open(link,"_blank");
+ else document.getElementById("msg").textContent="Cole o link do seu grupo fixo primeiro.";
+};
+mostrar();
+</script>
+</body>
+</html>
