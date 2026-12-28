@@ -64,6 +64,7 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 .menu-inferior{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(17,5,29,.97);border-top:1px solid rgba(231,189,104,.65);backdrop-filter:blur(14px)}
 .menu-inferior a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#f5e8ff;font-size:11px}.menu-inferior a span{font-size:23px}.menu-inferior a.selecionado{color:#f4d17d}}
 </style>
+<link rel="stylesheet" href="css/clube-topo.css">
 </head>
 <body>
 <header class="topo">
@@ -111,12 +112,12 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 <a class="atalho" href="configuracoes.html"><img class="icone3d" src="assets/Configura%C3%A7%C3%A3o%203d.png" alt="Configuração"><b>Configurações</b><span>Gerencie suas preferências.</span></a>
 </section>
 </div></main>
-<nav class="menu-inferior"><a class="selecionado" href="painel.html"><span>⌂</span>Início</a><a href="comunidade.html"><span>♧</span>Comunidade</a><a href="radar.html"><span>▥</span>Ferramentas</a><a href="perfil.html"><span>♙</span>Perfil</a></nav>
 <footer>Clube Shô Magnético · Seu universo de ofertas e oportunidades. 💜</footer>
 <script>
 (function(){var avatar=localStorage.getItem("avatarUsuarioImagem");if(avatar){document.getElementById("foto-perfil").src=avatar;document.getElementById("foto-membro").src=avatar;document.getElementById("foto-atalho").src=avatar}
 var nome=localStorage.getItem("nomeExibicao");if(nome){document.getElementById("nome-usuario").textContent=nome;document.getElementById("nome-membro").textContent=nome}})();
 </script>
 <script src="js/painel.js"></script>
+<script src="js/clube-topo.js"></script>
 </body>
 </html>
