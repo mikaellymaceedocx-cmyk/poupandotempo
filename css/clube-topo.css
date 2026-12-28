@@ -14,28 +14,20 @@ body{
   font-family:"DM Sans",Arial,sans-serif !important;
   min-height:100vh;
   overscroll-behavior-y:auto;
-  background:transparent !important;
   /* Só este ponto: tirar a camada dupla ao puxar para atualizar.
+     Background numa camada só, igual ao Meu dia que está normal.
      Não mexer em mais nada além disto. */
-  background-image:none !important;
+  background-color:#160526 !important;
+  background-image:linear-gradient(rgba(22,5,38,.45),rgba(22,5,38,.45)),url("../assets/Background%20aprovado%20salvar.jpg") !important;
+  background-position:center top !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
 }
-/* Background aprovado, camada única atrás de tudo,
-   do jeito que estava perfeito e puxar para atualizar dava certo */
-body::before{
-  content:"" !important;
-  display:block !important;
-  position:fixed !important;
-  inset:0 !important;
-  background:url("../assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat !important;
-  z-index:-2 !important;
-}
-body::after{
-  content:"" !important;
-  display:block !important;
-  position:fixed !important;
-  inset:0 !important;
-  background:rgba(22,5,38,.45) !important;
-  z-index:-1 !important;
+/* Sem camada extra atrás: é ela que duplicava ao atualizar */
+body::before,body::after{
+  content:none !important;
+  display:none !important;
 }
 
 /* Sem menu de baixo em nenhuma tela */
