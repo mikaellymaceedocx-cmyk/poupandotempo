@@ -1,194 +1,252 @@
-/* Clube Shô Magnético — topo único
-   Ícone em cima, nome embaixo, sem menu de baixo.
-   Ao entrar numa tela, a faixa abre parada no item daquela tela,
-   em dourado, sem voltar para o Início. Se a pessoa arrastar a
-   faixa, ela fica onde parou. */
-(function () {
-  var pessoaArrastou = false;
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap");
 
-  function arrumarTopo() {
-    document.querySelectorAll(".rodape,.barra-inferior,.menu-inferior").forEach(function (el) {
-      el.remove();
-    });
+/* Clube Shô Magnético — topo único em todas as telas
+   Mesmo tom de roxo, mesmo topo, só menu de cima. */
 
-    var avatar = null;
-    try { avatar = localStorage.getItem("avatarUsuarioImagem"); } catch (e) {}
-    if (avatar) {
-      var foto = document.getElementById("foto-perfil");
-      if (foto) foto.src = avatar;
-    }
+*{box-sizing:border-box !important;}
+html{
+  background:#160526;
+  overscroll-behavior-y:auto;
+}
+body{
+  margin:0;
+  color:#fff;
+  font-family:"DM Sans",Arial,sans-serif !important;
+  min-height:100vh;
+  overscroll-behavior-y:auto;
+  background:transparent !important;
+}
+/* Background aprovado, camada única atrás de tudo,
+   do jeito que estava perfeito e puxar para atualizar dava certo */
+body::before{
+  content:"" !important;
+  display:block !important;
+  position:fixed !important;
+  inset:0 !important;
+  background:url("../assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat !important;
+  z-index:-2 !important;
+}
+body::after{
+  content:"" !important;
+  display:block !important;
+  position:fixed !important;
+  inset:0 !important;
+  background:rgba(22,5,38,.45) !important;
+  z-index:-1 !important;
+}
 
-    document.querySelectorAll(".sino b,#sino-numero").forEach(function (numero) {
-      if ((numero.textContent || "").trim() === "0") numero.style.display = "none";
-    });
-    var nomePlano = document.getElementById("nome-plano");
-    if (nomePlano) {
-      var planoSalvo = (localStorage.getItem("planoAtual") || "").toLowerCase();
-      if (planoSalvo.includes("vital") && planoSalvo.includes("127")) nomePlano.textContent = "Vitalício 127 ativo";
-      else if (planoSalvo.includes("vital")) nomePlano.textContent = "Vitalício 97 ativo";
-      else if (planoSalvo.includes("mensal")) nomePlano.textContent = "Mensal ativo";
-      else nomePlano.textContent = "Nenhum plano ativo ainda";
-    }
+/* Sem menu de baixo em nenhuma tela */
+.rodape,
+.barra-inferior,
+.menu-inferior{
+  display:none !important;
+}
 
-    var menu = document.querySelector(".menu");
-    if (!menu) return;
+/* Topo único: mesma altura em todas as telas, sem degrau */
+.topo{
+  position:static !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:rgba(19,5,34,.72) !important;
+  border-bottom:none !important;
+  backdrop-filter:none !important;
+}
+.topo:not(:has(.perfil)){
+  display:flex !important;
+  align-items:center !important;
+  gap:14px !important;
+  height:86px !important;
+  padding:14px 20px !important;
+  border-bottom:1px solid rgba(231,189,104,.55) !important;
+}
+.perfil{
+  display:flex !important;
+  align-items:center !important;
+  gap:14px !important;
+  height:86px !important;
+  padding:14px 20px !important;
+  border-bottom:1px solid rgba(231,189,104,.55) !important;
+}
+.foto-perfil,
+.perfil img,
+#foto-perfil{
+  width:58px !important;
+  height:58px !important;
+  display:block !important;
+  object-fit:cover !important;
+  border-radius:50% !important;
+  border:2px solid #d8a63f !important;
+  box-shadow:0 0 0 3px rgba(123,44,191,.55) !important;
+  flex:0 0 auto !important;
+}
+.topo h1,
+.perfil strong{
+  margin:0 !important;
+  font-family:"DM Sans",Arial,sans-serif !important;
+  font-size:21px !important;
+  line-height:1.15 !important;
+  color:#fff !important;
+  display:block !important;
+}
+.topo p,
+.perfil span{
+  margin:2px 0 0 !important;
+  color:#ead7ff !important;
+  font-size:13px !important;
+  line-height:1.3 !important;
+  display:block !important;
+}
+.estrelas{
+  margin-left:auto !important;
+  color:#e8cfa0 !important;
+  font-size:19px !important;
+  letter-spacing:6px !important;
+  white-space:nowrap !important;
+}
 
-    var paginaAtual = (location.pathname.split("/").pop() || "painel.html").toLowerCase();
-    if (!paginaAtual) paginaAtual = "painel.html";
+/* Menu de cima no padrão profissional do menu de baixo:
+   ícone em cima, nome embaixo, item atual em dourado */
+.menu{
+  display:flex !important;
+  gap:8px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:10px 14px !important;
+  scrollbar-width:none !important;
+  background:rgba(19,5,34,.72) !important;
+  border-bottom:2px solid #d8a63f !important;
+  -webkit-overflow-scrolling:touch;
+}
+.menu::-webkit-scrollbar{
+  display:none !important;
+}
+.menu a{
+  flex:0 0 auto !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  width:92px !important;
+  min-width:92px !important;
+  max-width:92px !important;
+  flex:0 0 92px !important;
+  height:64px !important;
+  min-height:64px !important;
+  padding:6px 6px !important;
+  color:#fff !important;
+  text-decoration:none !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+  line-height:1.15 !important;
+  text-align:center !important;
+  white-space:normal !important;
+  border:1px solid rgba(231,189,104,.38) !important;
+  border-radius:16px !important;
+  background:#36164e !important;
+}
+.menu a .menu-icone{
+  font-size:20px !important;
+  line-height:1 !important;
+}
+.menu a .menu-nome{
+  display:block !important;
+}
+.menu a.ativo{
+  border-color:#ffe6a8 !important;
+  background:linear-gradient(135deg,#f4d58a,#c58b35) !important;
+  color:#32113f !important;
+}
 
-    menu.querySelectorAll("a").forEach(function (link) {
-      var texto = (link.textContent || "").trim().replace(/\s+/g, " ");
-      if (!link.querySelector(".menu-icone")) {
-        var partes = texto.split(" ");
-        var icone = partes[0];
-        var nome = partes.slice(1).join(" ");
-        if (!nome) { nome = icone; icone = "🚪"; }
-        link.innerHTML =
-          '<span class="menu-icone">' + icone + "</span>" +
-          '<span class="menu-nome">' + nome + "</span>";
-      }
-      var destino = (link.getAttribute("href") || "").split("?")[0].split("#")[0].toLowerCase();
-      /* Sem porta no Sair, e todos os quadradinhos do mesmo tamanho */
-      if (destino === "entrar.html") {
-        var iconeSair = link.querySelector(".menu-icone");
-        if (iconeSair) iconeSair.remove();
-        link.style.setProperty("justify-content", "center", "important");
-      }
-      link.style.setProperty("width", "92px", "important");
-      link.style.setProperty("min-width", "92px", "important");
-      link.style.setProperty("max-width", "92px", "important");
-      link.style.setProperty("height", "64px", "important");
-      link.style.setProperty("flex", "0 0 92px", "important");
-      if (destino === paginaAtual) {
-        link.classList.add("ativo");
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.classList.remove("ativo");
-        link.removeAttribute("aria-current");
-      }
-    });
+.linha-dourada{
+  display:none !important;
+}
 
-    if (!menu.dataset.arrastoVigiado) {
-      menu.dataset.arrastoVigiado = "1";
-      ["pointerdown", "touchstart", "wheel"].forEach(function (evento) {
-        menu.addEventListener(evento, function () { pessoaArrastou = true; }, { passive: true });
-      });
-    }
+/* Mesmo respiro até o conteúdo começar, em todas as telas */
+main{
+  width:min(1060px,100%) !important;
+  max-width:1060px !important;
+  margin:0 auto !important;
+  padding:20px 15px 60px !important;
+}
+@media(max-width:760px){
+  main{
+    padding:16px 12px 56px !important;
   }
+  .topo:not(:has(.perfil)),
+  .perfil{
+    padding:14px 16px !important;
+  }
+}
 
-  /* ===== Sininho de avisos do Clube =====
-     O sino fica no lugar dele, lá em cima, sem mexer em nada.
-     As notificações vão chegando com o tempo: cada atualização
-     nova entra no topo da lista, com a data. */
-  var NOTIFICACOES = [
-    { id: "2026-12-28-ferramenta-organizada", data: "28/12/2026", titulo: "✨ Atualização na ferramenta", texto: "Menu de cima igual em todas as telas, background em todos os menus e letras brancas destacadas." },
-    { id: "2026-12-28-comunidade", data: "28/12/2026", titulo: "💜 Comunidade Shô Magnética", texto: "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos." },
-    { id: "2026-12-27-bem-vinda", data: "27/12/2026", titulo: "💜 Bem-vinda ao Clube Shô Magnético", texto: "Aqui no sininho chegam todas as atualizações da ferramenta e da área de membros." }
-  ];
-  var LINK_COMUNIDADE = "https://chat.whatsapp.com/FYoOJ8RvAQMDKVzzx6CCmQ";
+/* ===== Mesmo padrão de fonte e cor em TODA a ferramenta =====
+   Padrão do Início até Produtos/Ofertas, valendo também de
+   Nichos para frente: títulos elegantes dourados, texto limpo,
+   cartões no mesmo roxo escuro. */
+button,input,select,textarea,label{
+  font-family:"DM Sans",Arial,sans-serif !important;
+}
+main h1,main h2,main h3{
+  font-family:"Playfair Display",Georgia,serif !important;
+  color:#ffd98a !important;
+}
+main .titulo h1{
+  font-size:clamp(30px,7vw,42px) !important;
+  line-height:1.08 !important;
+}
+main .titulo p,main .subtitulo{
+  color:#f4e9ff !important;
+}
+main .cartao,main .bloco,main .dica{
+  background:linear-gradient(145deg,rgba(54,22,78,.9),rgba(20,6,35,.94)) !important;
+  border:1px solid rgba(231,189,104,.72) !important;
+  border-radius:23px !important;
+  box-shadow:0 14px 32px rgba(0,0,0,.34) !important;
+}
 
-  function notificacoesLidas() {
-    try { return JSON.parse(localStorage.getItem("avisosLidos") || "[]"); } catch (e) { return []; }
-  }
-  function ofertasProntas() {
-    try {
-      var fila = JSON.parse(localStorage.getItem("filaDivulgacao") || "[]");
-      return fila.filter(function (p) { return p.status !== "enviado"; }).length;
-    } catch (e) { return 0; }
-  }
-  function atualizarNumeroSino() {
-    var lidas = notificacoesLidas();
-    var naoLidas = NOTIFICACOES.filter(function (n) { return !lidas.includes(n.id); }).length;
-    var total = naoLidas + ofertasProntas();
-    document.querySelectorAll(".sino").forEach(function (sino) {
-      var numero = sino.querySelector("b");
-      if (!numero) {
-        numero = document.createElement("b");
-        sino.appendChild(numero);
-      }
-      numero.textContent = total;
-      numero.style.cssText = "position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:2px 7px;display:" + (total > 0 ? "block" : "none") + ";";
-    });
-  }
-  function fecharNotificacoes() {
-    var aberto = document.getElementById("notificacoes-clube");
-    if (aberto) aberto.remove();
-    document.removeEventListener("click", fecharAoTocarFora);
-    document.body.style.overflow = "";
-  }
-  function fecharAoTocarFora(e) {
-    var caixa = document.getElementById("notificacoes-clube");
-    if (caixa && !caixa.contains(e.target) && !e.target.closest(".sino")) fecharNotificacoes();
-  }
-  function abrirNotificacoes(sino) {
-    if (document.getElementById("notificacoes-clube")) { fecharNotificacoes(); return; }
-    var lidas = notificacoesLidas();
-    var caixa = document.createElement("div");
-    caixa.id = "notificacoes-clube";
-    var lugar = sino.getBoundingClientRect();
-    caixa.style.cssText = "position:fixed;z-index:999;top:" + (lugar.bottom + 10) + "px;right:12px;width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(145deg,#36164e,#140620);border:1px solid rgba(231,189,104,.85);border-radius:22px;padding:16px;color:#fff;font-family:'DM Sans',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.55);";
-    var html = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
-      '<strong style="font-size:19px;color:#fff;">🔔 Notificações</strong>' +
-      '<button id="notificacoes-fechar" type="button" style="background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.7);border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;">✕</button></div>';
-    var prontas = ofertasProntas();
-    if (prontas > 0) {
-      html += '<a href="automacoes.html" style="display:block;margin-top:12px;background:rgba(21,128,61,.3);border:1px solid rgba(34,197,94,.8);border-radius:16px;padding:12px;color:#fff;text-decoration:none;font-weight:800;line-height:1.45;">🤖 ' + prontas + ' oferta(s) pronta(s) nas Automações. Toque para enviar.</a>';
-    }
-    NOTIFICACOES.forEach(function (n) {
-      var nova = !lidas.includes(n.id);
-      html += '<div style="margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:16px;padding:12px;">' +
-        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
-        '<strong style="color:#fff;font-size:15px;">' + n.titulo + '</strong>' +
-        (nova ? '<span style="flex:0 0 auto;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:2px 8px;">NOVA</span>' : '') +
-        '</div>' +
-        '<p style="margin:5px 0 0;line-height:1.5;color:#fff;font-size:14px;">' + n.texto + '</p>' +
-        '<div style="margin-top:6px;font-size:12px;color:#ffe6a8;font-weight:700;">' + n.data + '</div></div>';
-    });
-    html += '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:13px;">💜 Abrir a Comunidade</a>';
-    caixa.innerHTML = html;
-    document.body.appendChild(caixa);
-    document.body.style.overflow = "hidden";
-    document.getElementById("notificacoes-fechar").addEventListener("click", fecharNotificacoes);
-    setTimeout(function () { document.addEventListener("click", fecharAoTocarFora); }, 50);
-    try { localStorage.setItem("avisosLidos", JSON.stringify(NOTIFICACOES.map(function (n) { return n.id; }))); } catch (e) {}
-    atualizarNumeroSino();
-  }
-  function ligarSininho() {
-    document.querySelectorAll(".sino").forEach(function (sino) {
-      sino.addEventListener("click", function (e) {
-        e.preventDefault();
-        abrirNotificacoes(sino);
-      });
-    });
-    atualizarNumeroSino();
-  }
+/* Letras maiores, mais destacadas e do mesmo tamanho em tudo */
+body{font-size:16px !important;}
+main p,main li,main label{font-size:16px !important;line-height:1.55 !important;}
+main .titulo p{font-size:16px !important;font-weight:700 !important;}
+main h2{font-size:clamp(23px,5vw,30px) !important;line-height:1.15 !important;}
+main .botao,main button{font-size:16px !important;font-weight:800 !important;}
+main input,main select,main textarea{font-size:16px !important;}
+.menu a .menu-nome{
+  display:-webkit-box !important;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden !important;
+}
 
-  function pararNoItemAtual() {
-    if (pessoaArrastou) return;
-    var menu = document.querySelector(".menu");
-    if (!menu) return;
-    var ativo = menu.querySelector("a.ativo");
-    if (!ativo) return;
-    var centroMenu = menu.getBoundingClientRect().left + menu.clientWidth / 2;
-    var centroItem = ativo.getBoundingClientRect().left + ativo.offsetWidth / 2;
-    menu.scrollLeft += centroItem - centroMenu;
-  }
+/* Todos os quadradinhos do menu do mesmo tamanho, sem diminuir */
+.menu a{padding:6px 2px !important;}
+.menu a .menu-nome{font-size:12.5px !important;letter-spacing:-.2px !important;}
+.perfil{gap:10px !important;}
+.perfil span{white-space:nowrap !important;}
+.estrelas{letter-spacing:3px !important;}
 
-  function comecar() {
-    arrumarTopo();
-    ligarSininho();
-    pararNoItemAtual();
-    requestAnimationFrame(pararNoItemAtual);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(pararNoItemAtual);
-    }
-    window.addEventListener("load", pararNoItemAtual);
-    setTimeout(pararNoItemAtual, 350);
-  }
+/* Letras todas brancas e destacadas sobre o fundo roxo escuro,
+   para a afiliada ver tudo direitinho em todos os menus */
+main h1,main h2,main h3,main p,main li,main label,main span,main strong,
+main .titulo p,main .subtitulo,main .meta,main .loja,main .resumo,main .mensagem{
+  color:#fff !important;
+}
+main .grade .cartao{
+  background:linear-gradient(145deg,rgba(54,22,78,.94),rgba(20,6,35,.96)) !important;
+  color:#fff !important;
+}
+main .preco{color:#fff !important;font-size:24px !important;}
+main .ganho,main .concorrencia,main .ver-shopee{color:#fff !important;}
+main .meta,main .loja{font-size:13px !important;}
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", comecar);
-  } else {
-    comecar();
-  }
-})();
+/* Só continua escura a letra sobre botão dourado clarinho,
+   onde branco não daria para ler */
+main .botao,main .botao span,main .dourado,main .atual,main .atual h2,
+main .atual p,main .atual span,main .selo,main .ver,main .criar{
+  color:#2b0a4a !important;
+}
+
+/* Sininho: sem número inventado, só o número de verdade */
+.sino::after{display:none !important;content:none !important;}
