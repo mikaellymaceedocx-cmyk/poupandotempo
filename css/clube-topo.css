@@ -255,3 +255,17 @@ body.claro input,body.claro select,body.claro textarea{background:#fff!important
 body.claro .menu-topo,body.claro header{background:rgba(255,255,255,.94)!important}
 body.claro .menu-topo a{color:#2b0a4a!important}
 body.claro .menu-topo a.ativo{color:#8a5a00!important}
+
+/* Só este ponto: no Claro, tudo visível e bonito, igual ao Escuro.
+   Background mantido, só que claro. Não mexer em mais nada. */
+body.claro .topo,body.claro .perfil,body.claro .menu{background:rgba(255,255,255,.92)!important}
+body.claro .topo h1,body.claro .perfil strong,body.claro .topo p,body.claro .perfil span{color:#2b0a4a!important}
+body.claro .menu a{background:#fff!important;color:#2b0a4a!important;border-color:#e7c98a!important}
+body.claro .menu a .menu-nome,body.claro .menu a .menu-icone{color:#2b0a4a!important}
+body.claro .menu a.ativo{background:linear-gradient(135deg,#ffe9ad,#d9a441)!important;color:#2b0a4a!important}
+body.claro a{color:#6d28d9!important}
+body.claro .botao,body.claro button{background:linear-gradient(135deg,#ffe9ad,#d9a441)!important;color:#2b0a4a!important}
+body.claro .botao.secundario,body.claro button.secundario{background:#efe6ff!important;color:#2b0a4a!important;border:1px solid #d9a441!important}
+body.claro input::placeholder,body.claro textarea::placeholder{color:#7c6a9a!important}
+body.claro .msg,body.claro .voltar,body.claro small{color:#8a5a00!important}
+body.claro .ativo{background:#15803d!important;color:#fff!important}
