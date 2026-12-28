@@ -67,11 +67,10 @@ input,select{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1p
   </section>
 
   <section class="cartao">
-    <h2>Tendência por região</h2>
-    <p>Veja o que está em alta na sua região no Google Trends.</p>
-    <label>Sua cidade ou estado<input id="regiao" placeholder="Ex.: Petrolina, Pernambuco"></label>
-    <label>Produto ou nicho para pesquisar<input id="termo" placeholder="Ex.: organizador de cozinha"></label>
-    <button class="botao" id="trends" type="button">Ver tendência por região</button>
+    <h2>Produto em alta</h2>
+    <p>Coloque só o nome do produto. A ferramenta busca para você.</p>
+    <label>Nome do produto<input id="termo" placeholder="Ex.: organizador de cozinha"></label>
+    <button class="botao" id="trends" type="button">Buscar produto em alta</button>
   </section>
 
   <section class="cartao">
@@ -115,7 +114,6 @@ function config(){
 function mostrar(){
  const c=config();
  document.getElementById("instagram").value=localStorage.getItem("instagramUsuario")||c.instagram||"";
- document.getElementById("regiao").value=c.regiao||"";
  document.getElementById("termo").value=c.termo||"";
  document.getElementById("nicho").value=c.nicho||"";
  document.getElementById("notificacoes").checked=c.notificacoes!==false;
@@ -140,7 +138,6 @@ document.getElementById("salvar").onclick=()=>{
  localStorage.setItem("instagramUsuario",insta);
  localStorage.setItem("configuracoesApp",JSON.stringify({
   instagram:insta,
-  regiao:document.getElementById("regiao").value.trim(),
   termo:document.getElementById("termo").value.trim(),
   nicho:document.getElementById("nicho").value,
   notificacoes:document.getElementById("notificacoes").checked,
