@@ -285,3 +285,14 @@ body.claro textarea,body.claro input,body.claro select{background:#fff!important
 .botao.claro{background:linear-gradient(135deg,#ffe9ad,#d9a441)!important;color:#2b0a4a!important;font-weight:900!important}
 body.claro .template{background:#fff!important}
 body.claro .template h3,body.claro .template p{color:#1a0b2e!important}
+
+/* Só este ponto: avatares dourados no Claro e no Escuro. Não mexer em mais nada. */
+.galeria-avatares button,.galeria-avatares .avatar-opcao{background:linear-gradient(145deg,#ffe9ad,#e8c26a)!important;color:#2b0a4a!important;border:1px solid #d9a441!important}
+.galeria-avatares button *, .galeria-avatares .avatar-opcao *{color:#2b0a4a!important}
+
+/* Só este ponto: contraste em tudo. Fundo escuro, letra clara.
+   Fundo claro, letra escura. Não mexer em mais nada. */
+body:not(.claro) main *,body:not(.claro) .topo *,body:not(.claro) .menu *{color:#fff!important}
+body:not(.claro) main .botao,body:not(.claro) main button,body:not(.claro) .menu a.ativo,body:not(.claro) .menu a.ativo *,body:not(.claro) .galeria-avatares button,body:not(.claro) .galeria-avatares button *{color:#2b0a4a!important}
+body:not(.claro) main input,body:not(.claro) main textarea,body:not(.claro) main select{background:rgba(22,5,38,.92)!important;color:#fff!important}
+body:not(.claro) main input::placeholder,body:not(.claro) main textarea::placeholder{color:#e9d5ff!important}
