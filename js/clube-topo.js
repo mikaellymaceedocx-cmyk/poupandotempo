@@ -1,3 +1,5 @@
+/* Só este ponto: Aparência Claro/Escuro/Automático no Clube todo. Não mexer em mais nada. */
+(function(){try{var e=localStorage.getItem("aparenciaClube")||"escuro";var claro=e==="claro"||(e==="automatico"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);document.body.classList.toggle("claro",claro);}catch(_){}})();
 /* Clube Shô Magnético — topo único
    Ícone em cima, nome embaixo, sem menu de baixo.
    Ao entrar numa tela, a faixa abre parada no item daquela tela,
