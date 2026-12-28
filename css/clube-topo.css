@@ -330,3 +330,9 @@ body.claro .acao,body.claro .acao *,body.claro .atalho,body.claro .atalho *,body
 /* Só este ponto: Melhores ofertas/Criar imagens/Criar conteúdo, cartão escuro letra branca no Claro.
    Escuro não muda. Não mexer em mais nada. */
 body.claro .destaque,body.claro .destaque *{color:#fff!important}
+
+/* Só este ponto: logo sem retângulo branco no Claro, Magnético dourado no Claro e no Escuro.
+   Não mexer em mais nada. */
+body.claro .marca{background:transparent!important;border:none!important;box-shadow:none!important}
+body .marca-nome em{color:#ffd98a!important}
+body.claro .marca-nome em{color:#b97d10!important}
