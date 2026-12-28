@@ -301,3 +301,19 @@ body:not(.claro) main input::placeholder,body:not(.claro) main textarea::placeho
    Não mexer em mais nada. */
 .calendario button,.dias button,.dia,.oferta-dia button,.oferta-do-dia button,#oferta-dia button{background:linear-gradient(145deg,#ffe9ad,#e8c26a)!important;color:#2b0a4a!important;border:1px solid #d9a441!important;font-weight:900!important}
 .calendario button *, .dia *{color:#2b0a4a!important}
+
+/* Só este ponto: botão dourado no Claro e no Escuro, letra escura visível.
+   Fundo escuro letra branca, fundo claro letra escura. Não mexer em mais nada. */
+main button,main .botao,.dias button{background:linear-gradient(145deg,#ffe9ad,#e8c26a)!important;color:#2b0a4a!important;border:1px solid #d9a441!important;font-weight:900!important}
+main button *,main .botao *{color:#2b0a4a!important}
+main .botao.whatsapp,main button.whatsapp{background:#15803d!important;color:#fff!important}
+main .botao.whatsapp *,main button.whatsapp *{color:#fff!important}
+main .botao.excluir,main button.excluir{background:#b91c1c!important;color:#fff!important}
+main .botao.excluir *,main button.excluir *{color:#fff!important}
+
+/* Só este ponto: logo Clube Shô Magnético como estava, Magnético dourado destacado.
+   Contraste: fundo escuro letra clara, fundo claro letra escura. Não mexer em mais nada. */
+.marca-nome{color:#fff!important}
+.marca-nome em{color:#ffd98a!important;font-style:italic!important}
+body.claro .marca-nome{color:#2b0a4a!important}
+body.claro .marca-nome em{color:#b97d10!important}
