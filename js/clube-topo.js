@@ -1,7 +1,11 @@
 /* Clube Shô Magnético — topo único
-   Ícone em cima, nome embaixo, faixa parada onde a pessoa está,
-   sem menu de baixo. Arrastou para o lado, fica onde parou. */
+   Ícone em cima, nome embaixo, sem menu de baixo.
+   Ao entrar numa tela, a faixa abre parada no item daquela tela,
+   em dourado, sem voltar para o Início. Se a pessoa arrastar a
+   faixa, ela fica onde parou. */
 (function () {
+  var pessoaArrastou = false;
+
   function arrumarTopo() {
     document.querySelectorAll(".rodape,.barra-inferior,.menu-inferior").forEach(function (el) {
       el.remove();
@@ -41,32 +45,39 @@
       }
     });
 
-    /* Faixa fica onde a pessoa parou nesta tela.
-       Se ainda não arrastou, abre parada no item atual. */
-    var chave = "menuPosicao:" + paginaAtual;
-    var salvo = null;
-    try { salvo = sessionStorage.getItem(chave); } catch (e) {}
-    if (salvo !== null && salvo !== "") {
-      menu.scrollLeft = Number(salvo) || 0;
-    } else {
-      var ativo = menu.querySelector("a.ativo");
-      if (ativo) {
-        menu.scrollLeft = ativo.offsetLeft - (menu.clientWidth / 2) + (ativo.offsetWidth / 2);
-      }
+    if (!menu.dataset.arrastoVigiado) {
+      menu.dataset.arrastoVigiado = "1";
+      ["pointerdown", "touchstart", "wheel"].forEach(function (evento) {
+        menu.addEventListener(evento, function () { pessoaArrastou = true; }, { passive: true });
+      });
     }
+  }
 
-    var esperando = null;
-    menu.addEventListener("scroll", function () {
-      clearTimeout(esperando);
-      esperando = setTimeout(function () {
-        try { sessionStorage.setItem(chave, String(menu.scrollLeft)); } catch (e) {}
-      }, 120);
-    }, { passive: true });
+  function pararNoItemAtual() {
+    if (pessoaArrastou) return;
+    var menu = document.querySelector(".menu");
+    if (!menu) return;
+    var ativo = menu.querySelector("a.ativo");
+    if (!ativo) return;
+    var centroMenu = menu.getBoundingClientRect().left + menu.clientWidth / 2;
+    var centroItem = ativo.getBoundingClientRect().left + ativo.offsetWidth / 2;
+    menu.scrollLeft += centroItem - centroMenu;
+  }
+
+  function comecar() {
+    arrumarTopo();
+    pararNoItemAtual();
+    requestAnimationFrame(pararNoItemAtual);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(pararNoItemAtual);
+    }
+    window.addEventListener("load", pararNoItemAtual);
+    setTimeout(pararNoItemAtual, 350);
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", arrumarTopo);
+    document.addEventListener("DOMContentLoaded", comecar);
   } else {
-    arrumarTopo();
+    comecar();
   }
 })();
