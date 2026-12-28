@@ -364,3 +364,6 @@ body.claro .planos .plano button,body.claro .planos .plano .botao{color:#2b0a4a!
 
 /* Só este ponto: Seu plano com dourado e brilhos. Não mexer em mais nada. */
 .planos .plano{border:2px solid #e8c26a!important;box-shadow:0 0 0 1px rgba(255,230,168,.65),0 12px 34px rgba(216,166,63,.45),inset 0 1px 0 rgba(255,255,255,.75)!important}
+
+/* Só este ponto: sino retirado de todos os menus; no topo só as estrelas de enfeite. Não fazer nenhuma outra alteração. Tudo que já está organizado e perfeito está bloqueado. */
+.sino{display:none!important}
