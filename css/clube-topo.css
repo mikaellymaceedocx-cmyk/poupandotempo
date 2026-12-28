@@ -3,6 +3,7 @@
 /* Clube Shô Magnético — topo único em todas as telas
    Mesmo tom de roxo, mesmo topo, só menu de cima. */
 
+*{box-sizing:border-box !important;}
 html{
   background:#160526;
   overscroll-behavior-y:auto;
@@ -120,8 +121,10 @@ body::after{
   align-items:center !important;
   justify-content:center !important;
   gap:3px !important;
-  min-width:76px !important;
+  width:92px !important;
+  min-width:92px !important;
   max-width:92px !important;
+  flex:0 0 92px !important;
   height:64px !important;
   min-height:64px !important;
   padding:6px 6px !important;
@@ -208,3 +211,10 @@ main input,main select,main textarea{font-size:16px !important;}
   -webkit-box-orient:vertical;
   overflow:hidden !important;
 }
+
+/* Todos os quadradinhos do menu do mesmo tamanho, sem diminuir */
+.menu a{padding:6px 2px !important;}
+.menu a .menu-nome{font-size:12.5px !important;letter-spacing:-.2px !important;}
+.perfil{gap:10px !important;}
+.perfil span{white-space:nowrap !important;}
+.estrelas{letter-spacing:3px !important;}
