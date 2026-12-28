@@ -22,6 +22,34 @@
       if (foto) foto.src = avatar;
     }
 
+    /* Correções vistas no vídeo: sem número inventado no sino,
+       plano de verdade no Painel, letra legível em Seu plano */
+    if (!document.getElementById("clube-correcoes")) {
+      var estilo = document.createElement("style");
+      estilo.id = "clube-correcoes";
+      estilo.textContent =
+        ".sino:after{content:none !important;}" +
+        "main .atual h2{color:#2b0a4a !important;}" +
+        "main .atual p,main .atual strong{color:#2b0a4a !important;}" +
+        /* Puxar para atualizar sem camada duplicada/sombra atrás */
+        "html,body{overscroll-behavior-y:auto !important;}" +
+        "body{background-attachment:scroll,scroll !important;}" +
+        "body::before,body::after{display:none !important;content:none !important;}" +
+        "main h1,main h2,main h3{text-shadow:none !important;}";
+      document.head.appendChild(estilo);
+    }
+    document.querySelectorAll(".sino b,#sino-numero").forEach(function (numero) {
+      if ((numero.textContent || "").trim() === "0") numero.style.display = "none";
+    });
+    var nomePlano = document.getElementById("nome-plano");
+    if (nomePlano) {
+      var planoSalvo = (localStorage.getItem("planoAtual") || "").toLowerCase();
+      if (planoSalvo.includes("vital") && planoSalvo.includes("127")) nomePlano.textContent = "Vitalício 127 ativo";
+      else if (planoSalvo.includes("vital")) nomePlano.textContent = "Vitalício 97 ativo";
+      else if (planoSalvo.includes("mensal")) nomePlano.textContent = "Mensal ativo";
+      else nomePlano.textContent = "Nenhum plano ativo ainda";
+    }
+
     var menu = document.querySelector(".menu");
     if (!menu) return;
 
@@ -44,6 +72,7 @@
       if (destino === "entrar.html") {
         var iconeSair = link.querySelector(".menu-icone");
         if (iconeSair) iconeSair.remove();
+        link.style.setProperty("justify-content", "center", "important");
       }
       link.style.setProperty("width", "92px", "important");
       link.style.setProperty("min-width", "92px", "important");
