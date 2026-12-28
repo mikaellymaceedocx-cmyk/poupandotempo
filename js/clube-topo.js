@@ -33,7 +33,7 @@
         "main .atual p,main .atual strong{color:#2b0a4a !important;}" +
         /* Puxar para atualizar sem camada duplicada/sombra atrás */
         "html,body{overscroll-behavior-y:auto !important;}" +
-        "body{background-attachment:scroll,scroll !important;}" +
+        "body{background-attachment:fixed,fixed !important;background-position:center,center top !important;background-size:cover,cover !important;}" +
         "body::before,body::after{display:none !important;content:none !important;}" +
         "main h1,main h2,main h3{text-shadow:none !important;}";
       document.head.appendChild(estilo);
