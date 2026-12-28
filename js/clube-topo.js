@@ -87,11 +87,11 @@
   /* ===== Sininho de avisos do Clube =====
      O sino fica no lugar dele, lá em cima, sem mexer em nada.
      Clicou, abre em tela cheia e rola para baixo mostrando
-     todas as notificações até o final. As notificações vão
-     chegando com o tempo: cada atualização nova entra no topo
-     da lista, com a data. */
+     todas as notificações até o final. Cada notificação diz
+     o que atualizou de verdade, por exemplo: o menu Lago de
+     conteúdos atualizou tal coisa. */
   var NOTIFICACOES = [
-    { id: "2026-12-28-ferramenta-organizada", data: "28/12/2026", titulo: "✨ Atualização na ferramenta", texto: "Menu de cima igual em todas as telas, background em todos os menus e letras brancas destacadas." },
+    { id: "2026-12-28-lago-atualizou", data: "28/12/2026", titulo: "✨ Atualização na ferramenta", texto: "O menu Lago de conteúdos atualizou: agora você cria seus ganchos magnéticos na sua conversa-mãe, sem começar do zero toda vez." },
     { id: "2026-12-28-comunidade", data: "28/12/2026", titulo: "💜 Comunidade Shô Magnética", texto: "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos." },
     { id: "2026-12-27-bem-vinda", data: "27/12/2026", titulo: "💜 Bem-vinda ao Clube Shô Magnético", texto: "Aqui no sininho chegam todas as atualizações da ferramenta e da área de membros." }
   ];
