@@ -98,7 +98,7 @@ document.getElementById("copiar").onclick=async function(){
 var texto=document.getElementById("titulo").value+"\n"+document.getElementById("legenda").value;
 try{await navigator.clipboard.writeText(texto);document.getElementById("msg").textContent="Copiado 💜";}catch(e){document.getElementById("msg").textContent=texto;}
 };
-document.getElementById("compartilhar").onclick=async function(){
+document.getElementById("compartilhar").onclick=async function(){document.getElementById("msg").textContent="Abrindo o compartilhar... 🎬";
 var texto=document.getElementById("titulo").value+"\n"+document.getElementById("legenda").value;
 try{
 if(arquivo&&navigator.canShare&&navigator.canShare({files:[arquivo]})){
