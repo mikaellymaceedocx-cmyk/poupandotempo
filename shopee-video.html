@@ -45,9 +45,7 @@ body.claro input,body.claro textarea{background:#fff;color:#1a0b2e}body.claro .c
 <main>
 <section class="cartao">
 <h1>🎬 Shopee Vídeo</h1>
-<p>Escolha seu vídeo em 9:16, tamanho Stories, informe o produto e a ferramenta monta título e legenda virais com hashtags, dentro do limite da Shopee. Depois é só compartilhar e confirmar na Shopee.</p>
-<label for="video">Seu vídeo</label><input id="video" type="file" accept="video/mp4,video/*"><p id="video-info"></p>
-<video id="previa" controls playsinline style="display:none"></video>
+<p>Informe o produto e cole o link: a ferramenta monta título e legenda virais com ganchos de dor e curiosidade, hashtags e limite certinho. Copie, abra seu perfil Shopee Vídeo para ver como está, e publique com seu vídeo 9:16. Dica: deixe o Shopee Vídeo nos atalhos da tela inicial para ficar rapidinho 🎬</p>
 <label>Nome do produto<input id="produto" placeholder="Ex.: centrífuga de salada manual"></label>
 <label>Link do produto (opcional)<input id="link" placeholder="Cole o link da Shopee"></label>
 <label>Link do meu perfil Shopee Vídeo<input id="perfil-shopee" placeholder="Cole o link do seu perfil"></label><button class="botao" id="salvar-perfil" type="button">💾 Salvar meu perfil</button><a class="botao" id="abrir-perfil" href="https://br.shp.ee/1z0zvrh5?fromSource=copy_link&smtt=0.0.9" target="_blank" rel="noopener" style="text-decoration:none">🎬 Abrir meu perfil Shopee Vídeo</a>
@@ -61,19 +59,12 @@ body.claro input,body.claro textarea{background:#fff;color:#1a0b2e}body.claro .c
 <textarea id="legenda" rows="4" maxlength="130"></textarea>
 <p class="contador" id="cont-legenda">0/130</p>
 <button class="botao" id="copiar" type="button">📋 Copiar título e legenda</button>
-<a class="botao" href="https://shopee.com.br" target="_blank" rel="noopener" style="text-decoration:none">🛍️ Abrir a Shopee</a>
-<button class="botao" id="compartilhar" type="button">🎬 Compartilhar para a Shopee</button>
 <p id="msg"></p>
 </section>
 </main>
 <script src="js/clube-topo.js?v=3"></script>
 <script>
 (function(){
-var arquivo=null;
-document.getElementById("video").onchange=function(e){
-arquivo=e.target.files[0]||null;
-if(arquivo){var v=document.getElementById("previa");v.src=URL.createObjectURL(arquivo);v.style.display="block";v.load();document.getElementById("video-info").textContent="Vídeo carregado: "+arquivo.name+" 💜";document.getElementById("msg").textContent="Vídeo pronto para compartilhar 🎬";}
-};
 function hashtags(nome){
 var base=nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").split(" ").filter(function(p){return p.length>2;}).slice(0,3).map(function(p){return "#"+p;});
 return base.concat(["#shopee","#achadinhos","#ofertas"]).slice(0,6).join(" ");
@@ -87,7 +78,7 @@ document.getElementById("legenda").oninput=contar;
 document.getElementById("montar").onclick=function(){
 var nome=document.getElementById("produto").value.trim();
 if(!nome){document.getElementById("msg").textContent="Informe o nome do produto 💜";return;}
-var titulo=("Você precisa ver esse "+nome+" 😍").slice(0,100);
+var ganchos=["Você ainda sofre sem esse "+nome+"? 😱","Ninguém te contou isso sobre esse "+nome+" 👀","Para tudo e olha esse "+nome+" 😍"];var titulo=ganchos[Math.floor(Math.random()*ganchos.length)].slice(0,100);
 var legenda=("Olha esse achadinho: "+nome+" ✨ Corre para garantir o seu! "+hashtags(nome)).slice(0,130);
 document.getElementById("titulo").value=titulo;
 document.getElementById("legenda").value=legenda;
@@ -97,19 +88,6 @@ document.getElementById("msg").textContent="Título e legenda prontos, dentro do
 document.getElementById("copiar").onclick=async function(){
 var texto=document.getElementById("titulo").value+"\n"+document.getElementById("legenda").value;
 try{await navigator.clipboard.writeText(texto);document.getElementById("msg").textContent="Copiado 💜";}catch(e){document.getElementById("msg").textContent=texto;}
-};
-document.getElementById("compartilhar").onclick=async function(){document.getElementById("msg").textContent="Abrindo o compartilhar... 🎬";
-var texto=document.getElementById("titulo").value+"\n"+document.getElementById("legenda").value;
-try{
-if(arquivo&&navigator.canShare&&navigator.canShare({files:[arquivo]})){
-await navigator.share({files:[arquivo],title:document.getElementById("titulo").value,text:texto});
-}else if(navigator.share){
-await navigator.share({title:document.getElementById("titulo").value,text:texto});
-}else{
-await navigator.clipboard.writeText(texto);
-document.getElementById("msg").textContent="Título e legenda copiados. Abra a Shopee e cole ao publicar 💜";
-}
-}catch(e){}
 };
 var perfilSalvo=localStorage.getItem("perfilShopeeVideo")||"https://br.shp.ee/1z0zvrh5?fromSource=copy_link&smtt=0.0.9";
 if(perfilSalvo){document.getElementById("perfil-shopee").value=perfilSalvo;document.getElementById("abrir-perfil").href=perfilSalvo;}
