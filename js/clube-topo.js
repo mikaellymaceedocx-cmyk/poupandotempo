@@ -7,10 +7,6 @@
   var pessoaArrastou = false;
 
   function arrumarTopo() {
-    /* Força a versão nova do visual, sem ficar preso na antiga */
-    document.querySelectorAll('link[href*="clube-topo.css"]').forEach(function (link) {
-      link.href = "css/clube-topo.css?v=4";
-    });
     document.querySelectorAll(".rodape,.barra-inferior,.menu-inferior").forEach(function (el) {
       el.remove();
     });
@@ -22,25 +18,6 @@
       if (foto) foto.src = avatar;
     }
 
-    /* Correções vistas no vídeo: sem número inventado no sino,
-       plano de verdade no Painel, letra legível em Seu plano */
-    if (!document.getElementById("clube-correcoes")) {
-      var estilo = document.createElement("style");
-      estilo.id = "clube-correcoes";
-      estilo.textContent =
-        ".sino:after{content:none !important;}" +
-        "main .atual h2{color:#2b0a4a !important;}" +
-        "main .atual p,main .atual strong{color:#2b0a4a !important;}" +
-        /* Puxar para atualizar sem camada duplicada/sombra atrás */
-        "html,body{overscroll-behavior-y:auto !important;}" +
-        /* Background do jeito que dava certo antes: camada única atrás,
-           puxar para atualizar sem sombra duplicada */
-        "body{background:#160526 !important;}" +
-        "body::before{content:\"\" !important;display:block !important;position:fixed !important;inset:0 !important;background:url(\"assets/Background%20aprovado%20salvar.jpg\") center top/cover no-repeat !important;z-index:-2 !important;}" +
-        "body::after{content:\"\" !important;display:block !important;position:fixed !important;inset:0 !important;background:rgba(22,5,38,.45) !important;z-index:-1 !important;}" +
-        "main h1,main h2,main h3{text-shadow:none !important;}";
-      document.head.appendChild(estilo);
-    }
     document.querySelectorAll(".sino b,#sino-numero").forEach(function (numero) {
       if ((numero.textContent || "").trim() === "0") numero.style.display = "none";
     });
