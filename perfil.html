@@ -1,81 +1,178 @@
-
-<!DOCTYPE html>
+<!-- Só este ponto: Meu Perfil igual ao exemplo, com Aparência Claro/Escuro/Automático.
+     Não fazer nenhuma alteração além do que foi pedido.
+     Tudo que já está organizado e perfeito está bloqueado. -->
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Perfil | Poupador de Tempo do Afiliado</title>
-
-  <link rel="stylesheet" href="css/perfil.css">
-<link rel="stylesheet" href="css/tema-magnetico.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meu Perfil — Clube Shô Magnético</title>
+<link rel="stylesheet" href="css/clube-topo.css?v=3">
+<link rel="stylesheet" href="css/perfil.css">
+<style>
+*{box-sizing:border-box}html{overscroll-behavior-y:auto}
+body{margin:0;font-family:Arial,sans-serif;color:#fff;background:#160526;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url("assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:rgba(22,5,38,.45);z-index:-1}
+main{max-width:980px;margin:auto;padding:18px 14px 60px}
+.cartao{background:linear-gradient(145deg,rgba(76,29,149,.86),rgba(28,7,52,.9));border:1px solid rgba(255,215,130,.65);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.cartao h2{margin:0 0 8px;color:#fff;font-size:24px}
+.cartao p{color:#fff;line-height:1.5}
+.quem{display:flex;align-items:center;gap:16px}
+.quem img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #f6d98a}
+.quem small{color:#ffe9ad;font-weight:900;letter-spacing:2px}
+.quem strong{display:block;font-size:26px;color:#fff}
+.quem span{color:#fff;font-weight:700}
+.botao{display:block;width:100%;text-align:center;text-decoration:none;font-weight:900;color:#2b0a4a;background:linear-gradient(135deg,#ffe9ad,#d9a441);border:0;border-radius:16px;padding:15px;margin-top:12px;font-size:15px;cursor:pointer}
+.botao.secundario{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.ativo{display:inline-block;background:#15803d;color:#fff;font-weight:900;padding:8px 14px;border-radius:999px;margin-top:8px}
+.aparencia{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.aparencia button{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.75);color:#fff;font-weight:900;font-size:15px;cursor:pointer}
+.aparencia button.selecionado{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+label{font-weight:800;display:block;margin-top:12px;color:#fff}
+input,select{width:100%;margin-top:6px;padding:14px;border-radius:15px;border:1px solid rgba(255,215,130,.6);background:rgba(22,5,38,.9);color:#fff;font-size:16px}
+.msg{color:#ffe9ad;font-weight:800;margin-top:10px}
+.voltar{display:inline-block;color:#ffe9ad;font-weight:900;text-decoration:none;margin-bottom:12px}
+/* Aparência clara: só nesta tela, quando a pessoa escolher Claro */
+body.claro{color:#2b0a4a;background:#f6f0ff}
+body.claro::after{background:rgba(246,240,255,.88)}
+body.claro .cartao{background:rgba(255,255,255,.94);border-color:#d9a441}
+body.claro .cartao h2,body.claro .cartao p,body.claro .quem strong,body.claro .quem span,body.claro label{color:#2b0a4a}
+body.claro input,body.claro select{background:#fff;color:#2b0a4a}
+body.claro .aparencia button{background:#efe6ff;color:#2b0a4a}
+body.claro .aparencia button.selecionado{background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
+</style>
 </head>
-
 <body>
+<main>
+<a class="voltar" href="painel.html">‹ Voltar para o Início</a>
 
-  <header class="perfil-topo">
-    <div class="topo-titulo">
-      <h1>Meu Perfil</h1>
-      <p>Escolha o avatar que representa você.</p>
+<section class="cartao">
+  <div class="quem">
+    <img id="avatarAtual" src="assets/avatares/unicornio.jpg" alt="Avatar selecionado">
+    <div>
+      <small>MEU PERFIL</small>
+      <strong id="nome-mostrado">Afiliada</strong>
+      <span id="instagram-mostrado">@seuinstagram</span>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main class="perfil-container">
+<section class="cartao">
+  <h2>Seus dados</h2>
+  <p>Nome, @ da Comunidade e senha.</p>
+  <label>Nome<input id="nome" placeholder="Seu nome"></label>
+  <label>@ da Comunidade<input id="instagram" placeholder="@seuinstagram"></label>
+  <button class="botao" id="salvar-dados" type="button">✏️ Editar meus dados e senha</button>
+  <div class="msg" id="msg-dados"></div>
+</section>
 
-    <section class="perfil-apresentacao">
-      <div class="avatar-atual">
-        <div class="avatar-moldura">
-          <img
-            id="avatarAtual"
-            src="assets/avatares/unicornio.jpg"
-            alt="Avatar selecionado"
-          >
-        </div>
+<section class="cartao">
+  <h2>Meu acesso</h2>
+  <p style="font-weight:800;font-size:17px">✨ Clube Shô Magnético</p>
+  <span class="ativo" id="acesso-ativo">Nenhum plano ativo ainda</span>
+  <a class="botao" id="quero-vitalicio" href="plano.html">💎 Quero o vitalício</a>
+</section>
 
-        <div>
-          <h2>Seu avatar</h2>
-          <p>Este é o avatar que aparece na sua ferramenta.</p>
-        </div>
-      </div>
-    </section>
+<section class="cartao">
+  <h2>Aparência</h2>
+  <p>Escolha como prefere ver o Clube.</p>
+  <div class="aparencia">
+    <button type="button" data-aparencia="claro">☀️ Claro</button>
+    <button type="button" data-aparencia="escuro">🌙 Escuro</button>
+    <button type="button" data-aparencia="automatico">💻 Automático</button>
+  </div>
+  <div class="msg" id="msg-aparencia"></div>
+</section>
 
-    <section class="galeria-container">
-      <div class="galeria-cabecalho">
-        <h2>Escolha seu avatar</h2>
-        <p>Selecione uma das opções abaixo.</p>
-      </div>
+<section class="cartao">
+  <h2>🔔 Lembrete diário no celular</h2>
+  <p>Todo dia, no horário que você escolher, chega um aviso para fazer a sua missão.</p>
+  <label>Horário<input id="lembrete-hora" type="time" value="09:00"></label>
+  <button class="botao" id="ligar-lembrete" type="button">Ligar o lembrete</button>
+  <div class="msg" id="msg-lembrete"></div>
+</section>
 
-      <div id="galeriaAvatares" class="galeria-avatares"></div>
+<section class="cartao">
+  <h2>Escolha seu avatar</h2>
+  <p>Selecione uma das opções abaixo.</p>
+  <div id="galeriaAvatares" class="galeria-avatares"></div>
+  <button class="botao secundario" type="button" id="btnEscolherOutro">Restaurar avatar salvo</button>
+  <button class="botao" type="button" id="btnSalvarAvatar">Salvar meu avatar</button>
+  <p class="msg" id="mensagemPerfil" role="status" aria-live="polite"></p>
+</section>
 
-      <div class="botoes-perfil">
-        <button
-          type="button"
-          id="btnEscolherOutro"
-          class="btn-secundario"
-        >
-          Restaurar avatar salvo
-        </button>
+<section class="cartao">
+  <h2>Termos</h2>
+  <p>📄 Termos de Uso do Clube Shô Magnético.</p>
+  <button class="botao secundario" type="button" id="ler-termos">Ler os termos</button>
+  <p id="texto-termos" style="display:none">Ao usar o Clube Shô Magnético, você concorda em usar a ferramenta para divulgar seus produtos de afiliada com respeito às regras da Shopee, do WhatsApp e da Comunidade: nada de spam, nada de chamar no privado sem permissão e respeito ao limite do outro. 💜</p>
+</section>
 
-        <button
-          type="button"
-          id="btnSalvarAvatar"
-          class="btn-principal"
-        >
-          Salvar meu avatar
-        </button>
-      </div>
+<section class="cartao">
+  <a class="botao secundario" href="entrar.html">🚪 Sair</a>
+</section>
+</main>
+<script src="js/perfil.js"></script>
+<script>
+(function(){
+  var nome=localStorage.getItem("nomeExibicao")||"";
+  var insta=localStorage.getItem("instagramUsuario")||"";
+  document.getElementById("nome").value=nome;
+  document.getElementById("instagram").value=insta;
+  document.getElementById("nome-mostrado").textContent=nome||"Afiliada";
+  document.getElementById("instagram-mostrado").textContent=insta||"@seuinstagram";
+  var avatar=localStorage.getItem("avatarUsuarioImagem");
+  if(avatar)document.getElementById("avatarAtual").src=avatar;
 
-      <p
-        id="mensagemPerfil"
-        class="mensagem-perfil"
-        role="status"
-        aria-live="polite"
-      ></p>
-    </section>
+  var p=(localStorage.getItem("planoAtual")||"").toLowerCase();
+  var texto="Nenhum plano ativo ainda";
+  if(p.includes("vital")&&p.includes("127"))texto="✅ Vitalício 127 ativo";
+  else if(p.includes("vital"))texto="✅ Vitalício 97 ativo";
+  else if(p.includes("mensal"))texto="✅ Mensal ativo";
+  document.getElementById("acesso-ativo").textContent=texto;
+  if(p.includes("vital"))document.getElementById("quero-vitalicio").style.display="none";
 
-  </main>
+  document.getElementById("salvar-dados").onclick=function(){
+    localStorage.setItem("nomeExibicao",document.getElementById("nome").value.trim());
+    var i=document.getElementById("instagram").value.trim();
+    if(i&&!i.startsWith("@"))i="@"+i;
+    localStorage.setItem("instagramUsuario",i);
+    document.getElementById("nome-mostrado").textContent=document.getElementById("nome").value.trim()||"Afiliada";
+    document.getElementById("instagram-mostrado").textContent=i||"@seuinstagram";
+    document.getElementById("msg-dados").textContent="Dados salvos 💜";
+  };
 
-  <script src="menu.js"></script>
-  <script src="js/perfil.js"></script>
+  function aplicarAparencia(escolha){
+    var claro=escolha==="claro"||(escolha==="automatico"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);
+    document.body.classList.toggle("claro",claro);
+    document.querySelectorAll("[data-aparencia]").forEach(function(b){
+      b.classList.toggle("selecionado",b.dataset.aparencia===escolha);
+    });
+  }
+  var escolha=localStorage.getItem("aparenciaClube")||"escuro";
+  aplicarAparencia(escolha);
+  document.querySelectorAll("[data-aparencia]").forEach(function(b){
+    b.onclick=function(){
+      localStorage.setItem("aparenciaClube",b.dataset.aparencia);
+      aplicarAparencia(b.dataset.aparencia);
+      document.getElementById("msg-aparencia").textContent="Aparência salva 💜";
+    };
+  });
 
+  var hora=localStorage.getItem("lembreteDiarioHora");
+  if(hora)document.getElementById("lembrete-hora").value=hora;
+  document.getElementById("ligar-lembrete").onclick=function(){
+    localStorage.setItem("lembreteDiarioHora",document.getElementById("lembrete-hora").value);
+    document.getElementById("msg-lembrete").textContent="Lembrete ligado para as "+document.getElementById("lembrete-hora").value+" 💜";
+    if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();
+  };
+
+  document.getElementById("ler-termos").onclick=function(){
+    var t=document.getElementById("texto-termos");
+    t.style.display=t.style.display==="none"?"block":"none";
+  };
+})();
+</script>
 </body>
 </html>
