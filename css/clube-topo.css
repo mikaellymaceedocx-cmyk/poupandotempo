@@ -248,8 +248,8 @@ main .atual p,main .atual span,main .selo,main .ver,main .criar{
 
 /* Só este ponto: Aparência Claro/Escuro/Automático valendo no Clube todo.
    Escuro continua o visual aprovado e bloqueado. Não mexer em mais nada. */
-body.claro{background:linear-gradient(rgba(246,240,255,.92),rgba(246,240,255,.92)),url("../assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat fixed!important;color:#2b0a4a!important}
-body.claro main,body.claro section,body.claro .cartao,body.claro .card,body.claro article{background:rgba(255,255,255,.94)!important;color:#2b0a4a!important;border-color:#d9a441!important}
+body.claro{background:linear-gradient(rgba(246,240,255,.78),rgba(246,240,255,.78)),url("../assets/Background%20aprovado%20salvar.jpg") center top/cover no-repeat fixed!important;color:#2b0a4a!important}
+body.claro main{background:transparent!important}body.claro section,body.claro .cartao,body.claro .card,body.claro article{background:rgba(255,255,255,.96)!important;color:#2b0a4a!important;border-color:#e7c98a!important}
 body.claro h1,body.claro h2,body.claro h3,body.claro p,body.claro span,body.claro strong,body.claro label,body.claro small{color:#2b0a4a!important}
 body.claro input,body.claro select,body.claro textarea{background:#fff!important;color:#2b0a4a!important}
 body.claro .menu-topo,body.claro header{background:rgba(255,255,255,.94)!important}
