@@ -8,6 +8,7 @@
 <link rel="icon" href="ampulheta.png">
 <link rel="apple-touch-icon" href="ampulheta.png">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/clube-topo.css?v=2">
 <style>
 *{box-sizing:border-box}
 html{background:#160526;overscroll-behavior-y:auto}
@@ -64,7 +65,6 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 .menu-inferior{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(17,5,29,.97);border-top:1px solid rgba(231,189,104,.65);backdrop-filter:blur(14px)}
 .menu-inferior a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#f5e8ff;font-size:11px}.menu-inferior a span{font-size:23px}.menu-inferior a.selecionado{color:#f4d17d}}
 </style>
-<link rel="stylesheet" href="css/clube-topo.css">
 </head>
 <body>
 <header class="topo">
@@ -72,9 +72,9 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 <div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
 </header>
 <nav class="menu" aria-label="Menu principal">
-<a href="hoje.html">✅ Meu dia</a><a href="comunidade.html">💜 Comunidade</a><a href="lago-conteudos.html">🌊 Lago de conteúdos</a><a href="canais.html">📣 Canais &amp; Templates</a><a href="radar.html">🛍️ Produtos / Ofertas</a><a href="nichos.html">🎯 Nichos</a><a href="automacoes.html">🤖 Automações</a><a href="foto.html">📸 Foto do produto</a><a href="agendamentos.html">🗓️ Agendamentos</a><a href="relatorios.html">📊 Relatórios</a><a href="cupons.html">🎟️ Cupons</a><a href="plano.html">💎 Seu plano</a><a href="conta.html">👤 Conta</a><a href="configuracoes.html">⚙️ Configurações</a><a href="entrar.html">Sair</a>
+<a href="hoje.html"><span class="menu-icone">✅</span><span class="menu-nome">Meu dia</span></a><a href="comunidade.html"><span class="menu-icone">💜</span><span class="menu-nome">Comunidade</span></a><a href="lago-conteudos.html"><span class="menu-icone">🌊</span><span class="menu-nome">Lago de conteúdos</span></a><a href="canais.html"><span class="menu-icone">📣</span><span class="menu-nome">Canais &amp; Templates</span></a><a href="radar.html"><span class="menu-icone">🛍️</span><span class="menu-nome">Produtos / Ofertas</span></a><a href="nichos.html"><span class="menu-icone">🎯</span><span class="menu-nome">Nichos</span></a><a href="automacoes.html"><span class="menu-icone">🤖</span><span class="menu-nome">Automações</span></a><a href="foto.html"><span class="menu-icone">📸</span><span class="menu-nome">Foto do produto</span></a><a href="agendamentos.html"><span class="menu-icone">🗓️</span><span class="menu-nome">Agendamentos</span></a><a href="relatorios.html"><span class="menu-icone">📊</span><span class="menu-nome">Relatórios</span></a><a href="cupons.html"><span class="menu-icone">🎟️</span><span class="menu-nome">Cupons</span></a><a href="plano.html"><span class="menu-icone">💎</span><span class="menu-nome">Seu plano</span></a><a href="conta.html"><span class="menu-icone">👤</span><span class="menu-nome">Conta</span></a><a href="configuracoes.html"><span class="menu-icone">⚙️</span><span class="menu-nome">Configurações</span></a><a href="entrar.html"><span class="menu-icone">🚪</span><span class="menu-nome">Sair</span></a>
 </nav>
-<div class="linha-dourada"></div>
+<script src="js/clube-topo.js?v=2"></script>
 <main class="conteudo"><div class="dentro">
 <section class="marca"><div class="logo-selo">S</div><div class="marca-nome serif">Clube Shô <em>Magnético</em></div><div class="logo-linha"></div><a class="sino" href="#avisos" aria-label="Avisos"><img src="assets/Sino.png" alt="Sino"></a></section>
 <div class="bem-vinda">SEJA BEM-VINDA(A) 💜</div>
@@ -98,13 +98,6 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 <a class="atalho" href="hoje.html"><img class="icone3d" src="assets/ampulheta3d.png" alt="Ampulheta"><b>Meu dia</b><span>Organize suas tarefas de hoje.</span></a>
 </section>
 <div class="secao"><h2>Seu acompanhamento</h2><p>Informações para manter sua rotina em dia.</p></div>
-<section class="duas">
-<div class="bloco"><h3>Resumo da Shopee</h3><p class="sub">Dados das últimas 24 horas</p><div class="metricas"><div class="metrica"><span>Pedidos</span><strong id="pedidos">—</strong></div><div class="metrica"><span>Itens</span><strong id="itens">—</strong></div><div class="metrica"><span>Comissão</span><strong id="comissao">—</strong></div></div><p class="status" id="status-relatorio">O resumo será carregado ao abrir o painel.</p></div>
-<div class="bloco"><h3>Fila de divulgação</h3><p class="sub">Produtos salvos para preparar</p><div class="metrica"><span>Total na fila</span><strong id="total-fila">0</strong></div><p class="atividade" id="atividade">Carregando sua atividade...</p></div>
-</section>
-<section class="bloco" id="avisos" style="margin-top:14px"><div class="cabecalho"><div><h3>Central de avisos</h3><p class="sub">Atualizações da ferramenta e da sua rotina</p></div><button id="notificacoes" type="button">Ver avisos</button></div><div class="avisos" id="painel-notificacoes" hidden>💜 Mantenha sua rotina leve: escolha uma tarefa, conclua e depois siga para a próxima. Um passo de cada vez.</div></section>
-<div class="dica"><b>Dica de produtividade</b><br>Comece pelo que é mais importante hoje. Um passo de cada vez já coloca seu trabalho em movimento.</div>
-<div class="secao"><h2>Minha conta</h2><p>Acesse seus dados e preferências.</p></div>
 <section class="grade">
 <a class="atalho" href="perfil.html"><img class="icone3d avatar-atalho" id="foto-atalho" src="assets/avatares/unicornio.jpg" alt="Meu avatar"><b>Meu Perfil</b><span>Personalize seu avatar.</span></a>
 <a class="atalho" href="conta.html"><img class="icone3d" src="assets/conta%203d.png" alt="Conta"><b>Conta</b><span>Sua conexão e assinatura.</span></a>
@@ -118,6 +111,5 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highl
 var nome=localStorage.getItem("nomeExibicao");if(nome){document.getElementById("nome-usuario").textContent=nome;document.getElementById("nome-membro").textContent=nome}})();
 </script>
 <script src="js/painel.js"></script>
-<script src="js/clube-topo.js"></script>
 </body>
 </html>
