@@ -296,3 +296,8 @@ body:not(.claro) main *,body:not(.claro) .topo *,body:not(.claro) .menu *{color:
 body:not(.claro) main .botao,body:not(.claro) main button,body:not(.claro) .menu a.ativo,body:not(.claro) .menu a.ativo *,body:not(.claro) .galeria-avatares button,body:not(.claro) .galeria-avatares button *{color:#2b0a4a!important}
 body:not(.claro) main input,body:not(.claro) main textarea,body:not(.claro) main select{background:rgba(22,5,38,.92)!important;color:#fff!important}
 body:not(.claro) main input::placeholder,body:not(.claro) main textarea::placeholder{color:#e9d5ff!important}
+
+/* Só este ponto: calendário e Oferta do dia dourados, visíveis no Claro e no Escuro.
+   Não mexer em mais nada. */
+.calendario button,.dias button,.dia,.oferta-dia button,.oferta-do-dia button,#oferta-dia button{background:linear-gradient(145deg,#ffe9ad,#e8c26a)!important;color:#2b0a4a!important;border:1px solid #d9a441!important;font-weight:900!important}
+.calendario button *, .dia *{color:#2b0a4a!important}
