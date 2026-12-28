@@ -1,204 +1,72 @@
-/* Clube Shô Magnético — menu superior clicável, sem Painel, sem camada duplicada e com puxar para atualizar liberado */
+/* Clube Shô Magnético — topo único
+   Ícone em cima, nome embaixo, faixa parada onde a pessoa está,
+   sem menu de baixo. Arrastou para o lado, fica onde parou. */
 (function () {
-  function montarMenu() {
-    if (document.querySelector(".clube-menu-topo")) return;
+  function arrumarTopo() {
+    document.querySelectorAll(".rodape,.barra-inferior,.menu-inferior").forEach(function (el) {
+      el.remove();
+    });
 
-    var itens = [
-      { icone: "⌂", nome: "Início", link: "painel.html" },
-      { icone: "✅", nome: "Meu dia", link: "hoje.html" },
-      { icone: "💜", nome: "Comunidade", link: "comunidade.html" },
-      { icone: "🌊", nome: "Lago de conteúdos", link: "lago-conteudos.html" },
-      { icone: "📣", nome: "Canais & Templates", link: "canais.html" },
-      { icone: "🛍️", nome: "Produtos / Ofertas", link: "radar.html" },
-      { icone: "🎯", nome: "Nichos", link: "nichos.html" },
-      { icone: "🤖", nome: "Automações", link: "automacoes.html" },
-      { icone: "📸", nome: "Foto do produto", link: "foto.html" },
-      { icone: "🗓️", nome: "Agendamentos", link: "agendamentos.html" },
-      { icone: "📊", nome: "Relatórios", link: "relatorios.html" },
-      { icone: "🎟️", nome: "Cupons", link: "cupons.html" },
-      { icone: "💎", nome: "Seu plano", link: "plano.html" },
-      { icone: "👤", nome: "Conta", link: "conta.html" },
-      { icone: "⚙️", nome: "Configurações", link: "configuracoes.html" },
-      { icone: "", nome: "Sair", link: "entrar.html" }
-    ];
+    var avatar = null;
+    try { avatar = localStorage.getItem("avatarUsuarioImagem"); } catch (e) {}
+    if (avatar) {
+      var foto = document.getElementById("foto-perfil");
+      if (foto) foto.src = avatar;
+    }
 
-    var avatar = localStorage.getItem("avatarUsuarioImagem") ||
-      "assets/avatares/unicornio.jpg";
+    var menu = document.querySelector(".menu");
+    if (!menu) return;
 
-    var paginaAtual =
-      (window.location.pathname.split("/").pop() || "").toLowerCase();
+    var paginaAtual = (location.pathname.split("/").pop() || "painel.html").toLowerCase();
+    if (!paginaAtual) paginaAtual = "painel.html";
 
-    var estilo = document.createElement("style");
-    estilo.textContent = `
-      @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
-
-      html {
-        background: #160526;
-        overscroll-behavior-y: auto !important;
+    menu.querySelectorAll("a").forEach(function (link) {
+      var texto = (link.textContent || "").trim().replace(/\s+/g, " ");
+      if (!link.querySelector(".menu-icone")) {
+        var partes = texto.split(" ");
+        var icone = partes[0];
+        var nome = partes.slice(1).join(" ");
+        if (!nome) { nome = icone; icone = "🚪"; }
+        link.innerHTML =
+          '<span class="menu-icone">' + icone + "</span>" +
+          '<span class="menu-nome">' + nome + "</span>";
       }
-
-      body {
-        overscroll-behavior-y: auto !important;
-        color: #fff;
-        font-family: 'DM Sans', Arial, sans-serif;
+      var destino = (link.getAttribute("href") || "").split("?")[0].split("#")[0].toLowerCase();
+      if (destino === paginaAtual) {
+        link.classList.add("ativo");
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("ativo");
+        link.removeAttribute("aria-current");
       }
+    });
 
-      .clube-topo {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 14px 20px;
-        background: #130522;
-        border-bottom: 1px solid rgba(231,189,104,.55);
-        box-sizing: border-box;
+    /* Faixa fica onde a pessoa parou nesta tela.
+       Se ainda não arrastou, abre parada no item atual. */
+    var chave = "menuPosicao:" + paginaAtual;
+    var salvo = null;
+    try { salvo = sessionStorage.getItem(chave); } catch (e) {}
+    if (salvo !== null && salvo !== "") {
+      menu.scrollLeft = Number(salvo) || 0;
+    } else {
+      var ativo = menu.querySelector("a.ativo");
+      if (ativo) {
+        menu.scrollLeft = ativo.offsetLeft - (menu.clientWidth / 2) + (ativo.offsetWidth / 2);
       }
+    }
 
-      .clube-avatar-wrap {
-        position: relative;
-        flex: 0 0 auto;
-        display: block;
-        text-decoration: none;
-      }
-
-      .clube-avatar {
-        width: 58px;
-        height: 58px;
-        display: block;
-        object-fit: cover;
-        border-radius: 50%;
-        border: 2px solid #d8a63f;
-        box-shadow: 0 0 0 3px rgba(123,44,191,.55);
-        box-sizing: border-box;
-      }
-
-      .clube-avatar-check {
-        position: absolute;
-        right: -2px;
-        bottom: 0;
-        width: 22px;
-        height: 22px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        background: #7420ce;
-        border: 2px solid #fff;
-        color: #fff;
-        font-size: 12px;
-        font-weight: 900;
-        box-sizing: border-box;
-      }
-
-      .clube-perfil-texto strong {
-        display: block;
-        color: #fff;
-        font-size: 21px;
-        line-height: 1.15;
-        text-shadow: none !important;
-      }
-
-      .clube-perfil-texto span {
-        display: block;
-        margin-top: 2px;
-        color: #ead7ff;
-        font-size: 13px;
-        text-shadow: none !important;
-      }
-
-      .clube-estrelas {
-        margin-left: auto;
-        color: #e8cfa0;
-        font-size: 19px;
-        letter-spacing: 6px;
-        white-space: nowrap;
-        text-shadow: none !important;
-      }
-
-      .clube-menu-topo {
-        display: flex;
-        gap: 8px;
-        overflow-x: auto;
-        padding: 11px 14px;
-        scrollbar-width: none;
-        background: #130522;
-        border-bottom: 2px solid #d8a63f;
-        box-sizing: border-box;
-      }
-
-      .clube-menu-topo::-webkit-scrollbar { display: none; }
-
-      .clube-menu-topo a {
-        flex: 0 0 auto;
-        color: #fff !important;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 700;
-        padding: 10px 13px;
-        border: 1px solid rgba(231,189,104,.38);
-        border-radius: 999px;
-        background: #36164e;
-        white-space: nowrap;
-        box-sizing: border-box;
-        text-shadow: none !important;
-      }
-
-      .clube-menu-topo a.ativo {
-        border-color: #d8a63f;
-        background: #4b2a12;
-        color: #ffe6a8 !important;
-      }
-
-      h1, h2, h3, p, li, label, small {
-        text-shadow: none !important;
-      }
-
-      h1, h2, h3 {
-        color: #ffd98a;
-      }
-
-      input, textarea, select {
-        background: #fff;
-        color: #2a0752;
-      }
-
-      input::placeholder, textarea::placeholder {
-        color: #5b5470;
-        opacity: 1;
-      }
-    `;
-    document.head.appendChild(estilo);
-
-    var links = itens.map(function (item) {
-      var ativo = item.link === paginaAtual ? ' class="ativo"' : "";
-      var icone = item.icone ? item.icone + " " : "";
-      return '<a href="' + item.link + '"' + ativo + ">" +
-        icone + item.nome + "</a>";
-    }).join("");
-
-    var html =
-      '<header class="clube-topo">' +
-        '<a class="clube-avatar-wrap" href="perfil.html" aria-label="Meu Perfil">' +
-          '<img class="clube-avatar" src="' + avatar + '" alt="Minha foto de perfil">' +
-          '<span class="clube-avatar-check">✓</span>' +
-        "</a>" +
-        '<div class="clube-perfil-texto">' +
-          "<strong>Meu Perfil</strong>" +
-          "<span>Personalize seu avatar</span>" +
-        "</div>" +
-        '<div class="clube-estrelas">✧ ✦ ✧</div>' +
-      "</header>" +
-      '<nav class="clube-menu-topo" aria-label="Menu principal">' +
-        links +
-      "</nav>";
-
-    document.body.insertAdjacentHTML("afterbegin", html);
-
-    var menu = document.querySelector(".clube-menu-topo");
-    if (menu) menu.scrollLeft = 0;
+    var esperando = null;
+    menu.addEventListener("scroll", function () {
+      clearTimeout(esperando);
+      esperando = setTimeout(function () {
+        try { sessionStorage.setItem(chave, String(menu.scrollLeft)); } catch (e) {}
+      }, 120);
+    }, { passive: true });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", montarMenu);
+    document.addEventListener("DOMContentLoaded", arrumarTopo);
   } else {
-    montarMenu();
+    arrumarTopo();
   }
 })();
