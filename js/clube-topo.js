@@ -114,6 +114,7 @@
     var aberto = document.getElementById("notificacoes-clube");
     if (aberto) aberto.remove();
     document.removeEventListener("click", fecharAoTocarFora);
+    document.body.style.overflow = "";
   }
   function fecharAoTocarFora(e) {
     var caixa = document.getElementById("notificacoes-clube");
@@ -125,7 +126,7 @@
     var caixa = document.createElement("div");
     caixa.id = "notificacoes-clube";
     var lugar = sino.getBoundingClientRect();
-    caixa.style.cssText = "position:fixed;z-index:999;top:" + (lugar.bottom + 10) + "px;right:12px;width:min(360px,calc(100vw - 24px));max-height:72vh;overflow:auto;background:linear-gradient(145deg,#36164e,#140620);border:1px solid rgba(231,189,104,.85);border-radius:22px;padding:16px;color:#fff;font-family:'DM Sans',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.55);";
+    caixa.style.cssText = "position:fixed;z-index:999;top:" + (lugar.bottom + 10) + "px;right:12px;width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:linear-gradient(145deg,#36164e,#140620);border:1px solid rgba(231,189,104,.85);border-radius:22px;padding:16px;color:#fff;font-family:'DM Sans',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.55);";
     var html = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
       '<strong style="font-size:19px;color:#fff;">🔔 Notificações</strong>' +
       '<button id="notificacoes-fechar" type="button" style="background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.7);border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;">✕</button></div>';
@@ -146,6 +147,7 @@
     html += '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:13px;">💜 Abrir a Comunidade</a>';
     caixa.innerHTML = html;
     document.body.appendChild(caixa);
+    document.body.style.overflow = "hidden";
     document.getElementById("notificacoes-fechar").addEventListener("click", fecharNotificacoes);
     setTimeout(function () { document.addEventListener("click", fecharAoTocarFora); }, 50);
     try { localStorage.setItem("avisosLidos", JSON.stringify(NOTIFICACOES.map(function (n) { return n.id; }))); } catch (e) {}
