@@ -226,3 +226,24 @@ main input,main select,main textarea{font-size:16px !important;}
 .perfil{gap:10px !important;}
 .perfil span{white-space:nowrap !important;}
 .estrelas{letter-spacing:3px !important;}
+
+/* Letras todas brancas e destacadas sobre o fundo roxo escuro,
+   para a afiliada ver tudo direitinho em todos os menus */
+main h1,main h2,main h3,main p,main li,main label,main span,main strong,
+main .titulo p,main .subtitulo,main .meta,main .loja,main .resumo,main .mensagem{
+  color:#fff !important;
+}
+main .grade .cartao{
+  background:linear-gradient(145deg,rgba(54,22,78,.94),rgba(20,6,35,.96)) !important;
+  color:#fff !important;
+}
+main .preco{color:#fff !important;font-size:24px !important;}
+main .ganho,main .concorrencia,main .ver-shopee{color:#fff !important;}
+main .meta,main .loja{font-size:13px !important;}
+
+/* Só continua escura a letra sobre botão dourado clarinho,
+   onde branco não daria para ler */
+main .botao,main .botao span,main .dourado,main .atual,main .atual h2,
+main .atual p,main .atual span,main .selo,main .ver,main .criar{
+  color:#2b0a4a !important;
+}
