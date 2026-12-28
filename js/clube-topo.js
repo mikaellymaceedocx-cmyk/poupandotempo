@@ -33,8 +33,11 @@
         "main .atual p,main .atual strong{color:#2b0a4a !important;}" +
         /* Puxar para atualizar sem camada duplicada/sombra atrás */
         "html,body{overscroll-behavior-y:auto !important;}" +
-        "body{background-attachment:fixed,fixed !important;background-position:center,center top !important;background-size:cover,cover !important;}" +
-        "body::before,body::after{display:none !important;content:none !important;}" +
+        /* Background do jeito que dava certo antes: camada única atrás,
+           puxar para atualizar sem sombra duplicada */
+        "body{background:#160526 !important;}" +
+        "body::before{content:\"\" !important;display:block !important;position:fixed !important;inset:0 !important;background:url(\"assets/Background%20aprovado%20salvar.jpg\") center top/cover no-repeat !important;z-index:-2 !important;}" +
+        "body::after{content:\"\" !important;display:block !important;position:fixed !important;inset:0 !important;background:rgba(22,5,38,.45) !important;z-index:-1 !important;}" +
         "main h1,main h2,main h3{text-shadow:none !important;}";
       document.head.appendChild(estilo);
     }
