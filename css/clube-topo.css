@@ -349,3 +349,7 @@ body .destaque{box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255
 /* Só este ponto: tirar o fundo branco atrás dos quadrados dourados, deixar só o dourado.
    Não mexer em mais nada. */
 body.claro .destaques,body .destaques{background:transparent!important;border:none!important;box-shadow:none!important}
+
+/* Só este ponto: Painel inicial, tirar o branco só de Atalhos principais e Acompanhamento.
+   Os demais ficam como estão. Não mexer em mais nada. */
+body.claro section:has(.atalho),body.claro .grade:has(.atalho){background:transparent!important;border:none!important;box-shadow:none!important}
