@@ -224,3 +224,6 @@
     document.addEventListener("DOMContentLoaded", ligarSininho);
   }
 })();
+
+/* Só este ponto: Shopee Vídeo no menu de todas as telas. Não mexer em mais nada. */
+(function(){var menu=document.querySelector(".menu");if(!menu||menu.querySelector('a[href="shopee-video.html"]'))return;var a=document.createElement("a");a.href="shopee-video.html";a.innerHTML='<span class="menu-icone">🎬</span><span class="menu-nome">Shopee Vídeo</span>';var foto=menu.querySelector('a[href="foto.html"]');if(foto&&foto.nextSibling)menu.insertBefore(a,foto.nextSibling);else menu.appendChild(a);if(location.pathname.endsWith("shopee-video.html"))a.classList.add("ativo");})();
