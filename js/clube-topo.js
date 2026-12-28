@@ -76,15 +76,18 @@
     }
   }
 
-  /* ===== Sininho de avisos do Clube ===== */
-  var AVISOS = [
-    { id: "bem-vinda", tipo: "✨ Atualização da ferramenta", titulo: "Bem-vinda ao Clube Shô Magnético 💜", texto: "Aqui no sininho você recebe as atualizações da ferramenta, informações do seu plano e os avisos da comunidade." },
-    { id: "topo-novo-2026-12-28", tipo: "✨ Atualização da ferramenta", titulo: "Ferramenta organizada", texto: "Menu de cima igual em todas as telas, background em todos os menus e letras brancas destacadas para você ver tudo direitinho." },
-    { id: "comunidade", tipo: "🔔 Comunidade e Avisos", titulo: "Comunidade Shô Magnética", texto: "Entre na comunidade para ver os Avisos, pedir Suporte e ler os Depoimentos das afiliadas." }
+  /* ===== Sininho de avisos do Clube =====
+     O sino fica no lugar dele, lá em cima, sem mexer em nada.
+     As notificações vão chegando com o tempo: cada atualização
+     nova entra no topo da lista, com a data. */
+  var NOTIFICACOES = [
+    { id: "2026-12-28-ferramenta-organizada", data: "28/12/2026", titulo: "✨ Atualização na ferramenta", texto: "Menu de cima igual em todas as telas, background em todos os menus e letras brancas destacadas." },
+    { id: "2026-12-28-comunidade", data: "28/12/2026", titulo: "💜 Comunidade Shô Magnética", texto: "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos." },
+    { id: "2026-12-27-bem-vinda", data: "27/12/2026", titulo: "💜 Bem-vinda ao Clube Shô Magnético", texto: "Aqui no sininho chegam todas as atualizações da ferramenta e da área de membros." }
   ];
   var LINK_COMUNIDADE = "https://chat.whatsapp.com/FYoOJ8RvAQMDKVzzx6CCmQ";
 
-  function avisosLidos() {
+  function notificacoesLidas() {
     try { return JSON.parse(localStorage.getItem("avisosLidos") || "[]"); } catch (e) { return []; }
   }
   function ofertasProntas() {
@@ -93,17 +96,10 @@
       return fila.filter(function (p) { return p.status !== "enviado"; }).length;
     } catch (e) { return 0; }
   }
-  function textoDoPlano() {
-    var plano = (localStorage.getItem("planoAtual") || "").toLowerCase();
-    if (plano.includes("vital") && plano.includes("127")) return "Seu plano é o Vitalício 127 ativo. Você não paga mais nada.";
-    if (plano.includes("vital")) return "Seu plano é o Vitalício 97 ativo. Você não paga mais nada.";
-    if (plano.includes("mensal")) return "Seu plano é o Mensal ativo. Se quiser, você pode passar para o Vitalício por R$ 127 em Seu plano.";
-    return "Você ainda não tem plano ativo. Veja as opções em Seu plano: Mensal R$ 60 ou Vitalício R$ 97.";
-  }
   function atualizarNumeroSino() {
-    var lidos = avisosLidos();
-    var naoLidos = AVISOS.filter(function (a) { return !lidos.includes(a.id); }).length;
-    var total = naoLidos + ofertasProntas();
+    var lidas = notificacoesLidas();
+    var naoLidas = NOTIFICACOES.filter(function (n) { return !lidas.includes(n.id); }).length;
+    var total = naoLidas + ofertasProntas();
     document.querySelectorAll(".sino").forEach(function (sino) {
       var numero = sino.querySelector("b");
       if (!numero) {
@@ -114,54 +110,52 @@
       numero.style.cssText = "position:absolute;top:-8px;right:-10px;background:#e11d48;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:2px 7px;display:" + (total > 0 ? "block" : "none") + ";";
     });
   }
-  function abrirAvisos() {
-    fecharAvisos();
-    var fundo = document.createElement("div");
-    fundo.id = "avisos-clube";
-    fundo.style.cssText = "position:fixed;inset:0;z-index:999;background:rgba(10,2,20,.78);display:flex;align-items:flex-end;justify-content:center;padding:14px;";
+  function fecharNotificacoes() {
+    var aberto = document.getElementById("notificacoes-clube");
+    if (aberto) aberto.remove();
+    document.removeEventListener("click", fecharAoTocarFora);
+  }
+  function fecharAoTocarFora(e) {
+    var caixa = document.getElementById("notificacoes-clube");
+    if (caixa && !caixa.contains(e.target) && !e.target.closest(".sino")) fecharNotificacoes();
+  }
+  function abrirNotificacoes(sino) {
+    if (document.getElementById("notificacoes-clube")) { fecharNotificacoes(); return; }
+    var lidas = notificacoesLidas();
     var caixa = document.createElement("div");
-    caixa.style.cssText = "width:min(560px,100%);max-height:86vh;overflow:auto;background:linear-gradient(145deg,#36164e,#140620);border:1px solid rgba(231,189,104,.8);border-radius:26px;padding:20px;color:#fff;font-family:'DM Sans',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.5);";
-    var html = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">' +
-      '<h2 style="margin:0;font-size:26px;color:#fff;">🔔 Avisos do Clube</h2>' +
-      '<button id="avisos-fechar" type="button" style="background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.7);border-radius:999px;width:42px;height:42px;font-size:20px;cursor:pointer;">✕</button></div>';
+    caixa.id = "notificacoes-clube";
+    var lugar = sino.getBoundingClientRect();
+    caixa.style.cssText = "position:fixed;z-index:999;top:" + (lugar.bottom + 10) + "px;right:12px;width:min(360px,calc(100vw - 24px));max-height:72vh;overflow:auto;background:linear-gradient(145deg,#36164e,#140620);border:1px solid rgba(231,189,104,.85);border-radius:22px;padding:16px;color:#fff;font-family:'DM Sans',Arial,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.55);";
+    var html = '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+      '<strong style="font-size:19px;color:#fff;">🔔 Notificações</strong>' +
+      '<button id="notificacoes-fechar" type="button" style="background:#36164e;color:#fff;border:1px solid rgba(231,189,104,.7);border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer;">✕</button></div>';
     var prontas = ofertasProntas();
     if (prontas > 0) {
-      html += '<a href="automacoes.html" style="display:block;margin-top:14px;background:rgba(21,128,61,.3);border:1px solid rgba(34,197,94,.8);border-radius:18px;padding:14px;color:#fff;text-decoration:none;font-weight:800;">🤖 Você tem ' + prontas + ' oferta(s) pronta(s) nas Automações. Toque para enviar.</a>';
+      html += '<a href="automacoes.html" style="display:block;margin-top:12px;background:rgba(21,128,61,.3);border:1px solid rgba(34,197,94,.8);border-radius:16px;padding:12px;color:#fff;text-decoration:none;font-weight:800;line-height:1.45;">🤖 ' + prontas + ' oferta(s) pronta(s) nas Automações. Toque para enviar.</a>';
     }
-    AVISOS.forEach(function (aviso) {
-      html += '<div style="margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:14px;">' +
-        '<div style="font-size:13px;font-weight:800;color:#ffe6a8;">' + aviso.tipo + '</div>' +
-        '<div style="font-size:18px;font-weight:900;margin-top:4px;color:#fff;">' + aviso.titulo + '</div>' +
-        '<p style="margin:6px 0 0;line-height:1.55;color:#fff;">' + aviso.texto + '</p></div>';
+    NOTIFICACOES.forEach(function (n) {
+      var nova = !lidas.includes(n.id);
+      html += '<div style="margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:16px;padding:12px;">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
+        '<strong style="color:#fff;font-size:15px;">' + n.titulo + '</strong>' +
+        (nova ? '<span style="flex:0 0 auto;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:2px 8px;">NOVA</span>' : '') +
+        '</div>' +
+        '<p style="margin:5px 0 0;line-height:1.5;color:#fff;font-size:14px;">' + n.texto + '</p>' +
+        '<div style="margin-top:6px;font-size:12px;color:#ffe6a8;font-weight:700;">' + n.data + '</div></div>';
     });
-    html += '<div style="margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:14px;">' +
-      '<div style="font-size:13px;font-weight:800;color:#ffe6a8;">💎 Meu plano</div>' +
-      '<p style="margin:6px 0 0;line-height:1.55;color:#fff;">' + textoDoPlano() + '</p>' +
-      '<a href="plano.html" style="display:block;text-align:center;margin-top:12px;background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a;font-weight:900;text-decoration:none;border-radius:16px;padding:14px;">Ver meu plano</a></div>';
-    html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">' +
-      '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="text-align:center;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:14px;">🔔 Abrir Avisos</a>' +
-      '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="text-align:center;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:14px;">💜 Comunidade</a>' +
-      '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="text-align:center;background:#6d28d9;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:14px;">🤝 Suporte</a>' +
-      '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="text-align:center;background:#6d28d9;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:14px;">⭐ Depoimentos</a></div>' +
-      '<p style="margin:12px 0 0;line-height:1.5;color:#fff;font-size:14px;">Ao abrir a comunidade, toque no grupo que você quer: Avisos, Suporte ou Depoimentos.</p>';
+    html += '<a href="' + LINK_COMUNIDADE + '" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:12px;background:#15803d;color:#fff;font-weight:900;text-decoration:none;border-radius:16px;padding:13px;">💜 Abrir a Comunidade</a>';
     caixa.innerHTML = html;
-    fundo.appendChild(caixa);
-    document.body.appendChild(fundo);
-    fundo.addEventListener("click", function (e) { if (e.target === fundo) fecharAvisos(); });
-    document.getElementById("avisos-fechar").addEventListener("click", fecharAvisos);
-    try { localStorage.setItem("avisosLidos", JSON.stringify(AVISOS.map(function (a) { return a.id; }))); } catch (e) {}
+    document.body.appendChild(caixa);
+    document.getElementById("notificacoes-fechar").addEventListener("click", fecharNotificacoes);
+    setTimeout(function () { document.addEventListener("click", fecharAoTocarFora); }, 50);
+    try { localStorage.setItem("avisosLidos", JSON.stringify(NOTIFICACOES.map(function (n) { return n.id; }))); } catch (e) {}
     atualizarNumeroSino();
-  }
-  function fecharAvisos() {
-    var aberto = document.getElementById("avisos-clube");
-    if (aberto) aberto.remove();
   }
   function ligarSininho() {
     document.querySelectorAll(".sino").forEach(function (sino) {
-      sino.style.position = "relative";
       sino.addEventListener("click", function (e) {
         e.preventDefault();
-        abrirAvisos();
+        abrirNotificacoes(sino);
       });
     });
     atualizarNumeroSino();
