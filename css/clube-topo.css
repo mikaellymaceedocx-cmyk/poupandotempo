@@ -247,3 +247,6 @@ main .botao,main .botao span,main .dourado,main .atual,main .atual h2,
 main .atual p,main .atual span,main .selo,main .ver,main .criar{
   color:#2b0a4a !important;
 }
+
+/* Sininho: sem número inventado, só o número de verdade */
+.sino::after{display:none !important;content:none !important;}
