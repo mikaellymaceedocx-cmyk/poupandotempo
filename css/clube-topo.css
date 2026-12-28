@@ -361,3 +361,6 @@ body:not(.claro) .planos .plano *{color:#fff!important}
 body.claro .planos .plano{background:#fff!important;color:#1a0b2e!important}
 body.claro .planos .plano *{color:#1a0b2e!important}
 body.claro .planos .plano button,body.claro .planos .plano .botao{color:#2b0a4a!important}
+
+/* Só este ponto: Seu plano com dourado e brilhos. Não mexer em mais nada. */
+.planos .plano{border:2px solid #e8c26a!important;box-shadow:0 0 0 1px rgba(255,230,168,.65),0 12px 34px rgba(216,166,63,.45),inset 0 1px 0 rgba(255,255,255,.75)!important}
