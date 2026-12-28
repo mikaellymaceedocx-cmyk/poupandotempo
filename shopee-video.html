@@ -50,6 +50,7 @@ body.claro input,body.claro textarea{background:#fff;color:#1a0b2e}body.claro .c
 <video id="previa" controls playsinline style="display:none"></video>
 <label>Nome do produto<input id="produto" placeholder="Ex.: centrífuga de salada manual"></label>
 <label>Link do produto (opcional)<input id="link" placeholder="Cole o link da Shopee"></label>
+<label>Link do meu perfil Shopee Vídeo<input id="perfil-shopee" placeholder="Cole o link do seu perfil"></label><button class="botao" id="salvar-perfil" type="button">💾 Salvar meu perfil</button><a class="botao" id="abrir-perfil" href="https://br.shp.ee/1z0zvrh5?fromSource=copy_link&smtt=0.0.9" target="_blank" rel="noopener" style="text-decoration:none">🎬 Abrir meu perfil Shopee Vídeo</a>
 <button class="botao" id="montar" type="button">✨ Montar título e legenda viral</button>
 </section>
 <section class="cartao">
@@ -110,6 +111,9 @@ document.getElementById("msg").textContent="Título e legenda copiados. Abra a S
 }
 }catch(e){}
 };
+var perfilSalvo=localStorage.getItem("perfilShopeeVideo")||"https://br.shp.ee/1z0zvrh5?fromSource=copy_link&smtt=0.0.9";
+if(perfilSalvo){document.getElementById("perfil-shopee").value=perfilSalvo;document.getElementById("abrir-perfil").href=perfilSalvo;}
+document.getElementById("salvar-perfil").onclick=function(){var link=document.getElementById("perfil-shopee").value.trim();if(!link){document.getElementById("msg").textContent="Cole o link do seu perfil Shopee Vídeo 💜";return;}localStorage.setItem("perfilShopeeVideo",link);document.getElementById("abrir-perfil").href=link;document.getElementById("msg").textContent="Perfil salvo 💜 Agora toca em Abrir meu perfil Shopee Vídeo.";};
 contar();
 })();
 </script>
