@@ -269,3 +269,19 @@ body.claro .botao.secundario,body.claro button.secundario{background:#efe6ff!imp
 body.claro input::placeholder,body.claro textarea::placeholder{color:#7c6a9a!important}
 body.claro .msg,body.claro .voltar,body.claro small{color:#8a5a00!important}
 body.claro .ativo{background:#15803d!important;color:#fff!important}
+
+/* Só este ponto: no Claro, letra PRETA em tudo, para visualizar.
+   Letra branca no fundo claro não dá para ver. Não mexer em mais nada. */
+body.claro main *,body.claro .topo *,body.claro .menu *{color:#1a0b2e!important}
+body.claro main .botao,body.claro main button,body.claro .menu a.ativo,body.claro .menu a.ativo *{color:#2b0a4a!important}
+body.claro .ativo,body.claro .ativo *{color:#fff!important}
+body.claro textarea,body.claro input,body.claro select{background:#fff!important;color:#1a0b2e!important}
+
+/* Só este ponto: templates visíveis no Escuro e no Claro.
+   Copiar e grupo fixo com destaque. Não mexer em mais nada. */
+.template{background:rgba(54,22,78,.94)!important;border:1px solid rgba(231,189,104,.8)!important}
+.template h3{color:#ffe6a8!important;font-size:16px!important}
+.template p{color:#fff!important;font-size:13px!important;font-weight:700!important;line-height:1.45!important}
+.botao.claro{background:linear-gradient(135deg,#ffe9ad,#d9a441)!important;color:#2b0a4a!important;font-weight:900!important}
+body.claro .template{background:#fff!important}
+body.claro .template h3,body.claro .template p{color:#1a0b2e!important}
