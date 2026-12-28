@@ -1,14 +1,12 @@
 /* Clube Shô Magnético — topo único
    Ícone em cima, nome embaixo, faixa parada onde a pessoa está,
-   sem menu de baixo. */
+   sem menu de baixo. Arrastou para o lado, fica onde parou. */
 (function () {
   function arrumarTopo() {
-    /* Sem menu de baixo */
     document.querySelectorAll(".rodape,.barra-inferior,.menu-inferior").forEach(function (el) {
       el.remove();
     });
 
-    /* Foto de perfil salva */
     var avatar = null;
     try { avatar = localStorage.getItem("avatarUsuarioImagem"); } catch (e) {}
     if (avatar) {
@@ -43,12 +41,27 @@
       }
     });
 
-    /* Faixa abre parada no item atual, sem voltar para o Início
-       e sem rolar a página inteira */
-    var ativo = menu.querySelector("a.ativo");
-    if (ativo) {
-      menu.scrollLeft = ativo.offsetLeft - (menu.clientWidth / 2) + (ativo.offsetWidth / 2);
+    /* Faixa fica onde a pessoa parou nesta tela.
+       Se ainda não arrastou, abre parada no item atual. */
+    var chave = "menuPosicao:" + paginaAtual;
+    var salvo = null;
+    try { salvo = sessionStorage.getItem(chave); } catch (e) {}
+    if (salvo !== null && salvo !== "") {
+      menu.scrollLeft = Number(salvo) || 0;
+    } else {
+      var ativo = menu.querySelector("a.ativo");
+      if (ativo) {
+        menu.scrollLeft = ativo.offsetLeft - (menu.clientWidth / 2) + (ativo.offsetWidth / 2);
+      }
     }
+
+    var esperando = null;
+    menu.addEventListener("scroll", function () {
+      clearTimeout(esperando);
+      esperando = setTimeout(function () {
+        try { sessionStorage.setItem(chave, String(menu.scrollLeft)); } catch (e) {}
+      }, 120);
+    }, { passive: true });
   }
 
   if (document.readyState === "loading") {
@@ -56,5 +69,4 @@
   } else {
     arrumarTopo();
   }
-  window.addEventListener("load", arrumarTopo);
 })();
