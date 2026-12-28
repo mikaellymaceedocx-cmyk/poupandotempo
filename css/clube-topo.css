@@ -14,7 +14,7 @@ body{
   font-family:"DM Sans",Arial,sans-serif !important;
   min-height:100vh;
   overscroll-behavior-y:auto;
-  background:#160526 !important;
+  background:transparent !important;
 }
 /* Background aprovado, camada única atrás de tudo,
    do jeito que estava perfeito e puxar para atualizar dava certo */
