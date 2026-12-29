@@ -63,7 +63,7 @@
 
         link.innerHTML =
           '<span class="menu-icone">' + icone + "</span>" +
-          '<span class="menu-nome">' + nome + "</span>';
+          '<span class="menu-nome">' + nome + "</span>";
       }
 
       var destino = (link.getAttribute("href") || "").split("?")[0].split("#")[0].toLowerCase();
@@ -415,6 +415,7 @@
 
       sino.addEventListener("click", function (e) {
         e.preventDefault();
+        e.stopPropagation();
         abrirNotificacoes();
       });
     });
