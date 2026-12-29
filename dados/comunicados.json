@@ -1,6 +1,14 @@
-
 {
   "comunicados": [
+    {
+      "id": "aviso-my94xk94-7ujfj5",
+      "categoria": "Outros avisos",
+      "titulo": "✨ Teste de comunicado do Clube",
+      "texto": "Olá, afiliadas! Este é um comunicado de teste do Clube Shô Magnético. Em breve teremos novidades e oportunidades para vocês. 💜",
+      "data": "29.12.2026",
+      "link": "",
+      "publicado": false
+    },
     {
       "id": "2026-12-28-lago-atualizou",
       "categoria": "Atualização da ferramenta",
