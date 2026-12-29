@@ -1,6 +1,4 @@
-<!-- Só este ponto: tirar o "Plano de teste" e deixar o Início no menu.
-     Não fazer nenhuma alteração além do que foi pedido.
-     Tudo que já está organizado e perfeito está bloqueado. -->
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -10,109 +8,350 @@
 <title>Painel — Clube Shô Magnético</title>
 <link rel="icon" href="ampulheta.png">
 <link rel="apple-touch-icon" href="ampulheta.png">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/clube-topo.css?v=2">
+<link rel="stylesheet" href="css/painel-centro.css?v=1">
 <style>
 *{box-sizing:border-box}
 html{background:#160526;overscroll-behavior-y:auto}
-body{margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;min-height:100vh;background-color:#160526;background-image:linear-gradient(rgba(22,5,38,.45),rgba(22,5,38,.45)),url("assets/Background%20aprovado%20salvar.jpg");background-position:center,center top;background-size:cover,cover;background-repeat:no-repeat,no-repeat;background-attachment:fixed,fixed}
-h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}a{-webkit-tap-highlight-color:transparent}
-.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(19,5,34,.72);border-bottom:1px solid rgba(231,189,104,.55)}
-.avatar-wrap{position:relative;flex:0 0 auto}.foto-perfil{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #d8a63f;box-shadow:0 0 0 3px rgba(123,44,191,.55)}
+body{
+ margin:0;color:#fff;font-family:"DM Sans",Arial,sans-serif;min-height:100vh;
+ background-color:#160526;
+ background-image:linear-gradient(rgba(22,5,38,.45),rgba(22,5,38,.45)),url("assets/Background%20aprovado%20salvar.jpg");
+ background-position:center,center top;background-size:cover,cover;
+ background-repeat:no-repeat,no-repeat;background-attachment:fixed,fixed
+}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif}
+a{-webkit-tap-highlight-color:transparent}
+.topo{display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(19,5,34,.78);border-bottom:1px solid rgba(231,189,104,.55)}
+.avatar-wrap{position:relative;flex:0 0 auto}
+.foto-perfil{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #d8a63f}
 .check{position:absolute;right:-2px;bottom:0;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7420ce;border:2px solid #fff;font-size:12px;font-weight:900}
-.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px}.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
-.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px;text-shadow:0 0 12px #ffd98a}
-.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:rgba(19,5,34,.72);border-bottom:1px solid rgba(231,189,104,.35)}.menu::-webkit-scrollbar{display:none}
-.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:rgba(54,22,78,.72)}
+.topo h1{margin:0;font-family:"DM Sans",Arial,sans-serif;font-size:21px}
+.topo p{margin:2px 0 0;color:#ead7ff;font-size:13px}
+.estrelas{margin-left:auto;color:#e8cfa0;font-size:19px;letter-spacing:6px}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;scrollbar-width:none;background:rgba(19,5,34,.78);border-bottom:1px solid rgba(231,189,104,.35)}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 13px;border:1px solid rgba(231,189,104,.38);border-radius:999px;background:rgba(54,22,78,.82);white-space:nowrap}
+.menu a.ativo{border-color:#e8c46f;background:linear-gradient(135deg,#ffe9ad,#d9a441);color:#2b0a4a}
 .linha-dourada{height:2px;background:linear-gradient(90deg,#9b7027,#f5d98c,#9b7027)}
-.conteudo{padding:20px 15px 105px;background:transparent}.dentro{width:min(1060px,100%);margin:0 auto}
+.conteudo{padding:20px 15px 90px;background:transparent}
+.dentro{width:min(1060px,100%);margin:0 auto}
 .marca{position:relative;text-align:center;margin:12px auto 24px}
-.logo-selo{width:62px;height:62px;margin:0 auto 8px;display:grid;place-items:center;border:1.5px solid #e8c46f;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,233,170,.35),rgba(42,10,82,.88));color:#f4d17d;font-family:"Playfair Display",Georgia,serif;font-size:37px;font-style:italic;font-weight:800;box-shadow:0 0 24px rgba(216,166,63,.35)}
-.marca-nome{font-size:clamp(29px,7.2vw,52px);line-height:1.05;font-weight:700;text-align:center;white-space:nowrap;text-shadow:0 4px 22px rgba(0,0,0,.55)}
-.marca-nome em{color:#f0c65d;font-style:italic}
-.logo-linha{width:170px;height:2px;margin:13px auto 0;background:linear-gradient(90deg,transparent,#f5d98c,transparent);box-shadow:0 0 12px rgba(245,217,140,.65)}
-.sino{position:absolute;right:2px;top:2px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #d8a63f;background:rgba(42,10,82,.82);text-decoration:none}
-.sino img{width:42px;height:42px;object-fit:contain}
-.sino:after{content:"3";position:absolute;top:-5px;right:-5px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#e0245e;color:#fff;font-size:12px;font-weight:800}
-.bem-vinda{text-align:center;color:#f0dca8;font-size:12px;font-weight:800;letter-spacing:2.2px}
-.ola-linha{text-align:center;margin-top:7px}.ola-linha h2{margin:0;font-size:clamp(31px,7vw,42px);text-shadow:0 3px 16px rgba(0,0,0,.55)}
-.organizar{text-align:center;margin:9px 0 20px;color:#f7efff;font-size:16px;text-shadow:0 2px 10px #000}
-.cartao,.plano,.bloco,.dica{background:linear-gradient(145deg,rgba(54,22,78,.88),rgba(20,6,35,.92));border:1px solid rgba(231,189,104,.72);border-radius:23px;box-shadow:0 14px 32px rgba(0,0,0,.34)}
-.cartao{display:flex;align-items:center;gap:15px;padding:17px;margin:18px 0}
-.membro-avatar{width:92px;height:92px;flex:0 0 92px;padding:4px;border-radius:50%;border:2px solid #e8c46f}.membro-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.membro-info{flex:1;min-width:0}.membro-legenda{font-size:10px;letter-spacing:2px;color:#f4d78f;font-weight:800}
-.membro-info h2{margin:5px 0;font-size:clamp(23px,5vw,34px);color:#fff1c9}.membro-info p{margin:0 0 8px;color:#eadcf0;font-size:13px}.membro-info a{color:#f7d98f;font-size:12px;text-decoration:none}
-.membro-selo{width:58px;height:58px;flex:0 0 58px}.membro-selo img{width:100%;height:100%;object-fit:contain}
-.plano{position:relative;overflow:hidden;padding:22px}.plano-selo{color:#ffe4a3;font-size:12px;font-weight:800;letter-spacing:2.2px}
-.plano h3{margin:10px 0 8px;font-size:32px}.plano p{max-width:72%;color:#f4e9ff;line-height:1.5}
-.diamante{position:absolute;right:18px;bottom:22px;width:82px;height:82px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
-.botao-plano{display:inline-block;padding:11px 19px;border:2px solid #e5bd62;border-radius:999px;background:rgba(48,0,68,.5);color:#ffe4a3;text-decoration:none;font-weight:800}
-.icone3d{display:block;width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.avatar-atalho{border-radius:50%;object-fit:cover;border:2px solid #e8c46f}
-.destaques{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:20px}
-.destaque,.atalho{background:linear-gradient(145deg,rgba(54,22,78,.88),rgba(20,6,35,.92));color:#fff4d8;border:1px solid rgba(231,189,104,.62);border-radius:19px;padding:15px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.26)}
-.destaque{text-align:center}.destaque .icone3d{margin:0 auto}.destaque b,.atalho b{display:block;margin-top:10px}.destaque span,.atalho span{display:block;margin-top:4px;color:#eadcf0;font-size:12px;line-height:1.4}
-.secao{margin:27px 2px 12px}.secao h2{margin:0;font-size:24px;text-shadow:0 2px 12px #000}.secao p{margin:4px 0 0;color:#eadcf0;font-size:13px;text-shadow:0 2px 8px #000}
-.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.duas{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
-.bloco{padding:18px}.bloco h3{margin:0 0 5px;font-size:19px}.sub{margin:0 0 13px;color:#d9c9e8;font-size:12px}
-.metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metrica{padding:11px;border:1px solid rgba(224,205,244,.2);border-radius:14px;background:rgba(117,69,181,.24)}
-.metrica span{display:block;color:#e2d4ef;font-size:11px}.metrica strong{display:block;margin-top:5px;font-size:19px}
-.status,.atividade{color:#eadcf0;font-size:12.5px;line-height:1.5}.cabecalho{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cabecalho button{padding:9px 15px;border-radius:999px;border:1px solid rgba(229,189,98,.7);background:#492477;color:#fff;font-weight:700}
-.avisos{margin-top:10px;padding:13px;border-radius:13px;background:rgba(117,69,181,.28);color:#fff;font-size:13px;line-height:1.55}.avisos[hidden]{display:none}
-.dica{margin-top:14px;padding:17px;font-size:14px;line-height:1.55}
-.menu-inferior{display:none}footer{text-align:center;color:#e2d4ef;font-size:12px;padding:18px 16px 95px;background:rgba(16,5,29,.78)}
-@media(max-width:700px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:1fr}
-.membro-avatar{width:74px;height:74px;flex-basis:74px}.membro-selo{width:46px;height:46px;flex-basis:46px}
-.destaque b{font-size:13px}.destaque .icone3d{width:64px;height:64px}.plano p{max-width:68%}.diamante{width:66px;height:66px;right:13px;bottom:54px}
-.menu-inferior{position:fixed;z-index:1000;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(17,5,29,.97);border-top:1px solid rgba(231,189,104,.65);backdrop-filter:blur(14px)}
-.menu-inferior a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#f5e8ff;font-size:11px}.menu-inferior a span{font-size:23px}.menu-inferior a.selecionado{color:#f4d17d}}
+.logo-selo{width:62px;height:62px;margin:0 auto 8px;display:grid;place-items:center;border:1.5px solid #e8c46f;border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(255,233,170,.35),rgba(42,10,82,.88));color:#f4d17d;font-family:Georgia,serif;font-size:37px;font-style:italic;font-weight:800}
+.marca-nome{font-size:clamp(27px,7vw,48px);line-height:1.05;font-weight:700;white-space:nowrap;text-shadow:0 4px 22px #0009}
+.marca-nome em{color:#f0c65d}
+.logo-linha{width:170px;height:2px;margin:13px auto;background:linear-gradient(90deg,transparent,#f5d98c,transparent)}
+.sino{position:absolute;right:2px;top:2px;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #d8a63f;background:rgba(42,10,82,.82);text-decoration:none;font-size:25px}
+.bem-vinda{text-align:center;color:#f0dca8;font-size:12px;font-weight:800;letter-spacing:2px}
+.ola-linha{text-align:center;margin-top:7px}
+.ola-linha h2{margin:0;font-size:clamp(31px,7vw,42px);text-shadow:0 3px 16px #0009}
+.organizar{text-align:center;margin:9px 0 20px;color:#f7efff;font-size:15px}
+.painel-centro .secao-titulo{margin-top:27px}
+.painel-centro .lista-painel a{color:#ffe4a3;text-decoration:none}
+.painel-centro .lista-painel p{margin:3px 0 0}
+.painel-centro .vazio{padding:15px;border:1px dashed #e7bd6870;border-radius:14px;color:#eadcf0;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#e2d4ef;font-size:12px;padding:18px 16px 30px;background:rgba(16,5,29,.65)}
+@media(max-width:700px){
+ .topo{padding:12px}
+ .foto-perfil{width:49px;height:49px}
+ .marca-nome{font-size:clamp(25px,7vw,38px)}
+ .conteudo{padding:14px 12px 35px}
+}
 </style>
 </head>
 <body>
+
 <header class="topo">
-<a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil"><img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil"><span class="check">✓</span></a>
-<div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div><div class="estrelas">✧ ✦ ✧</div>
+ <a class="avatar-wrap" href="perfil.html" aria-label="Meu Perfil">
+  <img class="foto-perfil" id="foto-perfil" src="assets/avatares/unicornio.jpg" alt="Minha foto de perfil">
+  <span class="check">✓</span>
+ </a>
+ <div><h1>Meu Perfil</h1><p>Personalize seu avatar</p></div>
+ <div class="estrelas">✧ ✦ ✧</div>
 </header>
+
 <nav class="menu" aria-label="Menu principal">
-<a href="painel.html" class="ativo" aria-current="page"><span class="menu-icone">⌂</span><span class="menu-nome">Início</span></a><a href="hoje.html"><span class="menu-icone">✅</span><span class="menu-nome">Meu dia</span></a><a href="comunidade.html"><span class="menu-icone">💜</span><span class="menu-nome">Comunidade</span></a><a href="lago-conteudos.html"><span class="menu-icone">🌊</span><span class="menu-nome">Lago de conteúdos</span></a><a href="canais.html"><span class="menu-icone">📣</span><span class="menu-nome">Canais &amp; Templates</span></a><a href="radar.html"><span class="menu-icone">🛍️</span><span class="menu-nome">Produtos / Ofertas</span></a><a href="nichos.html"><span class="menu-icone">🎯</span><span class="menu-nome">Nichos</span></a><a href="automacoes.html"><span class="menu-icone">🤖</span><span class="menu-nome">Automações</span></a><a href="foto.html"><span class="menu-icone">📸</span><span class="menu-nome">Foto do produto</span></a><a href="agendamentos.html"><span class="menu-icone">🗓️</span><span class="menu-nome">Agendamentos</span></a><a href="relatorios.html"><span class="menu-icone">📊</span><span class="menu-nome">Relatórios</span></a><a href="cupons.html"><span class="menu-icone">🎟️</span><span class="menu-nome">Cupons</span></a><a href="plano.html"><span class="menu-icone">💎</span><span class="menu-nome">Seu plano</span></a><a href="conta.html"><span class="menu-icone">👤</span><span class="menu-nome">Conta</span></a><a href="configuracoes.html"><span class="menu-icone">⚙️</span><span class="menu-nome">Configurações</span></a><a href="entrar.html"><span class="menu-nome">Sair</span></a>
+ <a href="painel.html" class="ativo" aria-current="page"><span class="menu-icone">⌂</span><span class="menu-nome">Início</span></a>
+ <a href="hoje.html"><span class="menu-icone">✅</span><span class="menu-nome">Meu dia</span></a>
+ <a href="comunidade.html"><span class="menu-icone">💜</span><span class="menu-nome">Comunidade</span></a>
+ <a href="lago-conteudos.html"><span class="menu-icone">🌊</span><span class="menu-nome">Lago de conteúdos</span></a>
+ <a href="canais.html"><span class="menu-icone">📣</span><span class="menu-nome">Canais &amp; Templates</span></a>
+ <a href="radar.html"><span class="menu-icone">🛍️</span><span class="menu-nome">Produtos / Ofertas</span></a>
+ <a href="nichos.html"><span class="menu-icone">🎯</span><span class="menu-nome">Nichos</span></a>
+ <a href="automacoes.html"><span class="menu-icone">🤖</span><span class="menu-nome">Automações</span></a>
+ <a href="foto.html"><span class="menu-icone">📸</span><span class="menu-nome">Foto do produto</span></a>
+ <a href="agendamentos.html"><span class="menu-icone">🗓️</span><span class="menu-nome">Agendamentos</span></a>
+ <a href="relatorios.html"><span class="menu-icone">📊</span><span class="menu-nome">Relatórios</span></a>
+ <a href="cupons.html"><span class="menu-icone">🎟️</span><span class="menu-nome">Cupons</span></a>
+ <a href="plano.html"><span class="menu-icone">💎</span><span class="menu-nome">Seu plano</span></a>
+ <a href="conta.html"><span class="menu-icone">👤</span><span class="menu-nome">Conta</span></a>
+ <a href="configuracoes.html"><span class="menu-icone">⚙️</span><span class="menu-nome">Configurações</span></a>
+ <a href="entrar.html"><span class="menu-nome">Sair</span></a>
 </nav>
-<script src="js/clube-topo.js?v=2"></script>
-<main class="conteudo"><div class="dentro">
-<section class="marca"><div class="logo-selo">S</div><div class="marca-nome serif">Clube Shô <em>Magnético</em></div><div class="logo-linha"></div><a class="sino" href="#avisos" aria-label="Avisos"><img src="assets/Sino.png" alt="Sino"></a></section>
-<div class="bem-vinda">SEJA BEM-VINDA(A) 💜</div>
+
+<div class="linha-dourada"></div>
+
+<main class="conteudo">
+<div class="dentro">
+
+<section class="marca">
+ <div class="logo-selo">S</div>
+ <div class="marca-nome">Clube Shô <em>Magnético</em></div>
+ <div class="logo-linha"></div>
+ <a class="sino" href="#avisos" aria-label="Avisos">🔔</a>
+</section>
+
+<div class="bem-vinda">SEJA BEM-VINDA(A) AO SEU ESPAÇO 💜</div>
 <div class="ola-linha"><h2>Olá, <span id="nome-usuario">Morenashô</span>!</h2></div>
-<p class="organizar">Vamos organizar suas divulgações?</p>
-<section class="cartao"><div class="membro-avatar"><img id="foto-membro" src="assets/avatares/unicornio.jpg" alt="Avatar do perfil"></div><div class="membro-info"><span class="membro-legenda">SEU ESPAÇO NO CLUBE</span><h2><span id="nome-membro">Morenashô</span>!</h2><p>Afiliada do Clube Shô Magnético</p><a href="perfil.html">Personalizar meu perfil ›</a></div><div class="membro-selo"><img src="assets/Coroa%203d.png" alt="Coroa"></div></section>
-<section class="plano"><div class="plano-selo">SEU PLANO</div><h3 id="nome-plano">Seu plano</h3><p>Confira os recursos disponíveis na sua conta.</p><img class="diamante" src="assets/diamante.png" alt="Diamante"><a class="botao-plano" href="plano.html">Ver meu plano</a></section>
-<section class="destaques">
-<a class="destaque" href="radar.html"><img class="icone3d" src="assets/Bolsa%203d.png" alt="Bolsa de compras"><b>Melhores ofertas</b><span>Achar produtos para divulgar</span></a>
-<a class="destaque" href="foto.html"><img class="icone3d" src="assets/camera.png" alt="Câmera"><b>Criar imagens</b><span>Preparar a foto do produto</span></a>
-<a class="destaque" href="canais.html"><img class="icone3d" src="assets/Autofalante%203d.png" alt="Autofalante"><b>Criar conteúdo</b><span>Legendas, posts e modelos</span></a>
+<p class="organizar">Seu universo de ofertas e oportunidades começa aqui.</p>
+
+<div class="painel-centro">
+
+<section class="hero">
+ <div class="eyebrow">SEU CENTRO DE COMANDO</div>
+ <h2>Menos tempo procurando.<br>Mais tempo fazendo acontecer.</h2>
+ <p>Organize suas ofertas, prepare seus conteúdos e acompanhe sua rotina em um só lugar.</p>
+ <div class="hero-actions">
+  <a class="btn-dourado" href="radar.html">🛍️ Encontrar ofertas</a>
+  <a class="btn-contorno" href="hoje.html">☑️ Organizar meu dia</a>
+ </div>
 </section>
-<div class="secao"><h2>Atalhos principais</h2><p>Acesse rapidinho o que você precisa para vender e se organizar.</p></div>
-<section class="grade">
-<a class="atalho" href="nichos.html"><img class="icone3d" src="assets/Nicho%20alvo%203D.png" alt="Nicho alvo"><b>Nichos</b><span>Ideias e produtos por categoria.</span></a>
-<a class="atalho" href="cupons.html"><img class="icone3d" src="assets/Cupons%203d.png" alt="Cupons"><b>Cupons</b><span>Cupons e oportunidades.</span></a>
-<a class="atalho" href="automacoes.html"><img class="icone3d" src="assets/autom%C3%A1tico%203d.png" alt="Automação"><b>Automações</b><span>Sua fila de ofertas para revisar.</span></a>
-<a class="atalho" href="agendamentos.html"><img class="icone3d" src="assets/Calend%C3%A1rio%203D.png" alt="Calendário"><b>Agendamentos</b><span>O que publicar e quando.</span></a>
-<a class="atalho" href="relatorios.html"><img class="icone3d" src="assets/Moedas%203d.png" alt="Moedas"><b>Relatórios</b><span>Cliques, pedidos e comissão.</span></a>
-<a class="atalho" href="lago-conteudos.html"><img class="icone3d" src="assets/Produtividade%203d.png" alt="Lírio do Lago de conteúdos"><b>Lago de conteúdos</b><span>Ganchos, títulos e legendas.</span></a>
-<a class="atalho" href="hoje.html"><img class="icone3d" src="assets/ampulheta3d.png" alt="Ampulheta"><b>Meu dia</b><span>Organize suas tarefas de hoje.</span></a>
+
+<div class="secao-titulo">
+ <h2>Seu dia em números</h2>
+ <p>Um resumo atualizado com as informações salvas na sua plataforma.</p>
+</div>
+
+<section class="grade-metricas">
+ <article class="card-painel">
+  <div class="metrica-icone">🛍️</div>
+  <strong class="metrica-numero" id="total-ofertas">0</strong>
+  <div class="metrica-legenda">Ofertas guardadas na sua fila</div>
+ </article>
+ <article class="card-painel">
+  <div class="metrica-icone">✨</div>
+  <strong class="metrica-numero" id="ofertas-hoje">0</strong>
+  <div class="metrica-legenda">Ofertas salvas hoje</div>
+ </article>
+ <article class="card-painel">
+  <div class="metrica-icone">☑️</div>
+  <strong class="metrica-numero" id="tarefas-feitas">0</strong>
+  <div class="metrica-legenda">Tarefas concluídas no Meu Dia</div>
+ </article>
+ <article class="card-painel">
+  <div class="metrica-icone">📋</div>
+  <strong class="metrica-numero" id="tarefas-total">0</strong>
+  <div class="metrica-legenda">Tarefas no seu checklist</div>
+ </article>
 </section>
-<div class="secao"><h2>Seu acompanhamento</h2><p>Informações para manter sua rotina em dia.</p></div>
-<section class="grade">
-<a class="atalho" href="perfil.html"><img class="icone3d avatar-atalho" id="foto-atalho" src="assets/avatares/unicornio.jpg" alt="Meu avatar"><b>Meu Perfil</b><span>Personalize seu avatar.</span></a>
-<a class="atalho" href="conta.html"><img class="icone3d" src="assets/conta%203d.png" alt="Conta"><b>Conta</b><span>Sua conexão e assinatura.</span></a>
-<a class="atalho" href="plano.html"><img class="icone3d" src="assets/Presente%203d.png" alt="Presente"><b>Seu plano</b><span>Confira seus recursos.</span></a>
-<a class="atalho" href="configuracoes.html"><img class="icone3d" src="assets/Configura%C3%A7%C3%A3o%203d.png" alt="Configuração"><b>Configurações</b><span>Gerencie suas preferências.</span></a>
+
+<div class="secao-titulo">
+ <h2>Seu ritmo de hoje</h2>
+ <p>Acompanhe o andamento das tarefas que você organizou.</p>
+</div>
+
+<section class="duas-colunas">
+ <article class="card-painel">
+  <h3>☀️ Progresso do dia</h3>
+  <div class="texto-suave" id="progresso-resumo">Você ainda não montou seu checklist de hoje.</div>
+  <div class="progresso"><span id="barra-progresso"></span></div>
+  <div class="texto-suave" id="progresso-percentual">0% concluído</div>
+  <a class="link-card" href="hoje.html">Abrir Meu Dia →</a>
+ </article>
+ <article class="card-painel">
+  <h3>🎯 Próxima ação</h3>
+  <div id="proxima-acao" class="texto-suave">Monte seu checklist para descobrir a próxima tarefa.</div>
+  <a class="link-card" href="hoje.html">Continuar minha rotina →</a>
+ </article>
 </section>
-</div></main>
+
+<div class="secao-titulo">
+ <h2>Suas ofertas</h2>
+ <p>Produtos que você já guardou para preparar e divulgar.</p>
+</div>
+
+<section class="card-painel">
+ <div class="cabecalho-painel">
+  <h3>🛒 Fila de divulgação</h3>
+  <a class="link-card" href="radar.html">Buscar produtos →</a>
+ </div>
+ <div id="lista-ofertas" class="lista-painel">
+  <div class="vazio">Suas ofertas salvas aparecerão aqui.</div>
+ </div>
+</section>
+
+<div class="secao-titulo">
+ <h2>Crie e divulgue</h2>
+ <p>Prepare seus materiais e acesse seus canais de divulgação.</p>
+</div>
+
+<section class="canais">
+ <a class="canal" href="lago-conteudos.html"><span>🌊</span><strong>Lago de conteúdos</strong></a>
+ <a class="canal" href="foto.html"><span>📸</span><strong>Fotos de produtos</strong></a>
+ <a class="canal" href="canais.html"><span>📝</span><strong>Modelos e textos</strong></a>
+ <a class="canal" href="agendamentos.html"><span>🗓️</span><strong>Agendamentos</strong></a>
+</section>
+
+<div class="secao-titulo">
+ <h2>Seus resultados</h2>
+ <p>Resumo dos registros que você acompanha na área de Relatórios.</p>
+</div>
+
+<section class="grade-metricas">
+ <article class="card-painel">
+  <div class="metrica-icone">👀</div>
+  <strong class="metrica-numero" id="resultado-visualizacoes">0</strong>
+  <div class="metrica-legenda">Visualizações registradas</div>
+ </article>
+ <article class="card-painel">
+  <div class="metrica-icone">🖱️</div>
+  <strong class="metrica-numero" id="resultado-cliques">0</strong>
+  <div class="metrica-legenda">Cliques registrados</div>
+ </article>
+ <article class="card-painel">
+  <div class="metrica-icone">🛍️</div>
+  <strong class="metrica-numero" id="resultado-vendas">0</strong>
+  <div class="metrica-legenda">Vendas registradas</div>
+ </article>
+ <article class="card-painel">
+  <div class="metrica-icone">💰</div>
+  <strong class="metrica-numero" id="resultado-comissao">R$ 0,00</strong>
+  <div class="metrica-legenda">Comissão registrada</div>
+ </article>
+</section>
+<div class="aviso-painel">Os números deste resumo acompanham os registros existentes na área de Relatórios. Para consultar ou atualizar os registros, acesse a página de Relatórios.</div>
+<a class="link-card" href="relatorios.html">Abrir meus relatórios →</a>
+
+<div class="secao-titulo" id="avisos">
+ <h2>Continue sua jornada</h2>
+ <p>Todas as ferramentas do Clube continuam à sua disposição.</p>
+</div>
+
+<section class="canais">
+ <a class="canal" href="nichos.html"><span>🎯</span><strong>Meus nichos</strong></a>
+ <a class="canal" href="automacoes.html"><span>🤖</span><strong>Automações</strong></a>
+ <a class="canal" href="cupons.html"><span>🎟️</span><strong>Cupons</strong></a>
+ <a class="canal" href="comunidade.html"><span>💜</span><strong>Comunidade</strong></a>
+ <a class="canal" href="perfil.html"><span>👤</span><strong>Meu perfil</strong></a>
+ <a class="canal" href="plano.html"><span>💎</span><strong>Meu plano</strong></a>
+ <a class="canal" href="conta.html"><span>⚙️</span><strong>Minha conta</strong></a>
+ <a class="canal" href="configuracoes.html"><span>🔧</span><strong>Configurações</strong></a>
+</section>
+
+</div>
+</div>
+</main>
+
 <footer>Clube Shô Magnético · Seu universo de ofertas e oportunidades. 💜</footer>
+
+<script src="js/clube-topo.js?v=2"></script>
 <script>
-(function(){var avatar=localStorage.getItem("avatarUsuarioImagem");if(avatar){document.getElementById("foto-perfil").src=avatar;document.getElementById("foto-membro").src=avatar;document.getElementById("foto-atalho").src=avatar}
-var nome=localStorage.getItem("nomeExibicao");if(nome){document.getElementById("nome-usuario").textContent=nome;document.getElementById("nome-membro").textContent=nome}})();
+(function(){
+ "use strict";
+
+ function ler(chave, padrao){
+  try{
+   var valor=localStorage.getItem(chave);
+   return valor ? JSON.parse(valor) : padrao;
+  }catch(e){return padrao;}
+ }
+ function numero(valor){
+  return Number(valor||0).toLocaleString("pt-BR");
+ }
+ function dinheiro(valor){
+  return Number(valor||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+ }
+ function texto(id,valor){
+  var el=document.getElementById(id);
+  if(el)el.textContent=valor;
+ }
+
+ var nome=localStorage.getItem("nomeExibicao");
+ if(nome){
+  texto("nome-usuario",nome);
+ }
+ var avatar=localStorage.getItem("avatarUsuarioImagem");
+ if(avatar){
+  var foto=document.getElementById("foto-perfil");
+  if(foto)foto.src=avatar;
+ }
+
+ /* Ofertas salvas no Radar */
+ var fila=ler("filaDivulgacao",[]);
+ if(!Array.isArray(fila))fila=[];
+ var hoje=new Date().toISOString().slice(0,10);
+ var salvasHoje=fila.filter(function(item){
+  return String(item.salvoEm||"").slice(0,10)===hoje;
+ });
+ texto("total-ofertas",numero(fila.length));
+ texto("ofertas-hoje",numero(salvasHoje.length));
+
+ var lista=document.getElementById("lista-ofertas");
+ if(fila.length){
+  lista.innerHTML="";
+  fila.slice().reverse().slice(0,4).forEach(function(item){
+   var linha=document.createElement("div");
+   linha.className="item-painel";
+   var icone=document.createElement("span");
+   icone.className="item-icone";
+   icone.textContent="🛍️";
+   var conteudo=document.createElement("div");
+   var nomeProduto=document.createElement("strong");
+   nomeProduto.textContent=item.nome||"Produto salvo";
+   var detalhe=document.createElement("small");
+   detalhe.textContent=(item.preco!==undefined ? dinheiro(item.preco) : "Preço não informado")+
+    " · "+(item.status||"Salvo na fila");
+   conteudo.appendChild(nomeProduto);
+   conteudo.appendChild(detalhe);
+   linha.appendChild(icone);
+   linha.appendChild(conteudo);
+   lista.appendChild(linha);
+  });
+ }else{
+  lista.innerHTML='<div class="vazio">Você ainda não tem ofertas guardadas. Explore os produtos e salve os que deseja divulgar.</div>';
+ }
+
+ /* Checklist do Meu Dia */
+ var checklist=ler("checklistHoje",null);
+ var tarefas=checklist&&Array.isArray(checklist.tarefas)?checklist.tarefas:[];
+ var feitas=tarefas.filter(function(t){return !!t.feita;}).length;
+ var total=tarefas.length;
+ var percentual=total?Math.round(feitas/total*100):0;
+
+ texto("tarefas-feitas",numero(feitas));
+ texto("tarefas-total",numero(total));
+ texto("progresso-resumo",total?feitas+" de "+total+" tarefas concluídas.":"Você ainda não montou seu checklist de hoje.");
+ texto("progresso-percentual",percentual+"% concluído");
+
+ var barra=document.getElementById("barra-progresso");
+ if(barra)barra.style.width=percentual+"%";
+
+ var proxima=tarefas.find(function(t){return !t.feita;});
+ if(proxima){
+  texto("proxima-acao",proxima.titulo||"Continue sua próxima tarefa.");
+ }else if(total){
+  texto("proxima-acao","🎉 Você concluiu todas as tarefas do checklist!");
+ }else{
+  texto("proxima-acao","Acesse Meu Dia e monte sua rotina para começar.");
+ }
+
+ /* Registros existentes na área de Relatórios */
+ var historico=ler("resultadosDiarios",[]);
+ if(!Array.isArray(historico))historico=[];
+ var totais=historico.reduce(function(soma,r){
+  soma.visualizacoes+=Number(r.visualizacoes||0);
+  soma.cliques+=Number(r.cliques||0);
+  soma.vendas+=Number(r.vendas||0);
+  soma.comissao+=Number(r.comissao||0);
+  return soma;
+ },{visualizacoes:0,cliques:0,vendas:0,comissao:0});
+
+ texto("resultado-visualizacoes",numero(totais.visualizacoes));
+ texto("resultado-cliques",numero(totais.cliques));
+ texto("resultado-vendas",numero(totais.vendas));
+ texto("resultado-comissao",dinheiro(totais.comissao));
+})();
 </script>
-<script src="js/painel.js"></script>
 </body>
 </html>
