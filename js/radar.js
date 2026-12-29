@@ -107,6 +107,30 @@ async function buscarTermo(termo,sinal){
  throw ultimoErro||new Error("Não foi possível buscar agora.");
 }
 function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return semRepetidos(r).slice(0,180)}
+/* Só este ponto: busca sempre relacionada ao nicho, com muitas opções.
+   Ex.: enxoval em Maternidade traz coisas de bebê; em Casa traz casa/decoração.
+   Não fazer nenhuma outra alteração. Tudo que já está organizado e perfeito está bloqueado. */
+function termosRelacionados(palavra){
+ const p=palavra.toLowerCase();
+ if(/beb|maternidade|enxoval bebe|amamenta|fralda|cueiro|berço|berco/.test(p))return [palavra,"cueiro bebe","kit berço bebe","bolsa maternidade","fralda pano bebe","ninho redutor bebe","roupa bebe","kit higiene bebe"];
+ if(/cozinha|panela|utensilio/.test(p))return [palavra,"utilidades cozinha","organizador cozinha","pote hermetico","utensilio cozinha"];
+ if(/decoracao|decoração|casa|organizador casa/.test(p))return [palavra,"decoracao casa","organizador casa","vaso decorativo","luminaria decoracao","almofada decoracao"];
+ if(/coreano|skincare/.test(p))return [palavra,"skincare coreano","mascara facial coreana","serum facial","protetor solar facial"];
+ if(/beleza|maquiagem|cabelo|unha|perfume/.test(p))return [palavra,"beleza maquiagem","kit maquiagem","skincare","perfume feminino"];
+ if(/moda feminina|vestido|blusa feminina/.test(p))return [palavra,"moda feminina","vestido feminino","bolsa feminina","conjunto feminino"];
+ if(/moda masculina|camiseta masculina/.test(p))return [palavra,"moda masculina","camiseta masculina","bermuda masculina","relogio masculino"];
+ if(/pet|cachorro|gato/.test(p))return [palavra,"pet cachorro gato","brinquedo pet","comedouro pet","higiene pet"];
+ if(/limpeza|mop|vassoura/.test(p))return [palavra,"limpeza casa","mop limpeza","organizador limpeza","aspirador portatil"];
+ if(/eletronico|gadget|fone|carregador/.test(p))return [palavra,"eletronico gadget","fone bluetooth","carregador celular","luminaria led"];
+ if(/fitness|academia|esporte/.test(p))return [palavra,"esporte fitness academia","garrafa termica academia","faixa elastica","massageador"];
+ if(/brinquedo|infantil|pelucia|boneca/.test(p))return [palavra,"brinquedo infantil","brinquedo educativo","pelucia infantil","jogo infantil"];
+ if(/bolsa|mochila|carteira/.test(p))return [palavra,"bolsa mochila","bolsa feminina","mochila escolar","necessaire"];
+ if(/papelaria|escritorio|caderno|caneta/.test(p))return [palavra,"papelaria escritorio","caderno planner","organizador mesa","caneta papelaria"];
+ if(/automotivo|carro|moto/.test(p))return [palavra,"automotivo carro moto","organizador carro","suporte celular carro","aspirador carro"];
+ if(/jardim|planta|vaso/.test(p))return [palavra,"jardim planta","vaso decorativo","planta artificial","iluminacao jardim"];
+ if(/viagem|mala/.test(p))return [palavra,"viagem mala","organizador mala","necessaire viagem","almofada pescoco viagem"];
+ return [palavra];
+}
 async function buscar(){
  const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value,palavra=termo||nicho;
  if(!palavra){abrirOfertasIniciais();return}
@@ -114,7 +138,7 @@ async function buscar(){
  const chave=palavra.toLowerCase(),geracao=++geracaoBusca;limiteVisivel=30;mostrarMensagem("");
  const guardados=lerCache(chave);if(guardados){produtos=guardados;desenhar();return}
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
- try{const lista=await buscarTermo(palavra,controladorBusca.signal);if(geracao!==geracaoBusca)return;produtos=semRepetidos(lista);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
+ try{const respostas=await Promise.allSettled(termosRelacionados(palavra).map(t=>buscarTermo(t,controladorBusca.signal)));if(geracao!==geracaoBusca)return;const lista=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));if(!lista.length)throw new Error("Não foi possível buscar agora.");produtos=semRepetidos(lista);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
 }
 function abrirOfertasIniciais(){
  modoAtual="inicial";limiteVisivel=30;mostrarMensagem("");
