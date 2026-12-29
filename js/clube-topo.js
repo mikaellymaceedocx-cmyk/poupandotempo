@@ -1,5 +1,5 @@
 
-/* Só este ponto: Aparência Claro/Escuro/Automático no Clube todo. Não mexer em mais nada. */
+/* Clube Shô Magnético — aparência */
 (function(){
   try {
     var e = localStorage.getItem("aparenciaClube") || "escuro";
@@ -10,11 +10,7 @@
   } catch(_) {}
 })();
 
-/* Clube Shô Magnético — topo único
-   Ícone em cima, nome embaixo, sem menu de baixo.
-   Ao entrar numa tela, a faixa abre parada no item daquela tela,
-   em dourado, sem voltar para o Início. Se a pessoa arrastar a
-   faixa, ela fica onde parou. */
+/* Clube Shô Magnético — topo único */
 (function () {
   var pessoaArrastou = false;
 
@@ -67,12 +63,11 @@
 
         link.innerHTML =
           '<span class="menu-icone">' + icone + "</span>" +
-          '<span class="menu-nome">' + nome + "</span>";
+          '<span class="menu-nome">' + nome + "</span>';
       }
 
       var destino = (link.getAttribute("href") || "").split("?")[0].split("#")[0].toLowerCase();
 
-      /* Sem porta no Sair, e todos os quadradinhos do mesmo tamanho */
       if (destino === "entrar.html") {
         var iconeSair = link.querySelector(".menu-icone");
         if (iconeSair) iconeSair.remove();
@@ -104,30 +99,106 @@
     }
   }
 
-  /* ===== Sininho de avisos do Clube ===== */
+  /* ===== Central de notificações ===== */
 
-  var NOTIFICACOES = [
+  var NOTIFICACOES_PADRAO = [
     {
       id: "2026-12-28-lago-atualizou",
+      categoria: "Atualização da ferramenta",
       data: "28/12/2026",
       titulo: "✨ Atualização na ferramenta",
-      texto: "O menu Lago de conteúdos atualizou: agora você cria seus ganchos magnéticos na sua conversa-mãe, sem começar do zero toda vez."
+      texto: "O menu Lago de conteúdos atualizou: agora você cria seus ganchos magnéticos na sua conversa-mãe, sem começar do zero toda vez.",
+      link: "lago-conteudos.html"
     },
     {
       id: "2026-12-28-comunidade",
+      categoria: "Comunidade",
       data: "28/12/2026",
       titulo: "💜 Comunidade Shô Magnética",
-      texto: "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos."
+      texto: "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos.",
+      link: "https://chat.whatsapp.com/FYoOJ8RvAQMDKVzzx6CCmQ"
     },
     {
       id: "2026-12-27-bem-vinda",
+      categoria: "Boas-vindas",
       data: "27/12/2026",
       titulo: "💜 Bem-vinda ao Clube Shô Magnético",
-      texto: "Aqui no sininho chegam todas as atualizações da ferramenta e da área de membros."
+      texto: "Aqui no sininho chegam todas as atualizações da ferramenta e da área de membros.",
+      link: ""
     }
   ];
 
+  var NOTIFICACOES = NOTIFICACOES_PADRAO.slice();
   var LINK_COMUNIDADE = "https://chat.whatsapp.com/FYoOJ8RvAQMDKVzzx6CCmQ";
+
+  function escaparHTML(valor) {
+    return String(valor == null ? "" : valor).replace(/[&<>"']/g, function (caractere) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[caractere];
+    });
+  }
+
+  function linkSeguro(valor) {
+    var link = String(valor || "").trim();
+    if (!link) return "";
+
+    if (/^https:\/\//i.test(link)) return link;
+    if (/^(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+(?:[?#][^\s]*)?$/i.test(link)) return link;
+
+    return "";
+  }
+
+  function carregarComunicados() {
+    return fetch("dados/comunicados.json?v=1", { cache: "no-store" })
+      .then(function (resposta) {
+        if (!resposta.ok) throw new Error("Falha ao consultar dados/comunicados.json.");
+        return resposta.json();
+      })
+      .then(function (dados) {
+        if (!dados || !Array.isArray(dados.comunicados)) {
+          throw new Error("Formato inválido em dados/comunicados.json.");
+        }
+
+        NOTIFICACOES = dados.comunicados
+          .filter(function (n) {
+            return n &&
+              n.publicado === true &&
+              n.id != null &&
+              n.titulo != null &&
+              n.texto != null;
+          })
+          .map(function (n) {
+            return {
+              id: String(n.id),
+              categoria: String(n.categoria || "Comunicado"),
+              data: String(n.data || ""),
+              titulo: String(n.titulo),
+              texto: String(n.texto),
+              link: linkSeguro(n.link)
+            };
+          });
+
+        atualizarNumeroSino();
+
+        if (document.getElementById("notificacoes-clube")) {
+          renderizarNotificacoes();
+        }
+      })
+      .catch(function (erro) {
+        console.warn("Central de notificações: usando comunicados locais.", erro);
+        NOTIFICACOES = NOTIFICACOES_PADRAO.slice();
+        atualizarNumeroSino();
+
+        if (document.getElementById("notificacoes-clube")) {
+          renderizarNotificacoes();
+        }
+      });
+  }
 
   function notificacoesLidas() {
     try {
@@ -254,23 +325,33 @@
 
     NOTIFICACOES.forEach(function (n) {
       var nova = !lidas.includes(n.id);
+      var href = linkSeguro(n.link);
+      var linkExterno = /^https:\/\//i.test(href);
 
       html +=
         '<div style="margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(231,189,104,.45);border-radius:18px;padding:16px;">' +
           '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">' +
-            '<strong style="color:#fff;font-size:17px;">' + n.titulo + '</strong>' +
+            '<strong style="color:#fff;font-size:17px;">' + escaparHTML(n.titulo) + '</strong>' +
             (nova
               ? '<span style="flex:0 0 auto;background:#e11d48;color:#fff;border-radius:999px;font-size:11px;font-weight:900;padding:2px 8px;">NOVA</span>'
               : '<span style="flex:0 0 auto;color:#b8e6c5;font-size:11px;font-weight:800;">LIDA</span>') +
           '</div>' +
+          '<div style="margin-top:7px;color:#ffe6a8;font-size:12px;font-weight:700;">' +
+            escaparHTML(n.categoria || "Comunicado") +
+          '</div>' +
           '<p style="margin:6px 0 0;line-height:1.55;color:#fff;font-size:15px;">' +
-            n.texto +
+            escaparHTML(n.texto) +
           '</p>' +
           '<div style="margin-top:8px;font-size:12px;color:#ffe6a8;font-weight:700;">' +
-            n.data +
+            escaparHTML(n.data) +
           '</div>' +
+          (href
+            ? '<a href="' + escaparHTML(href) + '" ' +
+              (linkExterno ? 'target="_blank" rel="noopener noreferrer" ' : '') +
+              'style="display:inline-block;margin-top:12px;color:#ffe6a8;font-weight:800;text-decoration:underline;">Abrir conteúdo</a>'
+            : '') +
           (nova
-            ? '<button type="button" data-marcar-lida="' + n.id + '" style="margin-top:12px;background:#e7bd68;color:#29143a;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;">Marcar como lida</button>'
+            ? '<button type="button" data-marcar-lida="' + escaparHTML(n.id) + '" style="margin-top:12px;background:#e7bd68;color:#29143a;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;">Marcar como lida</button>'
             : '') +
         '</div>';
     });
@@ -356,10 +437,6 @@
     menu.scrollLeft += centroItem - centroMenu;
   }
 
-  /* Só este ponto: ao puxar para atualizar, em qualquer menu,
-     aparece "Carregando o Clube Shô Magnético..." com letra menor
-     e demora um pouquinho, para a pessoa ver que está carregando,
-     em vez da tela duplicada. Não mexer em mais nada além disto. */
   function mostrarCarregando() {
     var tipo = "";
 
@@ -404,14 +481,10 @@
     mostrarCarregando();
     arrumarTopo();
     ligarSininho();
-
-    /* Só este ponto: parar no item atual uma vez só, antes de a
-       tela aparecer, para não duplicar ao puxar para atualizar.
-       Não mexer em mais nada além disto. */
+    carregarComunicados();
     pararNoItemAtual();
   }
 
-  /* Roda na hora, antes de a tela aparecer, sem esperar carregar tudo */
   comecar();
 
   if (document.readyState === "loading") {
@@ -419,7 +492,7 @@
   }
 })();
 
-/* Só este ponto: Shopee Vídeo no menu de todas as telas. Não mexer em mais nada. */
+/* Shopee Vídeo no menu de todas as telas */
 (function(){
   var menu = document.querySelector(".menu");
   if (!menu || menu.querySelector('a[href="shopee-video.html"]')) return;
