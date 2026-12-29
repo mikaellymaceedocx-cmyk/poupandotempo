@@ -1,5 +1,6 @@
 
 /* CLUBE SHÔ MAGNÉTICO — CENTRO DE COMANDO */
+
 .painel-centro {
   width: min(1060px, 100%);
   margin: auto;
@@ -7,7 +8,9 @@
   color: #fff;
 }
 
-.painel-centro * { box-sizing: border-box; }
+.painel-centro * {
+  box-sizing: border-box;
+}
 
 .painel-centro .hero {
   position: relative;
@@ -120,6 +123,7 @@
   color: #f3e8ff;
   font-size: 12px;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .painel-centro .duas-colunas {
@@ -168,6 +172,7 @@
   display: flex;
   align-items: center;
   gap: 11px;
+  min-width: 0;
   padding: 11px;
   border: 1px solid #ffffff20;
   border-radius: 14px;
@@ -175,6 +180,7 @@
 }
 
 .painel-centro .item-painel .item-icone {
+  flex-shrink: 0;
   font-size: 22px;
 }
 
@@ -182,6 +188,7 @@
   display: block;
   color: #fff;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .painel-centro .item-painel small {
@@ -198,6 +205,7 @@
 }
 
 .painel-centro .canal {
+  min-width: 0;
   padding: 16px 8px;
   text-align: center;
   text-decoration: none;
@@ -205,6 +213,7 @@
   border: 1px solid #e7bd6870;
   border-radius: 17px;
   background: linear-gradient(145deg,#492064e8,#180727f2);
+  overflow-wrap: anywhere;
 }
 
 .painel-centro .canal span {
@@ -236,23 +245,106 @@
   text-decoration: none;
 }
 
-@media(max-width:760px) {
+/* TABLETS */
+@media (max-width: 900px) {
+  .painel-centro .grade-metricas,
+  .painel-centro .canais {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .painel-centro .duas-colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  .painel-centro {
+    width: 100%;
+    padding: 10px 0 28px;
+  }
+
+  .painel-centro .hero {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+
+  .painel-centro .hero h2 {
+    font-size: clamp(27px,8vw,36px);
+  }
+
+  .painel-centro .hero-actions {
+    flex-direction: column;
+  }
+
+  .painel-centro .hero-actions a {
+    width: 100%;
+  }
+
+  .painel-centro .secao-titulo {
+    margin-top: 23px;
+  }
+
   .painel-centro .grade-metricas {
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 9px;
   }
-  .painel-centro .duas-colunas {
-    grid-template-columns: 1fr;
+
+  .painel-centro .card-painel {
+    min-width: 0;
+    padding: 14px;
+    border-radius: 18px;
   }
+
+  .painel-centro .card-painel h3 {
+    font-size: 18px;
+  }
+
+  .painel-centro .metrica-numero {
+    font-size: clamp(23px,7vw,30px);
+  }
+
+  .painel-centro .metrica-legenda {
+    font-size: 11px;
+  }
+
+  .painel-centro .duas-colunas {
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+  }
+
   .painel-centro .canais {
     grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
   }
-  .painel-centro .card-painel {
-    padding: 15px;
-    border-radius: 18px;
+
+  .painel-centro .canal {
+    padding: 14px 7px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  .painel-centro * { transition: none !important; }
+/* TELAS MUITO ESTREITAS */
+@media (max-width: 360px) {
+  .painel-centro .card-painel {
+    padding: 11px;
+  }
+
+  .painel-centro .metrica-numero {
+    font-size: 23px;
+  }
+
+  .painel-centro .metrica-legenda {
+    font-size: 10px;
+  }
+
+  .painel-centro .canal strong {
+    font-size: 11px;
+  }
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+  .painel-centro * {
+    transition: none !important;
+  }
 }
