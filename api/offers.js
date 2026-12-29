@@ -133,7 +133,34 @@ module.exports = async (req, res) => {
     return palavras.slice(0, 2).join(" ") || nome;
   }
 
-  const termosBase = variacoes[keyword] || (keyword ? [termoCurto(keyword)] : [""]);
+
+  /* Só este ponto: a API força a busca relacionada ao nicho.
+     Escreveu enxoval bebê/maternidade, a API busca toda a lista de enxoval de bebê.
+     Em Casa/decoração, busca casa/decoração. Vale para todos os nichos, com muitas opções.
+     Não fazer nenhuma outra alteração. Tudo que já está organizado e perfeito está bloqueado. */
+  function variacoesDoTermo(termo) {
+    const p = String(termo || "").toLowerCase();
+    if (/beb|maternidade|enxoval|amamenta|fralda|cueiro|berco|berço/.test(p)) return ["soro fisiologico bebe","gaze esterilizada bebe","kit higiene bebe","creme assaduras bebe","protetor solar infantil","bolsa maternidade","body bebe","macacao bebe","manta bebe","cueiro bebe","meia bebe","touca bebe","fralda bebe","toalha bebe","saida maternidade","kit berco bebe","ninho redutor bebe","kit enxoval bebe","mamadeira bebe","almofada amamentacao"];
+    if (/cozinha|panela|utensilio/.test(p)) return variacoes["utilidades cozinha"];
+    if (/decoracao|decoração|casa|organizador/.test(p)) return [...(variacoes["decoracao casa"]||[]), ...(variacoes["organizador casa"]||[])];
+    if (/coreano|skincare/.test(p)) return variacoes["skincare cuidado pele"];
+    if (/beleza|maquiagem|cabelo|unha|perfume/.test(p)) return [...(variacoes["beleza maquiagem"]||[]), ...(variacoes["cabelo"]||[])];
+    if (/moda feminina|vestido|blusa/.test(p)) return variacoes["moda feminina"];
+    if (/moda masculina|camiseta/.test(p)) return variacoes["moda masculina"];
+    if (/pet|cachorro|gato/.test(p)) return variacoes["pet cachorro gato"];
+    if (/limpeza|mop|vassoura/.test(p)) return variacoes["limpeza casa"];
+    if (/eletronico|gadget|fone|carregador|celular/.test(p)) return [...(variacoes["eletronico gadget"]||[]), ...(variacoes["celular acessorio"]||[])];
+    if (/fitness|academia|esporte/.test(p)) return variacoes["esporte fitness academia"];
+    if (/brinquedo|infantil|pelucia|boneca/.test(p)) return variacoes["brinquedo infantil"];
+    if (/bolsa|mochila|carteira/.test(p)) return variacoes["bolsa mochila"];
+    if (/papelaria|escritorio|caderno|caneta/.test(p)) return variacoes["papelaria escritorio"];
+    if (/automotivo|carro|moto/.test(p)) return variacoes["automotivo carro moto"];
+    if (/jardim|planta|vaso/.test(p)) return variacoes["jardim planta"];
+    if (/viagem|mala/.test(p)) return variacoes["viagem mala"];
+    return null;
+  }
+  const variacoesBusca = variacoes[keyword] || variacoesDoTermo(keyword);
+  const termosBase = variacoesBusca || (keyword ? [termoCurto(keyword)] : [""]);
   const diaDoAno = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
   const inicio = termosBase.length > 10 ? (diaDoAno * 5) % termosBase.length : 0;
   const termosDoDia = termosBase.slice(inicio).concat(termosBase.slice(0, inicio)).slice(0, 10);
@@ -156,7 +183,7 @@ module.exports = async (req, res) => {
     return [];
   }
 
-  const termos = keyword && variacoes[keyword]
+  const termos = keyword && variacoesBusca
     ? [...termosDoDia, ...termosSazonaisDoNicho()]
     : termosBase;
 
@@ -231,7 +258,7 @@ module.exports = async (req, res) => {
   async function buscarListas(somenteVendedorSelecionado) {
     let resposta, dados;
     const listasPorTermo = termos.map(() => []);
-    for (const pagina of itemImportado ? [1, 2, 3, 4, 5] : (keyword && !variacoes[keyword] ? [1, 2, 3, 4] : [1, 2])) {
+    for (const pagina of itemImportado ? [1, 2, 3, 4, 5] : (keyword && !variacoesBusca ? [1, 2, 3, 4] : [1, 2])) {
       for (let i = 0; i < termos.length; i++) {
         const r = await tentar(termos[i], pagina, somenteVendedorSelecionado);
         resposta = r.resposta; dados = r.dados;
@@ -240,7 +267,7 @@ module.exports = async (req, res) => {
       }
       if (!itemImportado && selecionarVariados(listasPorTermo, 150).length >= 130) break;
     }
-    if (keyword && !variacoes[keyword]) {
+    if (keyword && !variacoesBusca) {
       const palavrasBusca = termoCurto(keyword).split(" ").map((w) => w.replace(/s$/, ""));
       listasPorTermo[0] = listasPorTermo[0].filter((item) => {
         const inicioNome = String(item.productName || "").toLowerCase().normalize("NFD")
