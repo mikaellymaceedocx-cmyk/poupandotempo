@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administração | Clube Shô Magnético</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(145deg, #190b35, #35105c, #170a2c);
+      padding: 24px 14px 50px;
+    }
+
+    .container { max-width: 850px; margin: auto; }
+
+    header { text-align: center; margin: 15px 0 28px; }
+
+    header h1 { color: #f4d58a; font-size: 25px; }
+
+    header p { color: #e2d5f2; font-size: 14px; }
+
+    .card {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    h2 { color: #f4d58a; font-size: 19px; margin: 0 0 18px; }
+
+    label { display: block; margin: 14px 0 7px; font-size: 13px; }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 13px;
+      background: white;
+      color: #28143e;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    textarea { min-height: 115px; resize: vertical; }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 17px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .principal { background: #e9c477; color: #28143e; }
+    .secundario { background: white; color: #35105c; }
+    .perigo { background: #9f344c; color: white; }
+
+    .acoes { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 17px; }
+
+    .comunicado {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.16);
+    }
+
+    .comunicado h3 { color: #f4d58a; font-size: 16px; }
+
+    .comunicado p {
+      color: #eee5f7;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .meta, .link-aviso { color: #c9b8df; font-size: 12px; }
+    .link-aviso { overflow-wrap: anywhere; }
+    .status { font-size: 12px; font-weight: bold; }
+    .publicado { color: #8ee2b0; }
+    .rascunho { color: #ffbd9f; }
+    .mensagem { margin: 12px 0; font-size: 14px; line-height: 1.4; }
+    .oculto { display: none !important; }
+
+    .topo-lista {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .topo-lista h2 { margin: 0; }
+
+    @media (max-width: 480px) {
+      body { padding: 15px 10px 35px; }
+      .card { padding: 17px; }
+      header h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <h1>💜 Clube Shô Magnético</h1>
+      <p>Painel administrativo de comunicados</p>
+    </header>
+
+    <section class="card" id="login-area">
+      <h2>Acesso administrativo</h2>
+
+      <form id="form-login">
+        <label for="senha">Senha administrativa</label>
+        <input id="senha" type="password" autocomplete="current-password" required>
+
+        <div class="acoes">
+          <button class="principal" type="submit">Entrar no painel</button>
+        </div>
+      </form>
+
+      <div class="mensagem" id="mensagem-login" role="status"></div>
+    </section>
+
+    <section id="painel-admin" class="oculto">
+
+      <div class="card">
+        <div class="topo-lista">
+          <h2 id="titulo-formulario">Criar comunicado</h2>
+          <button type="button" class="secundario" id="sair">Sair</button>
+        </div>
+
+        <form id="form-comunicado">
+          <input type="hidden" id="id-comunicado">
+
+          <label for="categoria">Categoria</label>
+          <select id="categoria" required>
+            <option value="">Selecione uma categoria</option>
+            <option>Atualização da ferramenta</option>
+            <option>Novos conteúdos</option>
+            <option>Benefícios e oportunidades</option>
+            <option>Comunicado importante</option>
+            <option>Comunidade</option>
+            <option>Boas-vindas</option>
+            <option>Outros avisos</option>
+          </select>
+
+          <label for="titulo">Título</label>
+          <input id="titulo" maxlength="160" required placeholder="Ex.: ✨ Novidade no Clube">
+
+          <label for="texto">Mensagem</label>
+          <textarea id="texto" maxlength="3000" required placeholder="Escreva o comunicado..."></textarea>
+
+          <label for="data">Data</label>
+          <input id="data" maxlength="20" required placeholder="DD/MM/AAAA">
+
+          <label for="link">Link (opcional)</label>
+          <input id="link" maxlength="500" placeholder="https://... ou pagina.html">
+
+          <div class="acoes">
+            <button class="principal" type="submit" id="salvar">Salvar comunicado</button>
+            <button class="secundario oculto" type="button" id="cancelar-edicao">Cancelar edição</button>
+          </div>
+        </form>
+
+        <div class="mensagem" id="mensagem-form" role="status"></div>
+      </div>
+
+      <div class="card">
+        <div class="topo-lista">
+          <h2>Comunicados cadastrados</h2>
+          <button type="button" class="secundario" id="atualizar">Atualizar lista</button>
+        </div>
+
+        <div id="lista-comunicados">
+          <p>Carregando comunicados...</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="js/admin-comunicados.js"></script>
+</body>
+</html>
