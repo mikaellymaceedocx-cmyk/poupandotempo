@@ -281,6 +281,17 @@
     renderizarNotificacoes();
   }
 
+  function marcarNotificacaoComoNaoLida(id) {
+    var lidas = notificacoesLidas();
+
+    lidas = lidas.filter(function (item) {
+      return item !== id;
+    });
+
+    salvarNotificacoesLidas(lidas);
+    renderizarNotificacoes();
+  }
+
   function marcarTodasNotificacoesComoLidas() {
     salvarNotificacoesLidas(
       NOTIFICACOES.map(function (n) {
@@ -351,8 +362,8 @@
               'style="display:inline-block;margin-top:12px;color:#ffe6a8;font-weight:800;text-decoration:underline;">Abrir conteúdo</a>'
             : '') +
           (nova
-            ? '<button type="button" data-marcar-lida="' + escaparHTML(n.id) + '" style="margin-top:12px;background:#e7bd68;color:#29143a;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;">Marcar como lida</button>'
-            : '') +
+            ? '<button type="button" data-marcar-lida="' + escaparHTML(n.id) + '" style="display:block;margin-top:12px;background:#e7bd68;color:#29143a;border:0;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;">Marcar como lida</button>'
+            : '<button type="button" data-marcar-nao-lida="' + escaparHTML(n.id) + '" style="display:block;margin-top:12px;background:transparent;color:#ffe6a8;border:1px solid #e7bd68;border-radius:999px;padding:9px 14px;font-weight:900;cursor:pointer;">Marcar como não lida</button>') +
         '</div>';
     });
 
@@ -373,6 +384,14 @@
       botao.addEventListener("click", function () {
         marcarNotificacaoComoLida(
           botao.getAttribute("data-marcar-lida")
+        );
+      });
+    });
+
+    caixa.querySelectorAll("[data-marcar-nao-lida]").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        marcarNotificacaoComoNaoLida(
+          botao.getAttribute("data-marcar-nao-lida")
         );
       });
     });
