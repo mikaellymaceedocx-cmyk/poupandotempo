@@ -1,0 +1,32 @@
+
+{
+  "comunicados": [
+    {
+      "id": "2026-12-28-lago-atualizou",
+      "categoria": "Atualização da ferramenta",
+      "titulo": "✨ Atualização na ferramenta",
+      "texto": "O menu Lago de conteúdos atualizou: agora você cria seus ganchos magnéticos na sua conversa-mãe, sem começar do zero toda vez.",
+      "data": "28/12/2026",
+      "link": "lago-conteudos.html",
+      "publicado": true
+    },
+    {
+      "id": "2026-12-28-comunidade",
+      "categoria": "Comunidade",
+      "titulo": "💜 Comunidade Shô Magnética",
+      "texto": "A comunidade está aberta no WhatsApp, com Avisos, Suporte e Depoimentos.",
+      "data": "28/12/2026",
+      "link": "https://chat.whatsapp.com/FYoOJ8RvAQMDKVzzx6CCmQ",
+      "publicado": true
+    },
+    {
+      "id": "2026-12-27-bem-vinda",
+      "categoria": "Boas-vindas",
+      "titulo": "💜 Bem-vinda ao Clube Shô Magnético",
+      "texto": "Aqui no sininho chegam todas as atualizações da ferramenta e da área de membros.",
+      "data": "27/12/2026",
+      "link": "",
+      "publicado": true
+    }
+  ]
+}
