@@ -1,3 +1,4 @@
+
 const grade=document.getElementById("grade"),resumo=document.getElementById("resumo"),mensagem=document.getElementById("mensagem"),modal=document.getElementById("modal");
 let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="inicial",controladorBusca=null,modeloAtual="direto",geracaoBusca=0;
 const cacheBuscas=new Map();
@@ -207,8 +208,38 @@ async function buscarExpandido(modo,silencioso=false){
 }
 document.getElementById("form-busca").addEventListener("submit",e=>{e.preventDefault();document.getElementById("nicho").value="";modoAtual="ordenar";buscar()});
 document.getElementById("nicho").addEventListener("change",()=>{document.getElementById("busca").value="";modoAtual="ordenar";buscar()});
-document.getElementById("ordenar").addEventListener("change",()=>{modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");desenhar()});
-["preco-max","comissao-min","vendas-min","avaliacao-min"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{limiteVisivel=30;mostrarMensagem("");desenhar()}));
+document.getElementById("ordenar").addEventListener("change",()=>{modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));desenhar()});
+
+// NOVO: ao alterar um filtro manual, desativa o atalho anterior.
+function limparAtalhoAtivo(){
+ document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));
+ modoAtual="ordenar";
+}
+
+["preco-max","comissao-min","vendas-min","avaliacao-min"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{
+ limparAtalhoAtivo();
+ limiteVisivel=30;
+ mostrarMensagem("");
+ desenhar();
+}));
+
+// NOVO: botão para limpar todos os filtros manuais.
+const limparFiltros=document.createElement("button");
+limparFiltros.type="button";
+limparFiltros.id="limpar-filtros";
+limparFiltros.className="botao-secundario";
+limparFiltros.textContent="Limpar filtros";
+limparFiltros.style.cssText="width:100%;margin-top:8px";
+document.querySelector(".filtros-grade").after(limparFiltros);
+
+limparFiltros.addEventListener("click",()=>{
+ ["preco-max","comissao-min","vendas-min","avaliacao-min"].forEach(id=>document.getElementById(id).value="");
+ limparAtalhoAtivo();
+ limiteVisivel=30;
+ mostrarMensagem("");
+ desenhar();
+});
+
 document.getElementById("atalhos").addEventListener("click",e=>{
  const b=e.target.closest("button[data-atalho]");if(!b)return;
  document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));b.classList.add("ativo");
