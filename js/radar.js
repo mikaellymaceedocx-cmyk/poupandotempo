@@ -1,4 +1,3 @@
-
 const grade=document.getElementById("grade"),resumo=document.getElementById("resumo"),mensagem=document.getElementById("mensagem"),modal=document.getElementById("modal");
 let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="inicial",controladorBusca=null,modeloAtual="direto",geracaoBusca=0;
 const cacheBuscas=new Map();
@@ -6,9 +5,34 @@ try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload
 const nomeSalvo=localStorage.getItem("nomeExibicao");if(nomeSalvo)document.getElementById("nome-usuario").textContent=nomeSalvo.toUpperCase();
 const dinheiro=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const ganho=p=>Number(p.preco||0)*Number(p.comissao||0)/100;
-const poucaConcorrencia=p=>Number(p.vendas||0)>=20&&Number(p.comissao||0)>=8&&Number(p.avaliacao||0)>=4.6&&Number(p.preco||0)<=100;
-function notaOportunidade(p){let n=Math.min(35,Number(p.comissao||0)*2)+Math.min(30,Math.log10(Number(p.vendas||0)+1)*10)+Math.max(0,(Number(p.avaliacao||0)-4)*25);if(Number(p.preco||0)<=50)n+=20;else if(Number(p.preco||0)<=100)n+=12;if(poucaConcorrencia(p))n+=15;if(p.vendedorSelecionado)n+=5;return n}
-function notaPoucos(p){const v=Number(p.vendas||0);let n=notaOportunidade(p)+Math.log10(v+1)*10;if(v>1000)n-=20;if(v>5000)n-=30;return n}
+
+// Critério antigo preservado para não alterar os outros filtros.
+const criterioOportunidade=p=>Number(p.vendas||0)>=20&&Number(p.comissao||0)>=8&&Number(p.avaliacao||0)>=4.6&&Number(p.preco||0)<=100;
+
+// Critério atualizado exclusivamente para o filtro Poucos Afiliados.
+const poucaConcorrencia=p=>Number(p.vendas||0)>=20&&Number(p.comissao||0)>=5&&Number(p.avaliacao||0)>=4.5;
+
+function notaOportunidade(p){
+ let n=Math.min(35,Number(p.comissao||0)*2)+Math.min(30,Math.log10(Number(p.vendas||0)+1)*10)+Math.max(0,(Number(p.avaliacao||0)-4)*25);
+ if(Number(p.preco||0)<=50)n+=20;
+ else if(Number(p.preco||0)<=100)n+=12;
+ if(criterioOportunidade(p))n+=15;
+ if(p.vendedorSelecionado)n+=5;
+ return n;
+}
+
+function notaPoucos(p){
+ const v=Number(p.vendas||0);
+ let n=Math.min(40,Number(p.comissao||0)*2.5)
+   +Math.min(35,Math.log10(v+1)*12)
+   +Math.max(0,(Number(p.avaliacao||0)-4)*20);
+ if(v>1000)n-=10;
+ if(v>5000)n-=15;
+ if(v>20000)n-=20;
+ if(p.vendedorSelecionado)n+=5;
+ return n;
+}
+
 const notaViral=p=>Math.log10(Number(p.vendas||0)+1)*35+Number(p.avaliacao||0)*12+Number(p.desconto||0)*.45+Number(p.comissao||0)*1.5-Math.min(20,Number(p.preco||0)/10);
 const notaInteresse=p=>Math.log10(Number(p.vendas||0)+1)*30+Number(p.avaliacao||0)*14+Number(p.desconto||0)*.55+Number(p.comissao||0);
 const notaFacil=p=>notaOportunidade(p)+Math.max(0,30-Number(p.preco||0)/4)-Math.min(25,Number(p.vendas||0)/20);
