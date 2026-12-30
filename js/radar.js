@@ -1,3 +1,4 @@
+
 const grade=document.getElementById("grade"),resumo=document.getElementById("resumo"),mensagem=document.getElementById("mensagem"),modal=document.getElementById("modal");
 let produtos=[],produtoAtual=null,limiteVisivel=30,modoAtual="inicial",controladorBusca=null,modeloAtual="direto",geracaoBusca=0;
 const cacheBuscas=new Map();
@@ -19,7 +20,7 @@ function mostrarMensagem(t,tipo=""){mensagem.textContent=t;mensagem.className="m
 function aplicarFiltros(lista){
  const precoMax=Number(document.getElementById("preco-max").value||0),comissaoMin=Number(document.getElementById("comissao-min").value||0),vendasMin=Number(document.getElementById("vendas-min").value||0),avaliacaoMin=Number(document.getElementById("avaliacao-min").value||0);
  let r=semRepetidos(lista.filter(p=>(!precoMax||p.preco<=precoMax)&&(!comissaoMin||p.comissao>=comissaoMin)&&(!vendasMin||p.vendas>=vendasMin)&&(!avaliacaoMin||p.avaliacao>=avaliacaoMin)));
- if(modoAtual==="inicial")return r;
+ if(modoAtual==="inicial")return ordenar(r,(a,b)=>notaOportunidade(b)-notaOportunidade(a));
  if(modoAtual==="virais")return ordenar(r.filter(p=>Number(p.avaliacao||0)>=4.5&&Number(p.preco||0)<=200),(a,b)=>notaViral(b)-notaViral(a));
  if(modoAtual==="poucos")return ordenar(r.filter(poucaConcorrencia),(a,b)=>notaPoucos(b)-notaPoucos(a));
  if(modoAtual==="cliques")return ordenar(r.filter(p=>Number(p.vendas||0)>=5&&Number(p.avaliacao||0)>=4.6),(a,b)=>notaInteresse(b)-notaInteresse(a));
