@@ -42,6 +42,7 @@ function semRepetidos(lista){const v=new Set(),r=[];lista.forEach(p=>{const id=S
 function misturarLojas(lista){const m=new Map();lista.forEach(p=>{const l=String(p.loja||p.shopId||"loja").toLowerCase();if(!m.has(l))m.set(l,[]);m.get(l).push(p)});const g=[...m.values()],r=[];for(let i=0;i<Math.max(0,...g.map(x=>x.length));i++)g.forEach(x=>{if(x[i])r.push(x[i])});return r}
 function ordenar(lista,cmp){return misturarLojas(lista.sort(cmp))}
 function mostrarMensagem(t,tipo=""){mensagem.textContent=t;mensagem.className="mensagem "+tipo}
+
 function aplicarFiltros(lista){
  const precoMax=Number(document.getElementById("preco-max").value||0),comissaoMin=Number(document.getElementById("comissao-min").value||0),vendasMin=Number(document.getElementById("vendas-min").value||0),avaliacaoMin=Number(document.getElementById("avaliacao-min").value||0);
  let r=semRepetidos(lista.filter(p=>(!precoMax||p.preco<=precoMax)&&(!comissaoMin||p.comissao>=comissaoMin)&&(!vendasMin||p.vendas>=vendasMin)&&(!avaliacaoMin||p.avaliacao>=avaliacaoMin)));
@@ -55,6 +56,7 @@ function aplicarFiltros(lista){
  const o={comissaoValor:(a,b)=>ganho(b)-ganho(a),comissao:(a,b)=>b.comissao-a.comissao,vendas:(a,b)=>b.vendas-a.vendas,avaliacao:(a,b)=>b.avaliacao-a.avaliacao,preco:(a,b)=>a.preco-b.preco,oportunidade:(a,b)=>notaOportunidade(b)-notaOportunidade(a)};
  return ordenar(r,o[ordem]||o.comissaoValor);
 }
+
 function desenhar(){
  const lista=aplicarFiltros([...produtos]),visiveis=lista.slice(0,limiteVisivel);
  resumo.textContent=lista.length+(lista.length===1?" oferta":" ofertas")+(lista.length>visiveis.length?" · mostrando "+visiveis.length:"");
@@ -62,12 +64,13 @@ function desenhar(){
  if(!lista.length){grade.innerHTML="<p>Nenhuma oferta com esses filtros. Afrouxe um filtro e tente de novo.</p>";return}
  visiveis.forEach(p=>{
   const c=document.createElement("article");c.className="cartao";
-  c.innerHTML=`<div class="foto">${p.imagem?`<img src="${p.imagem}" alt="" loading="lazy">`:"🛍️"}<span class="selo-comissao">💰 Comissão ${p.comissao}%</span></div><div class="cartao-corpo"><div class="nome"></div><div class="preco">${dinheiro(p.preco)}</div><div class="meta"><span>⭐ ${Number(p.avaliacao||0).toFixed(1).replace(".",",")}</span>${Number(p.desconto||0)?`<span>🏷️ ${p.desconto}% OFF</span>`:""}${p.vendedorSelecionado?`<span>✅ Vendedor selecionado</span>`:""}</div><div class="loja"></div><div class="ganho">Você ganha ~${dinheiro(ganho(p))}</div><div class="acoes-cartao">${p.link?`<a class="ver-shopee" href="${p.link}" target="_blank" rel="noopener">Ver na Shopee</a>`:""}<button class="criar" type="button">CRIAR OFERTA</button></div></div>`;
+  c.innerHTML=`<div class="foto">${p.imagem?`<img src="${p.imagem}" alt="" loading="lazy">`:"🛍️"}<span class="selo-comissao">💰 Comissão ${p.comissao}%</span></div><div class="cartao-corpo"><div class="nome"></div><div class="preco">${dinheiro(p.preco)}</div><div class="meta"><span>📦 ${Number(p.vendas||0).toLocaleString("pt-BR")} vendas</span><span>⭐ ${Number(p.avaliacao||0).toFixed(1).replace(".",",")}</span>${Number(p.desconto||0)?`<span>🏷️ ${p.desconto}% OFF</span>`:""}${p.vendedorSelecionado?`<span>✅ Vendedor selecionado</span>`:""}</div><div class="loja"></div><div class="ganho">💰 Você ganha por venda: ~${dinheiro(ganho(p))}</div><div class="acoes-cartao">${p.link?`<a class="ver-shopee" href="${p.link}" target="_blank" rel="noopener">Ver na Shopee</a>`:""}<button class="criar" type="button">CRIAR OFERTA</button></div></div>`;
   c.querySelector(".nome").textContent=p.nome;c.querySelector(".loja").textContent=p.loja||"";
   c.querySelector(".criar").addEventListener("click",()=>abrirOferta(p));grade.appendChild(c);
  });
  if(lista.length>visiveis.length){const b=document.createElement("button");b.type="button";b.className="botao-secundario";b.style.gridColumn="1 / -1";b.textContent="Ver mais ofertas";b.onclick=()=>{limiteVisivel+=30;desenhar()};grade.appendChild(b)}
 }
+
 function textoModelo(p,modelo){
  const link=p.link||"[cole seu link de afiliado aqui]",av=Number(p.avaliacao||0).toFixed(1).replace(".",",");
  const prefs=JSON.parse(localStorage.getItem("configuracoesApp")||"{}"),chamada=prefs.chamada||"ACHADINHO DO DIA 💜";
@@ -101,6 +104,7 @@ document.getElementById("enviar-texto").onclick=()=>window.open("https://wa.me/?
 document.getElementById("compartilhar-whatsapp").onclick=async()=>{const texto=document.getElementById("texto-oferta").value;try{if(produtoAtual&&produtoAtual.imagem&&navigator.canShare){const r=await fetch(produtoAtual.imagem),blob=await r.blob(),arq=new File([blob],"oferta.jpg",{type:blob.type||"image/jpeg"});if(navigator.canShare({files:[arq]})){await navigator.share({files:[arq],text:texto});return}}throw new Error("sem foto")}catch(e){if(e.name==="AbortError")return;window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");document.getElementById("modal-mensagem").textContent="Abri o WhatsApp com o texto. Para mandar a foto junto, toque em Baixar foto e anexe na conversa."}};
 document.getElementById("baixar-foto").onclick=async()=>{if(!produtoAtual||!produtoAtual.imagem){document.getElementById("modal-mensagem").textContent="Este produto não tem foto para baixar.";return}try{const r=await fetch(produtoAtual.imagem),blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="foto-oferta.jpg";a.click();URL.revokeObjectURL(url)}catch{window.open(produtoAtual.imagem,"_blank");document.getElementById("modal-mensagem").textContent="Abri a foto. Segure nela para salvar no celular."}};
 document.getElementById("salvar-fila").onclick=()=>{if(!produtoAtual)return;const fila=JSON.parse(localStorage.getItem("filaDivulgacao")||"[]");fila.push({...produtoAtual,texto:document.getElementById("texto-oferta").value,modelo:modeloAtual,salvoEm:new Date().toISOString(),status:"pronto"});localStorage.setItem("filaDivulgacao",JSON.stringify(fila));document.getElementById("modal-mensagem").textContent="Salvo na sua fila de divulgação."};
+
 function lerCache(chave){const i=cacheBuscas.get(chave);if(i&&Date.now()-i.quando<3*60*1000)return i.produtos;try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}"),g=s[chave];if(g&&Date.now()-g.quando<3*60*1000){cacheBuscas.set(chave,g);return g.produtos}}catch{}return null}
 function guardarCache(chave,lista){const i={quando:Date.now(),produtos:lista};cacheBuscas.set(chave,i);try{const s=JSON.parse(sessionStorage.getItem("radarCacheV11")||"{}");s[chave]=i;sessionStorage.setItem("radarCacheV11",JSON.stringify(s))}catch{}}
 function guardarOfertasIniciais(lista){try{localStorage.setItem("radarOfertasIniciais",JSON.stringify({quando:Date.now(),produtos:semRepetidos(lista).slice(0,180)}))}catch{}}
@@ -133,9 +137,8 @@ async function buscarTermo(termo,sinal){
  throw ultimoErro||new Error("Não foi possível buscar agora.");
 }
 function juntarProdutos(listas){const v=new Set(),r=[];for(let i=0;i<Math.max(0,...listas.map(l=>(l||[]).length));i++)listas.forEach(l=>{const p=(l||[])[i];if(!p)return;const id=String(p.itemId||p.nome);if(v.has(id))return;v.add(id);r.push(p)});return semRepetidos(r).slice(0,180)}
-/* Só este ponto: busca sempre relacionada ao nicho, com muitas opções.
-   Ex.: enxoval em Maternidade traz coisas de bebê; em Casa traz casa/decoração.
-   Não fazer nenhuma outra alteração. Tudo que já está organizado e perfeito está bloqueado. */
+
+/* Busca relacionada ao nicho, preservando as demais funções. */
 function termosRelacionados(palavra){
  const p=palavra.toLowerCase();
  if(/beb|maternidade|enxoval bebe|amamenta|fralda|cueiro|berço|berco/.test(p))return [palavra,"cueiro bebe","kit berço bebe","bolsa maternidade","fralda pano bebe","ninho redutor bebe","roupa bebe","kit higiene bebe"];
@@ -157,6 +160,7 @@ function termosRelacionados(palavra){
  if(/viagem|mala/.test(p))return [palavra,"viagem mala","organizador mala","necessaire viagem","almofada pescoco viagem"];
  return [palavra];
 }
+
 async function buscar(){
  const termo=document.getElementById("busca").value.trim(),nicho=document.getElementById("nicho").value,palavra=termo||nicho;
  if(!palavra){abrirOfertasIniciais();return}
@@ -166,6 +170,7 @@ async function buscar(){
  if(controladorBusca)controladorBusca.abort();controladorBusca=new AbortController();resumo.textContent="Buscando na Shopee...";grade.innerHTML="";
  try{const respostas=await Promise.allSettled(termosRelacionados(palavra).map(t=>buscarTermo(t,controladorBusca.signal)));if(geracao!==geracaoBusca)return;const lista=juntarProdutos(respostas.filter(r=>r.status==="fulfilled").map(r=>r.value));if(!lista.length)throw new Error("Não foi possível buscar agora.");produtos=semRepetidos(lista);guardarCache(chave,produtos);desenhar()}catch(e){if(e.name==="AbortError"||geracao!==geracaoBusca)return;produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")}
 }
+
 function abrirOfertasIniciais(){
  modoAtual="inicial";limiteVisivel=30;mostrarMensagem("");
  const guardadas=lerOfertasIniciais();
@@ -206,6 +211,7 @@ async function buscarExpandido(modo,silencioso=false){
   produtos=[];grade.innerHTML="";resumo.textContent="0 ofertas";mostrarMensagem(e.message+" Tente novamente em alguns instantes.","erro")
  }
 }
+
 document.getElementById("form-busca").addEventListener("submit",e=>{e.preventDefault();document.getElementById("nicho").value="";modoAtual="ordenar";buscar()});
 document.getElementById("nicho").addEventListener("change",()=>{document.getElementById("busca").value="";modoAtual="ordenar";buscar()});
 document.getElementById("ordenar").addEventListener("change",()=>{modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));desenhar()});
@@ -261,6 +267,7 @@ document.getElementById("atalhos").addEventListener("click",e=>{
  else if(texto.includes("ofertas"))buscarExpandido("ofertas");
  else{modoAtual="ordenar";document.getElementById("ordenar").value=atalho==="vendidos"?"vendas":atalho==="avaliados"?"avaliacao":atalho==="comissao"?"comissaoValor":"oportunidade";buscarExpandido("ordenar")}
 });
+
 (function(){
  const params=new URLSearchParams(location.search),nichoUrl=params.get("nicho"),buscaUrl=params.get("busca");
  if(buscaUrl){document.getElementById("busca").value=buscaUrl;document.getElementById("nicho").value="";document.getElementById("preco-max").value="";buscar();return}
