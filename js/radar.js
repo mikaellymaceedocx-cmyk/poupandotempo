@@ -279,3 +279,4 @@ document.getElementById("atalhos").addEventListener("click",e=>{
  }
  abrirOfertasIniciais();
 })();
+
