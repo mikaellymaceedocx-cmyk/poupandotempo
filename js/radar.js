@@ -210,7 +210,7 @@ document.getElementById("form-busca").addEventListener("submit",e=>{e.preventDef
 document.getElementById("nicho").addEventListener("change",()=>{document.getElementById("busca").value="";modoAtual="ordenar";buscar()});
 document.getElementById("ordenar").addEventListener("change",()=>{modoAtual="ordenar";limiteVisivel=30;mostrarMensagem("");document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));desenhar()});
 
-// NOVO: ao alterar um filtro manual, desativa o atalho anterior.
+// Ao alterar um filtro manual, desativa o atalho anterior.
 function limparAtalhoAtivo(){
  document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));
  modoAtual="ordenar";
@@ -223,7 +223,7 @@ function limparAtalhoAtivo(){
  desenhar();
 }));
 
-// NOVO: botão para limpar todos os filtros manuais.
+// Botão para limpar todos os filtros manuais.
 const limparFiltros=document.createElement("button");
 limparFiltros.type="button";
 limparFiltros.id="limpar-filtros";
@@ -244,10 +244,16 @@ document.getElementById("atalhos").addEventListener("click",e=>{
  const b=e.target.closest("button[data-atalho]");if(!b)return;
  document.querySelectorAll("#atalhos button").forEach(x=>x.classList.remove("ativo"));b.classList.add("ativo");
  const texto=b.textContent.toLowerCase(),atalho=b.dataset.atalho;limiteVisivel=30;mostrarMensagem("");
- document.getElementById("preco-max").value=["20","50","100"].includes(atalho)?atalho:"";
- document.getElementById("avaliacao-min").value=atalho==="avaliados"?"4.7":"";
- document.getElementById("vendas-min").value="";
- document.getElementById("comissao-min").value=atalho==="comissao"?"10":"";
+
+ // Preserva os filtros digitados. Só preenche o padrão do atalho se o campo estiver vazio.
+ const campoPreco=document.getElementById("preco-max");
+ const campoAvaliacao=document.getElementById("avaliacao-min");
+ const campoComissao=document.getElementById("comissao-min");
+
+ if(["20","50","100"].includes(atalho)&&!campoPreco.value)campoPreco.value=atalho;
+ if(atalho==="avaliados"&&!campoAvaliacao.value)campoAvaliacao.value="4.7";
+ if(atalho==="comissao"&&!campoComissao.value)campoComissao.value="10";
+
  if(texto.includes("virais"))buscarExpandido("virais");
  else if(texto.includes("poucos afiliados")||texto.includes("pouca concorrência"))buscarExpandido("poucos");
  else if(texto.includes("mais cliques"))buscarExpandido("cliques");
